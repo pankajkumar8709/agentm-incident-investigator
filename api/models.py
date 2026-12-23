@@ -33,4 +33,5 @@ class InjectRequest(BaseModel):
 
 class ClearRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    incident_id: str = Field(pattern=ID_PATTERN)
+    # None (or {}): clear every fault injected through this API process that is still active.
+    incident_id: Optional[str] = Field(default=None, pattern=ID_PATTERN)

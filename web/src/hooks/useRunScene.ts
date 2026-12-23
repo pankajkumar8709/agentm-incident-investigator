@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api/client';
-import { alertNodeId, causalPath } from '../lib/graph';
+import { alertNodeId, causalPath, shortestPath } from '../lib/graph';
 import { resolveTargetNode } from '../lib/targets';
 import type { RunState } from '../store/runs';
 import type { Topology } from '../types/contracts';
@@ -40,10 +40,18 @@ export function useRunScene(run: RunState | undefined, topology: Topology | unde
     return last ?? alertNode ?? null;
   }, [run, targets, alertNode]);
 
-  const chain = useMemo(
-    () => (run?.diagnosis && run.diagnosis.verdict === 'real_incident' ? causalPath(topology, run.diagnosis.root_cause.component, alertNode) : []),
-    [run?.diagnosis, topology, alertNode],
-  );
+  const chain = useMemo(() => {
+    const d = run?.diagnosis;
+    if (!d || d.verdict !== 'real_incident') return [];
+    const root = d.root_cause.component;
+    const p = causalPath(topology, root, alertNode);
+    if (p.length > 1 || !topology) return p;
+    // The alert sits on the root itself (e.g. a failed task): show how the fault propagates to the farthest affected node.
+    const reach = (d.affected_components ?? []).map((n) => shortestPath(topology.edges, root, n)).filter((x) => x.length > 1);
+    return reach.sort((a, b) => b.length - a.length)[0] ?? p;
+  }, [run?.diagnosis, topology, alertNode]);
 
   return { alert: alert.data, alertNode, scannerNode, markers, chain, targets };
 }
+
+

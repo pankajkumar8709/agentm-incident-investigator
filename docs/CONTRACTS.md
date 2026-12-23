@@ -144,6 +144,8 @@ Base `http://localhost:8000`.
 - `GET /alerts` -> list of Alert. `GET /alerts/{id}`.
 - `POST /incidents/run` body `{"alert_id":"alr_0001"}` -> `{"incident_id":"inc_007"}`
 - `GET /incidents/{id}/stream` SSE of AgentEvent. `GET /incidents/{id}` Diagnosis. `/incidents/{id}/trace`, `/incidents/{id}/usage`.
+- `GET /incidents/{id}/evidence/{evidence_id}` -> `{"evidence_id","tool","source","retrieved_at","ok","args","summary","snippet","truncated"}` (masked raw snippet, max 4000 chars; 404 unknown ids).
+- `POST /chaos/clear` body optional: `{}` clears all faults injected by this API process; `{"incident_id":"..."}` clears one.
 - `GET /chaos/faults` -> `[{"fault_id":"","failure_class":"","title":"","split":""}]` (titles must not leak the root cause for holdout). `POST /chaos/inject` `{"fault_id":"..."|"random":true}` -> `{"incident_id":""}`. `POST /chaos/clear`.
 - `GET /safety/stats` -> `{"tool_calls":123,"writes_blocked":0,"secrets_masked":9,"injections_flagged":2}`
 - `GET /eval/results` -> `{"sets":{"dev":{...},"holdout":{...}},"per_class":{},"calibration":[{"bin":0.1,"acc":0.0,"n":3}],"read_only_violations":0}`

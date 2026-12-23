@@ -2,7 +2,7 @@ failure_class: auth_permissions
 title: Authentication / authorization failure
 description: A principal lost or never had a permission, a credential expired or was rotated, so reads/writes are denied.
 origin_rule: "an IAM role/credential/permission was removed, expired or rotated (PERMISSION_DENIED, 401/403 in audit events or task errors)"
-disambiguation: "PERMISSION_DENIED/403/401 with an IAM/audit event or role change before the first failure; a plain 429 or RESOURCE_EXHAUSTED is quota (gcp_service/api_dependency), not permissions."
+disambiguation: "needs a denied or missing GRANT: check whether the principal's role is still present in the IAM state and whether audit events show PERMISSION_DENIED. If the grant is intact and a credential/token value was changed in our own config, it is infra_config. PERMISSION_DENIED/403/401 with an IAM/audit event or role change before the first failure; a plain 429 or RESOURCE_EXHAUSTED is quota (gcp_service/api_dependency), not permissions."
 alert_keywords: ["permission", "denied", "forbidden", "unauthori[sz]ed", "401", "403", "credential", "iam", "role", "access"]
 evidence_signatures:
   - {pattern: "permission[_ ]denied|access denied|forbidden|403|not authori[sz]ed|insufficient permission", weight: 2.0, meaning: "authorization failure"}

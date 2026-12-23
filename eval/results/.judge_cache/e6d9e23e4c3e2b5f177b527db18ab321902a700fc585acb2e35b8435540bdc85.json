@@ -1,1 +1,0 @@
-{"match": false, "score": 0.3, "reason": "Candidate attributes the failure to a dropped column, whereas the true cause was a column rename, so the underlying fault differs.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

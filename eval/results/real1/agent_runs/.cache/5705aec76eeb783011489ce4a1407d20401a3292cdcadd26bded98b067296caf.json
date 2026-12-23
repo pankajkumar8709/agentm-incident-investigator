@@ -1,1 +1,0 @@
-{"text": "{\"verdict\":\"false_alarm\",\"domain\":\"data_pipeline\",\"severity\":\"low\",\"confidence\":0.7,\"reasons\":[\"ev_003\",\"ev_004\"],\"entity\":\"scan_events\"}", "tokens_in": 1202, "tokens_out": 87, "model": "openai/gpt-oss-20b"}

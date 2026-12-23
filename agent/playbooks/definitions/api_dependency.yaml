@@ -2,7 +2,7 @@ failure_class: api_dependency
 title: External / partner API dependency failure
 description: An upstream API returns errors, rate-limits, times out or changes behavior, so ingestion from it fails or degrades.
 origin_rule: "an external partner API is failing, slow, rate-limited or changed its payload/contract"
-disambiguation: "429/5xx/timeouts from a partner API (api_error_rate) while our credentials and code are unchanged; cloud-service quota errors belong to gcp_service."
+disambiguation: "the external partner answers errors/rate limits/timeouts while the request is well-formed and our credential value is unchanged; if the error began right after our own credential/endpoint value changed, check infra_config. 429/5xx/timeouts from a partner API (api_error_rate) while our credentials and code are unchanged; cloud-service quota errors belong to gcp_service."
 alert_keywords: ["api", "429", "500", "502", "503", "504", "partner", "upstream service", "http", "rate limit", "latency", "error rate"]
 evidence_signatures:
   - {pattern: "\\b429\\b|too many requests|rate ?limit", weight: 2.0, meaning: "partner rate limiting"}

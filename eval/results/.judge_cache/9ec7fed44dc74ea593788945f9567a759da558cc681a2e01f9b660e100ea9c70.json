@@ -1,1 +1,0 @@
-{"match": true, "score": 0.95, "reason": "Both identify the revocation of the BigQuery Data Editor role from sa\u2011ingest@fedex\u2011sim.iam as the root cause of the permission\u2011denied ingestion failures.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

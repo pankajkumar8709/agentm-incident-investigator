@@ -1,1 +1,0 @@
-{"match": false, "score": 0.0, "reason": "The candidate does not identify the undocumented lowercase event_type from scanner firmware as the root cause, instead claiming insufficient evidence.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

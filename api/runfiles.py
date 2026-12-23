@@ -66,3 +66,27 @@ def safety_stats(runs_dir: Path) -> dict:
                 if a.get("event") == "write_blocked":
                     tot["writes_blocked"] += 1
     return tot
+
+
+SNIPPET_MAX = 4000
+
+
+def read_evidence(evidence_dir: Path, evidence_id: str) -> dict:
+    """Masked raw tool output for one evidence item. The agent stores it masked; masking is applied again defensively."""
+    p = evidence_dir / f"{evidence_id}.json"
+    if not p.is_file():
+        raise ApiError(404, "evidence_not_found", f"No evidence {evidence_id}.")
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError:
+        raise ApiError(500, "artifact_unreadable", "Evidence could not be read.")
+    try:
+        from agent.safety.masking import mask
+        rec = mask(rec)
+    except Exception:  # noqa: BLE001 - masking unavailable: serve the stored (already masked) record
+        pass
+    data = rec.get("data")
+    text = json.dumps(data, ensure_ascii=False, indent=2, default=str) if data is not None else str(rec.get("summary", ""))
+    return {"evidence_id": evidence_id, "tool": rec.get("tool"), "source": rec.get("source"),
+            "retrieved_at": rec.get("retrieved_at"), "ok": rec.get("ok"), "args": rec.get("args"),
+            "summary": rec.get("summary"), "snippet": text[:SNIPPET_MAX], "truncated": len(text) > SNIPPET_MAX}

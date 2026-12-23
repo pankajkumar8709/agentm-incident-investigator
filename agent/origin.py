@@ -117,7 +117,44 @@ def dq_hints(ev_id: str, d: Any, related: list[tuple[str, dict, str]], log_ev: O
 _DIFF_FILE = re.compile(r"^diff --git a/(\S+)", re.M)
 
 
-def reconcile_domain(domain: str, cited: list[tuple[str, Any]], hints: list[str]) -> tuple[str, str]:
+_CLOUD_LIMIT = re.compile(r"RESOURCE_EXHAUSTED|quota (?:exceeded|limit|exhausted)|rateLimitExceeded|Quota exceeded", re.I)
+_CRED_LINE = re.compile(r"^[+-]\s*[\w.\-]*(?:token|secret|password|passwd|api[_-]?key|credential)[\w.\-]*\s*[:=]", re.I | re.M)
+_RUNTIME_TOOLS = {"query_logs", "get_pipeline_runs", "get_iam_events", "get_service_status"}
+
+
+def _texts(data: Any) -> list[str]:
+    if isinstance(data, str):
+        return [data]
+    if isinstance(data, dict):
+        return [s for v in data.values() for s in _texts(v)]
+    if isinstance(data, (list, tuple)):
+        return [s for v in data for s in _texts(v)]
+    return []
+
+
+def mechanism_domain(domain: str, cited: list[tuple[str, Any]], all_ev: Optional[list[tuple[str, Any]]] = None) -> tuple[str, str]:
+    """Classify by the mechanism that produced the failure symptom, not by what changed first.
+
+    1. A cloud quota/limit error (RESOURCE_EXHAUSTED, quota exceeded) in runtime evidence is gcp_service even when a
+       config commit lowered the limit: the config change is the trigger, the failing mechanism is the cloud limit.
+    2. An authentication error caused by a credential/secret VALUE changed in our own config, while no audit event shows
+       a denied grant (no PERMISSION_DENIED anywhere), is infra_config; a revoked or missing grant is auth_permissions.
+    """
+    if domain in ("infra_config", "other", "data_pipeline", "app_code_defect"):
+        hit = [tool for tool, d in cited if tool in _RUNTIME_TOOLS and any(_CLOUD_LIMIT.search(s) for s in _texts(d))]
+        if hit:
+            return "gcp_service", "runtime evidence shows a cloud quota/limit error (" + hit[0] + "); the config change is the trigger, not the failing mechanism"
+    if domain in ("auth_permissions", "api_dependency"):
+        cfg_diffs = [d for tool, d in cited if tool in ("git_diff", "get_config_history") and _CRED_LINE.search("\n".join(_texts(d)))]
+        denied = any(isinstance(d, dict) and (d.get("status_counts") or {}).get("PERMISSION_DENIED")
+                     for tool, d in (all_ev if all_ev is not None else cited) if tool == "get_iam_events")
+        if cfg_diffs and not denied:
+            return "infra_config", "a credential value was changed in our own config and no audit event shows a denied grant (grant intact)"
+    return domain, ""
+
+
+def reconcile_domain(domain: str, cited: list[tuple[str, Any]], hints: list[str],
+                     all_ev: Optional[list[tuple[str, Any]]] = None) -> tuple[str, str]:
     """Generic, evidence-based correction of the root-cause domain; returns (domain, reason or '').
 
     cited: [(tool, data)] of the evidence the causal chain cites. Only the categories of the cited diffs/hints decide.
@@ -133,4 +170,4 @@ def reconcile_domain(domain: str, cited: list[tuple[str, Any]], hints: list[str]
     if domain in ("data_pipeline", "other") and any(tool == "get_iam_events" and isinstance(d, dict) and d.get("permission_gaps")
                                                     and any("lacks" in g for g in d["permission_gaps"]) for tool, d in cited):
         return "auth_permissions", "cited audit events show a principal denied a method its current roles do not grant"
-    return domain, ""
+    return mechanism_domain(domain, cited, all_ev)

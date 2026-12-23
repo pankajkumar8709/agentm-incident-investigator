@@ -46,7 +46,17 @@ agent's FakeLLM, otherwise Groq), `API_CORS_ORIGINS`, `API_HOST`, `API_PORT`, `A
    across restarts and exact, not an in-process counter. Secrets/injection counts for an unfinished run appear when it finishes.
 9. `/eval/results` returns `eval/results/latest.json` as-is, or `{"sets":{"dev":{},"holdout":{}},"per_class":{},"calibration":[],"read_only_violations":0}`
    when missing or unreadable. No schema validation of the eval file.
-10. Extra `GET /healthz`. CORS allows only `http://localhost:5173` (GET/POST).
+10. Extra `GET /healthz`. CORS allows `http://localhost:5173` and `http://127.0.0.1:5173` (GET/POST); override with `API_CORS_ORIGINS`.
+11. Extra `GET /incidents/{id}/evidence/{evidence_id}` (integration phase, for the UI's raw-snippet modal). Reads
+   `runs/<id>/evidence/<evidence_id>.json` (written masked by the agent), applies `agent.safety.masking.mask` again, and returns
+   `{evidence_id, tool, source, retrieved_at, ok, args, summary, snippet, truncated}` where `snippet` is the pretty-printed `data`
+   field (or the summary when there is no data), cut at 4000 characters (`truncated: true`). Errors: 422 `invalid_id` (both ids
+   must match `[A-Za-z0-9_-]{1,64}`, so no path traversal), 404 `incident_not_found` / `evidence_not_found`. Evidence ids are
+   the diagnosis `evidence[].id` values; `raw_ref` is `evidence/<id>.json`. **To add to CONTRACTS.md section 6.**
+12. `POST /chaos/clear` with `{}` or no body clears every fault injected through THIS API process and still active (in-memory list;
+   faults injected by the CLI or before an API restart need their `incident_id`). Response `{incident_id:null, cleared, cleared_ids, healthy}`.
+   Clearing waits for the chaos engine's recovery cycles, so it can take tens of seconds.
+13. Error responses keep the typed body; the web client now shows `error.message` (e.g. `502 ... : Fault injection failed (...)`).
 
 ## Findings against the real platform + Groq (smoke, see report)
 - Real platform (`up`, 4 s cycles) + chaos inject `schema_rename_column` + Groq agent worked end to end: 62 events, `diagnosis_ready`, verdict

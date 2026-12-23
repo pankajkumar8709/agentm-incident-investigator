@@ -29,7 +29,7 @@ export function AlertFeed({ alerts, loading, error, onRetry, onInvestigate, busy
   return (
     <ul className="space-y-2 p-3" aria-live="polite" aria-label="Alert feed">
       <AnimatePresence initial={false}>
-        {alerts.slice(0, max).map((a) => (
+        {[...alerts].sort((x, y) => (y.ts === x.ts ? y.alert_id.localeCompare(x.alert_id) : y.ts.localeCompare(x.ts))).slice(0, max).map((a) => (
           <motion.li
             key={a.alert_id}
             layout
@@ -55,3 +55,4 @@ export function AlertFeed({ alerts, loading, error, onRetry, onInvestigate, busy
     </ul>
   );
 }
+

@@ -2,7 +2,7 @@ failure_class: gcp_service
 title: Cloud platform service issue or quota exhaustion
 description: A managed cloud dependency (warehouse, storage, messaging, compute) is degraded, rate/quota limited, or unavailable.
 origin_rule: "a managed cloud service is degraded/unavailable or a cloud quota is exhausted (service status, quota usage, RESOURCE_EXHAUSTED/UNAVAILABLE)"
-disambiguation: "RESOURCE_EXHAUSTED/quota/503 from a cloud service shown by service status or quota usage; the calling code and credentials are unchanged."
+disambiguation: "a quota/limit/availability error from a cloud service (RESOURCE_EXHAUSTED, quota usage at limit, UNAVAILABLE) is gcp_service even when a config commit lowered the limit: that commit is the trigger, the failing mechanism is the cloud limit. RESOURCE_EXHAUSTED/quota/503 from a cloud service shown by service status or quota usage; the calling code and credentials are unchanged."
 alert_keywords: ["quota", "resource[_ ]exhausted", "unavailable", "service", "outage", "degraded", "503", "rate limit", "capacity", "throttl"]
 evidence_signatures:
   - {pattern: "resource_exhausted|quota (exceeded|limit)|rate ?limit exceeded", weight: 2.0, meaning: "quota exhaustion"}

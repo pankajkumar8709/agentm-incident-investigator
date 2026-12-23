@@ -38,6 +38,42 @@ class VerifyResult:
     notes: list[str] = field(default_factory=list)
 
 
+# class pairs that look alike on the symptom side; a disagreement inside such a pair is the most likely misclassification
+AMBIGUOUS_PAIRS = [frozenset(p) for p in (
+    ("infra_config", "auth_permissions"), ("infra_config", "gcp_service"), ("infra_config", "api_dependency"),
+    ("auth_permissions", "gcp_service"), ("auth_permissions", "api_dependency"), ("gcp_service", "api_dependency"),
+    ("data_pipeline", "data_quality"), ("schema_contract", "sql_transformation"), ("sql_transformation", "app_code_defect"),
+    ("schema_contract", "data_pipeline"), ("app_code_defect", "data_pipeline"))]
+CATCH_ALL = {"other", "infra_config"}
+
+
+def domain_agreement(domain: str, signals: Optional[dict]) -> tuple[float, list[str], bool]:
+    """Agreement of the final domain with the independent classification signals (triage, sweep signature hint).
+
+    Returns (score 0..1, notes, ambiguous_disagreement). Without signals the score is neutral (0.6)."""
+    if not signals:
+        return 0.6, [], False
+    checks: list[float] = []
+    notes: list[str] = []
+    ambiguous = False
+    for key, label in (("triage_domain", "triage"), ("hint_domain", "sweep signature")):
+        other = signals.get(key)
+        if not other or other == "other":
+            continue
+        ok = other == domain
+        checks.append(1.0 if ok else 0.0)
+        if not ok:
+            notes.append(f"{label} says {other}")
+            ambiguous = ambiguous or frozenset((domain, other)) in AMBIGUOUS_PAIRS
+    checks.append(0.0 if signals.get("reclassified") else 1.0)
+    if signals.get("reclassified"):
+        notes.append("domain was changed by reconciliation")
+    if domain in CATCH_ALL:
+        checks.append(0.5)   # catch-all classes are where a diagnosis lands when nothing more specific was found
+        notes.append(f"{domain} is a catch-all class")
+    return sum(checks) / len(checks), notes, ambiguous
+
+
 def _dedupe(xs: list[str]) -> list[str]:
     seen, out = set(), []
     for x in xs:
@@ -48,7 +84,8 @@ def _dedupe(xs: list[str]) -> list[str]:
 
 def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict], hyps: dict[str, Hypothesis],
            cfg: dict, run_dir: Path, alert_ts: str, triage: dict, budget_exhausted: bool, can_retry: bool,
-           key_evidence: Optional[list[str]] = None, allowed_domains: Optional[set] = None) -> VerifyResult:
+           key_evidence: Optional[list[str]] = None, allowed_domains: Optional[set] = None,
+           signals: Optional[dict] = None) -> VerifyResult:
     vc = cfg["verifier"]
     by_id = {e.id: e for e in evidence}
     rejected: list[dict] = []
@@ -165,13 +202,18 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     # an alternative nothing supports is half ruled out when the leading cause has independent support
     c_alt = ((len(ruled) + (0.5 * len(unsupported) if well_supported else 0)) / len(others)) if others else 0.5
     c_self = float(draft.root_cause.self_confidence or 0)
+    # earliest cause identified with a timestamp that precedes the symptom; an untimed cause is weak, a later one is wrong
+    c_timing = 0.0 if (not known or not a_ts or trigger_after_alert) else 1.0
+    final_domain = draft.domain if draft.domain in (allowed_domains or set(FAILURE_CLASSES)) else (triage.get("domain") or "other")
+    c_dom, dom_notes, dom_ambiguous = domain_agreement(final_domain, signals)
     comp = {"independent_sources": c_sources, "directness": c_direct, "no_unresolved_contradictions": c_contra,
-            "alternatives_ruled_out": c_alt, "timeline_fit": timeline_fit, "llm_self_assessment": c_self}
-    comp_note = "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)"
+            "alternatives_ruled_out": c_alt, "timeline_fit": timeline_fit, "cause_timing": c_timing,
+            "domain_agreement": c_dom, "llm_self_assessment": c_self}
+    comp_note = "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
     # "absence of problems" only counts when there is real supporting evidence behind the claim
     g = min(1.0, c_sources + c_direct)
-    gated = {"no_unresolved_contradictions", "timeline_fit", "llm_self_assessment"}
-    conf = sum(w[k] * (v * g if k in gated else v) for k, v in comp.items())
+    gated = {"no_unresolved_contradictions", "timeline_fit", "cause_timing", "domain_agreement", "llm_self_assessment"}
+    conf = sum(w.get(k, 0.0) * (v * g if k in gated else v) for k, v in comp.items())
     caps = vc["caps"]
     applied: list[str] = []
 
@@ -186,13 +228,20 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     cap("open_alternatives", any(h.status == "open" and h not in unsupported for h in others) and len(ruled) < len(others)
         or (any(h.status == "open" for h in others) and not well_supported and len(ruled) < len(others)))
     cap("flagged_only_evidence", bool(scoring) and not sup_unflagged)
+    if dom_ambiguous and conf > 0:
+        pen = vc.get("ambiguous_pair_penalty", 0.06)
+        conf = max(0.0, conf - pen); applied.append(f"ambiguous_domain_pair-{pen}")
     floor = vc.get("corroboration_floor", 0.0)
     if (floor and len(chain) >= 2 and len(fams) >= 2 and any(d >= 0.9 for d in dirs) and not unresolved
             and not (trigger_after_alert or viol) and conf < floor and draft.verdict == "real_incident"):
         conf = floor; applied.append(f"corroboration_floor>={floor}")   # clear error text + independent change evidence, verified chain
-    if trigger_after_alert or viol:
+    if trigger_after_alert:
         if conf > 0.5:
-            conf = 0.5; applied.append("causal_order_violation<=0.5")
+            conf = 0.5; applied.append("trigger_after_alert<=0.5")
+    elif viol:   # soft, proportional to the share of mis-ordered step pairs (timeline_fit already carries it)
+        pen = round(0.1 * viol / max(1, pairs), 3)
+        conf = max(0.0, conf - pen); applied.append(f"causal_order_violation-{pen}")
+    conf = min(conf, vc.get("max_confidence", 0.97))
     if not support:
         conf = min(conf, 0.2); applied.append("no_supporting_evidence<=0.2")
     conf = round(max(0.0, min(1.0, conf)), 2)
@@ -284,7 +333,7 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
         summary = "Insufficient evidence for a confirmed root cause. Best candidate: " + summary
     rc = RootCause(summary=summary, component=draft.root_cause.component.strip(), confidence=conf,
                    confidence_breakdown={**{k: round(v, 3) for k, v in comp.items()},
-                                         "weights": w, "gating_factor": round(g, 3), "note": comp_note, "caps_applied": applied,
+                                         "weights": w, "domain_agreement_notes": dom_notes, "gating_factor": round(g, 3), "note": comp_note, "caps_applied": applied,
                                          "independent_source_families": sorted(fams),
                                          "supporting_evidence": [e.id for e in support],
                                          "scoring_evidence": [e.id for e in scoring],

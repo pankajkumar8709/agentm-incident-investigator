@@ -1,1 +1,0 @@
-{"match": false, "score": 0.0, "reason": "The candidate does not identify the manual UPDATE on raw.scan_events that nullified hub_id, instead attributing only a symptom without the correct root cause.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

@@ -32,7 +32,7 @@ class Settings:
             eval_results=Path(env.get("API_EVAL_RESULTS") or PROJECT_ROOT / "eval" / "results" / "latest.json").resolve(),
             max_concurrent=max(1, int(env.get("API_MAX_CONCURRENT", "2"))),
             agent_llm=(env.get("AGENT_LLM") or "").strip().lower() or None,
-            cors_origins=tuple(o.strip() for o in env.get("API_CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()),
+            cors_origins=tuple(o.strip() for o in env.get("API_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()),
             heartbeat_s=float(env.get("API_HEARTBEAT_S", "10")),
             poll_s=float(env.get("API_POLL_S", "0.1")),
         )

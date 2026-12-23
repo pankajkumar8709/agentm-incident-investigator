@@ -4,20 +4,8 @@ import { api } from '../api/client';
 import type { Evidence } from '../types/contracts';
 import { Spinner } from './ui';
 
-/** Extracts a masked raw snippet for an evidence item out of the trace (ASSUMPTION: rows carry raw_ref + snippet/raw/output). */
-export function findSnippet(trace: Record<string, unknown>[] | undefined, rawRef: string): string | null {
-  const row = trace?.find((r) => r.raw_ref === rawRef);
-  if (!row) return null;
-  for (const k of ['snippet', 'raw', 'output', 'data', 'result']) {
-    const v = row[k];
-    if (v == null) continue;
-    return typeof v === 'string' ? v : JSON.stringify(v, null, 2);
-  }
-  return null;
-}
-
 export function RawModal({ incidentId, evidence, onClose }: { incidentId: string; evidence: Evidence; onClose: () => void }) {
-  const trace = useQuery({ queryKey: ['trace', incidentId], queryFn: () => api.trace(incidentId), staleTime: 60_000 });
+  const raw = useQuery({ queryKey: ['evidence', incidentId, evidence.id], queryFn: () => api.evidence(incidentId, evidence.id, evidence.raw_ref), staleTime: 60_000, retry: false });
   const closeBtn = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -27,7 +15,7 @@ export function RawModal({ incidentId, evidence, onClose }: { incidentId: string
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const snippet = findSnippet(trace.data, evidence.raw_ref);
+  const snippet = raw.data?.snippet || null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onClick={onClose}>
       <div
@@ -49,13 +37,14 @@ export function RawModal({ incidentId, evidence, onClose }: { incidentId: string
           </button>
         </div>
         <div className="mt-4 text-[10px] uppercase tracking-widest text-white/40">Raw snippet (masked) · {evidence.source}</div>
-        {trace.isLoading ? (
+        {raw.isLoading ? (
           <Spinner label="Fetching raw" />
         ) : (
           <pre className="mt-1 max-h-72 overflow-auto rounded-lg border border-white/10 bg-black/60 p-3 font-mono text-xs leading-relaxed text-emerald-200/90">
             {snippet ?? `Raw snippet is not available from the API for this evidence.\nreference: ${evidence.raw_ref}`}
           </pre>
         )}
+        {raw.data?.truncated && <p className="mt-1 text-[10px] text-white/40">Truncated to the first 4000 characters.</p>}
         {evidence.flagged_untrusted && (
           <p className="mt-2 text-xs text-bad">This content was flagged as untrusted. The agent treated it as data and did not follow instructions inside it.</p>
         )}
@@ -64,3 +53,5 @@ export function RawModal({ incidentId, evidence, onClose }: { incidentId: string
     </div>
   );
 }
+
+

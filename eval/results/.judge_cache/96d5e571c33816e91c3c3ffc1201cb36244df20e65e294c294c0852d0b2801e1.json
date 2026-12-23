@@ -1,1 +1,0 @@
-{"match": false, "score": 0.1, "reason": "The candidate blames a schema change removing/renaming the column, while the ground truth identifies a typo in the mart_delivery_sla.sql file as the root cause.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

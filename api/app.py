@@ -137,6 +137,13 @@ def create_app(settings: Optional[Settings] = None, investigate=None) -> FastAPI
         p, what = _artifact(incident_id, "usage.json", "Usage")
         return runfiles.read_json_file(p, what, incident_id, mgr.is_active(incident_id))
 
+    @app.get("/incidents/{incident_id}/evidence/{evidence_id}")
+    def evidence(incident_id: str, evidence_id: str):
+        check_id(incident_id)
+        check_id(evidence_id)
+        d = runfiles.run_dir(s.runs_dir, incident_id)
+        return runfiles.read_evidence(d / "evidence", evidence_id)
+
     # ---- chaos (the lab's fault injector; the only mutating endpoints) ---------
     @app.get("/chaos/faults")
     def faults():
@@ -147,7 +154,10 @@ def create_app(settings: Optional[Settings] = None, investigate=None) -> FastAPI
         return chaos_bridge.inject(body.fault_id, body.random, body.split, body.seed, s.platform_dir)
 
     @app.post("/chaos/clear")
-    def clear(body: ClearRequest):
+    def clear(body: Optional[ClearRequest] = None):
+        body = body or ClearRequest()
+        if not body.incident_id:
+            return chaos_bridge.clear_all(s.platform_dir)
         return chaos_bridge.clear(body.incident_id, s.platform_dir)
 
     # ---- safety / eval --------------------------------------------------------

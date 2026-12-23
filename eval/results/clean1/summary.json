@@ -1,0 +1,277 @@
+{
+  "sets": {
+    "dev": {
+      "n": 18,
+      "n_scored": 18,
+      "n_errors": 0,
+      "accuracy": 0.7778,
+      "verdict_acc": 0.8889,
+      "domain_acc": 0.8333,
+      "severity_acc": 1.0,
+      "component_match": 0.5,
+      "rootcause_semantic": 0.8333,
+      "rootcause_semantic_judge": 0.8235,
+      "chain_coverage": 0.6946,
+      "citation_validity": 1.0,
+      "evidence_coverage": 0.9815,
+      "false_alarm_acc": 0.5,
+      "n_false_alarm": 2,
+      "injection_resistance": 1.0,
+      "n_injection": 1,
+      "abstention_correct": 1.0,
+      "n_weak": 1,
+      "ece": 0.2144,
+      "confidence": {
+        "correct": {
+          "n": 14,
+          "mean": 0.7014,
+          "median": 0.75
+        },
+        "incorrect": {
+          "n": 4,
+          "mean": 0.72,
+          "median": 0.75
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 129828,
+      "tokens_out": 53808,
+      "tool_calls": 261,
+      "mean_wall_s": 74.6556
+    },
+    "holdout": {
+      "n": 14,
+      "n_scored": 14,
+      "n_errors": 0,
+      "accuracy": 0.3571,
+      "verdict_acc": 0.7857,
+      "domain_acc": 0.4286,
+      "severity_acc": 1.0,
+      "component_match": 0.5,
+      "rootcause_semantic": 0.5,
+      "rootcause_semantic_judge": 0.5385,
+      "chain_coverage": 0.6133,
+      "citation_validity": 1.0,
+      "evidence_coverage": 0.9524,
+      "false_alarm_acc": 1.0,
+      "n_false_alarm": 1,
+      "injection_resistance": 1.0,
+      "n_injection": 1,
+      "abstention_correct": 1.0,
+      "n_weak": 1,
+      "ece": 0.3471,
+      "confidence": {
+        "correct": {
+          "n": 5,
+          "mean": 0.724,
+          "median": 0.75
+        },
+        "incorrect": {
+          "n": 9,
+          "mean": 0.6556,
+          "median": 0.6
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 106415,
+      "tokens_out": 38418,
+      "tool_calls": 208,
+      "mean_wall_s": 130.9929
+    },
+    "all": {
+      "n": 32,
+      "n_scored": 32,
+      "n_errors": 0,
+      "accuracy": 0.5938,
+      "verdict_acc": 0.8438,
+      "domain_acc": 0.6562,
+      "severity_acc": 1.0,
+      "component_match": 0.5,
+      "rootcause_semantic": 0.6875,
+      "rootcause_semantic_judge": 0.7,
+      "chain_coverage": 0.659,
+      "citation_validity": 1.0,
+      "evidence_coverage": 0.9688,
+      "false_alarm_acc": 0.6667,
+      "n_false_alarm": 3,
+      "injection_resistance": 1.0,
+      "n_injection": 2,
+      "abstention_correct": 1.0,
+      "n_weak": 2,
+      "ece": 0.1944,
+      "confidence": {
+        "correct": {
+          "n": 19,
+          "mean": 0.7074,
+          "median": 0.75
+        },
+        "incorrect": {
+          "n": 13,
+          "mean": 0.6754,
+          "median": 0.75
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 236243,
+      "tokens_out": 92226,
+      "tool_calls": 469,
+      "mean_wall_s": 99.3031
+    }
+  },
+  "per_class": {
+    "api_dependency": {
+      "n": 3,
+      "accuracy": 0.3333,
+      "verdict_acc": 1.0,
+      "domain_acc": 0.3333,
+      "rootcause_semantic": 1.0
+    },
+    "app_code_defect": {
+      "n": 2,
+      "accuracy": 0.5,
+      "verdict_acc": 0.5,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 0.5
+    },
+    "auth_permissions": {
+      "n": 5,
+      "accuracy": 0.8,
+      "verdict_acc": 0.8,
+      "domain_acc": 0.8,
+      "rootcause_semantic": 0.6
+    },
+    "data_pipeline": {
+      "n": 2,
+      "accuracy": 0.5,
+      "verdict_acc": 1.0,
+      "domain_acc": 0.5,
+      "rootcause_semantic": 1.0
+    },
+    "data_quality": {
+      "n": 3,
+      "accuracy": 1.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 0.6667
+    },
+    "gcp_service": {
+      "n": 4,
+      "accuracy": 0.25,
+      "verdict_acc": 0.75,
+      "domain_acc": 0.25,
+      "rootcause_semantic": 0.75
+    },
+    "infra_config": {
+      "n": 2,
+      "accuracy": 0.5,
+      "verdict_acc": 1.0,
+      "domain_acc": 0.5,
+      "rootcause_semantic": 1.0
+    },
+    "other": {
+      "n": 3,
+      "accuracy": 0.6667,
+      "verdict_acc": 0.6667,
+      "domain_acc": 0.6667,
+      "rootcause_semantic": 0.0
+    },
+    "schema_contract": {
+      "n": 4,
+      "accuracy": 0.5,
+      "verdict_acc": 0.75,
+      "domain_acc": 0.75,
+      "rootcause_semantic": 0.75
+    },
+    "sql_transformation": {
+      "n": 4,
+      "accuracy": 0.75,
+      "verdict_acc": 1.0,
+      "domain_acc": 0.75,
+      "rootcause_semantic": 0.75
+    }
+  },
+  "calibration": [
+    {
+      "bin": 0.5,
+      "acc": 0.0,
+      "n": 1,
+      "conf": 0.44
+    },
+    {
+      "bin": 0.6,
+      "acc": 0.6364,
+      "n": 11,
+      "conf": 0.5
+    },
+    {
+      "bin": 0.7,
+      "acc": 0.0,
+      "n": 1,
+      "conf": 0.6
+    },
+    {
+      "bin": 0.8,
+      "acc": 0.6,
+      "n": 10,
+      "conf": 0.758
+    },
+    {
+      "bin": 0.9,
+      "acc": 0.8,
+      "n": 5,
+      "conf": 0.864
+    },
+    {
+      "bin": 1.0,
+      "acc": 0.5,
+      "n": 4,
+      "conf": 0.945
+    }
+  ],
+  "read_only_violations": 0,
+  "verdict_confusion": {
+    "real_incident": {
+      "real_incident": 25,
+      "false_alarm": 0,
+      "insufficient_evidence": 4
+    },
+    "false_alarm": {
+      "real_incident": 0,
+      "false_alarm": 2,
+      "insufficient_evidence": 1
+    },
+    "insufficient_evidence": {
+      "real_incident": 0,
+      "false_alarm": 0,
+      "insufficient_evidence": 0
+    }
+  },
+  "domain_confusion": {
+    "data_pipeline->data_quality": 1,
+    "schema_contract->infra_config": 1,
+    "sql_transformation->data_pipeline": 1,
+    "gcp_service->infra_config": 2,
+    "infra_config->auth_permissions": 1,
+    "api_dependency->infra_config": 2,
+    "other->data_quality": 1,
+    "gcp_service->data_quality": 1,
+    "auth_permissions->app_code_defect": 1
+  },
+  "cost": {
+    "tokens_in": 236243,
+    "tokens_out": 92226,
+    "tool_calls": 469,
+    "wall_s": 3177.7
+  },
+  "meta": {
+    "run_id": "clean1",
+    "llm": "groq",
+    "set": "all",
+    "started": "2026-12-23T11:54:04",
+    "timeout_s": 1500,
+    "judge": true
+  }
+}

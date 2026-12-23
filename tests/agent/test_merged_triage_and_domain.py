@@ -55,7 +55,7 @@ def test_prompts_ask_for_earliest_cause_and_origin_domain():
     for name in ("system_base.v2.txt", "triage.v2.txt", "diagnose.v2.txt"):
         t = load_prompt(name).lower()
         assert "earliest" in t, name
-    assert "root cause origin" in load_prompt("triage.v2.txt").lower() and "origin" in load_prompt("diagnose.v2.txt").lower()
+    # round 4: the domain is the mechanism that produced the symptom; a change is only the trigger\n    assert "mechanism rule" in load_prompt("triage.v2.txt").lower() and "mechanism rule" in load_prompt("diagnose.v2.txt").lower()
     d = load_prompt("diagnose.v2.txt").lower()
     assert "trigger" in d and "mechanism" in d and "symptom" in d and "alert" in d
     assert "{{guide}}" in load_prompt("triage.v2.txt") and "{{guide}}" in load_prompt("diagnose.v2.txt")

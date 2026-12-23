@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ReadOnlyBadge, Spinner } from './ui';
 import { useMode } from '../hooks/data';
+import { ConnectionBanner } from './ConnectionBanner';
 import { useUi } from '../store/ui';
 
 const NAV = [
@@ -108,6 +109,7 @@ export function Layout() {
           </button>
           <ReadOnlyBadge />
         </header>
+        <ConnectionBanner />
         <main id="main" className="min-h-0 flex-1 overflow-auto" tabIndex={-1}>
           <ErrorBoundary label="this screen" key={loc.pathname}>
             <Suspense fallback={<Spinner label="Loading screen" />}>
@@ -119,3 +121,4 @@ export function Layout() {
     </div>
   );
 }
+

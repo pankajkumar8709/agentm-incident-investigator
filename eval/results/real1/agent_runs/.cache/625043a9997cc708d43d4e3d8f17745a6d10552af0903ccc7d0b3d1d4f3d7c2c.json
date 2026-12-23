@@ -1,1 +1,0 @@
-{"text": "{\"verdict\":\"false_alarm\",\"domain\":\"data_pipeline\",\"severity\":\"low\",\"confidence\":0.92,\"reasons\":[\"ev_002 indicates task_failure metric within normal range\",\"ev_003 shows planned maintenance ticket covering this task\"],\"entity\":\"mart_delivery_sla\"}", "tokens_in": 1246, "tokens_out": 128, "model": "openai/gpt-oss-20b"}

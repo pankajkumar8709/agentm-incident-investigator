@@ -7,6 +7,9 @@ import { pct, titleCase } from '../lib/format';
 
 const tip = { background: '#0e0c1a', border: '1px solid #4d148c', borderRadius: 8, fontSize: 12 };
 
+/** Metrics that are counts, not ratios (a count of 0 or 1 must not be shown as a percentage). */
+const COUNT_KEY = /^n(_|$)|tokens|calls|violations|blocked|errors|usd|cost/i;
+
 export default function Scoreboard() {
   const q = useEval();
   const sets = useMemo(() => (q.data ? normalizeSets(q.data.sets) : []), [q.data]);
@@ -39,7 +42,7 @@ export default function Scoreboard() {
                 {s.metrics.map((m) => (
                   <div key={m.key} className="rounded-lg border border-white/[0.06] bg-black/25 p-3">
                     <dd className={`text-2xl font-bold tabular-nums ${s.name === 'holdout' ? 'text-orange-400' : 'text-purple-400'}`}>
-                      {m.value <= 1 ? pct(m.value, 1) : m.value}
+                      {COUNT_KEY.test(m.key) || m.value > 1 ? m.value.toLocaleString('en-US') : pct(m.value, 1)}
                     </dd>
                     <dt className="mt-0.5 text-[10px] uppercase tracking-wider text-white/40">{titleCase(m.key)}</dt>
                   </div>
@@ -100,3 +103,4 @@ export default function Scoreboard() {
 function LineChartHint() {
   return <p className="text-center text-[11px] text-white/35">Dashed line is perfect calibration.</p>;
 }
+

@@ -1,1 +1,0 @@
-{"match": false, "score": 0.0, "reason": "The candidate attributes the failure to a different service account permission on a different table, not the removal of the bigquery.dataEditor role from sa-ingest causing inserts to be denied.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

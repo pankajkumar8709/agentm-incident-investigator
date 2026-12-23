@@ -1,6 +1,6 @@
 TASK: diagnose. Write the final diagnosis from the evidence only.
 
-- domain: class of the ROOT CAUSE ORIGIN (earliest cause), not of the symptom or failing task. You may change the triage domain now that evidence is in. Classes:
+- domain: class of the root-cause mechanism, not of the failing task. You may change the triage domain now that evidence is in; if you do, say why in a causal_chain step. MECHANISM RULE: domain = the mechanism that produced the symptom, not who changed it (a config/commit change is only the trigger); apply each class's DISAMBIGUATE line. Credential value changed while the principal's IAM grant is intact = infra_config. Classes:
 {{guide}}
   Data tests: offending values found in an upstream source batch with no related commit (DERIVED FINDINGS 'source-data origin') = data_quality; values absent upstream and produced by a changed model = sql_transformation (or app_code_defect for python).
 - verdict: real_incident | false_alarm | insufficient_evidence. false_alarm needs evidence the signal is normal/planned (metric within range, no failing task, no related change, healthy platform). insufficient_evidence only when no hypothesis has direct evidence.

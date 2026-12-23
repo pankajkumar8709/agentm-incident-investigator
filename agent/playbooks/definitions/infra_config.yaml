@@ -2,7 +2,7 @@ failure_class: infra_config
 title: Infrastructure or configuration change
 description: A configuration (schedule, threshold, connection, resource limit, feature flag) was changed and the platform behaves differently without code errors.
 origin_rule: "a config-repo change (schedule, timeout, threshold, connection, quota setting) altered runtime behaviour or alerting"
-disambiguation: "a config/threshold/timeout/schedule value changed in the config repo (diff shows old and new values) and behaviour follows the new value; a threshold change that only raises alerts without data damage is often a false alarm."
+disambiguation: "last resort: only when a wrong value in OUR config is itself the defect and no cloud-quota, partner-API or denied-grant mechanism explains the symptom. Credential/token value changed with the IAM grant intact and no PERMISSION_DENIED audit events = infra_config. A threshold/timeout/schedule value changed in the config repo (diff shows old and new values) and behaviour follows the new value; a threshold change that only raises alerts without data damage is often a false alarm."
 alert_keywords: ["config", "threshold", "schedule", "connection", "timeout", "batch", "limit", "setting", "misconfig", "interval"]
 evidence_signatures:
   - {pattern: "config|configuration|yaml|setting", weight: 0.5, meaning: "config context"}

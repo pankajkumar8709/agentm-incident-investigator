@@ -33,6 +33,21 @@ Mock scenarios (all event streams and diagnoses follow `docs/CONTRACTS.md` secti
 schema change root cause, false alarm, prompt-injection detected, insufficient evidence. The Chaos Console maps each fault to one of these.
 Header "Speed" scales mock playback.
 
+When the backend goes away in live mode a red banner appears under the header; it disappears and all data refetches as soon as the API answers again.
+
+## End-to-end smoke test and screenshots (real backend, FakeLLM, no Groq calls)
+
+```powershell
+npm run e2e        # starts platform (temp dir) + API (AGENT_LLM=fake) + Vite (real mode), runs Playwright, stops everything
+.\scripts\e2e-stack.ps1 up      # or keep the stack up yourself ...
+npm run e2e:test                # ... run e2e/smoke.spec.mjs against it
+npm run shots                   # ... capture every screen at 1600x900 into ../docs/screenshots
+.\scripts\e2e-stack.ps1 down
+```
+
+The stack uses `%TEMP%\agentm_e2e` for `PLATFORM_DATA_DIR`, `API_RUNS_DIR` and `CHAOS_SEALED_DIR`, so it never touches `./platform_data`, `./runs` or `chaos/sealed`. It stops whatever listens on :5173 and :8000 first. Browser: installed Chrome (`channel: 'chrome'`) with SwiftShader WebGL; without Chrome run `npx playwright install chromium`.
+The smoke test injects `schema_rename_column` from the Chaos Console, waits for the auto-started investigation to finish over SSE, opens the diagnosis, opens a raw evidence snippet (`GET /incidents/{id}/evidence/{eid}`), clears the fault and waits for the platform to be healthy again. A second test checks the connection banner.
+
 ## Screens
 
 `/` Control Tower · `/investigate/:id` Investigation · `/report/:id` Diagnosis · `/replay/:id` Timeline replay · `/safety` · `/chaos` · `/scoreboard` · `/level2` (preview).

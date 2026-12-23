@@ -271,10 +271,11 @@ def diagnose(run: Run) -> None:
     if not run.deterministic_fallback and draft.verdict == "real_incident":
         cited = [(e.tool, run.ev_data.get(e.id)) for e in run.evidence
                  if e.id in {i for c in draft.causal_chain for i in c.evidence_ids}]
-        new_dom, why = reconcile_domain(draft.domain, cited, run.hints)
+        new_dom, why = reconcile_domain(draft.domain, cited, run.hints, [(e.tool, run.ev_data.get(e.id)) for e in run.evidence])
         if why and new_dom != draft.domain and new_dom in run.playbooks.classes():
             run.trace({"kind": "domain_reclassified", "from": draft.domain, "to": new_dom, "reason": why})
             draft.domain = new_dom
+            run.domain_reclassified = why
     run.draft = draft
     if draft.root_cause.component:
         run.lineage = _lineage_trace(run)  # also trace the claimed origin (cached calls are not repeated)
@@ -283,6 +284,17 @@ def diagnose(run: Run) -> None:
 
 
 # ===================================================================== verify
+def _domain_signals(run: Run) -> dict:
+    """Independent classification signals for the verifier: triage class and the top sweep-signature class."""
+    text = " ".join(run.ev_meta[e.id].get("digest") or e.summary for e in run.evidence
+                    if run.ev_meta[e.id]["ok"] and e.tool not in ("get_alert_context", "get_lineage", "search_past_incidents"))
+    scores = {c: s for c, s in run.playbooks.score_text(text, keywords=False).items() if c != "other" and s >= 1.0}
+    ranked = list(scores.items())
+    hint = ranked[0][0] if ranked and (len(ranked) == 1 or ranked[0][1] - ranked[1][1] >= 0.5) else None   # a tie is no signal
+    return {"triage_domain": run.triage.get("domain"), "hint_domain": hint,
+            "reclassified": bool(getattr(run, "domain_reclassified", ""))}
+
+
 def verify(run: Run) -> dict:
     run.event("node_started", "verify", {"node": "verify"})
     key_ev = []
@@ -290,9 +302,16 @@ def verify(run: Run) -> dict:
         key_ev = run.playbooks.get(c).key_evidence
     can_retry = run.verify_retries < run.cfg["budgets"]["max_verify_retries"] and not run.budget_exhausted()
     res = verify_claims(run.draft, run.evidence, run.ev_meta, run.hyps, run.cfg, run.run_dir, run.alert.ts, run.triage,
-                        bool(run.budget_exhausted() or run.budget_exhausted_reason), can_retry, key_ev, set(run.playbooks.classes()))
-    if run.deterministic_fallback and budget_reason(run) not in res.missing_evidence:
-        res.missing_evidence.insert(0, budget_reason(run))
+                        bool(run.budget_exhausted() or run.budget_exhausted_reason), can_retry, key_ev, set(run.playbooks.classes()),
+                        signals=_domain_signals(run))
+    if run.deterministic_fallback:
+        if budget_reason(run) not in res.missing_evidence:
+            res.missing_evidence.insert(0, budget_reason(run))
+        cap = run.cfg["verifier"].get("fallback_max_confidence", 0.3)   # an unsynthesised answer is never confident
+        if res.confidence > cap:
+            res.confidence = cap
+            res.root_cause.confidence = cap
+            res.breakdown["caps_applied"] = list(res.breakdown.get("caps_applied", [])) + [f"deterministic_fallback<={cap}"]
     run.event("verifier_result", "verify", {"passed": res.passed, "rejected_claims": res.rejected_claims, "confidence": res.confidence,
                                             "confidence_breakdown": res.breakdown, "verdict": res.verdict, "needs_more_evidence": res.needs_more})
     run.event("node_finished", "verify", {"node": "verify"})

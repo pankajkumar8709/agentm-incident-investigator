@@ -1,1 +1,0 @@
-{"text": "{\"verdict\":\"false_alarm\",\"domain\":\"data_pipeline\",\"severity\":\"low\",\"confidence\":0.92,\"reasons\":[\"ev_002 shows freshness within normal range\",\"ev_003 indicates planned maintenance window for raw.scan_events\"],\"entity\":\"raw.scan_events\"}", "tokens_in": 1171, "tokens_out": 92, "model": "openai/gpt-oss-20b"}

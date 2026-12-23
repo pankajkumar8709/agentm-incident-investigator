@@ -12,6 +12,15 @@ import type {
 } from '../types/contracts';
 import { MockPlatform } from './mock/platform';
 
+/** GET /incidents/{id}/evidence/{eid}: masked raw tool output (see docs/ASSUMPTIONS_api.md). */
+export interface EvidenceRaw {
+  evidence_id: string;
+  snippet: string;
+  truncated?: boolean;
+  tool?: string | null;
+  source?: string | null;
+}
+
 export type ApiMode = 'mock' | 'live';
 
 export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undefined) ?? 'http://localhost:8000';
@@ -71,7 +80,17 @@ async function http<T>(path: string, init?: RequestInit): Promise<T> {
   } catch (e) {
     throw new ApiError(`Network error calling ${path}: ${(e as Error).message}`, 0);
   }
-  if (!res.ok) throw new ApiError(`${res.status} ${res.statusText} for ${path}`, res.status);
+  if (!res.ok) {
+    // API errors are {"error":{"code","message"}}: surface the message, not only the status line.
+    let detail = '';
+    try {
+      const body = (await res.json()) as { error?: { message?: string } };
+      if (body?.error?.message) detail = `: ${body.error.message}`;
+    } catch {
+      /* non-JSON error body */
+    }
+    throw new ApiError(`${res.status} ${res.statusText} for ${path}${detail}`, res.status);
+  }
   return (await res.json()) as T;
 }
 
@@ -81,6 +100,21 @@ async function pick<T>(live: () => Promise<T>, fake: (m: MockPlatform) => Promis
 }
 
 const enc = encodeURIComponent;
+
+export type BackendState = 'ok' | 'down' | 'platform_down';
+
+/** Cheap liveness probe used by the connection banner (live mode only). */
+export async function pingBackend(): Promise<BackendState> {
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 5000);
+    const r = await fetch(`${API_BASE}/platform/health`, { signal: ctl.signal });
+    clearTimeout(t);
+    return r.ok ? 'ok' : r.status === 503 ? 'platform_down' : 'down';
+  } catch {
+    return 'down';
+  }
+}
 
 export const api = {
   topology: () => pick<Topology>(() => http('/platform/topology'), (m) => m.topology()),
@@ -94,10 +128,19 @@ export const api = {
     ),
   incident: (id: string) => pick<Diagnosis>(() => http(`/incidents/${enc(id)}`), (m) => m.getDiagnosis(id)),
   trace: (id: string) => pick<TraceEntry[]>(() => http(`/incidents/${enc(id)}/trace`), (m) => m.getTrace(id)),
+  evidence: (id: string, evidenceId: string, rawRef: string) =>
+    pick<EvidenceRaw>(
+      () => http(`/incidents/${enc(id)}/evidence/${enc(evidenceId)}`),
+      async (m) => {
+        const row = (await m.getTrace(id)).find((r) => r.raw_ref === rawRef);
+        const v = row && ['snippet', 'raw', 'output', 'data', 'result'].map((k) => row[k]).find((x) => x != null);
+        return { evidence_id: evidenceId, snippet: v == null ? '' : typeof v === 'string' ? v : JSON.stringify(v, null, 2), truncated: false };
+      },
+    ),
   usage: (id: string) => pick<UsageInfo>(() => http(`/incidents/${enc(id)}/usage`), (m) => m.getUsage(id)),
   faults: () => pick<FaultInfo[]>(() => http('/chaos/faults'), (m) => m.faults()),
   inject: (req: { fault_id?: string; random?: boolean }) =>
-    pick<{ incident_id: string }>(
+    pick<{ incident_id: string; alert_ids?: string[] }>(
       () => http('/chaos/inject', { method: 'POST', body: JSON.stringify(req.random ? { random: true } : { fault_id: req.fault_id }) }),
       (m) => m.inject(req),
     ),
@@ -162,3 +205,8 @@ export function openLiveStream(incidentId: string, h: StreamHandlers): () => voi
   connect();
   return close;
 }
+
+
+
+
+

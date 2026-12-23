@@ -108,7 +108,8 @@ def test_effect_before_cause_is_flagged_and_capped(tmp_path):
                                      ChainItem(step=2, statement="then trigger", evidence_ids=["ev_002"])])
     res = run(draft, evs, meta, hyps(), tmp_path)
     assert any("before their cause" in r["reason"] for r in res.rejected_claims)
-    assert res.confidence <= 0.5
+    # round 4: ordering violations are a proportional penalty, not a cap at 0.5 (the cap created a plateau)
+    assert any(c.startswith("causal_order_violation-") for c in res.breakdown["caps_applied"])
 
 
 def test_trigger_after_alert_is_flagged(tmp_path):

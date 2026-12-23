@@ -1,8 +1,0 @@
-{"ts": "2026-12-22T19:44:07Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
-{"ts": "2026-12-22T19:44:07Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.005}
-{"ts": "2026-12-22T19:44:07Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "table_row_count", "label_contains": "staging.shipments"}, "args_hash": "5db8345695e3", "ref": "ev_002"}
-{"ts": "2026-12-22T19:44:07Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.02}
-{"ts": "2026-12-22T19:44:07Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "planned maintenance change window staging.shipments"}, "args_hash": "83e1311429de", "ref": "ev_003"}
-{"ts": "2026-12-22T19:44:09Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 1.813}
-{"ts": "2026-12-22T19:44:09Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "row_count staging.shipments"}, "args_hash": "ffced4fb9b6b", "ref": "ev_004"}
-{"ts": "2026-12-22T19:44:09Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.009}

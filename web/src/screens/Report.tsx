@@ -97,7 +97,7 @@ function DiagnosisReport({ d }: { d: Diagnosis }) {
             <div className="flex flex-col items-center">
               <ConfidenceGauge value={d.root_cause.confidence} />
               <div className="mt-3 w-full space-y-1.5">
-                {Object.entries(d.root_cause.confidence_breakdown).map(([k, v]) => (
+                {Object.entries(d.root_cause.confidence_breakdown).filter(([k, v]) => typeof v === 'number' && !['gating_factor'].includes(k)).map(([k, v]) => (
                   <div key={k} className="text-[10px]">
                     <div className="flex justify-between text-white/50">
                       <span>{titleCase(k)}</span>
@@ -240,3 +240,4 @@ function DiagnosisReport({ d }: { d: Diagnosis }) {
     </div>
   );
 }
+

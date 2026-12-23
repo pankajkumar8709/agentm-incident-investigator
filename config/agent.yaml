@@ -96,14 +96,18 @@ verifier:
   abstain_below: 0.35        # applies to real_incident verdicts only
   false_alarm_abstain_below: 0.40   # applies to false_alarm verdicts, scored on their own evidence (agent/fa_score.py)
   false_alarm_recent_change_hours: 24
-  corroboration_floor: 0.50  # verified chain + >=2 independent families + direct evidence + no contradictions
+  corroboration_floor: 0.0   # round 4: disabled (it produced a plateau at exactly 0.5)
+  max_confidence: 0.97
+  ambiguous_pair_penalty: 0.06
   weights:                 # sum = 1.0
-    independent_sources: 0.25
-    directness: 0.25
-    no_unresolved_contradictions: 0.15
+    independent_sources: 0.20
+    directness: 0.22
+    no_unresolved_contradictions: 0.10
     alternatives_ruled_out: 0.15
-    timeline_fit: 0.10
-    llm_self_assessment: 0.10
+    timeline_fit: 0.08
+    cause_timing: 0.05
+    domain_agreement: 0.15
+    llm_self_assessment: 0.05
   caps:
     single_source: 0.60
     no_direct_evidence: 0.50
