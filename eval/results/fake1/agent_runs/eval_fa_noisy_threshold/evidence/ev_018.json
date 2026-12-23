@@ -1,0 +1,151 @@
+{
+ "id": "ev_018",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "state": "failed"
+ },
+ "retrieved_at": "2026-12-22T20:10:56.426Z",
+ "ok": true,
+ "summary": "task_runs states {'failed': 6}; non-success: mart_delivery_sla=failed (BinderException: Binder Error: Table \"s\" does not have a column named \"service_\u2026); ingest_scans=failed (BinderException: Binder Error: Table \"scan_events\" does not have a column with \u2026); ingest_shipments=failed (CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on r\u2026); ingest_scans=failed (CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on re\u2026)",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [
+   {
+    "run_id": "run_0001",
+    "task_id": "mart_delivery_sla",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T21:08:26.476Z",
+    "ended_at": "2026-12-22T21:08:47.729Z",
+    "error": "BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^",
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "ingest_scans",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T21:58:09.313Z",
+    "ended_at": "2026-12-22T21:58:26.717Z",
+    "error": "BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"",
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "ingest_shipments",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T22:43:40.701Z",
+    "ended_at": "2026-12-22T22:44:02.704Z",
+    "error": "CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).",
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "ingest_scans",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T22:44:03.151Z",
+    "ended_at": "2026-12-22T22:44:13.737Z",
+    "error": "CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).",
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "ingest_rates",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T22:44:14.168Z",
+    "ended_at": "2026-12-22T22:45:20.810Z",
+    "error": "CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).",
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T23:50:45.107Z",
+    "ended_at": "2026-12-22T23:53:12.617Z",
+    "error": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set",
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   }
+  ],
+  "dag_runs": [
+   {
+    "run_id": "run_0009",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-23T00:17:34.686Z",
+    "ended_at": "2026-12-23T00:20:46.025Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0008",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T23:48:39.617Z",
+    "ended_at": "2026-12-22T23:53:13.057Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0007",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T23:29:18.642Z",
+    "ended_at": "2026-12-22T23:32:23.751Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0006",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T23:10:05.102Z",
+    "ended_at": "2026-12-22T23:13:17.038Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0005",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T22:43:39.712Z",
+    "ended_at": "2026-12-22T22:45:26.789Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0004",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T22:23:45.958Z",
+    "ended_at": "2026-12-22T22:27:20.632Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0003",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T21:57:55.460Z",
+    "ended_at": "2026-12-22T21:59:13.749Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0002",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T21:38:25.676Z",
+    "ended_at": "2026-12-22T21:41:38.938Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T21:07:00.215Z",
+    "ended_at": "2026-12-22T21:09:18.265Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T20:44:45.926Z",
+    "ended_at": "2026-12-22T20:51:09.850Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {
+   "failed": 6
+  }
+ }
+}

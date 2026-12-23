@@ -1,0 +1,334 @@
+{
+  "incident_id": "eval_iam_revoke_ingest",
+  "alert_id": "alr_0002",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "auth_permissions",
+    "severity": "high",
+    "reasons": [
+      "ev_001",
+      "ev_008",
+      "Permission denial prevented data write to raw.rates affecting downstream marts.revenue_daily",
+      "investigation stopped: Permission denied is confirmed root cause"
+    ]
+  },
+  "root_cause": {
+    "summary": "The service account used by the ingest_rates task lost the bigquery.tables.updateData permission on warehouse/raw.rates, causing PERMISSION_DENIED errors and task failure.",
+    "component": "warehouse/raw.rates",
+    "confidence": 0.49,
+    "confidence_breakdown": {
+      "independent_sources": 0.333,
+      "directness": 0.5,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.0,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.92,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 0.833,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "cloud"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_008"
+      ],
+      "scoring_evidence": [
+        "ev_008"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "A PERMISSION_DENIED IAM event was recorded for the service account accessing warehouse/raw.rates (permission 'bigquery.tables.updateData' revoked or expired).",
+      "evidence_ids": [
+        "ev_008"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "When ingest_rates ran, it attempted to update warehouse/raw.rates and received a PERMISSION_DENIED error.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "The task failed, producing a task_failure alert.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Monitoring raised alert alr_0002 indicating the ingest_rates failure.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-22T06:51:08.705Z",
+      "event": "IAM events include 9 PERMISSION_DENIED entries for the service account accessing raw.rates",
+      "evidence_ids": [
+        "ev_008"
+      ]
+    },
+    {
+      "ts": "2026-12-23T07:21:08.705Z",
+      "event": "ingest_rates task failed with PERMISSION_DENIED; alert alr_0002 generated",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "warehouse/raw.rates",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.rates",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A permission for the service account used by ingest_rates was revoked or expired, causing PERMISSION_DENIED on bigquery.tables.updateData.",
+      "status": "confirmed",
+      "confidence": 0.49,
+      "evidence_ids": [
+        "ev_001",
+        "ev_008"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A recent timeout configuration change in the DAG caused the task to fail before completing.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "An upstream task failure (ingest_scans) caused downstream failure of ingest_rates.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "A column used by downstream models was renamed or dropped in the source/raw layer, breaking consumers that reference the old name.",
+      "status": "open",
+      "confidence": 0.4,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "A column's type or format changed (e.g. string vs timestamp, units), causing conversion failures or wrong values.",
+      "status": "open",
+      "confidence": 0.25,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T05:18:45.365Z",
+      "summary": "alert alr_0002: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 3 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T05:18:45.382Z",
+      "summary": "task_failure: insufficient data (window n=2, baseline n=2); cannot judge abnormality.",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T05:18:45.411Z",
+      "summary": "task_runs states {'success': 24, 'failed': 4, 'upstream_failed': 12}; non-success: ingest_scans=failed (BinderException: Binder Error: Table \"scan_events\" does not have a column with …); stg_scan_events=upstream_failed (upstream failed: ingest_scans); mart_delivery_sla=upstream_failed (upstream failed: stg_scan_events); mart_hub_throughput=upstream_failed (upstream failed: stg_scan_events)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T05:18:45.474Z",
+      "summary": "23 log lines matched (levels {'ERROR': 12, 'WARN': 11}); 06:21:49 ERROR orchestrator/ingest_scans: [2026-12-23T06:21:49.903Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 06:21:57 ERROR orchestrator/ingest_scans: [2026-12-23T06:21:57.341Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 06:22:05 ERROR orchestrator/ingest_scans: [2026-12-23T06:22:05.105Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 06:22:05 ERROR orchestrator/ingest_scans: [2026-12-23T06:22:05.272Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T05:18:45.593Z",
+      "summary": "5 commits in code: e72dbc59 2026-12-23T02:17:37 dag: back to 120s timeout [pipeline/dag.py]; 5b1cf200 2026-12-20T01:37:37 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 4d54dc6b 2026-12-17T02:45:37 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 4eaf2c41 2026-12-14T00:53:37 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T05:18:45.698Z",
+      "summary": "2 commits in config: 5a506d8e 2026-12-20T02:17:37 README: describe config files []; 29d15922 2026-12-13T13:13:52 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T05:18:45.799Z",
+      "summary": "diff 5a506d8e4e (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T05:18:45.824Z",
+      "summary": "331 audit events, statuses {'OK': 21, 'PERMISSION_DENIED': 9}; 07:19:12 sa-ingest@fedex-sim.iam bigquery.tables.getData PERMISSION_DENIED; 07:19:20 sa-ingest@fedex-sim.iam bigquery.tables.getData PERMISSION_DENIED; 07:19:27 sa-ingest@fedex-sim.iam bigquery.tables.getData PERMISSION_DENIED; 07:19:34 sa-ingest@fedex-sim.iam bigquery.tables.insert PERMISSION_DENIED",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T05:18:45.838Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T05:42:59.504Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T05:42:59.504Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T05:42:59.504Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T05:42:59.504Z\", \"status\": \"…; quota samples: 14",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "describe_schema",
+      "source": "duckdb:information_schema",
+      "retrieved_at": "2026-12-23T05:18:46.092Z",
+      "summary": "raw.scan_events(event_id, shipment_id, hub_id, event_type, event_ts, scan_source, exception_code, _ingested_at, _batch_id) rows=365; staging.scan_events(event_id, shipment_id, hub_id, event_type, event_ts, scan_source, exception_code, _ingested_at) rows=365",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T05:18:46.104Z",
+      "summary": "ingest_rates: upstream=[] downstream=['raw.rates', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T05:18:46.114Z",
+      "summary": "ingest_scans: upstream=[] downstream=['raw.scan_events', 'staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T05:18:46.387Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T05:18:46.404Z",
+      "summary": "4 similar past incidents: Wrong partner base URL in connections; Partner API very slow; Partner rate payload field renamed",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T05:19:09.247Z",
+      "summary": "warehouse/raw.rates: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Exact IAM change details (who revoked, which role, exact timestamp) and the identity of the service account used by ingest_rates",
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5']"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "2 sensitive values masked (HIGH_ENTROPYx2)"
+    }
+  ],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

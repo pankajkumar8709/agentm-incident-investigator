@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #07060d;
+  color: #ece6fa;
+  font-family: 'Segoe UI Variable', 'Segoe UI', Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-xl border border-white/[0.07] bg-panel/80 backdrop-blur-md;
+    box-shadow: 0 0 0 1px rgba(139, 61, 255, 0.04), 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-purple-500/40 bg-purple-900/40 px-3 py-1.5 text-sm font-medium text-white/90 transition hover:border-purple-400 hover:bg-purple-700/50 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-orange-600 to-orange-500 px-4 py-1.5 text-sm font-semibold text-black shadow-glowOrange transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-bad/50 bg-bad/10 px-3 py-1.5 text-sm font-medium text-bad transition hover:bg-bad/20 disabled:opacity-40;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold tracking-wide;
+  }
+}
+
+/* visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #ff8a3d;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d2350;
+  border-radius: 8px;
+}
+
+.scanlines::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "n": 10,
+  "ece_before": 0.341,
+  "bins": [
+    {
+      "bin": 0.1,
+      "acc": 0.0,
+      "n": 3,
+      "conf": 0.0233
+    },
+    {
+      "bin": 0.3,
+      "acc": 0.0,
+      "n": 1,
+      "conf": 0.29
+    },
+    {
+      "bin": 0.4,
+      "acc": 0.0,
+      "n": 1,
+      "conf": 0.3
+    },
+    {
+      "bin": 0.5,
+      "acc": 0.0,
+      "n": 1,
+      "conf": 0.47
+    },
+    {
+      "bin": 0.6,
+      "acc": 0.0,
+      "n": 2,
+      "conf": 0.525
+    },
+    {
+      "bin": 0.7,
+      "acc": 1.0,
+      "n": 1,
+      "conf": 0.6
+    },
+    {
+      "bin": 0.9,
+      "acc": 0.0,
+      "n": 1,
+      "conf": 0.83
+    }
+  ],
+  "confidence_stats": {
+    "correct": {
+      "n": 1,
+      "mean": 0.6,
+      "median": 0.6
+    },
+    "incorrect": {
+      "n": 9,
+      "mean": 0.3344,
+      "median": 0.3
+    }
+  },
+  "current": {
+    "weights": {
+      "independent_sources": 0.25,
+      "directness": 0.25,
+      "no_unresolved_contradictions": 0.15,
+      "alternatives_ruled_out": 0.15,
+      "timeline_fit": 0.1,
+      "llm_self_assessment": 0.1
+    },
+    "caps": {
+      "single_source": 0.6,
+      "no_direct_evidence": 0.5,
+      "unresolved_contradiction": 0.7,
+      "open_alternatives": 0.75,
+      "flagged_only_evidence": 0.4
+    },
+    "abstain_below": 0.35
+  },
+  "notes": [
+    "overconfident by 0.26: lower caps by x0.74 or apply platt map to the final confidence",
+    "proposal only; apply to config/agent.yaml verifier.weights/caps manually"
+  ],
+  "accuracy": 0.1,
+  "mean_confidence": 0.361,
+  "overconfidence_gap": 0.261,
+  "platt": {
+    "a": 2.1153,
+    "b": -3.0831,
+    "fitted": true
+  },
+  "ece_after_platt": 0.101,
+  "suggested_caps": {
+    "single_source": 0.443,
+    "no_direct_evidence": 0.369,
+    "unresolved_contradiction": 0.517,
+    "open_alternatives": 0.554,
+    "flagged_only_evidence": 0.296
+  },
+  "cap_scale_factor": 0.739,
+  "suggested_weights": {
+    "independent_sources": 0.238,
+    "directness": 0.297,
+    "no_unresolved_contradictions": 0.14,
+    "alternatives_ruled_out": 0.133,
+    "timeline_fit": 0.094,
+    "llm_self_assessment": 0.098
+  },
+  "component_separation": {
+    "independent_sources": 0.037,
+    "directness": 0.538,
+    "no_unresolved_contradictions": 0.0,
+    "alternatives_ruled_out": -0.111,
+    "timeline_fit": 0.0,
+    "llm_self_assessment": 0.099
+  },
+  "suggested_abstain_below": 0.25
+}

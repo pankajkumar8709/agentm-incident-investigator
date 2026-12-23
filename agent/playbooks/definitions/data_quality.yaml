@@ -1,0 +1,25 @@
+failure_class: data_quality
+title: Source data quality issue
+description: Input data is malformed, incomplete, duplicated, late or out of range (nulls, bad batches, missing partitions) while code and infrastructure work as designed.
+origin_rule: "values in an incoming batch violate expectations (nulls, unknown categories, duplicates, out-of-range) while ingestion code and config are unchanged"
+disambiguation: "values or batches are bad (nulls, duplicates, malformed rows, out of range) while schema and code are unchanged and tasks may succeed."
+alert_keywords: ["null", "dq", "data quality", "duplicate", "missing", "malformed", "corrupt", "outlier", "completeness", "empty", "batch", "invalid"]
+evidence_signatures:
+  - {pattern: "null ?rate|dq_null_rate|not[_ ]null|nulls? (found|detected)", weight: 1.5, meaning: "null spike"}
+  - {pattern: "duplicate|dedup|unique(ness)? (violation|test)", weight: 1.5, meaning: "duplicates"}
+  - {pattern: "malformed|corrupt|invalid (json|row|record|batch)|checksum|truncated file|empty (file|batch)", weight: 2.0, meaning: "bad source batch"}
+  - {pattern: "out of range|negative|outlier|accepted_values", weight: 1.0, meaning: "range violation"}
+  - {pattern: "offending rows?|rows? (outside|violat\\w+)|outside (the )?(accepted|expected)|violat\\w+ (accepted_values|not_null|unique|range)", weight: 2.0, meaning: "profiled column holds values violating its test"}
+  - {pattern: "same values upstream in|source-data origin|in batch \\S+ \\(\\d+/\\d+ bad\\)", weight: 1.5, meaning: "offending values traced to an upstream source batch"}
+hypotheses:
+  - {id: bad_source_batch, statement: "A source batch/file arrived corrupt, empty, truncated or malformed and was loaded into raw.", prior: 0.4}
+  - {id: upstream_field_nulls, statement: "An upstream producer started emitting nulls/default values for a field.", prior: 0.25}
+  - {id: duplicate_or_late_data, statement: "Duplicate or late-arriving records distort counts or freshness.", prior: 0.15}
+checks:
+  - {tool: get_metrics, args: {name: dq_null_rate, label_contains: "{table}"}, tests: [upstream_field_nulls, bad_source_batch], rationale: "When did the null/invalid rate shift", confirms_if: "step at a batch boundary", refutes_if: "flat"}
+  - {tool: run_sql_select, args: {sql: "SELECT count(*) AS n FROM {table}"}, tests: [bad_source_batch, duplicate_or_late_data], rationale: "Inspect the data itself", confirms_if: "nulls/dupes/anomalous values", refutes_if: "clean"}
+  - {tool: query_logs, args: {component: ingest}, tests: [bad_source_batch], rationale: "Ingestion warnings about the batch", confirms_if: "rejected/malformed rows, batch id", refutes_if: "clean ingest"}
+  - {tool: get_pipeline_runs, args: {}, tests: [bad_source_batch, duplicate_or_late_data], rationale: "Did tasks succeed on bad data (dq test failure only)?", confirms_if: "ingest succeeded, dq test failed", refutes_if: "ingest failed (different class)"}
+  - {tool: get_config_history, args: {}, tests: [upstream_field_nulls], rationale: "Confirm no code/config change explains it", confirms_if: "no relevant change (points to data)", refutes_if: "relevant change exists"}
+typical_chain: ["trigger: bad source batch / producer behavior at time T", "mechanism: loaded into raw and propagated through staging", "symptom: dq metric breach in mart", "alert: dq_null_rate or row_count"]
+key_evidence: ["data-level evidence (query result) showing the anomaly", "onset aligned with a batch/load run", "no code or config change in the window"]

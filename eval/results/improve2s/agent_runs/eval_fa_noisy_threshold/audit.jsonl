@@ -1,0 +1,30 @@
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "freshness_seconds", "label_contains": "raw.scan_events"}, "args_hash": "bbbca24b55ad", "ref": "ev_002"}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.005}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_call", "tool": "get_pipeline_runs", "args": {"limit": 60}, "args_hash": "750d82da0f86", "ref": "ev_003"}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_result", "tool": "get_pipeline_runs", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "WARN", "limit": 30, "contains": "raw\\.scan_events|ingest_shipments|ingest_scans|ingest_rates|stg_scan_events"}, "args_hash": "4d6896001b21", "ref": "ev_004"}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.006}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "code", "since": "2026-12-09T07:03:57.220Z", "limit": 15}, "args_hash": "db1178bdf4bf", "ref": "ev_005"}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.063}
+{"ts": "2026-12-23T05:32:35Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "config", "since": "2026-12-09T07:03:57.220Z", "limit": 10}, "args_hash": "c45daea6b18a", "ref": "ev_006"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.095}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_call", "tool": "git_diff", "args": {"repo": "code", "commit": "45dab118d5c447c7c29c60b26d2bd0a39734cffa"}, "args_hash": "99ef9f748b57", "ref": "ev_007"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "git_diff", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.069}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_call", "tool": "git_diff", "args": {"repo": "config", "commit": "2b0e804d0b98c8a99ce1dab3d5a8fc673c11cbc1"}, "args_hash": "4f09a6e0e4ea", "ref": "ev_008"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "git_diff", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.068}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_call", "tool": "get_iam_events", "args": {"since": "2026-12-22T06:33:57.000Z", "limit": 30}, "args_hash": "621575764707", "ref": "ev_009"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "get_iam_events", "ok": true, "ref": "ev_009", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_call", "tool": "get_service_status", "args": {"since": "2026-12-22T06:33:57.000Z"}, "args_hash": "08930a9d9ba6", "ref": "ev_010"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "get_service_status", "ok": true, "ref": "ev_010", "flagged": false, "blocked": false, "duration_s": 0.001}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "raw.scan_events"}, "args_hash": "f36a5d45fc09", "ref": "ev_011"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_011", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "ingest_shipments"}, "args_hash": "6718cb63e7c8", "ref": "ev_012"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_012", "flagged": false, "blocked": false, "duration_s": 0.001}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "maintenance change planned raw.scan_events"}, "args_hash": "e007ca960490", "ref": "ev_013"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_013", "flagged": false, "blocked": false, "duration_s": 0.194}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "freshness raw.scan_events"}, "args_hash": "4e59c60fce2b", "ref": "ev_014"}
+{"ts": "2026-12-23T05:32:36Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_014", "flagged": false, "blocked": false, "duration_s": 0.004}
+{"ts": "2026-12-23T05:32:41Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "sa-ingest@fedex-sim.iam"}, "args_hash": "404b290f2aad", "ref": "ev_015"}
+{"ts": "2026-12-23T05:32:41Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_015", "flagged": false, "blocked": false, "duration_s": 0.002}

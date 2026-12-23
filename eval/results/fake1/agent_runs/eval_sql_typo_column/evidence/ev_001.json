@@ -1,0 +1,29 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-22T20:09:46.155Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'mart_delivery_sla', 'dag': 'logistics_daily'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-22T21:09:22.471Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: mart_delivery_sla",
+   "description": "Task mart_delivery_sla of DAG logistics_daily failed in run_0001 after retries. Last error: BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^",
+   "severity_hint": "high",
+   "labels": {
+    "task": "mart_delivery_sla",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-22T20:39:22.471Z",
+    "end": "2026-12-22T21:09:22.471Z"
+   }
+  },
+  "related": []
+ }
+}

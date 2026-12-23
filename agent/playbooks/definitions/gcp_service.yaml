@@ -1,0 +1,22 @@
+failure_class: gcp_service
+title: Cloud platform service issue or quota exhaustion
+description: A managed cloud dependency (warehouse, storage, messaging, compute) is degraded, rate/quota limited, or unavailable.
+origin_rule: "a managed cloud service is degraded/unavailable or a cloud quota is exhausted (service status, quota usage, RESOURCE_EXHAUSTED/UNAVAILABLE)"
+disambiguation: "RESOURCE_EXHAUSTED/quota/503 from a cloud service shown by service status or quota usage; the calling code and credentials are unchanged."
+alert_keywords: ["quota", "resource[_ ]exhausted", "unavailable", "service", "outage", "degraded", "503", "rate limit", "capacity", "throttl"]
+evidence_signatures:
+  - {pattern: "resource_exhausted|quota (exceeded|limit)|rate ?limit exceeded", weight: 2.0, meaning: "quota exhaustion"}
+  - {pattern: "unavailable|service (degraded|outage|incident)|503|backend error", weight: 1.5, meaning: "service unavailable"}
+  - {pattern: "quota_used_pct", weight: 1.0, meaning: "quota usage metric involved"}
+hypotheses:
+  - {id: quota_exhausted, statement: "A cloud quota was exhausted (or lowered), so calls are rejected with RESOURCE_EXHAUSTED.", prior: 0.35}
+  - {id: service_degradation, statement: "A cloud service dependency was degraded or unavailable during the window.", prior: 0.3}
+  - {id: client_side_overuse, statement: "A client change (batch size, concurrency, retry storm) pushed usage past a limit that is otherwise adequate.", prior: 0.15}
+checks:
+  - {tool: get_service_status, args: {}, tests: [service_degradation, quota_exhausted], rationale: "Service status history and quota usage samples", confirms_if: "degraded status or usage near 100%", refutes_if: "healthy and low usage"}
+  - {tool: get_iam_events, args: {status: RESOURCE_EXHAUSTED}, tests: [quota_exhausted], rationale: "Audit events rejected for quota", confirms_if: "RESOURCE_EXHAUSTED events", refutes_if: "none"}
+  - {tool: get_iam_events, args: {status: UNAVAILABLE}, tests: [service_degradation], rationale: "Audit events of unavailable calls", confirms_if: "UNAVAILABLE events", refutes_if: "none"}
+  - {tool: get_config_history, args: {}, tests: [quota_exhausted, client_side_overuse], rationale: "Was a quota/limit or batch config changed?", confirms_if: "limit lowered or load increased", refutes_if: "no change"}
+  - {tool: get_metrics, args: {name: quota_used_pct}, tests: [quota_exhausted, client_side_overuse], rationale: "Quota usage trajectory (gradual vs step)", confirms_if: "step change aligned with a config change", refutes_if: "flat"}
+typical_chain: ["trigger: quota lowered / load rise / service incident at time T", "mechanism: calls rejected or failing", "symptom: ingest/transform tasks fail or lag", "alert: failure/freshness/quota"]
+key_evidence: ["audit/service-status record with status and time", "usage vs limit samples", "link from rejected calls to failing task"]

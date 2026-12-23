@@ -1,0 +1,23 @@
+{
+ "id": "ev_015",
+ "tool": "get_lineage",
+ "args": {
+  "node": "ingest_rates"
+ },
+ "retrieved_at": "2026-12-22T19:54:58.763Z",
+ "ok": true,
+ "summary": "ingest_rates: upstream=[] downstream=['raw.rates', 'marts.revenue_daily']",
+ "source": "lineage.json",
+ "data": {
+  "node": "ingest_rates",
+  "matched": [
+   "ingest_rates"
+  ],
+  "upstream": [],
+  "downstream": [
+   "raw.rates",
+   "marts.revenue_daily"
+  ],
+  "edge_count": 13
+ }
+}

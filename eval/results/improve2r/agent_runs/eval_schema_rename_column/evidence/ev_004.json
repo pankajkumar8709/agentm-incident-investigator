@@ -1,0 +1,150 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "ingest_scans|stg_scan_events|mart_delivery_sla|mart_hub_throughput"
+ },
+ "retrieved_at": "2026-12-23T05:18:20.939Z",
+ "ok": true,
+ "summary": "9 log lines matched (levels {'ERROR': 4, 'WARN': 5}); 06:21:49 ERROR orchestrator/ingest_scans: [2026-12-23T06:21:49.903Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin\u2026; 06:21:57 ERROR orchestrator/ingest_scans: [2026-12-23T06:21:57.341Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin\u2026; 06:22:05 ERROR orchestrator/ingest_scans: [2026-12-23T06:22:05.105Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin\u2026; 06:22:05 ERROR orchestrator/ingest_scans: [2026-12-23T06:22:05.272Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T06:21:49.941Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-23T06:21:49.903Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 1,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_fiqg6gf2\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 20, in run\n    n = s.insert_rows(\"raw.scan_events\", COLUMNS, rows)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 49, in insert_rows\n    self.con.executemany(f\"INSERT INTO {table} ({', '.join(columns)}) VALUES ({ph})\", rows)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:21:57.392Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-23T06:21:57.341Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 2,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_fiqg6gf2\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 20, in run\n    n = s.insert_rows(\"raw.scan_events\", COLUMNS, rows)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 49, in insert_rows\n    self.con.executemany(f\"INSERT INTO {table} ({', '.join(columns)}) VALUES ({ph})\", rows)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:22:05.150Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-23T06:22:05.105Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 3,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_fiqg6gf2\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 20, in run\n    n = s.insert_rows(\"raw.scan_events\", COLUMNS, rows)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 49, in insert_rows\n    self.con.executemany(f\"INSERT INTO {table} ({', '.join(columns)}) VALUES ({ph})\", rows)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:22:05.303Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-23T06:22:05.272Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:22:40.313Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-23T06:22:40.275Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_scan_events, upstream=['ingest_scans']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:22:57.764Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-23T06:22:57.737Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_delivery_sla, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:22:58.710Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_hub_throughput",
+    "message": "[2026-12-23T06:22:58.683Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_hub_throughput, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:23:13.480Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "stg_hub_status",
+    "message": "[2026-12-23T06:23:13.441Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_hub_status, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:23:14.198Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T06:23:14.168Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_delivery_sla', 'mart_hub_throughput']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 9,
+  "by_level": {
+   "ERROR": 4,
+   "WARN": 5
+  },
+  "first_ts": "2026-12-23T06:21:49.941Z",
+  "last_ts": "2026-12-23T06:23:14.198Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

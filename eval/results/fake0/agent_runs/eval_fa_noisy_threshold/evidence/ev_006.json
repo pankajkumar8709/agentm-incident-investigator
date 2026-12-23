@@ -1,0 +1,435 @@
+{
+ "id": "ev_006",
+ "tool": "query_logs",
+ "args": {
+  "component": "orchestrator",
+  "level": "WARN"
+ },
+ "retrieved_at": "2026-12-22T19:55:50.317Z",
+ "ok": true,
+ "summary": "41 log lines matched (levels {'ERROR': 28, 'WARN': 13}); 20:55:04 ERROR orchestrator/mart_delivery_sla: [2026-12-22T20:55:04.638Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin\u2026; 20:55:12 ERROR orchestrator/mart_delivery_sla: [2026-12-22T20:55:12.045Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin\u2026; 20:55:19 ERROR orchestrator/mart_delivery_sla: [2026-12-22T20:55:19.119Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin\u2026; 20:55:19 ERROR orchestrator/mart_delivery_sla: [2026-12-22T20:55:19.295Z] {taskinstance.py:1946} ERROR - Marking task as FAILE",
+ "source": "logs/orchestrator.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-22T20:55:04.667Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-22T20:55:04.638Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 1,
+     "traceback": ".py\", line 106, in _execute\n    return transform.run_model(self.env, self.tel, s, task_id, run_id)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\transform.py\", line 87, in run_model\n    sess.execute(f\"CREATE OR REPLACE TABLE {m.table} AS\\n{sql}\", resource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:55:12.067Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-22T20:55:12.045Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 2,
+     "traceback": ".py\", line 106, in _execute\n    return transform.run_model(self.env, self.tel, s, task_id, run_id)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\transform.py\", line 87, in run_model\n    sess.execute(f\"CREATE OR REPLACE TABLE {m.table} AS\\n{sql}\", resource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:55:19.185Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-22T20:55:19.119Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 3,
+     "traceback": ".py\", line 106, in _execute\n    return transform.run_model(self.env, self.tel, s, task_id, run_id)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\transform.py\", line 87, in run_model\n    sess.execute(f\"CREATE OR REPLACE TABLE {m.table} AS\\n{sql}\", resource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:55:19.318Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-22T20:55:19.295Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=mart_delivery_sla",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:55:51.021Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "dq_tests",
+    "message": "[2026-12-22T20:55:51.004Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_delivery_sla']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:55:52.575Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": null,
+    "message": "[2026-12-22T20:55:52.531Z] {taskinstance.py:1946} ERROR - DagRun Finished: dag_id=logistics_daily, run_id=run_0001, state=failed",
+    "attrs": {
+     "dag_id": "logistics_daily"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:49:11.193Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-22T21:49:11.145Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 1,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_vp6lbfa1\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 20, in run\n    n = s.insert_rows(\"raw.scan_events\", COLUMNS, rows)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 49, in insert_rows\n    self.con.executemany(f\"INSERT INTO {table} ({', '.join(columns)}) VALUES ({ph})\", rows)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:49:21.118Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-22T21:49:21.063Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 2,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_vp6lbfa1\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 20, in run\n    n = s.insert_rows(\"raw.scan_events\", COLUMNS, rows)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 49, in insert_rows\n    self.con.executemany(f\"INSERT INTO {table} ({', '.join(columns)}) VALUES ({ph})\", rows)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:49:30.642Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-22T21:49:30.608Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 3,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_vp6lbfa1\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 20, in run\n    n = s.insert_rows(\"raw.scan_events\", COLUMNS, rows)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 49, in insert_rows\n    self.con.executemany(f\"INSERT INTO {table} ({', '.join(columns)}) VALUES ({ph})\", rows)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n",
+     "tb_summary": "_duckdb.BinderException: Binder Error: Table \"scan_events\" does not have a column with name \"event_type\"\n\nDid you mean: \"event_ts\"\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:49:30.828Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-22T21:49:30.779Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:50:04.422Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-22T21:50:04.398Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_scan_events, upstream=['ingest_scans']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:50:20.177Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-22T21:50:20.125Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_delivery_sla, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:50:21.387Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "mart_hub_throughput",
+    "message": "[2026-12-22T21:50:21.352Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_hub_throughput, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:50:35.692Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "stg_hub_status",
+    "message": "[2026-12-22T21:50:35.667Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_hub_status, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:50:36.647Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "dq_tests",
+    "message": "[2026-12-22T21:50:36.631Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_delivery_sla', 'mart_hub_throughput']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:50:38.334Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": null,
+    "message": "[2026-12-22T21:50:38.291Z] {taskinstance.py:1946} ERROR - DagRun Finished: dag_id=logistics_daily, run_id=run_0003, state=failed",
+    "attrs": {
+     "dag_id": "logistics_daily"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:36:47.227Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-22T22:36:47.180Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 1,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 34, in query\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:36:54.526Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-22T22:36:54.502Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 2,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 34, in query\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:01.101Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-22T22:37:01.060Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 3,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 34, in query\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:01.217Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-22T22:37:01.199Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_shipments",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:09.332Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-22T22:37:09.318Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 1,
+     "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     quota=\"bigquery_rows_inserted_per_day\", units=len(rows))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:14.329Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-22T22:37:14.299Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 2,
+     "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     quota=\"bigquery_rows_inserted_per_day\", units=len(rows))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:18.482Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-22T22:37:18.463Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 3,
+     "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     quota=\"bigquery_rows_inserted_per_day\", units=len(rows))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:18.546Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-22T22:37:18.536Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:42.319Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-22T22:37:42.306Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 1,
+     "traceback": "6\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 39, in execute\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:38:02.697Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-22T22:38:02.663Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 2,
+     "traceback": "6\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 39, in execute\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:38:23.280Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-22T22:38:23.253Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 3,
+     "traceback": "6\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 39, in execute\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:38:23.350Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-22T22:38:23.336Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_rates",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:38:24.858Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-22T22:38:24.830Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_scan_events, upstream=['ingest_scans']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:38:25.922Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0005",
+    "task_id": "stg_shipments",
+    "message": "[2026-12-22T22:38:25.861Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_shipments, upstream=['ingest_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 41,
+  "by_level": {
+   "ERROR": 28,
+   "WARN": 13
+  },
+  "first_ts": "2026-12-22T20:55:04.667Z",
+  "last_ts": "2026-12-22T22:38:25.922Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

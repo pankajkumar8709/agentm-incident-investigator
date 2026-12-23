@@ -1,0 +1,22 @@
+failure_class: data_pipeline
+title: Pipeline / orchestration execution failure
+description: A task, schedule, dependency or run fails, hangs, is skipped, duplicates or runs late, so downstream data is stale or incomplete.
+origin_rule: "ingestion/orchestration mechanics failed: bad, late or truncated source batch/file, partial load, retries, schedule or dependency fault, with no code/config/schema/permission change behind it"
+disambiguation: "only when the task/schedule/source batch itself failed with no code, config, schema or permission change behind it; upstream_failed and freshness alerts are symptoms, not origins."
+alert_keywords: ["freshness", "stale", "task[_ ]failure", "dag", "upstream_failed", "timeout", "timed out", "not run", "skipped", "schedule", "retry", "retries exhausted"]
+evidence_signatures:
+  - {pattern: "upstream_failed", weight: 1.0, meaning: "failure propagated through task dependencies"}
+  - {pattern: "timed? ?out|deadline exceeded", weight: 1.0, meaning: "task exceeded its time limit"}
+  - {pattern: "retries? exhausted|max(imum)? retries", weight: 1.0, meaning: "retries exhausted"}
+  - {pattern: "out of memory|oom|killed", weight: 1.0, meaning: "resource exhaustion in the worker"}
+hypotheses:
+  - {id: task_failed_upstream_cause, statement: "A task failed because of a failure in an earlier task/dependency, and the alert is a downstream symptom.", prior: 0.35}
+  - {id: schedule_or_dependency_misconfig, statement: "The schedule, trigger or task dependency order is wrong or changed, so the task ran late/early/not at all.", prior: 0.2}
+  - {id: resource_exhaustion, statement: "The task was killed or timed out because of resource limits (memory, time, concurrency).", prior: 0.2}
+checks:
+  - {tool: get_pipeline_runs, args: {state: failed}, tests: [task_failed_upstream_cause, resource_exhaustion], rationale: "Find which task failed first and its error", confirms_if: "earliest failed task has a concrete error", refutes_if: "all tasks succeeded"}
+  - {tool: query_logs, args: {component: orchestrator, level: WARN}, tests: [schedule_or_dependency_misconfig, resource_exhaustion], rationale: "Look for scheduler/worker warnings", confirms_if: "timeouts, kills or skipped triggers", refutes_if: "no warnings"}
+  - {tool: get_lineage, args: {node: "{table}"}, tests: [task_failed_upstream_cause], rationale: "Identify upstream tasks to inspect", confirms_if: "upstream failing node found", refutes_if: "upstream healthy"}
+  - {tool: get_config_history, args: {}, tests: [schedule_or_dependency_misconfig], rationale: "Did a schedule/dependency config change recently?", confirms_if: "recent commit touching schedule", refutes_if: "no relevant change"}
+typical_chain: ["trigger: the earliest failing/late task or change", "mechanism: dependency propagation (downstream tasks skipped or upstream_failed)", "symptom: stale/missing table", "alert: freshness or failure monitor fires"]
+key_evidence: ["earliest failed task run with error text", "timeline showing the first failure precedes the alert"]

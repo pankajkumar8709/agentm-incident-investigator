@@ -1,0 +1,16 @@
+{"ts": "2026-12-22T19:56:07Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.004}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "task_failure", "label_contains": "mart_revenue_daily"}, "args_hash": "fdaf5907ca93", "ref": "ev_002"}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.022}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "planned maintenance change window mart_revenue_daily"}, "args_hash": "b70a7d3af08f", "ref": "ev_003"}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.395}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "task_failure mart_revenue_daily"}, "args_hash": "41b4be1db001", "ref": "ev_004"}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.006}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "ERROR"}, "args_hash": "112a7cd7be40", "ref": "ev_005"}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.018}
+{"ts": "2026-12-22T19:56:08Z", "event": "tool_call", "tool": "schema_diff", "args": {"table": "mart_revenue_daily"}, "args_hash": "a3bd57824741", "ref": "ev_006"}
+{"ts": "2026-12-22T19:56:09Z", "event": "tool_result", "tool": "schema_diff", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.387}
+{"ts": "2026-12-22T19:56:09Z", "event": "tool_call", "tool": "describe_schema", "args": {"table": "mart_revenue_daily"}, "args_hash": "a3bd57824741", "ref": "ev_007"}
+{"ts": "2026-12-22T19:56:09Z", "event": "tool_result", "tool": "describe_schema", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.063}
+{"ts": "2026-12-22T19:56:09Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "mart_revenue_daily"}, "args_hash": "2e18e55bc273", "ref": "ev_008"}
+{"ts": "2026-12-22T19:56:09Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.002}

@@ -1,0 +1,21 @@
+failure_class: app_code_defect
+title: Application / pipeline code defect
+description: A bug in ingestion or pipeline code (exception, wrong parsing, logic regression, bad deploy) not caused by schema, SQL, config or an external service.
+origin_rule: "a commit changed application/ingestion/orchestration code (python) and introduced an exception or wrong behaviour"
+disambiguation: "a Python exception/traceback after a commit changed application code; a SQL model change is sql_transformation, an unchanged consumer with changed input is schema_contract or data_quality."
+alert_keywords: ["exception", "traceback", "typeerror", "keyerror", "nonetype", "regression", "deploy", "bug", "index out of range", "ingest", "parse"]
+evidence_signatures:
+  - {pattern: "traceback|exception|typeerror|keyerror|valueerror|attributeerror|nonetype|indexerror|zerodivision", weight: 2.0, meaning: "code exception"}
+  - {pattern: "\\.py\\b|line \\d+", weight: 0.5, meaning: "python stack frames"}
+  - {pattern: "regression|hotfix|refactor|fix:|feat:", weight: 0.5, meaning: "code change in commit message"}
+hypotheses:
+  - {id: code_regression_commit, statement: "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.", prior: 0.45}
+  - {id: edge_case_input_unhandled, statement: "Code is unchanged but received an input shape it does not handle.", prior: 0.2}
+  - {id: dependency_version_change, statement: "A library/runtime change altered behavior of unchanged code.", prior: 0.1}
+checks:
+  - {tool: query_logs, args: {level: ERROR}, tests: [code_regression_commit, edge_case_input_unhandled], rationale: "Exception type and stack location", confirms_if: "exception with file/line", refutes_if: "no exception"}
+  - {tool: git_log, args: {repo: code}, tests: [code_regression_commit, dependency_version_change], rationale: "Commits just before the first error", confirms_if: "commit touching the failing file", refutes_if: "none"}
+  - {tool: git_diff, args: {repo: code, commit: "{commit}"}, tests: [code_regression_commit], rationale: "Does the diff explain the exception?", confirms_if: "changed lines match the stack frame", refutes_if: "unrelated"}
+  - {tool: get_pipeline_runs, args: {state: failed}, tests: [code_regression_commit, edge_case_input_unhandled], rationale: "Failure onset vs commit time; did earlier runs pass?", confirms_if: "first failure after commit", refutes_if: "failures predate commit"}
+typical_chain: ["trigger: code commit/deploy at time T", "mechanism: changed code path raises or produces wrong output on next run", "symptom: failed or empty ingest, stale raw table", "alert: task failure/freshness"]
+key_evidence: ["exception text with location", "commit diff touching that location", "last successful run before the commit"]

@@ -1,0 +1,18 @@
+{
+ "id": "ev_014",
+ "tool": "get_lineage",
+ "args": {
+  "node": "mart_delivery_sla"
+ },
+ "retrieved_at": "2026-12-23T05:34:01.545Z",
+ "ok": true,
+ "summary": "mart_delivery_sla: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "mart_delivery_sla",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

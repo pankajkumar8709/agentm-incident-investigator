@@ -1,0 +1,1 @@
+{"match": true, "score": 0.9, "reason": "The candidate correctly identifies a malformed source JSON file causing ingest_scans to fail, matching the ground truth root cause.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

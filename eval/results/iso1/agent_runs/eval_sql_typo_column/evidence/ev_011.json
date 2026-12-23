@@ -1,0 +1,62 @@
+{
+ "id": "ev_011",
+ "tool": "schema_diff",
+ "args": {
+  "file": "models/marts/mart_delivery_sla.sql"
+ },
+ "retrieved_at": "2026-12-23T05:53:48.838Z",
+ "ok": true,
+ "summary": "models/marts/mart_delivery_sla.sql reads real table staging.shipments (aliases {'s': 'staging.shipments'}) but references missing ['service_levl'] (probable renames {'service_levl': ['service_level']}; file's own last commit: 1d211d4c 2026-12-23T08:53:28)",
+ "source": "duckdb:information_schema+git:repos/code",
+ "data": {
+  "table": null,
+  "actual_columns": null,
+  "sql_files_checked": 1,
+  "contract_violations": [
+   {
+    "file": "models/marts/mart_delivery_sla.sql",
+    "table": "staging.shipments",
+    "missing_in_table": [
+     "service_levl"
+    ],
+    "alias_map": {
+     "s": "staging.shipments"
+    },
+    "probable_renames": {
+     "service_levl": [
+      "service_level"
+     ]
+    },
+    "referenced": [
+     "created_at",
+     "dest_hub",
+     "promised_at",
+     "service_levl",
+     "shipment_id"
+    ],
+    "own_recent_commits": [
+     {
+      "sha": "1d211d4c3a9ad8877fea8af07ad534ed0931db5d",
+      "date": "2026-12-23T08:53:28Z",
+      "author": "Lena Hoffmann",
+      "subject": "refactor: tidy sla mart column aliases",
+      "changed_lines": [
+       "- s.service_level,",
+       "+ s.service_levl,"
+      ]
+     },
+     {
+      "sha": "0379f35e8377082da81c4593c47a65b210f89799",
+      "date": "2026-11-16T14:39:28Z",
+      "author": "Lena Hoffmann",
+      "subject": "delivery SLA: report hours vs promise with 2 decimals",
+      "changed_lines": [
+       "- ELSE round(date_diff('minute', s.promised_at, d.delivered_at) / 60.0, 1) END AS hours_vs_promise",
+       "+ ELSE round(date_diff('minute', s.promised_at, d.delivered_at) / 60.0, 2) END AS hours_vs_promise"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

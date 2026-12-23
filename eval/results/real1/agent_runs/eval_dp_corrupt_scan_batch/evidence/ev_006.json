@@ -1,0 +1,47 @@
+{
+ "id": "ev_006",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "state": "failed",
+  "task_id": "ingest_scans",
+  "since": "2026-12-22T19:08:43.603Z"
+ },
+ "retrieved_at": "2026-12-22T18:42:04.293Z",
+ "ok": true,
+ "summary": "task_runs states {'failed': 1}; non-success: ingest_scans=failed (IngestError: Malformed JSON in scans_run_9641.jsonl:8: Unterminated string star\u2026)",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [
+   {
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T19:37:41.992Z",
+    "ended_at": "2026-12-22T19:37:49.227Z",
+    "error": "IngestError: Malformed JSON in scans_run_9641.jsonl:8: Unterminated string starting at",
+    "upstream": ""
+   }
+  ],
+  "dag_runs": [
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T19:37:29.375Z",
+    "ended_at": "2026-12-22T19:38:39.966Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T19:17:00.468Z",
+    "ended_at": "2026-12-22T19:22:03.407Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {
+   "failed": 1
+  }
+ }
+}

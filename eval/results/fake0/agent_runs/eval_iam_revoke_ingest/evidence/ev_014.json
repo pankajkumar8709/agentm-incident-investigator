@@ -1,0 +1,164 @@
+{
+ "id": "ev_014",
+ "tool": "git_log",
+ "args": {
+  "repo": "code"
+ },
+ "retrieved_at": "2026-12-22T19:54:58.679Z",
+ "ok": true,
+ "summary": "15 commits in code: a3ac9526 2026-12-22T21:12:34 Revert \"refactor: tidy sla mart column aliases\" [models/marts/mart_delivery_sla.sql]; c8a0fedf 2026-12-22T20:36:56 refactor: tidy sla mart column aliases [models/marts/mart_delivery_sla.sql]; b1ddd0d7 2026-12-22T16:53:37 dag: back to 120s timeout [pipeline/dag.py]; 841a4bd4 2026-12-19T16:13:37 dag: bump task timeout while debugging slow runs [pipeline/dag.py]",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commits": [
+   {
+    "sha": "a3ac9526a36e716ed418980b194fec0d760431c7",
+    "author": "Diego Alvarez",
+    "date": "2026-12-22T21:12:34Z",
+    "subject": "Revert \"refactor: tidy sla mart column aliases\"",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_delivery_sla.sql"
+    ]
+   },
+   {
+    "sha": "c8a0fedf209c32c94435d0856de914663496b70d",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-22T20:36:56Z",
+    "subject": "refactor: tidy sla mart column aliases",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_delivery_sla.sql"
+    ]
+   },
+   {
+    "sha": "b1ddd0d780e9101681635a948acc8117e6f1cfb3",
+    "author": "Priya Raman",
+    "date": "2026-12-22T16:53:37Z",
+    "subject": "dag: back to 120s timeout",
+    "body": "",
+    "files": [
+     "M\tpipeline/dag.py"
+    ]
+   },
+   {
+    "sha": "841a4bd4708b205fb026e0c9c68f2e638b2251d9",
+    "author": "Priya Raman",
+    "date": "2026-12-19T16:13:37Z",
+    "subject": "dag: bump task timeout while debugging slow runs",
+    "body": "",
+    "files": [
+     "M\tpipeline/dag.py"
+    ]
+   },
+   {
+    "sha": "b918420f080c95ad57c1fb7fa2f30fead15046da",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-16T17:21:37Z",
+    "subject": "schema.yml: hub_id is required, restore not_null",
+    "body": "",
+    "files": [
+     "M\tmodels/schema.yml"
+    ]
+   },
+   {
+    "sha": "0a5e52f3827127319a3af5eda3b1d3d271e778c8",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-13T15:29:37Z",
+    "subject": "schema.yml: relax hub_id not_null on scan events",
+    "body": "",
+    "files": [
+     "M\tmodels/schema.yml"
+    ]
+   },
+   {
+    "sha": "8aed7d66535cdbc634324059d96b1ecd4f48f631",
+    "author": "Diego Alvarez",
+    "date": "2026-12-10T13:37:37Z",
+    "subject": "ingest_shipments: remove noqa, lint is clean",
+    "body": "",
+    "files": [
+     "M\tingestion/ingest_shipments.py"
+    ]
+   },
+   {
+    "sha": "5ffc4984b3452d750e5598651efe91776940a7c9",
+    "author": "Diego Alvarez",
+    "date": "2026-12-07T11:45:37Z",
+    "subject": "ingest_shipments: drop unused import (experiment)",
+    "body": "",
+    "files": [
+     "M\tingestion/ingest_shipments.py"
+    ]
+   },
+   {
+    "sha": "fc98f992e97780b02fa1af910a351fa22e3097ba",
+    "author": "Marcus Webb",
+    "date": "2026-12-04T09:53:37Z",
+    "subject": "ingest_scans: restore descriptive docstring",
+    "body": "",
+    "files": [
+     "M\tingestion/ingest_scans.py"
+    ]
+   },
+   {
+    "sha": "8e4dc7dfef03f48fc8ddbee758bb3d6fba20c9cf",
+    "author": "Marcus Webb",
+    "date": "2026-12-01T11:01:37Z",
+    "subject": "ingest_scans: shorter module docstring",
+    "body": "",
+    "files": [
+     "M\tingestion/ingest_scans.py"
+    ]
+   },
+   {
+    "sha": "ac3733b4ab5d6b04de3d1f922bcd3520d100cee4",
+    "author": "Aisha Khan",
+    "date": "2026-11-28T09:09:37Z",
+    "subject": "Document repo layout in README",
+    "body": "",
+    "files": []
+   },
+   {
+    "sha": "24826e7be212cea0bfd5abc99af279e2ccfbc3e9",
+    "author": "Priya Raman",
+    "date": "2026-11-25T07:17:37Z",
+    "subject": "Tighten DAG task timeout to 120s",
+    "body": "",
+    "files": [
+     "M\tpipeline/dag.py"
+    ]
+   },
+   {
+    "sha": "2a5f3359266ab96cb83e45aac965e35c60acb6bf",
+    "author": "Priya Raman",
+    "date": "2026-11-22T05:25:37Z",
+    "subject": "revenue mart: weight total back to 2 decimals",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_revenue_daily.sql"
+    ]
+   },
+   {
+    "sha": "3f258d2faefb821ba46896f28ad6fbf0c3e1221a",
+    "author": "Diego Alvarez",
+    "date": "2026-11-19T03:33:37Z",
+    "subject": "stg_hub_status: rename scans_6h -> scans_4h (matches window)",
+    "body": "",
+    "files": [
+     "M\tmodels/staging/stg_hub_status.sql"
+    ]
+   },
+   {
+    "sha": "22d605cac78652e8cabefb1cc7c78bf8f5ef77ac",
+    "author": "Lena Hoffmann",
+    "date": "2026-11-16T04:41:37Z",
+    "subject": "delivery SLA: report hours vs promise with 2 decimals",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_delivery_sla.sql"
+    ]
+   }
+  ]
+ }
+}

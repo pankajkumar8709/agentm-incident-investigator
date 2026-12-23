@@ -1,0 +1,276 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "ingest_rates|ingest_shipments|ingest_scans|stg_scan_events"
+ },
+ "retrieved_at": "2026-12-23T05:32:17.996Z",
+ "ok": true,
+ "summary": "18 log lines matched (levels {'ERROR': 12, 'WARN': 6}); 06:24:57 ERROR orchestrator/ingest_shipments: [2026-12-23T06:24:57.168Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo\u2026; 06:25:03 ERROR orchestrator/ingest_shipments: [2026-12-23T06:25:03.888Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo\u2026; 06:25:09 ERROR orchestrator/ingest_shipments: [2026-12-23T06:25:08.993Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo\u2026; 06:25:09 ERROR orchestrator/ingest_shipments: [2026-12-23T06:25:09.072Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. da",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T06:24:57.181Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-23T06:24:57.168Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 1,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 34, in query\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:25:03.911Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-23T06:25:03.888Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 2,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 34, in query\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:25:09.012Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-23T06:25:08.993Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 3,
+     "traceback": "se\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 34, in query\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:25:09.087Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-23T06:25:09.072Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_shipments",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:25:16.705Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-23T06:25:16.687Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 1,
+     "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     quota=\"bigquery_rows_inserted_per_day\", units=len(rows))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:25:20.258Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-23T06:25:20.245Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 2,
+     "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     quota=\"bigquery_rows_inserted_per_day\", units=len(rows))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:25:23.659Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-23T06:25:23.633Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 3,
+     "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     quota=\"bigquery_rows_inserted_per_day\", units=len(rows))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:25:23.759Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-23T06:25:23.740Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:25:46.424Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T06:25:46.360Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 1,
+     "traceback": "6\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 39, in execute\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:11.036Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T06:26:11.002Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 2,
+     "traceback": "6\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 39, in execute\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:32.638Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T06:26:32.603Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 3,
+     "traceback": "6\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 39, in execute\n    self.cloud.check(self.principal, permission, resource)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:32.770Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T06:26:32.735Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_rates",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:34.653Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-23T06:26:34.604Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_scan_events, upstream=['ingest_scans']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:35.578Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "stg_shipments",
+    "message": "[2026-12-23T06:26:35.539Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_shipments, upstream=['ingest_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:36.630Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-23T06:26:36.602Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_delivery_sla, upstream=['stg_scan_events', 'stg_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:37.700Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_hub_throughput",
+    "message": "[2026-12-23T06:26:37.661Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_hub_throughput, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:38.694Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T06:26:38.635Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates', 'stg_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T06:26:39.494Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "stg_hub_status",
+    "message": "[2026-12-23T06:26:39.458Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_hub_status, upstream=['ingest_shipments', 'stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 18,
+  "by_level": {
+   "ERROR": 12,
+   "WARN": 6
+  },
+  "first_ts": "2026-12-23T06:24:57.181Z",
+  "last_ts": "2026-12-23T06:26:39.494Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

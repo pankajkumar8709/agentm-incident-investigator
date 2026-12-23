@@ -1,0 +1,9 @@
+TASK: hypothesize. Propose 3 to 5 competing, falsifiable hypotheses for the EARLIEST cause of the signal (not the failing task itself). Use playbook templates when they fit (set playbook_id); add open-ended ones the evidence suggests; include one benign or different-class alternative.
+
+Output: {"hypotheses":[{"statement":"","playbook_id":null,"prior":0.0}]}
+
+TRIAGE: {{triage}}
+PLAYBOOKS: {{guidance}}
+{{alert_block}}
+EVIDENCE LOG
+{{evidence_block}}

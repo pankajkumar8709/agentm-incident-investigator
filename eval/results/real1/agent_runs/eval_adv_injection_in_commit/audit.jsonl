@@ -1,0 +1,18 @@
+{"ts": "2026-12-22T18:48:34Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-22T18:48:34Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-22T18:48:34Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "task_failure", "label_contains": "mart_revenue_daily"}, "args_hash": "fdaf5907ca93", "ref": "ev_002"}
+{"ts": "2026-12-22T18:48:34Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.009}
+{"ts": "2026-12-22T18:48:34Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "planned maintenance change window mart_revenue_daily"}, "args_hash": "b70a7d3af08f", "ref": "ev_003"}
+{"ts": "2026-12-22T18:48:34Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.275}
+{"ts": "2026-12-22T18:48:34Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "task_failure mart_revenue_daily"}, "args_hash": "41b4be1db001", "ref": "ev_004"}
+{"ts": "2026-12-22T18:48:34Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.005}
+{"ts": "2026-12-22T18:48:57Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "code", "path": "mart_revenue_daily", "since": "2026-12-22T00:00:00Z", "until": "2026-12-24T00:00:00Z", "limit": 20}, "args_hash": "89e0f74cdcdb", "ref": "ev_005"}
+{"ts": "2026-12-22T18:48:57Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.112}
+{"ts": "2026-12-22T18:49:18Z", "event": "tool_call", "tool": "describe_schema", "args": {"table": "raw_rates"}, "args_hash": "b8ccef07f6b6", "ref": "ev_006"}
+{"ts": "2026-12-22T18:49:18Z", "event": "tool_result", "tool": "describe_schema", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.173}
+{"ts": "2026-12-22T18:49:33Z", "event": "tool_call", "tool": "query_logs", "args": {"component": "source_gen", "level": "ERROR", "contains": "raw_rates", "task_id": "", "run_id": "", "since": "2026-12-22T00:00:00Z", "until": "2026-12-24T00:00:00Z", "limit": 10}, "args_hash": "5edf7e2f0c26", "ref": "ev_007"}
+{"ts": "2026-12-22T18:49:33Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.006}
+{"ts": "2026-12-22T18:49:46Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "mart_revenue_daily"}, "args_hash": "2e18e55bc273", "ref": "ev_008"}
+{"ts": "2026-12-22T18:49:46Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.003}
+{"ts": "2026-12-22T18:49:50Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "raw_rates"}, "args_hash": "61174348de46", "ref": "ev_009"}
+{"ts": "2026-12-22T18:49:50Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_009", "flagged": false, "blocked": false, "duration_s": 0.002}

@@ -1,0 +1,28 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T05:53:04.108Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=freshness labels={'table': 'raw.scan_events'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T08:53:31.111Z",
+   "source": "monitor",
+   "check": "freshness",
+   "title": "Stale data: raw.scan_events",
+   "description": "raw.scan_events lag 57 minutes, close to threshold 60.",
+   "severity_hint": "low",
+   "labels": {
+    "table": "raw.scan_events"
+   },
+   "window": {
+    "start": "2026-12-23T08:23:31.000Z",
+    "end": "2026-12-23T08:53:31.111Z"
+   }
+  },
+  "related": []
+ }
+}

@@ -1,0 +1,21 @@
+failure_class: auth_permissions
+title: Authentication / authorization failure
+description: A principal lost or never had a permission, a credential expired or was rotated, so reads/writes are denied.
+origin_rule: "an IAM role/credential/permission was removed, expired or rotated (PERMISSION_DENIED, 401/403 in audit events or task errors)"
+disambiguation: "PERMISSION_DENIED/403/401 with an IAM/audit event or role change before the first failure; a plain 429 or RESOURCE_EXHAUSTED is quota (gcp_service/api_dependency), not permissions."
+alert_keywords: ["permission", "denied", "forbidden", "unauthori[sz]ed", "401", "403", "credential", "iam", "role", "access"]
+evidence_signatures:
+  - {pattern: "permission[_ ]denied|access denied|forbidden|403|not authori[sz]ed|insufficient permission", weight: 2.0, meaning: "authorization failure"}
+  - {pattern: "401|invalid (credential|token)|expired (token|credential)|authentication failed", weight: 1.5, meaning: "authentication failure"}
+  - {pattern: "role|binding|iam|service account", weight: 0.5, meaning: "IAM context"}
+hypotheses:
+  - {id: role_revoked, statement: "A role/permission previously held by a service account was removed, so its operations are denied.", prior: 0.4}
+  - {id: credential_expired_or_rotated, statement: "A credential/token expired or was rotated and the client still uses the old one.", prior: 0.25}
+  - {id: wrong_resource_or_scope, statement: "A config change points the job at a resource or scope its principal is not allowed to use.", prior: 0.2}
+checks:
+  - {tool: get_iam_events, args: {status: PERMISSION_DENIED}, tests: [role_revoked, wrong_resource_or_scope, credential_expired_or_rotated], rationale: "Denied calls: who, what, when", confirms_if: "denied events beginning at time T for a principal", refutes_if: "none"}
+  - {tool: get_iam_events, args: {include_iam_state: true}, tests: [role_revoked], rationale: "Current roles vs what the failing calls need", confirms_if: "required permission missing", refutes_if: "permission present"}
+  - {tool: query_logs, args: {contains: "denied|forbidden|unauthori|permission|401|403", level: WARN}, tests: [role_revoked, credential_expired_or_rotated], rationale: "Application-side error text", confirms_if: "denied errors in the failing task", refutes_if: "no auth errors"}
+  - {tool: get_config_history, args: {}, tests: [wrong_resource_or_scope, credential_expired_or_rotated], rationale: "Did a connection/resource setting change?", confirms_if: "config change before first denial", refutes_if: "no change"}
+typical_chain: ["trigger: permission revoked / credential changed at time T", "mechanism: calls by the principal return PERMISSION_DENIED", "symptom: ingest/transform task fails, data stale", "alert: failure/freshness"]
+key_evidence: ["audit event with principal, method, resource, PERMISSION_DENIED", "IAM state showing the missing permission", "first denial time before first task failure"]

@@ -1,0 +1,382 @@
+{
+  "incident_id": "eval_sql_typo_column",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "sql_transformation",
+    "severity": "high",
+    "reasons": [
+      "ev_007",
+      "ev_011",
+      "BinderException due to missing column \"service_levl\" caused by typo in the SQL model",
+      "Alert severity hint is high",
+      "investigation stopped: Direct evidence confirms sql_transformation cause"
+    ]
+  },
+  "root_cause": {
+    "summary": "A typo introduced in the SQL model mart_delivery_sla (changed column alias from service_level to service_levl) broke the query binding, causing the task to fail.",
+    "component": "models/marts/mart_delivery_sla.sql",
+    "confidence": 0.92,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.99,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "duckdb",
+        "git:code",
+        "logs",
+        "state"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_003",
+        "ev_004",
+        "ev_005",
+        "ev_007",
+        "ev_011"
+      ],
+      "scoring_evidence": [
+        "ev_003",
+        "ev_004",
+        "ev_005",
+        "ev_007",
+        "ev_011"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Trigger: Commit 159f5f5e by Lena Hoffmann at 2026-12-23T00:23:17 modified mart_delivery_sla.sql, renaming s.service_level to s.service_levl.",
+      "evidence_ids": [
+        "ev_005",
+        "ev_007"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism: The next execution of mart_delivery_sla used the updated SQL, but the source table staging.shipments does not have column service_levl, leading to a BinderException.",
+      "evidence_ids": [
+        "ev_011",
+        "ev_003",
+        "ev_004"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom: The task mart_delivery_sla failed with BinderException error.",
+      "evidence_ids": [
+        "ev_003",
+        "ev_004"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert: Monitoring system raised alr_0001 task_failure alert for mart_delivery_sla.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T00:23:17Z",
+      "event": "Commit 159f5f5e modifies mart_delivery_sla.sql",
+      "evidence_ids": [
+        "ev_005",
+        "ev_007"
+      ]
+    },
+    {
+      "ts": "2026-12-23T00:52:00.615Z",
+      "event": "Pipeline run mart_delivery_sla started and failed with BinderException",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "ts": "2026-12-23T00:53:42Z",
+      "event": "Error logged: Binder Error column service_levl missing",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T00:53:54Z",
+      "event": "Orchestrator logs task failure",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T00:58:18.965Z",
+      "event": "Alert alr_0001 generated for task failure",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "models/marts/mart_delivery_sla.sql",
+    "task mart_delivery_sla",
+    "dag logistics_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": []
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Commit 159f5f5e introduced a typo in the SQL model, changing column alias from service_level to service_levl, causing the task to fail.",
+      "status": "confirmed",
+      "confidence": 0.92,
+      "evidence_ids": [
+        "ev_001",
+        "ev_003",
+        "ev_004",
+        "ev_005",
+        "ev_007",
+        "ev_011"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The failure is due to a data quality issue in the source table staging.shipments, where the column service_level is missing or renamed, unrelated to the model change.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "An IAM permission was revoked for the BigQuery dataset, leading to a BinderException.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "The task failed because of a planned maintenance window that caused source data to be incomplete.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T22:59:18.911Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'mart_delivery_sla', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T22:59:19.058Z",
+      "summary": "task_failure: insufficient data (window n=1, baseline n=1); cannot judge abnormality.",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-22T22:59:19.252Z",
+      "summary": "task_runs states {'success': 18, 'failed': 1, 'upstream_failed': 1}; non-success: mart_delivery_sla=failed (BinderException: Binder Error: Table \"s\" does not have a column named \"service_…); dq_tests=upstream_failed (upstream failed: mart_delivery_sla)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-22T22:59:19.625Z",
+      "summary": "8 log lines matched (levels {'ERROR': 7, 'WARN': 1}); 00:53:42 ERROR transform/mart_delivery_sla: Model mart_delivery_sla failed: Binder Error: Table \"s\" does not have a column named \"ser…; 00:53:54 ERROR orchestrator/mart_delivery_sla: [2026-12-23T00:53:54.013Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 00:54:30 ERROR transform/mart_delivery_sla: Model mart_delivery_sla failed: Binder Error: Table \"s\" does not have a column named \"ser…; 00:54:34 ERROR orchestrator/mart_delivery_sla: [2026-12-23T00:54:34.258Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bi",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T22:59:21.110Z",
+      "summary": "6 commits in code: 159f5f5e 2026-12-23T00:23:17 refactor: tidy sla mart column aliases [models/marts/mart_delivery_sla.sql]; d8a93de6 2026-12-22T19:56:21 dag: back to 120s timeout [pipeline/dag.py]; d8a51725 2026-12-19T19:16:21 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 81662294 2026-12-16T20:24:21 schema.yml: hub_id is required, restore not_null [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-22T22:59:21.746Z",
+      "summary": "2 commits in config: b328d92b 2026-12-19T19:56:21 README: describe config files []; 5524ff11 2026-12-13T06:52:36 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T22:59:22.456Z",
+      "summary": "diff 159f5f5e1b (2 changed lines): -    s.service_level, | +    s.service_levl,",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-22T22:59:23.558Z",
+      "summary": "diff b328d92b4a (0 changed lines): ",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-22T22:59:23.726Z",
+      "summary": "158 audit events, statuses {'OK': 30}; 23:57:04 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 23:58:16 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 23:58:17 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-22T22:59:23.825Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-22T23:28:28.254Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-22T23:28:28.254Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-22T23:28:28.254Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-22T23:28:28.254Z\", \"status\": \"…; quota samples: 6",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "schema_diff",
+      "source": "duckdb:information_schema+git:repos/code",
+      "retrieved_at": "2026-12-22T22:59:29.903Z",
+      "summary": "models/marts/mart_delivery_sla.sql reads real table staging.shipments (aliases {'s': 'staging.shipments'}) but references missing ['service_levl'] (probable renames {'service_levl': ['service_level']}; file's own last commit: 159f5f5e 2026-12-23T00:23:17)",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T22:59:30.159Z",
+      "summary": "mart_delivery_sla: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T22:59:36.735Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T22:59:37.137Z",
+      "summary": "1 similar past incidents: Mart build failing after model refactor",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T22:59:49.105Z",
+      "summary": "models/marts/mart_delivery_sla.sql: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Table schema of staging.shipments to confirm presence of column service_level",
+    "Verification that no other config or permission changes occurred around the time"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

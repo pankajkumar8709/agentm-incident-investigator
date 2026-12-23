@@ -1,0 +1,131 @@
+{
+ "id": "ev_018",
+ "tool": "query_logs",
+ "args": {
+  "level": "ERROR"
+ },
+ "retrieved_at": "2026-12-23T05:54:16.340Z",
+ "ok": true,
+ "summary": "8 log lines matched (levels {'ERROR': 8}); 09:12:47 ERROR transform/dq_tests: Data test failed: accepted_values staging.scan_events.event_type: 70 rows outside expecte\u2026; 09:12:48 ERROR orchestrator/dq_tests: [2026-12-23T09:12:48.443Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026; 09:13:50 ERROR transform/dq_tests: Data test failed: accepted_values staging.scan_events.event_type: 70 rows outside expecte\u2026; 09:13:51 ERROR orchestrator/dq_tests: [2026-12-23T09:13:50.989Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T09:12:47.614Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T09:12:48.470Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T09:12:48.443Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 1,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T09:13:50.242Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T09:13:51.014Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T09:13:50.989Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 2,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T09:14:46.796Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T09:14:47.651Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T09:14:47.631Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 3,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T09:14:47.816Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T09:14:47.764Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=dq_tests",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T09:14:50.014Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": null,
+    "message": "[2026-12-23T09:14:49.972Z] {taskinstance.py:1946} ERROR - DagRun Finished: dag_id=logistics_daily, run_id=run_0008, state=failed",
+    "attrs": {
+     "dag_id": "logistics_daily"
+    }
+   }
+  ],
+  "matched": 8,
+  "by_level": {
+   "ERROR": 8
+  },
+  "first_ts": "2026-12-23T09:12:47.614Z",
+  "last_ts": "2026-12-23T09:14:50.014Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

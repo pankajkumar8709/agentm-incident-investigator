@@ -1,0 +1,72 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-22T23:14:24.055Z",
+ "ok": true,
+ "summary": "alert alr_0004: check=freshness labels={'table': 'raw.shipments'}; 4 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0004",
+   "ts": "2026-12-23T17:03:18.992Z",
+   "source": "monitor",
+   "check": "freshness",
+   "title": "Stale data: raw.shipments",
+   "description": "raw.shipments has not been refreshed for 91 minutes (threshold 60).",
+   "severity_hint": "medium",
+   "labels": {
+    "table": "raw.shipments"
+   },
+   "window": {
+    "start": "2026-12-23T16:33:18.992Z",
+    "end": "2026-12-23T17:03:18.992Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0005",
+    "ts": "2026-12-23T17:03:18.992Z",
+    "check": "freshness",
+    "title": "Stale data: raw.scan_events",
+    "severity_hint": "medium",
+    "labels": {
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "alert_id": "alr_0006",
+    "ts": "2026-12-23T17:03:18.992Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_rates",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_rates",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0007",
+    "ts": "2026-12-23T17:03:18.992Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_scans",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_scans",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0008",
+    "ts": "2026-12-23T17:03:18.992Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_shipments",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_shipments",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

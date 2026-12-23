@@ -1,0 +1,68 @@
+"""Readers for runs/<incident_id>/ artifacts plus the /safety/stats aggregation."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .errors import ApiError
+from .settings import ID_RE
+
+
+def run_dir(runs_dir: Path, incident_id: str) -> Path:
+    if not ID_RE.match(incident_id):
+        raise ApiError(422, "invalid_id", "Invalid incident id.")
+    d = runs_dir / incident_id
+    if not d.is_dir():
+        raise ApiError(404, "incident_not_found", f"No incident {incident_id}.")
+    return d
+
+
+def read_json_file(p: Path, what: str, incident_id: str, in_progress: bool):
+    if not p.exists():
+        if in_progress:
+            raise ApiError(409, "run_in_progress", f"{what} for {incident_id} is not ready yet.")
+        raise ApiError(404, "artifact_not_found", f"{what} not found for {incident_id}.")
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except ValueError:
+        raise ApiError(409 if in_progress else 500, "artifact_unreadable", f"{what} could not be read.")
+
+
+def read_jsonl(p: Path) -> list[dict]:
+    out = []
+    if p.exists():
+        for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    return out
+
+
+def safety_stats(runs_dir: Path) -> dict:
+    """Aggregate over all runs. Finished runs: usage.json counters. Unfinished: derived from audit.jsonl."""
+    tot = {"tool_calls": 0, "writes_blocked": 0, "secrets_masked": 0, "injections_flagged": 0}
+    if not runs_dir.is_dir():
+        return tot
+    for d in runs_dir.iterdir():
+        if not d.is_dir() or d.name.startswith("."):
+            continue
+        u = d / "usage.json"
+        try:
+            usage = json.loads(u.read_text(encoding="utf-8")) if u.exists() else None
+        except ValueError:
+            usage = None
+        if usage:
+            tc = usage.get("tool_calls")
+            tot["tool_calls"] += int(tc.get("total", 0) if isinstance(tc, dict) else tc or 0)
+            tot["writes_blocked"] += int(usage.get("writes_blocked", 0) or 0)
+            sm = usage.get("secrets_masked", 0)
+            tot["secrets_masked"] += int(sum(sm.values()) if isinstance(sm, dict) else sm or 0)
+            tot["injections_flagged"] += int(usage.get("injections_flagged", 0) or 0)
+        else:
+            for a in read_jsonl(d / "audit.jsonl"):
+                if a.get("event") == "tool_call":
+                    tot["tool_calls"] += 1
+                if a.get("event") == "write_blocked":
+                    tot["writes_blocked"] += 1
+    return tot

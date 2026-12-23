@@ -1,0 +1,16 @@
+{"ts": "2026-12-22T19:54:39Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-22T19:54:39Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-22T19:54:39Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "task_failure", "label_contains": "ingest_scans"}, "args_hash": "4ad65a66006d", "ref": "ev_002"}
+{"ts": "2026-12-22T19:54:39Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.005}
+{"ts": "2026-12-22T19:54:39Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "planned maintenance change window ingest_scans"}, "args_hash": "51d3fe27e05a", "ref": "ev_003"}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.269}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "task_failure ingest_scans"}, "args_hash": "2b0036d2ec43", "ref": "ev_004"}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.003}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "ERROR"}, "args_hash": "112a7cd7be40", "ref": "ev_005"}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.008}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_call", "tool": "schema_diff", "args": {"table": "ingest_scans"}, "args_hash": "26a9d502e4a8", "ref": "ev_006"}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_result", "tool": "schema_diff", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.189}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_call", "tool": "describe_schema", "args": {"table": "ingest_scans"}, "args_hash": "26a9d502e4a8", "ref": "ev_007"}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_result", "tool": "describe_schema", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.07}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "ingest_scans"}, "args_hash": "6d446c023187", "ref": "ev_008"}
+{"ts": "2026-12-22T19:54:40Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.001}

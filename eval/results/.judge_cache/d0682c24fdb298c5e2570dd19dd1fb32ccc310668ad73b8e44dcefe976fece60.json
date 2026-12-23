@@ -1,0 +1,1 @@
+{"match": false, "score": 0.3, "reason": "The candidate blames the ingestion code for the failure, while the ground truth identifies the source system's non-numeric weight value as the root cause.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

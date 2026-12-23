@@ -1,0 +1,34 @@
+{
+ "id": "ev_017",
+ "tool": "query_logs",
+ "args": {
+  "component": "ingest",
+  "level": "ERROR",
+  "contains": "ingest_scans",
+  "task_id": null,
+  "run_id": null,
+  "since": "2026-12-22T00:00:00Z",
+  "until": "2026-12-23T05:00:00Z",
+  "limit": 20
+ },
+ "retrieved_at": "2026-12-22T23:06:07.078Z",
+ "ok": true,
+ "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+ "source": "logs/ingest.jsonl",
+ "data": {
+  "rows": [],
+  "matched": 0,
+  "by_level": {},
+  "first_ts": null,
+  "last_ts": null,
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

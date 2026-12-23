@@ -1,0 +1,24 @@
+# Data tests executed by the dq_tests task. Thresholds (null rate, freshness) live in the config repo.
+tests:
+  raw.shipments:
+    freshness: _ingested_at
+  raw.scan_events:
+    freshness: _ingested_at
+  staging.shipments:
+    not_null: [shipment_id, created_at, service_level, origin_hub, dest_hub]
+    unique: [shipment_id]
+    row_count_min: 1
+  staging.scan_events:
+    not_null: [event_id, shipment_id, event_ts, event_type, hub_id]
+    unique: [event_id]
+    accepted_values: {event_type: [PICKED_UP, ARRIVED_HUB, DEPARTED_HUB, OUT_FOR_DELIVERY, DELIVERED, EXCEPTION]}
+    row_count_min: 1
+  marts.delivery_sla:
+    not_null: [shipment_id, created_at, promised_at]
+    unique: [shipment_id]
+    row_count_min: 1
+  marts.hub_throughput:
+    row_count_min: 1
+  marts.revenue_daily:
+    not_null: [est_revenue_usd]
+    row_count_min: 1

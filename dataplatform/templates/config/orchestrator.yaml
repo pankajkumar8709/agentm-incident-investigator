@@ -1,0 +1,6 @@
+dag_id: logistics_daily
+schedule: "*/15 * * * *"
+retries: 2
+retry_delay_s: 0
+catchup: false
+owner: data-platform

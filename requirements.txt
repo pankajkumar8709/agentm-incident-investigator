@@ -1,0 +1,6 @@
+# Consolidated Python dependencies for AgentM (Python 3.13).
+# Each component keeps its own file; this one includes all of them.
+-r requirements-platform.txt
+-r requirements-agent.txt
+-r requirements-api.txt
+-r requirements-eval.txt

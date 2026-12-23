@@ -1,0 +1,136 @@
+"""Deterministic origin hints derived from real tool data (no LLM, no incident-specific names).
+
+Problem solved: the failing task is a symptom; the root-cause domain is the category of the earliest causal change.
+A "column not found" error on a task that reads a table can mean (a) the consumer's own code/SQL was edited, or
+(b) the table's schema changed while the consumer did not. This module compares the column named in the error with the
+table's current columns (describe_schema data) and checks whether any recent code commit touched files related to the
+failing task/table. The result is a short, citeable hint (with evidence ids) given to the LLM as trusted derived data.
+"""
+from __future__ import annotations
+
+import difflib
+import re
+from typing import Any, Optional
+
+_COL = re.compile(r"column\s+(?:named|with name)\s+[\"'`]([\w.]+)[\"'`]|referenced column\s+[\"'`]([\w.]+)[\"'`]|"
+                  r"no such column:?\s*[\"'`]?([\w.]+)|column\s+[\"'`]([\w.]+)[\"'`]\s+(?:not found|does not exist)|"
+                  r"unknown column\s+[\"'`]?([\w.]+)|invalid identifier\s+[\"'`]?([\w.]+)", re.I)
+_TBL = re.compile(r"(?:Table|relation)\s+[\"'`]([\w.]+)[\"'`]", re.I)
+
+
+def parse_column_error(text: str) -> list[tuple[str, str]]:
+    """[(table, column)] pairs named by column-not-found style errors; table may be '' or an alias."""
+    out = []
+    for chunk in re.split(r"\n\s*\n|;\s", text or ""):
+        m = _COL.search(chunk)
+        if not m:
+            continue
+        col = next(g for g in m.groups() if g).split(".")[-1]
+        t = _TBL.search(chunk)
+        out.append((t.group(1) if t else "", col))
+    return list(dict.fromkeys(out))
+
+
+def _table_columns(data: Any, table: str) -> Optional[list[str]]:
+    tabs = (data or {}).get("tables") if isinstance(data, dict) else None
+    if not isinstance(tabs, dict):
+        return None
+    t = table.lower()
+    for name, cols in tabs.items():
+        if name.lower() == t or name.lower().endswith("." + t):
+            return [c["column"] if isinstance(c, dict) else str(c) for c in cols]
+    return None
+
+
+def _only_table(data: Any) -> Optional[list[str]]:
+    tabs = (data or {}).get("tables") if isinstance(data, dict) else None
+    if isinstance(tabs, dict) and len(tabs) == 1:
+        return [c["column"] if isinstance(c, dict) else str(c) for c in next(iter(tabs.values()))]
+    return None
+
+
+def column_hints(error_text: str, describe: list[tuple[str, Any]], consumer_commits: list[dict],
+                 failing_task: str, pipeline_ev: str) -> list[str]:
+    """describe: [(evidence_id, describe_schema data)]; consumer_commits: commits touching files related to the failing task/table."""
+    hints: list[str] = []
+    for table, col in parse_column_error(error_text)[:2]:
+        for ev_id, data in describe:
+            cols = _table_columns(data, table) if table else _only_table(data)
+            if cols is None or col.lower() in {c.lower() for c in cols}:
+                continue
+            near = difflib.get_close_matches(col, cols, n=2, cutoff=0.5)
+            h = (f"[{pipeline_ev}][{ev_id}] task {failing_task or '?'} fails because column '{col}' is absent from the CURRENT table "
+                 f"'{table or 'the queried table'}' (columns now: {', '.join(cols[:12])}" + (f"; nearest: {', '.join(near)}" if near else "") + ").")
+            if consumer_commits:
+                c = consumer_commits[0]
+                h += (f" A recent commit {c.get('sha', '')[:8]} touched related files: inspect its diff; "
+                      "if it edited the consumer, the origin is that code/SQL change.")
+            else:
+                h += (" No code commit in the lookback window touched files related to this task/table, so the consumer is unchanged and "
+                      "the table's schema/contract differs from what it expects (schema-contract origin; the change itself predates the task failure).")
+            hints.append(h)
+    return hints
+
+
+def dq_hints(ev_id: str, d: Any, related: list[tuple[str, dict, str]], log_ev: Optional[str] = None) -> list[str]:
+    """Origin hint for a profiled column with offending values. related: [(repo, commit, evidence_id_of_log)] touching related files.
+
+    Wording is fixed: 'source-data origin' only when the same values sit in an upstream table and no related commit exists;
+    'introduced by the transformation' when the upstream table has the column but not the values.
+    """
+    out: list[str] = []
+    for o in ((d or {}).get("offending", [])[:1] if isinstance(d, dict) else []):
+        if not o.get("count"):
+            continue
+        vals = ", ".join(f"{v!r} x{n}" for v, n in (o.get("values") or [])[:4])
+        h = f"[{ev_id}] {d['table']}.{d.get('column')}: {o['count']} rows violate {o['test']} (offending values {vals})"
+        if o.get("first_bad_ts"):
+            h += f", first seen {str(o['first_bad_ts'])[:19]}"
+        h += "."
+        ups = [u for u in o.get("upstream", []) if u.get("has_column")]
+        carrying = [u for u in ups if u.get("offending_rows")]
+        trans = next((u.get("transformed_by") for u in o.get("upstream", []) if u.get("transformed_by")), [])
+        if carrying:
+            u = carrying[0]
+            bt = [b for b in u.get("batches", []) if b.get("bad")][:2]
+            h += f" The same values exist upstream in {u['table']}"
+            if bt:
+                h += " in " + ", ".join(f"batch {b['batch']} ({b['bad']}/{b['rows']} rows, loaded {str(b.get('first_ts'))[:19]})" for b in bt)
+            if u.get("produced_by"):
+                h += f", produced by {', '.join(u['produced_by'])}"
+            h += "."
+            if log_ev:
+                h += f" Related log lines: [{log_ev}]."
+        elif ups:
+            h += (f" They are NOT present upstream in {ups[0]['table']}, so the values are introduced by the transformation"
+                  f"{' (' + ', '.join(trans) + ')' if trans else ''}.")
+        if related:
+            repo, c, lev = related[0]
+            h += (f" A recent {repo} commit {c.get('sha', '')[:8]} touched related files [{lev}]: inspect its diff; if it changed the producer or "
+                  "transformation code, the origin is that code change.")
+        elif carrying:
+            h += " No code or config commit in the lookback touched files related to this table, its producers or the column: source-data origin (data_quality)."
+        out.append(h)
+    return out
+
+
+_DIFF_FILE = re.compile(r"^diff --git a/(\S+)", re.M)
+
+
+def reconcile_domain(domain: str, cited: list[tuple[str, Any]], hints: list[str]) -> tuple[str, str]:
+    """Generic, evidence-based correction of the root-cause domain; returns (domain, reason or '').
+
+    cited: [(tool, data)] of the evidence the causal chain cites. Only the categories of the cited diffs/hints decide.
+    """
+    files = [f for tool, d in cited if tool == "git_diff" and isinstance(d, dict) for f in _DIFF_FILE.findall(str(d.get("diff", "")))]
+    code_files = [f for f in files if not re.search(r"\.(md|rst|txt)$", f, re.I)]
+    if domain in ("app_code_defect", "other", "data_pipeline") and code_files and all(f.lower().endswith(".sql") for f in code_files):
+        return "sql_transformation", "cited diff changes only SQL model files"
+    if domain in ("data_pipeline", "other") and any("source-data origin" in h for h in hints):
+        return "data_quality", "offending values sit in an upstream source batch and no related code/config commit exists"
+    if domain in ("data_pipeline", "other") and any("schema-contract origin" in h for h in hints):
+        return "schema_contract", "failing consumer is unchanged while the table it reads lost the referenced column"
+    if domain in ("data_pipeline", "other") and any(tool == "get_iam_events" and isinstance(d, dict) and d.get("permission_gaps")
+                                                    and any("lacks" in g for g in d["permission_gaps"]) for tool, d in cited):
+        return "auth_permissions", "cited audit events show a principal denied a method its current roles do not grant"
+    return domain, ""

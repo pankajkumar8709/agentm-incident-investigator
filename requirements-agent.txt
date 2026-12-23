@@ -1,0 +1,13 @@
+groq>=1.0
+langgraph>=1.0
+pydantic>=2
+sqlglot>=30
+rank_bm25
+python-dotenv
+rich
+tenacity
+pyyaml
+duckdb
+pytest
+# optional: tiktoken
+

@@ -1,0 +1,68 @@
+{
+ "id": "ev_005",
+ "tool": "git_log",
+ "args": {
+  "repo": "code",
+  "since": "2026-12-09T09:10:52.181Z",
+  "limit": 15
+ },
+ "retrieved_at": "2026-12-23T05:52:45.157Z",
+ "ok": true,
+ "summary": "5 commits in code: f9d11804 2026-12-23T02:51:28 dag: back to 120s timeout [pipeline/dag.py]; 8952ca98 2026-12-20T02:11:28 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 3a0d06ad 2026-12-17T03:19:28 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 26cd6a97 2026-12-14T01:27:28 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commits": [
+   {
+    "sha": "f9d11804731b7de161ea06756398ffc2c4de69b9",
+    "author": "Priya Raman",
+    "date": "2026-12-23T02:51:28Z",
+    "subject": "dag: back to 120s timeout",
+    "body": "",
+    "files": [
+     "M\tpipeline/dag.py"
+    ]
+   },
+   {
+    "sha": "8952ca980491780ff9a3c0daaf523ab73d51574f",
+    "author": "Priya Raman",
+    "date": "2026-12-20T02:11:28Z",
+    "subject": "dag: bump task timeout while debugging slow runs",
+    "body": "",
+    "files": [
+     "M\tpipeline/dag.py"
+    ]
+   },
+   {
+    "sha": "3a0d06addd976293439a183afdee85718a307293",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-17T03:19:28Z",
+    "subject": "schema.yml: hub_id is required, restore not_null",
+    "body": "",
+    "files": [
+     "M\tmodels/schema.yml"
+    ]
+   },
+   {
+    "sha": "26cd6a974a27cce0532678abf92d42b314d3f450",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-14T01:27:28Z",
+    "subject": "schema.yml: relax hub_id not_null on scan events",
+    "body": "",
+    "files": [
+     "M\tmodels/schema.yml"
+    ]
+   },
+   {
+    "sha": "a806b2160a49e2063c7f968c40f1205946220084",
+    "author": "Diego Alvarez",
+    "date": "2026-12-10T23:35:28Z",
+    "subject": "ingest_shipments: remove noqa, lint is clean",
+    "body": "",
+    "files": [
+     "M\tingestion/ingest_shipments.py"
+    ]
+   }
+  ]
+ }
+}

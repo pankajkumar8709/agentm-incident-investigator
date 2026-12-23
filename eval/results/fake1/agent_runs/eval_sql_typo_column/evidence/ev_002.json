@@ -1,0 +1,35 @@
+{
+ "id": "ev_002",
+ "tool": "compare_baseline",
+ "args": {
+  "metric": "task_failure",
+  "label_contains": "mart_delivery_sla"
+ },
+ "retrieved_at": "2026-12-22T20:09:46.171Z",
+ "ok": true,
+ "summary": "task_failure: insufficient data (window n=2, baseline n=0); cannot judge abnormality.",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "metric": "task_failure",
+  "window": [
+   "2026-12-22T20:39:22.471Z",
+   "2026-12-22T21:09:22.471Z"
+  ],
+  "window_stats": {
+   "n": 2,
+   "min": 0.0,
+   "max": 1.0,
+   "mean": 0.5,
+   "std": 0.5,
+   "last": 1.0,
+   "first": 0.0
+  },
+  "baseline_stats": {
+   "n": 0
+  },
+  "same_window_24h_earlier": {
+   "n": 0
+  },
+  "assessment": "insufficient_data"
+ }
+}

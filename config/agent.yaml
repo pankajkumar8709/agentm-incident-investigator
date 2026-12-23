@@ -1,0 +1,128 @@
+# Agent configuration. Everything tunable lives here; no incident-specific values.
+version: 1
+
+llm:
+  provider: groq            # groq | fake
+  # Pinned after querying GET /openai/v1/models (see docs/ASSUMPTIONS_agent.md).
+  # Both support JSON mode, strict structured outputs and tool calling on Groq.
+  models:
+    fast: openai/gpt-oss-20b      # triage, planning, assessment
+    large: openai/gpt-oss-120b    # final diagnosis
+  temperature: 0
+  # Used in order when a model's quota is exhausted (daily limit / Retry-After > retry.max_retry_after_s).
+  # Chosen from Groq's live /models list (JSON mode verified): qwen/qwen3.8-27b and the other gpt-oss size.
+  fallback_models:
+    fast: [qwen/qwen3.8-27b, openai/gpt-oss-120b]
+    large: [qwen/qwen3.8-27b, openai/gpt-oss-20b]
+  task_roles:                    # which pinned model serves which task
+    triage: fast
+    hypothesize: fast
+    investigate_step: fast
+    diagnose: large
+  seed: 42
+  reasoning_effort:
+    fast: low
+    large: medium
+  max_completion_tokens:
+    fast: 3000
+    large: 6000
+  local:                    # OPTIONAL Ollama: last resort for evidence compaction only (never triage/diagnosis); auto-off if server unreachable
+    enabled: true
+    base_url: http://localhost:11434
+    model: llama3.2:1b
+    connect_timeout_s: 1.5
+    timeout_s: 30
+  timeout_s: 90
+  retry:
+    max_attempts: 7
+    min_wait_s: 2
+    max_wait_s: 60
+    max_retry_after_s: 60    # a longer Retry-After (or a per-day limit) switches to the next model instead of waiting
+  min_interval_s: 0.0       # soft client-side throttle between calls
+  cache_dir: runs/.cache
+
+run:
+  deadline_s: 300           # per-investigation wall-clock limit; afterwards a deterministic report is written
+
+budgets:
+  max_steps: 6              # LLM-planned investigate steps after the deterministic sweep
+  max_tool_calls: 32        # includes the sweep (about 14 calls) + planned + diagnose helper calls
+  max_total_tokens: 60000
+  max_llm_calls: 14
+  false_alarm_max_steps: 1
+  diminishing_returns_steps: 2   # consecutive steps with no support/contradict change
+  max_verify_retries: 1
+
+investigation:
+  # a diagnosis needs the triggering change; the loop will not stop before one of these was consulted
+  change_tools: [git_log, git_diff, get_config_history, get_iam_events, get_service_status]
+
+sweep:                      # deterministic first sweep (agent/sweep.py), generic, read-only
+  enabled: true
+  commit_lookback_days: 14  # causes can predate the symptom
+  commit_limit: 15
+  max_diffs: 4
+  max_code_diffs: 3
+  max_config_diffs: 2
+  fallback_commit_hours: 3  # when no commit touches files related to the failing entity, diff the latest one within this many hours
+  platform_lookback_hours: 24
+  log_limit: 30
+
+evidence:
+  compact: true               # LLM evidence block: collapse no-signal/duplicate items, drop noise args (ids stay citeable)
+  digest_chars: 520           # deterministic per-evidence digest shown to the LLM
+  summary_max_chars: 600
+  data_max_chars: 6000        # stored in ToolResult.data
+  llm_excerpt_chars: 1200     # excerpt of tool data shown to the LLM
+  llm_summary_chars: 320      # per-evidence summary when listing all evidence to the LLM
+  max_rows: 200               # adapter row cap per call
+  sql_max_rows: 100
+  sql_timeout_s: 10
+  default_lookback_hours: 6   # window before alert for default queries
+
+triage:
+  baseline_lookback_hours: 24
+  zscore_abnormal: 3.0
+  # alert.check -> metric used by compare_baseline (generic mapping, extendable)
+  check_to_metric:
+    freshness: freshness_seconds
+    row_count: table_row_count
+    task_failure: task_failure
+    dq_null_rate: dq_null_rate
+    api_error_rate: api_error_rate
+    quota: quota_used_pct
+
+verifier:
+  abstain_below: 0.35        # applies to real_incident verdicts only
+  false_alarm_abstain_below: 0.40   # applies to false_alarm verdicts, scored on their own evidence (agent/fa_score.py)
+  false_alarm_recent_change_hours: 24
+  corroboration_floor: 0.50  # verified chain + >=2 independent families + direct evidence + no contradictions
+  weights:                 # sum = 1.0
+    independent_sources: 0.25
+    directness: 0.25
+    no_unresolved_contradictions: 0.15
+    alternatives_ruled_out: 0.15
+    timeline_fit: 0.10
+    llm_self_assessment: 0.10
+  caps:
+    single_source: 0.60
+    no_direct_evidence: 0.50
+    unresolved_contradiction: 0.70
+    open_alternatives: 0.75
+    flagged_only_evidence: 0.40
+  # context/hint tools: citeable, but never counted as independent corroboration or as direct evidence
+  non_evidence_tools: [get_alert_context, get_lineage, search_past_incidents]
+  direct_tools: [query_logs, get_pipeline_runs, git_diff, schema_diff, get_iam_events, get_service_status, get_config_history, run_sql_select, profile_column]
+
+safety:
+  max_sql_chars: 4000
+  injection_replacement: "[REDACTED: instruction-like text removed]"
+  git_timeout_s: 15
+
+playbooks:
+  extra_dirs: []           # additional directories with *.yaml playbooks
+
+paths:
+  platform_data_dir_env: PLATFORM_DATA_DIR
+  platform_data_default: ./platform_data
+  runs_dir: runs

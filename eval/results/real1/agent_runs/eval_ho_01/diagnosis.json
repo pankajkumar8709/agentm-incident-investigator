@@ -1,0 +1,267 @@
+{
+  "incident_id": "eval_ho_01",
+  "alert_id": "alr_0001",
+  "verdict": "insufficient_evidence",
+  "classification": {
+    "domain": "data_pipeline",
+    "severity": "high",
+    "reasons": [
+      "ev_003",
+      "ev_004",
+      "alert severity_hint high",
+      "ValueError caused task failure",
+      "investigation stopped: diminishing returns: 2 consecutive steps without new support/contradiction"
+    ]
+  },
+  "root_cause": {
+    "summary": "Insufficient evidence for a confirmed root cause. Best candidate: An unexpected 'N/A' string appeared in shipment records, which the ingestion code could not parse as a float, leading to a ValueError and task failure.",
+    "component": "ingest_shipments",
+    "confidence": 0.07,
+    "confidence_breakdown": {
+      "independent_sources": 0.0,
+      "directness": 0.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.78,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 0.0,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "abstained: confidence 0.07 < 0.35"
+      ],
+      "independent_source_families": [],
+      "supporting_evidence": [
+        "ev_001"
+      ],
+      "scoring_evidence": [],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "A shipment record in shipments_run_9462.jsonl contained the string 'N/A' where a numeric float was expected.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "The ingestion task ingest_shipments attempted to convert the string to float, raised a ValueError, and terminated.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "The task_failure monitor recorded the termination of ingest_shipments.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "The monitoring system emitted alert alr_0001 indicating the task failure.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-22T15:51:14Z",
+      "event": "Commit c0d35378 updated pipeline/dag.py timeout setting",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "ts": "2026-12-22T19:15:38.426Z",
+      "event": "ingest_shipments task started processing shipments_run_9462.jsonl",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "ts": "2026-12-22T19:45:38.426Z",
+      "event": "Alert alr_0001 fired due to task failure",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "ingest_shipments",
+    "raw.hubs",
+    "raw.shipments",
+    "staging.hub_status",
+    "staging.shipments",
+    "marts.delivery_sla",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.hubs",
+      "raw.shipments",
+      "staging.hub_status",
+      "staging.shipments",
+      "marts.delivery_sla",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A recent code commit introduced a defect in the ingestion logic that caused a ValueError when parsing 'N/A' as float.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The ingestion task failed due to an unexpected input format (edge case) that the current code does not handle, such as a new 'N/A' value appearing in the shipment records.",
+      "status": "open",
+      "confidence": 0.07,
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A scheduled maintenance window caused the ingestion task to be skipped or run with incomplete data, leading to the observed failure.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "The ingestion task was killed or timed out due to resource exhaustion, causing incomplete processing and a subsequent ValueError.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "The alert is a false alarm triggered by normal variation in ingestion failures, with no underlying issue.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T18:51:45.838Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_shipments', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T18:51:45.851Z",
+      "summary": "task_failure: insufficient data (window n=2, baseline n=0); cannot judge abnormality.",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T18:51:46.203Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T18:51:46.221Z",
+      "summary": "2 similar past incidents: Ingestion skipped batch files; Off-by-one in batch reader dropped first row",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T18:51:50.069Z",
+      "summary": "1 commits in code: c0d35378 2026-12-22T15:51:14 dag: back to 120s timeout [pipeline/dag.py]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T18:51:55.703Z",
+      "summary": "diff c0d3537815 (2 changed lines): -TASK_TIMEOUT_S = 240 | +TASK_TIMEOUT_S = 120",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:52:15.442Z",
+      "summary": "ingest_shipments: upstream=[] downstream=['raw.hubs', 'raw.shipments', 'staging.hub_status', 'staging.shipments', 'marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "git diff of ingestion parsing module to confirm no recent code change",
+    "sample of shipments_run_9462.jsonl to verify 'N/A' occurrence",
+    "historical logs of ingest_shipments for similar ValueError occurrences",
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "direct evidence of the mechanism (error text, diff or audit event stating the cause)",
+    "checks to rule out alternative hypotheses ['h1', 'h5']",
+    "playbook key evidence not confirmed: earliest failed task run with error text",
+    "playbook key evidence not confirmed: timeline showing the first failure precedes the alert"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

@@ -1,0 +1,1 @@
+{"text": "{\"verdict\":\"false_alarm\",\"domain\":\"data_quality\",\"severity\":\"low\",\"confidence\":0.92,\"reasons\":[\"ev_003 indicates a planned maintenance window covering dq_tests\",\"ev_002 shows task_failure metric within normal baseline range\"],\"entity\":\"dq_tests\"}", "tokens_in": 1168, "tokens_out": 137, "model": "openai/gpt-oss-20b"}

@@ -1,0 +1,1 @@
+{"match": true, "score": 0.95, "reason": "Candidate correctly identifies the typo in mart_revenue_daily.sql (rate_per_kg \u2192 rate_per_kgs) as the root cause of the BinderException, matching the ground truth.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

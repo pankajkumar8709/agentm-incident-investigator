@@ -1,0 +1,63 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T05:18:45.361Z",
+ "ok": true,
+ "summary": "alert alr_0002: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 3 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0002",
+   "ts": "2026-12-23T07:21:08.705Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: ingest_rates",
+   "description": "Task ingest_rates of DAG logistics_daily failed in run_0003 after retries. Last error: CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist).",
+   "severity_hint": "high",
+   "labels": {
+    "task": "ingest_rates",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-23T06:51:08.705Z",
+    "end": "2026-12-23T07:21:08.705Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0001",
+    "ts": "2026-12-23T06:23:18.626Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_scans",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_scans",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0003",
+    "ts": "2026-12-23T07:21:08.705Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_scans",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_scans",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0004",
+    "ts": "2026-12-23T07:21:08.705Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_shipments",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_shipments",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

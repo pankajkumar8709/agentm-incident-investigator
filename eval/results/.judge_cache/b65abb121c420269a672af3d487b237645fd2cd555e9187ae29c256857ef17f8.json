@@ -1,0 +1,1 @@
+{"match": true, "score": 1.0, "reason": "Both identify the same root cause: a typo in the mart_delivery_sla SQL model misspelling the service_level column causing a Binder error.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

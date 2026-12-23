@@ -1,0 +1,17 @@
+{
+ "id": "ev_006",
+ "tool": "schema_diff",
+ "args": {
+  "table": "mart_revenue_daily"
+ },
+ "retrieved_at": "2026-12-22T19:56:09.184Z",
+ "ok": true,
+ "summary": "Table mart_revenue_daily not found in warehouse.",
+ "source": "duckdb:information_schema+git:repos/code",
+ "data": {
+  "table": "mart_revenue_daily",
+  "actual_columns": null,
+  "sql_files_checked": 6,
+  "contract_violations": []
+ }
+}

@@ -1,0 +1,20 @@
+TASK: triage, hypotheses and first investigation step in ONE reply. A deterministic sweep already collected the EVIDENCE LOG (alert context, baseline, failing task runs + errors, WARN/ERROR logs, code/config commits and diffs of the last 14 days, audit/IAM events, service status, lineage, tickets).
+
+1. verdict: real_incident (abnormal metric or failing task with concrete errors) | false_alarm (metric within baseline/seasonal range or planned change, no failing task, no related change, platform healthy) | insufficient_evidence.
+2. domain = class of the ROOT CAUSE ORIGIN (the earliest cause), never of the failing task or alert:
+{{guide}}
+   Tie-breakers: a missing-column error right after a commit edited that model's SQL = sql_transformation; the same error when the referenced table's columns changed and the consumer is unchanged = schema_contract; removed permission = auth_permissions. Pick what changed first.
+3. severity low|medium|high|critical by blast radius; entity = table/task/component where the cause originates.
+4. hypotheses: 3-5, falsifiable, each naming the earliest cause and mechanism (set playbook_id from TEMPLATES when one fits); include one benign or different-class alternative. They are numbered h1..hN in your order.
+5. assessments: one per evidence line (ids on the NO-SIGNAL line returned nothing relevant: skip them): summary (<=160 chars, facts only), supports/contradicts (hypothesis ids it DISCRIMINATES; context fitting all gets []), strength direct (error text, diff, audit event stating the mechanism) | circumstantial | weak, event_ts (earliest relevant ISO timestamp copied from the data, else null). A commit/config/IAM change that precedes the first failure and matches the error outranks the error line itself.
+6. hypothesis_updates (id, status confirmed|refuted|open, confidence): confirm only with direct evidence.
+7. decision "stop" (next_call null) only if one hypothesis is confirmed by direct evidence from two sources and the rest are ruled out; otherwise next_call {tool,args,tests,rationale} = the most discriminating read-only check NOT already in the log (e.g. run_sql_select on offending rows, describe_schema, get_metrics, git_diff of another commit, query_logs for one task). TOOLS: {{tools}}
+
+Keyword hints (not authoritative): {{domain_scores}}
+TEMPLATES: {{templates}}
+
+Output: {"verdict":"","domain":"","severity":"","confidence":0.0,"reasons":["cite ev_###"],"entity":"","hypotheses":[{"statement":"","playbook_id":null,"prior":0.0}],"assessments":[{"evidence_id":"ev_001","summary":"","supports":[],"contradicts":[],"strength":"direct","event_ts":null}],"hypothesis_updates":[{"id":"h1","status":"open","confidence":0.0}],"decision":"continue","stop_reason":"","next_call":{"tool":"","args":{},"tests":["h1"],"rationale":""}}
+
+{{alert_block}}
+EVIDENCE LOG
+{{evidence_block}}

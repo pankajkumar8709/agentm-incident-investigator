@@ -1,0 +1,3 @@
+run real1: 32 faults, 10 already scored, 22 to run
+[1/22] ho_03: timeout verdict=None domain=None correct=None conf=None tok=None/None 615s agent exceeded 600s
+[2/22] ho_04: timeout verdict=None domain=None correct=None conf=None tok=None/None 615s agent exceeded 600s

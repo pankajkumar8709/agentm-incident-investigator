@@ -1,0 +1,7 @@
+connections:
+  partner_rates:
+    token: fxp_live_FAKE_9f3a1c7d2b
+    timeout_s: 5
+  warehouse:
+    project: fedex-sim-logistics
+    location: US

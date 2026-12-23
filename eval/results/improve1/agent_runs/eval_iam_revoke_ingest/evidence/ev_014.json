@@ -1,0 +1,96 @@
+{
+ "id": "ev_014",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "freshness raw.shipments"
+ },
+ "retrieved_at": "2026-12-22T23:14:31.928Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Late source batches caused freshness alert; New nullable column broke strict INSERT; Ingestion skipped batch files",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 4.797,
+    "overlap": 2,
+    "incident_id": "pi_031",
+    "title": "Late source batches caused freshness alert",
+    "failure_class": "data_pipeline",
+    "severity": "low",
+    "opened_at": "2026-11-07T22:32:41.441Z",
+    "resolved_at": "2026-11-08T02:32:41.441Z",
+    "symptoms": [
+     "freshness alert on raw.scan_events",
+     "later recovered"
+    ],
+    "root_cause": "Source system delivery was delayed by upstream maintenance.",
+    "resolution": "No fix needed; added maintenance calendar to alert suppressions.",
+    "affected_components": [
+     "raw.scan_events"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.798,
+    "overlap": 2,
+    "incident_id": "pi_003",
+    "title": "New nullable column broke strict INSERT",
+    "failure_class": "schema_contract",
+    "severity": "medium",
+    "opened_at": "2026-06-20T02:32:41.441Z",
+    "resolved_at": "2026-06-20T03:32:41.441Z",
+    "symptoms": [
+     "INSERT has more target columns than expressions"
+    ],
+    "root_cause": "A column was added to raw.shipments by a manual ALTER; loader still listed old columns.",
+    "resolution": "Aligned loader column list with table DDL and added schema diff check to CI.",
+    "affected_components": [
+     "raw.shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.932,
+    "overlap": 2,
+    "incident_id": "pi_033",
+    "title": "Ingestion skipped batch files",
+    "failure_class": "data_pipeline",
+    "severity": "medium",
+    "opened_at": "2026-11-17T08:32:41.441Z",
+    "resolved_at": "2026-11-17T09:32:41.441Z",
+    "symptoms": [
+     "row count lower than source",
+     "offsets file stale"
+    ],
+    "root_cause": "Offsets state file restored from old snapshot.",
+    "resolution": "Reset offsets and reloaded affected batches.",
+    "affected_components": [
+     "raw.shipments",
+     "ingest_shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.776,
+    "overlap": 2,
+    "incident_id": "pi_015",
+    "title": "Ingestion SA lost insert permission",
+    "failure_class": "auth_permissions",
+    "severity": "high",
+    "opened_at": "2026-08-19T14:32:41.441Z",
+    "resolved_at": "2026-08-19T15:32:41.441Z",
+    "symptoms": [
+     "PERMISSION_DENIED bigquery.tables.insert",
+     "ingest tasks failing"
+    ],
+    "root_cause": "IAM cleanup removed roles/bigquery.dataEditor from sa-ingest.",
+    "resolution": "Restored role binding; added IAM change review for service accounts.",
+    "affected_components": [
+     "sa-ingest",
+     "raw.shipments"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

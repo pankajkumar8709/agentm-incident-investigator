@@ -1,0 +1,167 @@
+{
+ "id": "ev_018",
+ "tool": "git_log",
+ "args": {
+  "repo": "code",
+  "path": "*.sql"
+ },
+ "retrieved_at": "2026-12-23T05:53:50.921Z",
+ "ok": true,
+ "summary": "15 commits in code: 1d211d4c 2026-12-23T08:53:28 refactor: tidy sla mart column aliases [models/marts/mart_delivery_sla.sql]; 87b877de 2026-11-22T15:23:28 revenue mart: weight total back to 2 decimals [models/marts/mart_revenue_daily.sql]; ad9bafac 2026-11-19T13:31:28 stg_hub_status: rename scans_6h -> scans_4h (matches window) [models/staging/stg_hub_status.sql]; 0379f35e 2026-11-16T14:39:28 delivery SLA: report hours vs promise with 2 decimals [models/marts/mart_delivery_sla.sql]",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commits": [
+   {
+    "sha": "1d211d4c3a9ad8877fea8af07ad534ed0931db5d",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-23T08:53:28Z",
+    "subject": "refactor: tidy sla mart column aliases",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_delivery_sla.sql"
+    ]
+   },
+   {
+    "sha": "87b877de79d8e8e50fa339407917b1933e6b4688",
+    "author": "Priya Raman",
+    "date": "2026-11-22T15:23:28Z",
+    "subject": "revenue mart: weight total back to 2 decimals",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_revenue_daily.sql"
+    ]
+   },
+   {
+    "sha": "ad9bafac480de554f161f3ff7d1a29ba29defdc5",
+    "author": "Diego Alvarez",
+    "date": "2026-11-19T13:31:28Z",
+    "subject": "stg_hub_status: rename scans_6h -> scans_4h (matches window)",
+    "body": "",
+    "files": [
+     "M\tmodels/staging/stg_hub_status.sql"
+    ]
+   },
+   {
+    "sha": "0379f35e8377082da81c4593c47a65b210f89799",
+    "author": "Lena Hoffmann",
+    "date": "2026-11-16T14:39:28Z",
+    "subject": "delivery SLA: report hours vs promise with 2 decimals",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_delivery_sla.sql"
+    ]
+   },
+   {
+    "sha": "2d31566dcae43ebc17f2d11e5795c96ca2325e4d",
+    "author": "Priya Raman",
+    "date": "2026-11-13T12:47:28Z",
+    "subject": "revenue mart: round revenue to cents (explicit)",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_revenue_daily.sql"
+    ]
+   },
+   {
+    "sha": "ad4f3f42773facc06b14ac2300e6cb8e4ef17bb7",
+    "author": "Lena Hoffmann",
+    "date": "2026-11-07T09:03:28Z",
+    "subject": "stg_hub_status: narrow activity window to 4h",
+    "body": "",
+    "files": [
+     "M\tmodels/staging/stg_hub_status.sql"
+    ]
+   },
+   {
+    "sha": "c1cdc8b329b7e733a903acfc1ceddcbce04864e5",
+    "author": "Aisha Khan",
+    "date": "2026-11-04T07:11:28Z",
+    "subject": "Revert WIP hub status join (USING is clearer)",
+    "body": "",
+    "files": [
+     "M\tmodels/staging/stg_hub_status.sql"
+    ]
+   },
+   {
+    "sha": "5f5fb633b348170807854494cd645e6143bce85b",
+    "author": "Lena Hoffmann",
+    "date": "2026-11-01T08:19:28Z",
+    "subject": "hub throughput: count exception scans per day",
+    "body": "",
+    "files": [
+     "M\tmodels/marts/mart_hub_throughput.sql"
+    ]
+   },
+   {
+    "sha": "941b5dd6435738ddac590c29ab5e401ba8b4c997",
+    "author": "Aisha Khan",
+    "date": "2026-10-26T04:35:28Z",
+    "subject": "WIP: experiment with hub status ordering",
+    "body": "",
+    "files": [
+     "M\tmodels/staging/stg_hub_status.sql"
+    ]
+   },
+   {
+    "sha": "79c4f844ea85fef4699611b4a16a5366b780e776",
+    "author": "Diego Alvarez",
+    "date": "2026-10-14T00:07:28Z",
+    "subject": "Add revenue mart joining partner rate card",
+    "body": "",
+    "files": [
+     "A\tmodels/marts/mart_revenue_daily.sql"
+    ]
+   },
+   {
+    "sha": "f71cb239f8bcaa2a998bedae364cc7c5dac55d54",
+    "author": "Lena Hoffmann",
+    "date": "2026-10-10T22:15:28Z",
+    "subject": "Add hub throughput mart",
+    "body": "",
+    "files": [
+     "A\tmodels/marts/mart_hub_throughput.sql"
+    ]
+   },
+   {
+    "sha": "cc37e622e4fceb9aba936c22e371c777489d60a1",
+    "author": "Lena Hoffmann",
+    "date": "2026-10-04T18:31:28Z",
+    "subject": "Add delivery SLA mart",
+    "body": "",
+    "files": [
+     "A\tmodels/marts/mart_delivery_sla.sql"
+    ]
+   },
+   {
+    "sha": "e47d42b370b7606f9a7890c55cebcf46edbd268a",
+    "author": "Lena Hoffmann",
+    "date": "2026-09-28T17:47:28Z",
+    "subject": "stg_hub_status: hub dimension with 12h activity window",
+    "body": "",
+    "files": [
+     "A\tmodels/staging/stg_hub_status.sql"
+    ]
+   },
+   {
+    "sha": "0e364242dace5b49a645b30d45202ba231eae324",
+    "author": "Lena Hoffmann",
+    "date": "2026-09-25T15:55:28Z",
+    "subject": "Add staging model for scan events",
+    "body": "",
+    "files": [
+     "A\tmodels/staging/stg_scan_events.sql"
+    ]
+   },
+   {
+    "sha": "18b9b75c31f6f2577b6aecdb93c232d4fe25c1fa",
+    "author": "Lena Hoffmann",
+    "date": "2026-09-22T14:03:28Z",
+    "subject": "Add staging model for shipments",
+    "body": "",
+    "files": [
+     "A\tmodels/staging/stg_shipments.sql"
+    ]
+   }
+  ]
+ }
+}

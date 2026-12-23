@@ -1,0 +1,24 @@
+failure_class: sql_transformation
+title: SQL / transformation logic defect
+description: A transformation query was changed or has a logic error (bad join, filter, aggregation, syntax) causing failures or wrong row counts and metrics without a schema change.
+origin_rule: "a commit changed transformation SQL/model logic (misspelled column, join, filter, aggregation) so that model fails or outputs wrong data"
+disambiguation: "same error text as schema_contract, but a commit edited that model's SQL (the bad column is in the diff) and the source table still has the real column."
+alert_keywords: ["row[_ ]count", "revenue", "sla", "aggregate", "join", "duplicate", "fan[- ]?out", "sql", "syntax", "mart", "transform"]
+evidence_signatures:
+  - {pattern: "models/\\S+\\.sql|own last commit: [0-9a-f]{8}", weight: 2.0, meaning: "a commit touched a transformation model file"}
+  - {pattern: "syntax error|parser error|catalog error|ambiguous|division by zero", weight: 1.5, meaning: "SQL compile/runtime error"}
+  - {pattern: "left join|inner join|where |group by|distinct|sum\\(", weight: 0.5, meaning: "logic touched in diff"}
+  - {pattern: "not present upstream in", weight: 1.5, meaning: "offending values are absent from the source table: the transformation introduced them"}
+  - {pattern: "row ?count.*(drop|increase|spike)|rows? (dropped|doubled|multipl)", weight: 1.0, meaning: "cardinality shift"}
+hypotheses:
+  - {id: bad_sql_change, statement: "A recent commit changed a transformation query (join/filter/aggregation/syntax) so its output is wrong or it fails.", prior: 0.4}
+  - {id: join_duplication_or_loss, statement: "A join key or filter now duplicates or drops rows, changing row counts and aggregates.", prior: 0.25}
+  - {id: upstream_data_shift_not_sql, statement: "The SQL is unchanged; the input data changed, so the output shift is not a transformation defect.", prior: 0.2}
+checks:
+  - {tool: git_log, args: {repo: code, path: "*.sql"}, tests: [bad_sql_change, join_duplication_or_loss], rationale: "Recent SQL commits near the first anomaly", confirms_if: "commit touching the affected model shortly before", refutes_if: "none"}
+  - {tool: git_diff, args: {repo: code, commit: "{commit}"}, tests: [bad_sql_change, join_duplication_or_loss], rationale: "Read the logic change", confirms_if: "diff alters join/filter/aggregation", refutes_if: "cosmetic only"}
+  - {tool: query_logs, args: {component: transform, level: ERROR}, tests: [bad_sql_change], rationale: "SQL error text", confirms_if: "syntax/catalog error", refutes_if: "no errors (silent logic bug)"}
+  - {tool: get_metrics, args: {name: table_row_count, label_contains: "{table}"}, tests: [join_duplication_or_loss, upstream_data_shift_not_sql], rationale: "Row-count trajectory of output vs inputs", confirms_if: "output shifts while inputs stable", refutes_if: "inputs shifted equally"}
+  - {tool: run_sql_select, args: {sql: "SELECT count(*) AS n FROM {table}"}, tests: [join_duplication_or_loss], rationale: "Direct cardinality check", confirms_if: "unexpected count/duplicates", refutes_if: "normal"}
+typical_chain: ["trigger: SQL change committed at time T", "mechanism: next transform cycle runs the new logic (fails or produces skewed output)", "symptom: wrong counts or failed task in mart", "alert: row_count/dq monitor"]
+key_evidence: ["diff of the changed model", "output metric shift beginning at the first run after the commit", "inputs unchanged (rules out data shift)"]

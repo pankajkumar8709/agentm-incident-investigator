@@ -1,0 +1,9 @@
+quotas:
+  bigquery_queries_per_hour:
+    limit: 600
+    window: hour
+    service: bigquery
+  bigquery_rows_inserted_per_day:
+    limit: 60000
+    window: day
+    service: bigquery

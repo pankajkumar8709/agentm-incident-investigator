@@ -1,0 +1,20 @@
+failure_class: other
+title: Generic / unclassified investigation
+description: Use when no failure class fits or evidence is mixed. Follow signals across logs, runs, metrics, changes and cloud events without presuming a class.
+origin_rule: "false alarm / noise / planned change, or none of the other classes fits"
+alert_keywords: []
+evidence_signatures: []
+hypotheses:
+  - {id: recent_change_caused_it, statement: "A recent code, config or permission change caused the symptom.", prior: 0.3}
+  - {id: upstream_dependency_failed, statement: "An upstream dependency (task, table, API or cloud service) failed and the alert is a downstream effect.", prior: 0.3}
+  - {id: benign_expected_variation, statement: "The signal is within expected variation (seasonality, planned maintenance, noisy threshold) and no fault exists.", prior: 0.2}
+checks:
+  - {tool: compare_baseline, args: {metric: "{metric}"}, tests: [benign_expected_variation], rationale: "Is the signal abnormal versus history and seasonality?", confirms_if: "within range or seasonal", refutes_if: "abnormal"}
+  - {tool: search_tickets, args: {query: "planned maintenance change window"}, tests: [benign_expected_variation], rationale: "Is there planned maintenance?", confirms_if: "ticket covers the window", refutes_if: "none"}
+  - {tool: get_pipeline_runs, args: {}, tests: [upstream_dependency_failed], rationale: "Any failed task near the alert?", confirms_if: "failed upstream task", refutes_if: "all green"}
+  - {tool: query_logs, args: {level: WARN}, tests: [recent_change_caused_it, upstream_dependency_failed], rationale: "Warnings/errors around the alert", confirms_if: "specific errors", refutes_if: "quiet"}
+  - {tool: git_log, args: {repo: code}, tests: [recent_change_caused_it], rationale: "Recent code changes", confirms_if: "change before onset", refutes_if: "none"}
+  - {tool: get_config_history, args: {}, tests: [recent_change_caused_it], rationale: "Recent config changes", confirms_if: "change before onset", refutes_if: "none"}
+  - {tool: get_iam_events, args: {}, tests: [recent_change_caused_it, upstream_dependency_failed], rationale: "Cloud denials/failures", confirms_if: "non-OK events", refutes_if: "all OK"}
+typical_chain: ["trigger: earliest anomalous event or change", "mechanism: how it propagated", "symptom: observed degradation", "alert: monitor"]
+key_evidence: ["at least two independent sources agreeing on one cause", "timeline with cause before effect"]

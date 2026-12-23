@@ -1,0 +1,450 @@
+{
+ "id": "ev_009",
+ "tool": "query_logs",
+ "args": {
+  "component": "partner_api"
+ },
+ "retrieved_at": "2026-12-22T19:54:58.086Z",
+ "ok": true,
+ "summary": "32 log lines matched (levels {'INFO': 32}); 20:33:17 INFO partner_api/None: GET /v1/rates page=1 -> 200; 20:33:21 INFO partner_api/None: GET /v1/rates page=2 -> 200; 20:33:25 INFO partner_api/None: GET /v1/rates page=3 -> 200; 20:33:29 INFO partner_api/None: GET /v1/rates page=4 -> 200",
+ "source": "logs/partner_api.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-22T20:33:17.297Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=1 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:33:21.539Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=2 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:33:25.507Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=3 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:33:29.781Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=4 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:54:02.339Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=1 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:54:06.938Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=2 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:54:10.776Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=3 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T20:54:14.564Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=4 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:29:13.766Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=1 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:29:17.486Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=2 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:29:21.654Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=3 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:29:25.904Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=4 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:49:37.739Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=1 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:49:41.924Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=2 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:49:45.522Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=3 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T21:49:49.616Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=4 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:17:14.107Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=1 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:17:18.535Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=2 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:17:22.440Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=3 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:17:26.940Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=4 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:23.632Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=1 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:27.750Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=2 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:31.529Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=3 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:35.412Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=4 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:47.581Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=1 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:51.910Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=2 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:55.175Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=3 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:37:58.292Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=4 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:38:07.414Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=1 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   },
+   {
+    "ts": "2026-12-22T22:38:11.332Z",
+    "level": "INFO",
+    "component": "partner_api",
+    "run_id": null,
+    "task_id": null,
+    "message": "GET /v1/rates page=2 -> 200",
+    "attrs": {
+     "status": 200,
+     "latency_ms": 30,
+     "client": "1c7d2b",
+     "mode": "normal"
+    }
+   }
+  ],
+  "matched": 32,
+  "by_level": {
+   "INFO": 32
+  },
+  "first_ts": "2026-12-22T20:33:17.297Z",
+  "last_ts": "2026-12-22T22:38:11.332Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

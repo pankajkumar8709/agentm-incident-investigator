@@ -1,0 +1,14 @@
+{
+ "id": "ev_018",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT count(*) AS n FROM mart_revenue_daily"
+ },
+ "retrieved_at": "2026-12-23T05:54:39.060Z",
+ "ok": false,
+ "summary": "SQL error: Catalog Error: Table with name mart_revenue_daily does not exist!\nDid you mean \"pg_prepared_statements\"?\n\nLINE 1: SELECT * FROM (SELECT COUNT(*) AS n FROM mart_revenue_daily) AS _agent_q LIMIT 51\n                                                 ^^^^^^^^^^^^^^^^^^",
+ "source": "duckdb:warehouse",
+ "data": {
+  "error": "Catalog Error: Table with name mart_revenue_daily does not exist!\nDid you mean \"pg_prepared_statements\"?\n\nLINE 1: SELECT * FROM (SELECT COUNT(*) AS n FROM mart_revenue_daily) AS _agent_q LIMIT 51\n                                                 ^^^^^^^^^^^^^^^^^^"
+ }
+}

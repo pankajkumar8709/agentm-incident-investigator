@@ -1,0 +1,27 @@
+{
+ "id": "ev_014",
+ "tool": "get_lineage",
+ "args": {
+  "node": "raw.scan_events"
+ },
+ "retrieved_at": "2026-12-22T20:10:55.337Z",
+ "ok": true,
+ "summary": "raw.scan_events: upstream=['ingest_scans'] downstream=['staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+ "source": "lineage.json",
+ "data": {
+  "node": "raw.scan_events",
+  "matched": [
+   "raw.scan_events"
+  ],
+  "upstream": [
+   "ingest_scans"
+  ],
+  "downstream": [
+   "staging.scan_events",
+   "marts.delivery_sla",
+   "marts.hub_throughput",
+   "staging.hub_status"
+  ],
+  "edge_count": 13
+ }
+}

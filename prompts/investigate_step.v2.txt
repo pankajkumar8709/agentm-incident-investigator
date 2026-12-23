@@ -1,0 +1,20 @@
+TASK: investigate_step. In one reply: (A) assess the evidence listed under LATEST, (B) update hypotheses, (C) pick the next read-only call or stop.
+
+(A) One assessment per LATEST item: summary (<=200 chars, facts only), supports/contradicts = hypothesis ids it DISCRIMINATES for/against (context that fits all hypotheses gets []), strength: direct (error text, diff, audit event stating the mechanism) | circumstantial | weak, event_ts = earliest relevant ISO timestamp copied from the data, else null. Prefer the earliest causal change: a commit/config/IAM event that precedes the first failure and matches the error outranks the error line itself.
+(B) hypothesis_updates (status confirmed|refuted|open, confidence 0-1): confirm only with direct evidence, refute only with contradicting evidence. new_hypotheses only for a cause nothing covers.
+(C) next_call {tool,args,tests,rationale}: the most discriminating check not already in EVIDENCE (the sweep already did logs, task runs, commits+diffs, IAM, service status, lineage, tickets, and profile_column when a data test failed). Use names/commits/times from evidence. Follow-ups: profile_column, run_sql_select, describe_schema, get_metrics, git_diff of another commit, query_logs for one task. Stop (decision "stop", next_call null) when one hypothesis is confirmed by direct evidence from two sources and others are ruled out or unsupported, or when no call can help. BUDGET exhausted means stop.
+
+Output: {"assessments":[{"evidence_id":"","summary":"","supports":[],"contradicts":[],"strength":"direct","event_ts":null}],"hypothesis_updates":[{"id":"h1","status":"open","confidence":0.0}],"new_hypotheses":[{"statement":"","prior":0.2}],"decision":"continue","stop_reason":"","next_call":{"tool":"","args":{},"tests":["h1"],"rationale":""}}
+
+TRIAGE: {{triage}}
+HYPOTHESES: {{hypotheses}}
+CHECK IDEAS: {{guidance}}
+KNOWN: {{known}}
+TOOLS: {{tools}}
+BUDGET: {{budget}}
+{{feedback}}
+EVIDENCE (already assessed)
+{{evidence_block}}
+
+LATEST
+{{latest_block}}

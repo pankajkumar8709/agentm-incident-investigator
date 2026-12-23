@@ -1,0 +1,310 @@
+{
+  "incident_id": "eval_sql_typo_column",
+  "alert_id": "alr_0001",
+  "verdict": "insufficient_evidence",
+  "classification": {
+    "domain": "schema_contract",
+    "severity": "high",
+    "reasons": [
+      "rule-based triage: benign_signals=1 abnormal_signals=0 domain_scores={'app_code_defect': 4.0, 'schema_contract': 4.0, 'data_pipeline': 2.0, 'sql_transformation': 2.0, 'gcp_service': 1.0, 'auth_permissions': 0.5}",
+      "rule-based",
+      "investigation stopped: budget exhausted (step budget)"
+    ]
+  },
+  "root_cause": {
+    "summary": "Insufficient evidence for a confirmed root cause. Best candidate: A column used by downstream models was renamed or dropped in the source/raw layer, breaking consumers that reference the old name.",
+    "component": "mart_delivery_sla",
+    "confidence": 0.0,
+    "confidence_breakdown": {
+      "independent_sources": 0.0,
+      "directness": 0.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.0,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.6,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 0.0,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "abstained: confidence 0.0 < 0.35"
+      ],
+      "independent_source_families": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_004",
+        "ev_005",
+        "ev_006"
+      ],
+      "scoring_evidence": [],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "search_past_incidents: 1 similar past incidents: Mart build failing after model refactor",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "git_log: 15 commits in code: c8a0fedf 2026-12-22T20:36:56 refactor: tidy sla mart column aliases [models/marts/mart_delivery_sla.sql]; b1ddd0d7 2026-12-22T16:53:37 dag: back to 120s timeout",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "query_logs: 8 log lines matched (levels {'ERROR': 8}); 20:54:58 ERROR transform/mart_delivery_sla: Model mart_delivery_sla failed: Binder Error: Table \"s\" does not have a column named \"ser…; 2",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "get_alert_context: alert alr_0001: check=task_failure labels={'task': 'mart_delivery_sla', 'dag': 'logistics_daily'}; 0 related alerts",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-06-30T09:13:03.292Z",
+      "event": "1 similar past incidents: Mart build failing after model refactor",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-22T20:36:56Z",
+      "event": "15 commits in code: c8a0fedf 2026-12-22T20:36:56 refactor: tidy sla mart column aliases [models/marts/mart_delivery_sla.",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "ts": "2026-12-22T20:54:58.598Z",
+      "event": "8 log lines matched (levels {'ERROR': 8}); 20:54:58 ERROR transform/mart_delivery_sla: Model mart_delivery_sla failed: B",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "ts": "2026-12-22T20:55:54.716Z",
+      "event": "alert alr_0001: check=task_failure labels={'task': 'mart_delivery_sla', 'dag': 'logistics_daily'}; 0 related alerts",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": []
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": [
+        "ev_001",
+        "ev_005",
+        "ev_006"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "confirmed",
+      "confidence": 0.7,
+      "evidence_ids": [
+        "ev_001",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A library/runtime change altered behavior of unchanged code.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": [
+        "ev_001",
+        "ev_005",
+        "ev_006"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "A column used by downstream models was renamed or dropped in the source/raw layer, breaking consumers that reference the old name.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_004",
+        "ev_005",
+        "ev_006"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "A column's type or format changed (e.g. string vs timestamp, units), causing conversion failures or wrong values.",
+      "status": "confirmed",
+      "confidence": 0.7,
+      "evidence_ids": [
+        "ev_001",
+        "ev_004",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h6",
+      "statement": "The consumer SQL/config was changed to reference a column that never existed in the source.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": [
+        "ev_001",
+        "ev_004",
+        "ev_005",
+        "ev_006"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T19:54:19.558Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'mart_delivery_sla', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T19:54:19.576Z",
+      "summary": "task_failure: insufficient data (window n=2, baseline n=0); cannot judge abnormality.",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T19:54:20.087Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T19:54:20.104Z",
+      "summary": "1 similar past incidents: Mart build failing after model refactor",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h4",
+        "h5",
+        "h6"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-22T19:54:20.426Z",
+      "summary": "8 log lines matched (levels {'ERROR': 8}); 20:54:58 ERROR transform/mart_delivery_sla: Model mart_delivery_sla failed: Binder Error: Table \"s\" does not have a column named \"ser…; 20:55:04 ERROR orchestrator/mart_delivery_sla: [2026-12-22T20:55:04.638Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 20:55:11 ERROR transform/mart_delivery_sla: Model mart_delivery_sla failed: Binder Error: Table \"s\" does not have a column named \"ser…; 20:55:12 ERROR orchestrator/mart_delivery_sla: [2026-12-22T20:55:12.045Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T19:54:20.782Z",
+      "summary": "15 commits in code: c8a0fedf 2026-12-22T20:36:56 refactor: tidy sla mart column aliases [models/marts/mart_delivery_sla.sql]; b1ddd0d7 2026-12-22T16:53:37 dag: back to 120s timeout [pipeline/dag.py]; 841a4bd4 2026-12-19T16:13:37 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; b918420f 2026-12-16T17:21:37 schema.yml: hub_id is required, restore not_null [models/schema.yml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [
+        "h1",
+        "h3",
+        "h4",
+        "h6"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T19:54:21.033Z",
+      "summary": "diff c8a0fedf20 (2 changed lines): -    s.service_level, | +    s.service_levl,",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T19:54:21.110Z",
+      "summary": "mart_delivery_sla: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "direct evidence of the mechanism (error text, diff or audit event stating the cause)",
+    "checks to rule out alternative hypotheses ['h1', 'h3', 'h6']",
+    "investigation budget was exhausted before all checks completed",
+    "playbook key evidence not confirmed: exception text with location",
+    "playbook key evidence not confirmed: commit diff touching that location",
+    "playbook key evidence not confirmed: last successful run before the commit"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

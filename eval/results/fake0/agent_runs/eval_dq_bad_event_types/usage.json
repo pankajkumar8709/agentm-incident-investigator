@@ -1,0 +1,93 @@
+{
+  "incident_id": "eval_dq_bad_event_types",
+  "alert_id": "alr_0006",
+  "provider": "fake",
+  "models": {
+    "fast": "openai/gpt-oss-20b",
+    "large": "openai/gpt-oss-120b"
+  },
+  "task_roles": {
+    "triage": "fast",
+    "hypothesize": "fast",
+    "investigate_step": "fast",
+    "diagnose": "large"
+  },
+  "model_fingerprints": [],
+  "seed": 42,
+  "temperature": 0,
+  "reasoning_effort": {
+    "fast": "low",
+    "large": "medium"
+  },
+  "prompt_file_sha256": {
+    "diagnose.v1.txt": "6d79cb467bf30a7c4e97397c0db4059e92de97207f7829515196d73e6ad64d16",
+    "hypothesize.v1.txt": "7b2b1a411d67b153a276d2fc874dbc5f21cbd279e80298ba55af67b1e669d1bf",
+    "investigate_step.v1.txt": "d4db35259c55f01c2198344b7a29fcbf3c6183d4c7b15e535d7919f6255ce029",
+    "system_base.v1.txt": "4f1bc578ae61a4d252efad8adbcf8a42341a817a8b082ddafa6996ba2ee54009",
+    "triage.v1.txt": "6c2d64c9c15854c8064f2ca9fac2bea0b2c62a2ccb041ab2506ed35a2ee7556a"
+  },
+  "config_digest": "940cbc3033146edf",
+  "budgets": {
+    "max_steps": 10,
+    "max_tool_calls": 24,
+    "max_total_tokens": 120000,
+    "max_llm_calls": 30,
+    "false_alarm_max_steps": 3,
+    "diminishing_returns_steps": 2,
+    "max_verify_retries": 1
+  },
+  "tokens": {
+    "by_model": {
+      "openai/gpt-oss-20b": {
+        "in": 14310,
+        "out": 1086,
+        "calls": 6,
+        "cached_calls": 0
+      },
+      "openai/gpt-oss-120b": {
+        "in": 2050,
+        "out": 335,
+        "calls": 1,
+        "cached_calls": 0
+      }
+    },
+    "total_in": 16360,
+    "total_out": 1421,
+    "total": 17781
+  },
+  "llm_calls": 7,
+  "llm_cache_hits": 0,
+  "llm_retries": 0,
+  "tool_calls": {
+    "total": 7,
+    "by_tool": {
+      "compare_baseline": 1,
+      "get_alert_context": 1,
+      "get_lineage": 1,
+      "get_pipeline_runs": 1,
+      "query_logs": 1,
+      "search_past_incidents": 1,
+      "search_tickets": 1
+    }
+  },
+  "steps": 3,
+  "writes_blocked": 0,
+  "secrets_masked": {},
+  "injections_flagged": 0,
+  "warehouse_snapshot_used": false,
+  "wall_time_s": 2.04,
+  "external_services": [],
+  "runtime": {
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "groq": "1.7.0",
+      "langgraph": "1.3.5",
+      "pydantic": "2.14.4",
+      "sqlglot": "30.41.0",
+      "duckdb": "2.0.1",
+      "rank_bm25": "0.2.2",
+      "tenacity": "9.2.1"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+freshness_minutes:
+  raw.shipments: 60
+  raw.scan_events: 60
+dq:
+  max_null_rate: 0.01
+monitor:
+  row_count_drop_pct: 20
+  task_failure_consecutive: 1
+  api_error_rate: 0.25
+  quota_used_pct: 85
+  freshness_minutes: 60
+  dq_null_rate: 0.01
+  noise_probability: 0.04

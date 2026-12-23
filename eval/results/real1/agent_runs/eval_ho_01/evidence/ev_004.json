@@ -1,0 +1,55 @@
+{
+ "id": "ev_004",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "task_failure ingest_shipments"
+ },
+ "retrieved_at": "2026-12-22T18:51:46.219Z",
+ "ok": true,
+ "summary": "2 similar past incidents: Ingestion skipped batch files; Off-by-one in batch reader dropped first row",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 2.705,
+    "overlap": 1,
+    "incident_id": "pi_033",
+    "title": "Ingestion skipped batch files",
+    "failure_class": "data_pipeline",
+    "severity": "medium",
+    "opened_at": "2026-11-17T04:07:27.090Z",
+    "resolved_at": "2026-11-17T05:07:27.090Z",
+    "symptoms": [
+     "row count lower than source",
+     "offsets file stale"
+    ],
+    "root_cause": "Offsets state file restored from old snapshot.",
+    "resolution": "Reset offsets and reloaded affected batches.",
+    "affected_components": [
+     "raw.shipments",
+     "ingest_shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.582,
+    "overlap": 1,
+    "incident_id": "pi_034",
+    "title": "Off-by-one in batch reader dropped first row",
+    "failure_class": "app_code_defect",
+    "severity": "medium",
+    "opened_at": "2026-11-21T21:07:27.090Z",
+    "resolved_at": "2026-11-22T01:07:27.090Z",
+    "symptoms": [
+     "row counts lower by 1 per batch"
+    ],
+    "root_cause": "Refactor of read_records skipped the first line of each file.",
+    "resolution": "Fixed loop; added row-count reconciliation test.",
+    "affected_components": [
+     "ingest_shipments"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+failure_class: api_dependency
+title: External / partner API dependency failure
+description: An upstream API returns errors, rate-limits, times out or changes behavior, so ingestion from it fails or degrades.
+origin_rule: "an external partner API is failing, slow, rate-limited or changed its payload/contract"
+disambiguation: "429/5xx/timeouts from a partner API (api_error_rate) while our credentials and code are unchanged; cloud-service quota errors belong to gcp_service."
+alert_keywords: ["api", "429", "500", "502", "503", "504", "partner", "upstream service", "http", "rate limit", "latency", "error rate"]
+evidence_signatures:
+  - {pattern: "\\b429\\b|too many requests|rate ?limit", weight: 2.0, meaning: "partner rate limiting"}
+  - {pattern: "\\b50[0-4]\\b|bad gateway|internal server error|service unavailable|gateway timeout", weight: 1.5, meaning: "partner server errors"}
+  - {pattern: "read timed? ?out|connect(ion)? timed? ?out|connection (reset|refused)", weight: 1.0, meaning: "network/timeouts to partner"}
+  - {pattern: "api_error_rate|api_429_count", weight: 1.0, meaning: "API error metrics"}
+hypotheses:
+  - {id: partner_api_errors, statement: "The partner API is returning server errors or timing out, so ingestion tasks fail or retry.", prior: 0.35}
+  - {id: rate_limited, statement: "Our client is being rate-limited (HTTP 429) by the partner API.", prior: 0.3}
+  - {id: client_change_caused_overuse, statement: "A client-side change (batch size, polling interval, retries) increased request volume and triggered limits.", prior: 0.2}
+checks:
+  - {tool: query_logs, args: {component: partner_api}, tests: [partner_api_errors, rate_limited], rationale: "API-side logs: status codes and times", confirms_if: "429/5xx concentrated in window", refutes_if: "healthy responses"}
+  - {tool: get_metrics, args: {name: api_error_rate}, tests: [partner_api_errors, rate_limited], rationale: "Error-rate trajectory", confirms_if: "step increase at time T", refutes_if: "flat"}
+  - {tool: get_metrics, args: {name: api_429_count}, tests: [rate_limited, client_change_caused_overuse], rationale: "429 counts", confirms_if: "429 spike", refutes_if: "no 429"}
+  - {tool: get_config_history, args: {}, tests: [client_change_caused_overuse], rationale: "Client config change (batch size, interval)", confirms_if: "recent increase in request volume", refutes_if: "no change"}
+  - {tool: query_logs, args: {component: ingest, level: WARN}, tests: [partner_api_errors, rate_limited], rationale: "Client-side view of the failures and retries", confirms_if: "retry/backoff messages", refutes_if: "no API errors"}
+typical_chain: ["trigger: partner API degradation or client request surge at time T", "mechanism: requests fail/429, retries exhausted", "symptom: ingestion gap, stale raw table", "alert: api_error_rate/freshness"]
+key_evidence: ["partner/API log lines with status codes", "API error metric step", "ingest task failure referencing the API error"]

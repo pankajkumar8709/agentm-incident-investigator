@@ -1,0 +1,1 @@
+{"match": false, "score": 0.0, "reason": "The candidate cites a different service account and permission (bigquery.tables.updateData on warehouse/raw.rates) than the ground truth (missing bigquery.dataEditor role causing insert denial for sa-ingest).", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

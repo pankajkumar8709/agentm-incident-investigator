@@ -1,0 +1,1 @@
+{"match": true, "score": 0.95, "reason": "Both identify the schema change (renaming/removing event_type) in raw.scan_events as the cause of ingest_scans failure.", "model": "openai/gpt-oss-120b", "prompt_hash": "a4af6eda32fcf63c", "cached": false}

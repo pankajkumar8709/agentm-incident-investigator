@@ -1,0 +1,5 @@
+# eval harness (reuses agent + platform deps)
+pyyaml
+groq
+python-dotenv
+pytest

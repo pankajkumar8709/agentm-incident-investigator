@@ -1,0 +1,97 @@
+{
+ "id": "ev_013",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "freshness raw.scan_events"
+ },
+ "retrieved_at": "2026-12-23T05:53:05.352Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Late source batches caused freshness alert; scan_events load failing after upstream column rename; Insert quota hit during replay",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 7.032,
+    "overlap": 3,
+    "incident_id": "pi_031",
+    "title": "Late source batches caused freshness alert",
+    "failure_class": "data_pipeline",
+    "severity": "low",
+    "opened_at": "2026-11-08T05:13:58.632Z",
+    "resolved_at": "2026-11-08T09:13:58.632Z",
+    "symptoms": [
+     "freshness alert on raw.scan_events",
+     "later recovered"
+    ],
+    "root_cause": "Source system delivery was delayed by upstream maintenance.",
+    "resolution": "No fix needed; added maintenance calendar to alert suppressions.",
+    "affected_components": [
+     "raw.scan_events"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.144,
+    "overlap": 2,
+    "incident_id": "pi_001",
+    "title": "scan_events load failing after upstream column rename",
+    "failure_class": "schema_contract",
+    "severity": "high",
+    "opened_at": "2026-06-10T23:13:58.632Z",
+    "resolved_at": "2026-06-11T03:13:58.632Z",
+    "symptoms": [
+     "ingest_scans failed",
+     "Binder Error: Referenced column \"event_ts\" not found"
+    ],
+    "root_cause": "Upstream scanner firmware release renamed event_ts to scan_ts without notice.",
+    "resolution": "Added column alias in ingestion, agreed schema change notification with source team.",
+    "affected_components": [
+     "raw.scan_events",
+     "ingest_scans"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.666,
+    "overlap": 2,
+    "incident_id": "pi_014",
+    "title": "Insert quota hit during replay",
+    "failure_class": "gcp_service",
+    "severity": "medium",
+    "opened_at": "2026-08-15T04:13:58.632Z",
+    "resolved_at": "2026-08-15T11:13:58.632Z",
+    "symptoms": [
+     "RESOURCE_EXHAUSTED: rows inserted per day"
+    ],
+    "root_cause": "Replay of two weeks of scans pushed daily insert quota over the limit.",
+    "resolution": "Throttled replay, requested quota increase.",
+    "affected_components": [
+     "raw.scan_events",
+     "quota"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.372,
+    "overlap": 1,
+    "incident_id": "pi_021",
+    "title": "Freshness threshold too tight",
+    "failure_class": "infra_config",
+    "severity": "low",
+    "opened_at": "2026-09-19T03:13:58.632Z",
+    "resolved_at": "2026-09-19T04:13:58.632Z",
+    "symptoms": [
+     "freshness alert flapping",
+     "data actually fresh"
+    ],
+    "root_cause": "Threshold lowered to 5 minutes, below cycle time.",
+    "resolution": "Restored threshold to 60 minutes.",
+    "affected_components": [
+     "monitor",
+     "config"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

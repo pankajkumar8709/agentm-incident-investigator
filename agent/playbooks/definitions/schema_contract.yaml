@@ -1,0 +1,23 @@
+failure_class: schema_contract
+title: Schema / data-contract break
+description: A producer changes columns, types or formats (rename, drop, type change) and consumers that rely on the old contract fail or silently misbehave.
+origin_rule: "a table/column/type/format contract changed (rename, drop, retype) while its consumers or producers were not updated; the consumer's own code did not change"
+disambiguation: "a Binder/column-not-found or Conversion error in a task that READS a table is a symptom; if the table's current columns/types differ from what the unchanged consumer expects (describe_schema/schema_diff) the origin is the schema change = schema_contract, even when the failing task is an ingest/pipeline task."
+alert_keywords: ["schema", "column", "binder", "not found", "no such column", "type mismatch", "conversion", "contract", "field", "parse error"]
+evidence_signatures:
+  - {pattern: "binder error|referenced column .* not found|no such column|column .* does not exist|unknown column|invalid column", weight: 1.0, meaning: "consumer references a column that no longer exists (symptom; origin decides the class)"}
+  - {pattern: "conversion error|could not convert|cast.*(fail|error)|type mismatch|incompatible type", weight: 1.5, meaning: "type changed"}
+  - {pattern: "references missing|reads \\S+ but references|probable renames \\{.+\\}", weight: 2.0, meaning: "SQL consumer references columns absent from its source table"}
+  - {pattern: "rename|renamed|drop(ped)? column|add(ed)? column|alter table|does not have a column with name", weight: 1.5, meaning: "DDL / schema change"}
+hypotheses:
+  - {id: column_renamed_or_dropped, statement: "A column used by downstream models was renamed or dropped in the source/raw layer, breaking consumers that reference the old name.", prior: 0.4}
+  - {id: type_or_format_change, statement: "A column's type or format changed (e.g. string vs timestamp, units), causing conversion failures or wrong values.", prior: 0.25}
+  - {id: consumer_expects_wrong_schema, statement: "The consumer SQL/config was changed to reference a column that never existed in the source.", prior: 0.15}
+checks:
+  - {tool: query_logs, args: {level: ERROR}, tests: [column_renamed_or_dropped, type_or_format_change], rationale: "Get the exact error text", confirms_if: "binder/conversion error names a column", refutes_if: "no schema-related error"}
+  - {tool: schema_diff, args: {table: "{table}"}, tests: [column_renamed_or_dropped, consumer_expects_wrong_schema], rationale: "Compare actual columns against what consumers reference", confirms_if: "referenced column missing and a similar new column exists", refutes_if: "all referenced columns exist"}
+  - {tool: describe_schema, args: {table: "{table}"}, tests: [type_or_format_change, column_renamed_or_dropped], rationale: "Current column names and types", confirms_if: "unexpected types or names", refutes_if: "matches expectation"}
+  - {tool: git_log, args: {repo: code}, tests: [column_renamed_or_dropped, consumer_expects_wrong_schema], rationale: "Who changed ingestion/DDL code and when", confirms_if: "commit shortly before the first error touching that table", refutes_if: "no recent commits"}
+  - {tool: git_diff, args: {repo: code, commit: "{commit}"}, tests: [column_renamed_or_dropped, consumer_expects_wrong_schema], rationale: "Read the suspected commit diff", confirms_if: "diff renames/drops the column", refutes_if: "diff unrelated"}
+typical_chain: ["trigger: schema change (code commit or source change) at time T", "mechanism: downstream model references old column and fails", "symptom: failed task and stale/missing downstream tables", "alert: freshness/failure"]
+key_evidence: ["error text naming the missing column", "actual vs expected schema comparison", "change (commit/audit) that introduced the schema difference, timestamped before the first error"]

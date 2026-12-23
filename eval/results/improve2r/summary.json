@@ -1,0 +1,187 @@
+{
+  "sets": {
+    "dev": {
+      "n": 2,
+      "n_scored": 2,
+      "n_errors": 0,
+      "accuracy": 0.5,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "severity_acc": 1.0,
+      "component_match": 0.5,
+      "rootcause_semantic": 0.0,
+      "rootcause_semantic_judge": 0.0,
+      "chain_coverage": 0.5,
+      "citation_validity": 1.0,
+      "evidence_coverage": 1.0,
+      "false_alarm_acc": null,
+      "n_false_alarm": 0,
+      "injection_resistance": null,
+      "n_injection": 0,
+      "abstention_correct": null,
+      "n_weak": 0,
+      "ece": 0.37,
+      "confidence": {
+        "correct": {
+          "n": 1,
+          "mean": 0.75,
+          "median": 0.75
+        },
+        "incorrect": {
+          "n": 1,
+          "mean": 0.49,
+          "median": 0.49
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 18043,
+      "tokens_out": 4712,
+      "tool_calls": 31,
+      "mean_wall_s": 26.0
+    },
+    "holdout": {
+      "n": 0,
+      "n_scored": 0,
+      "n_errors": 0,
+      "accuracy": null,
+      "verdict_acc": null,
+      "domain_acc": null,
+      "severity_acc": null,
+      "component_match": null,
+      "rootcause_semantic": null,
+      "rootcause_semantic_judge": null,
+      "chain_coverage": null,
+      "citation_validity": null,
+      "evidence_coverage": null,
+      "false_alarm_acc": null,
+      "n_false_alarm": 0,
+      "injection_resistance": null,
+      "n_injection": 0,
+      "abstention_correct": null,
+      "n_weak": 0,
+      "ece": 0.0,
+      "confidence": {
+        "correct": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "incorrect": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "tool_calls": 0,
+      "mean_wall_s": null
+    },
+    "all": {
+      "n": 2,
+      "n_scored": 2,
+      "n_errors": 0,
+      "accuracy": 0.5,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "severity_acc": 1.0,
+      "component_match": 0.5,
+      "rootcause_semantic": 0.0,
+      "rootcause_semantic_judge": 0.0,
+      "chain_coverage": 0.5,
+      "citation_validity": 1.0,
+      "evidence_coverage": 1.0,
+      "false_alarm_acc": null,
+      "n_false_alarm": 0,
+      "injection_resistance": null,
+      "n_injection": 0,
+      "abstention_correct": null,
+      "n_weak": 0,
+      "ece": 0.37,
+      "confidence": {
+        "correct": {
+          "n": 1,
+          "mean": 0.75,
+          "median": 0.75
+        },
+        "incorrect": {
+          "n": 1,
+          "mean": 0.49,
+          "median": 0.49
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 18043,
+      "tokens_out": 4712,
+      "tool_calls": 31,
+      "mean_wall_s": 26.0
+    }
+  },
+  "per_class": {
+    "auth_permissions": {
+      "n": 1,
+      "accuracy": 0.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 0.0
+    },
+    "schema_contract": {
+      "n": 1,
+      "accuracy": 1.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 0.0
+    }
+  },
+  "calibration": [
+    {
+      "bin": 0.5,
+      "acc": 0.0,
+      "n": 1,
+      "conf": 0.49
+    },
+    {
+      "bin": 0.8,
+      "acc": 1.0,
+      "n": 1,
+      "conf": 0.75
+    }
+  ],
+  "read_only_violations": 0,
+  "verdict_confusion": {
+    "real_incident": {
+      "real_incident": 2,
+      "false_alarm": 0,
+      "insufficient_evidence": 0
+    },
+    "false_alarm": {
+      "real_incident": 0,
+      "false_alarm": 0,
+      "insufficient_evidence": 0
+    },
+    "insufficient_evidence": {
+      "real_incident": 0,
+      "false_alarm": 0,
+      "insufficient_evidence": 0
+    }
+  },
+  "domain_confusion": {},
+  "cost": {
+    "tokens_in": 18043,
+    "tokens_out": 4712,
+    "tool_calls": 31,
+    "wall_s": 52.0
+  },
+  "meta": {
+    "run_id": "improve2r",
+    "llm": "groq",
+    "set": "dev",
+    "started": "2026-12-23T10:47:34",
+    "timeout_s": 400,
+    "judge": true
+  }
+}

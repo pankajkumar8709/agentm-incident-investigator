@@ -1,0 +1,7 @@
+mode: normal            # normal | rate_limited | server_error | slow | auth_failure | schema_drift | flaky
+latency_ms: 30
+rate_limit_per_min: 120
+error_rate: 0.0
+page_size: 10
+accepted_tokens:
+  - fxp_live_FAKE_9f3a1c7d2b

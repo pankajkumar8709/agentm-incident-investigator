@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "1d211d4c3a9ad8877fea8af07ad534ed0931db5d"
+ },
+ "retrieved_at": "2026-12-23T05:53:48.023Z",
+ "ok": true,
+ "summary": "diff 1d211d4c3a (2 changed lines): -    s.service_level, | +    s.service_levl,",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "1d211d4c3a9ad8877fea8af07ad534ed0931db5d",
+  "diff": "commit 1d211d4c3a9ad8877fea8af07ad534ed0931db5d\nAuthor: Lena Hoffmann\nDate: 2026-12-23T08:53:28Z\nSubject: refactor: tidy sla mart column aliases\n\n\ndiff --git a/models/marts/mart_delivery_sla.sql b/models/marts/mart_delivery_sla.sql\nindex dadc9c7..ab8cee6 100644\n--- a/models/marts/mart_delivery_sla.sql\n+++ b/models/marts/mart_delivery_sla.sql\n@@ -7,7 +7,7 @@ WITH delivered AS (\n )\n SELECT\n     s.shipment_id,\n-    s.service_level,\n+    s.service_levl,\n     s.dest_hub,\n     s.created_at,\n     s.promised_at,\n"
+ }
+}

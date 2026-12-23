@@ -1,0 +1,237 @@
+{
+ "id": "ev_003",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "limit": 60
+ },
+ "retrieved_at": "2026-12-22T20:09:46.192Z",
+ "ok": true,
+ "summary": "task_runs states {'success': 18, 'failed': 1, 'upstream_failed': 1}; non-success: mart_delivery_sla=failed (BinderException: Binder Error: Table \"s\" does not have a column named \"service_\u2026); dq_tests=upstream_failed (upstream failed: mart_delivery_sla)",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [
+   {
+    "run_id": "run_0000",
+    "task_id": "ingest_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:44:51.842Z",
+    "ended_at": "2026-12-22T20:46:23.890Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "ingest_scans",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:46:24.617Z",
+    "ended_at": "2026-12-22T20:47:59.889Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "ingest_rates",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:48:00.468Z",
+    "ended_at": "2026-12-22T20:49:17.591Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "stg_scan_events",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:49:18.241Z",
+    "ended_at": "2026-12-22T20:49:30.171Z",
+    "error": null,
+    "upstream": "ingest_scans"
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "stg_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:49:31.321Z",
+    "ended_at": "2026-12-22T20:49:42.709Z",
+    "error": null,
+    "upstream": "ingest_shipments"
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "mart_delivery_sla",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:49:43.411Z",
+    "ended_at": "2026-12-22T20:49:53.674Z",
+    "error": null,
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "mart_hub_throughput",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:49:54.294Z",
+    "ended_at": "2026-12-22T20:50:04.779Z",
+    "error": null,
+    "upstream": "stg_scan_events"
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "mart_revenue_daily",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:50:05.263Z",
+    "ended_at": "2026-12-22T20:50:13.452Z",
+    "error": null,
+    "upstream": "ingest_rates,stg_shipments"
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "stg_hub_status",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:50:13.941Z",
+    "ended_at": "2026-12-22T20:50:23.508Z",
+    "error": null,
+    "upstream": "ingest_shipments,stg_scan_events"
+   },
+   {
+    "run_id": "run_0000",
+    "task_id": "dq_tests",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T20:50:23.901Z",
+    "ended_at": "2026-12-22T20:51:09.370Z",
+    "error": null,
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "ingest_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T21:07:02.479Z",
+    "ended_at": "2026-12-22T21:07:16.245Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T21:07:16.700Z",
+    "ended_at": "2026-12-22T21:07:38.615Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "ingest_rates",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T21:07:38.940Z",
+    "ended_at": "2026-12-22T21:08:05.695Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "stg_scan_events",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T21:08:06.318Z",
+    "ended_at": "2026-12-22T21:08:15.507Z",
+    "error": null,
+    "upstream": "ingest_scans"
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "stg_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T21:08:15.944Z",
+    "ended_at": "2026-12-22T21:08:25.879Z",
+    "error": null,
+    "upstream": "ingest_shipments"
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "mart_delivery_sla",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T21:08:26.476Z",
+    "ended_at": "2026-12-22T21:08:47.729Z",
+    "error": "BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^",
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "mart_hub_throughput",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T21:08:48.602Z",
+    "ended_at": "2026-12-22T21:08:56.119Z",
+    "error": null,
+    "upstream": "stg_scan_events"
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "mart_revenue_daily",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T21:08:56.703Z",
+    "ended_at": "2026-12-22T21:09:06.514Z",
+    "error": null,
+    "upstream": "ingest_rates,stg_shipments"
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "stg_hub_status",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-22T21:09:06.970Z",
+    "ended_at": "2026-12-22T21:09:17.123Z",
+    "error": null,
+    "upstream": "ingest_shipments,stg_scan_events"
+   },
+   {
+    "run_id": "run_0001",
+    "task_id": "dq_tests",
+    "state": "upstream_failed",
+    "try_number": 0,
+    "started_at": "2026-12-22T21:09:17.590Z",
+    "ended_at": "2026-12-22T21:09:17.753Z",
+    "error": "upstream failed: mart_delivery_sla",
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   }
+  ],
+  "dag_runs": [
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T21:07:00.215Z",
+    "ended_at": "2026-12-22T21:09:18.265Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T20:44:45.926Z",
+    "ended_at": "2026-12-22T20:51:09.850Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {
+   "success": 18,
+   "failed": 1,
+   "upstream_failed": 1
+  }
+ }
+}

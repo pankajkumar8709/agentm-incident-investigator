@@ -1,0 +1,1 @@
+{"text": "{\"verdict\":\"false_alarm\",\"domain\":\"data_quality\",\"severity\":\"medium\",\"confidence\":0.7,\"reasons\":[\"ev_003\",\"ev_002\"],\"entity\":\"staging.shipments.service_level\"}", "tokens_in": 1199, "tokens_out": 116, "model": "openai/gpt-oss-20b"}
