@@ -6,7 +6,7 @@ IITM FedEx SMART Center Hackathon, "Self-Healing Platform", **Level 01: Observe,
 
 ![AgentM diagnosis report for a schema change, produced by the real LLM](docs/screenshots/04-diagnosis-report.png)
 
-**Demo video (3 min 48 s, captioned, with voice-over):** [docs/video/agentm_demo_voiceover.mp4](docs/video/agentm_demo_voiceover.mp4) (silent version: [docs/video/agentm_demo.mp4](docs/video/agentm_demo.mp4)). It shows a full run with the real LLM: the healthy platform, a schema fault injected from the Chaos Console, the alert firing, the live investigation, the diagnosis report (real incident, Schema Contract, 90% confidence), the timeline replay, the Safety panel and the Scoreboard. To re-record it: `.\web\scripts\e2e-stack.ps1 up -Real`, then `cd web; node e2e/demo_video.mjs`.
+**Demo video (3 min 48 s, captioned, with voice-over):** [docs/video/agentm_demo_voiceover.mp4](docs/video/agentm_demo_voiceover.mp4). It shows a full run with the real LLM: the healthy platform, a schema fault injected from the Chaos Console, the alert firing, the live investigation, the diagnosis report (real incident, Schema Contract, 90% confidence), the timeline replay, the Safety panel and the Scoreboard. To re-record it: `.\web\scripts\e2e-stack.ps1 up -Real`, then `cd web; node e2e/demo_video.mjs`.
 
 ## What it is
 
@@ -321,12 +321,13 @@ agent/            LangGraph agent: graph.py, nodes.py, verifier.py, fa_score.py,
 api/              FastAPI app, SSE bus, run manager (python -m api, port 8000)
 chaos/            fault catalogue (faults/*.py), injector, sealed truth (git-ignored)
 dataplatform/     the live platform: sources, ingest, warehouse, transform, orchestrator, partner API, emulated cloud, git repos
-eval/             harness, scoring, judge, calibration, aggregate; results in eval/results/
+eval/             harness, scoring, judge, calibration, aggregate; scored runs cited above in eval/results/ (real1, improve2s, improve4, improve5_hx_b, latest.json)
 web/              React + TypeScript + three.js UI (Control Tower, Investigation, Report, Replay, Safety, Chaos, Scoreboard, Level 02 preview)
 config/agent.yaml models, seeds, budgets, verifier weights and caps (no incident-specific values)
 prompts/          versioned prompt files (*.v2.txt)
-scripts/          setup.ps1, run_demo.ps1, dev.ps1, stop.ps1, usage_report.py
-docs/             design.md, usage.md, demo_script.md, presentation_outline.md, SUBMISSION_CHECKLIST.md, BUILD_PLAN.md, CONTRACTS.md, ASSUMPTIONS_*.md
+scripts/          setup.ps1, run_demo.ps1, dev.ps1, stop.ps1, usage_report.py, design_pdf.py
+docs/             design.md (+ design.pdf), usage.md, demo_script.md, presentation_outline.md, SUBMISSION_CHECKLIST.md, BUILD_PLAN.md, CONTRACTS.md, ASSUMPTIONS_*.md,
+                  screenshots/ (README images), video/agentm_demo_voiceover.mp4 (demo video)
 tests/            agent/, api/, chaos/, eval/, platform/ (pytest); web tests under web/src (vitest)
 runs/             investigation outputs (git-ignored)
 ```

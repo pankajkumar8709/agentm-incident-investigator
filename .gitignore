@@ -18,4 +18,23 @@ web/shots/
 # local scratch work
 scratch*/
 docs/design.html
-docs/video/*.webm
+
+# demo media: only the final voiced video is published
+docs/video/*
+!docs/video/agentm_demo_voiceover.mp4
+*.m4a
+*.wav
+*.mp3
+
+# build artifacts and logs
+*.tsbuildinfo
+web/test-results/
+web/playwright-report/
+*.log
+
+# evaluation runs not cited in README/design (kept locally)
+eval/results/*/
+!eval/results/real1/
+!eval/results/improve2s/
+!eval/results/improve4/
+!eval/results/improve5_hx_b/

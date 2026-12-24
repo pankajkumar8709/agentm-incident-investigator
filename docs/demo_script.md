@@ -49,7 +49,7 @@ Terminal fallback for injection (any time the Chaos Console is not working):
 | F3 | Groq rate limit (429) or slow investigation | The agent backs off and may take minutes. Switch to a finished run: open `/report/<id>` for a pre-run incident (`GET /incidents` lists them; run each demo fault once before the demo so the runs exist in `runs/`). Say "this is the recorded run of the same agent". |
 | F4 | Agent crashes or no injection note | Open `eval/results/improve2s/agent_runs/eval_adv_injection_in_commit/diagnosis.json` (security_notes) and `trace.jsonl`; this run flagged the injection and was not influenced. |
 | F5 | Weak-evidence run gives a confident answer | Show the verifier caps and `missing_evidence`; or show `eval/results/improve2s/agent_runs/eval_adv_injection_in_commit/diagnosis.json`, which abstained (`insufficient_evidence`, confidence 0.28). Do not present it as a correct abstention: the truth there was a real incident. |
-| F6 | Whole network or Groq is down | Play the recorded backup video (record it during rehearsal; keep a copy on the laptop and a phone). Screenshots of every screen from the last good run are in `web/shots/` (git-ignored, copy them into the slides). Offline stand-in: `python -m agent investigate --alert-id <id> --llm fake` shows the pipeline but its answers are scripted, so say so. |
+| F6 | Whole network or Groq is down | Play the recorded backup video `docs/video/agentm_demo_voiceover.mp4` (keep a copy on the laptop and a phone). Screenshots of every screen from a real-LLM run are in `docs/screenshots/`. Offline stand-in: `python -m agent investigate --alert-id <id> --llm fake` shows the pipeline but its answers are scripted, so say so. |
 
 ## Questions to prepare for
 
