@@ -36,7 +36,7 @@ the web UI, the evaluation harness and the documentation. The tables below say w
 | Python (agent, API, chaos, eval, platform) | `.\.venv\Scripts\python -m pytest -q tests` | 402 passed, 1 timing flake (`test_fresh_lifecycle[hx_02]` under load; passes alone and in its file, 11 of 11) in 28.6 min |
 | Web unit tests | `cd web; npm run test` | 38 passed |
 | Web type check | `cd web; npx tsc -b` | clean |
-| Browser end to end (real backend, stub LLM) | `cd web; npm run e2e` | see [Testing](#testing) |
+| Browser end to end (real backend, stub LLM) | `cd web; npm run e2e` | 2 passed |
 | Live stack with the real LLM (Groq) | `web\scripts\e2e-stack.ps1 up -Real` + `npm run shots` | fault injected, alert fired, agent diagnosed it correctly (screenshots below), no console errors |
 
 **Diagnosis quality (real LLM, Groq `gpt-oss-20b` fast / `gpt-oss-120b` large, temperature 0, seed 42):**
@@ -336,7 +336,7 @@ runs/             investigation outputs (git-ignored)
 - **The catalogue is ours.** Dev and holdout faults were written by the same team that built the agent, so the holdout is held out from agent tuning, not from our assumptions about what incidents look like.
 - **Free-tier rate limits** dominate wall time and caused timeouts. An investigation took 12 to 125 s in our recorded runs and up to 10 minutes when rate limited.
 - **Pattern-based safety filters.** Masking and injection detection use regex and entropy heuristics. A novel secret format or a paraphrased injection can slip through; the other layers (read-only tools, verifier) still limit the damage.
-- **Confidence is not well calibrated yet.** ECE ranged from 0.17 to 0.52 across real runs; the calibration proposal from 10 samples is advisory only.
+- **Confidence is not well calibrated yet.** ECE ranged from 0.17 to 0.53 across real runs; the calibration proposal from 10 samples is advisory only.
 - **Level 02 is a stub.** No recommendation node, approval package or approval gate logic exists, only the schema slots and a UI preview.
 - **LLM-judged root-cause match** uses the same large model family as the agent, a possible self-preference bias. Component match and the key-term fallback are reported alongside.
 - Temperature 0 and seed 42 do not make Groq output bit-identical across runs.
