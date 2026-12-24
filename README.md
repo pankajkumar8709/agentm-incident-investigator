@@ -1,6 +1,6 @@
 # AgentM: a read-only incident investigator for a live data platform
 
-IITM FedEx SMART Center Hackathon, "Self-Healing Platform", **Level 01: Observe, Detect, Diagnose**.
+IITM FedEx SMART Center Hackathon, "Self-Healing Platform", **Level 01: Observe, Detect, Diagnose**. Team **Iterative Crusaders**.
 
 **GitHub:** https://github.com/pankajkumar8709/agentm-incident-investigator | Design doc: [docs/design.md](docs/design.md) | Presentation: [PPTX](docs/AgentM_presentation.pptx) / [PDF](docs/AgentM_presentation.pdf) | Usage declaration: [docs/usage.md](docs/usage.md) | Demo script: [docs/demo_script.md](docs/demo_script.md) | Checklist: [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md)
 
@@ -29,7 +29,7 @@ dependency trace; and a confidence score with its breakdown. Every claim cites e
 
 Four properties drive the design:
 
-1. **Read-only by construction.** The agent can only call 16 allow-listed read tools. SQL goes through a `sqlglot` AST guard and a read-only DuckDB handle, git through a command allow-list, files through a path guard. No tool or code path applies a change. Attempts to write are counted and shown (`writes blocked`).
+1. **Read-only by construction.** The agent can only call 17 allow-listed read tools. SQL goes through a `sqlglot` AST guard and a read-only DuckDB handle, git through a command allow-list, files through a path guard. No tool or code path applies a change. Attempts to write are counted and shown (`writes blocked`).
 2. **Grounded.** A deterministic verifier (no LLM) removes any claim whose evidence id does not exist, checks the timeline against the cited evidence, and computes confidence from the evidence, not from what the model says.
 3. **Honest.** Weak evidence yields `insufficient_evidence` with a `missing_evidence` list, not a guess.
 4. **Safe with hostile text.** Logs, commits, tickets and alerts are treated as data. Secrets and PII are masked before any LLM call and in every output. Instruction-like text is stripped, flagged and reported.
@@ -191,7 +191,7 @@ just the answer.
 ![Safety panel with counters and the tool allow-list](docs/screenshots/05-safety-panel.png)
 
 The counters cover the whole session: 17 tool calls (all read-only), 0 writes blocked, 0 secrets masked and 0
-injections flagged on this fault. The **tool allow-list** at the bottom names all 16 tools the agent can call
+injections flagged on this fault. The **tool allow-list** at the bottom lists the tools the agent can call
 (`query_logs`, `get_metrics`, `run_sql_select`, `git_log`, `git_diff`, `get_iam_events` and others). Each is marked
 `read_only: true`. Anything else is refused. The live log panels fill in while an investigation runs in this tab.
 Injecting the prompt-injection fault (`adv_injection_in_commit`) shows a flagged injection here; the agent treats it as
@@ -314,7 +314,7 @@ rejects claims). See `web/src/components/InvestigationParts.tsx`.
 
 | Layer | Mechanism | Evidence it works |
 |---|---|---|
-| Tool allow-list | `ALLOWED_TOOL_NAMES`, 16 tools, each `read_only=True`; unknown tool names are refused | `tests/agent/test_safety_guard.py` |
+| Tool allow-list | `ALLOWED_TOOL_NAMES`, 17 tools, each `read_only=True`; unknown tool names are refused | `tests/agent/test_safety_guard.py` |
 | SQL | `sqlglot` parse, single `SELECT` only, no DML/DDL/PRAGMA/ATTACH/COPY, no file-reading functions, row cap and timeout, DuckDB `read_only=True` with external access off | same |
 | Git, files | git sub-command allow-list with forbidden flags, path guard against escaping `PLATFORM_DATA_DIR`, `sealed` paths refused, run dir refused if inside the platform dir | same |
 | Audit | every tool call in `audit.jsonl`; blocked attempts counted in `usage.json` and the Safety panel | per-run files |
@@ -330,7 +330,7 @@ Masking and injection detection are pattern-based; they will miss secrets and ph
 
 ```
 agent/            LangGraph agent: graph.py, nodes.py, verifier.py, fa_score.py, sweep.py, report.py, llm/ (groq, fake, local),
-                  tools/ (16 read-only tools, adapters.py, registry.py), safety/ (guard, injection, masking, stats), playbooks/definitions/*.yaml
+                  tools/ (17 read-only tools, adapters.py, registry.py), safety/ (guard, injection, masking, stats), playbooks/definitions/*.yaml
 api/              FastAPI app, SSE bus, run manager (python -m api, port 8000)
 chaos/            fault catalogue (faults/*.py), injector, sealed truth (git-ignored)
 dataplatform/     the live platform: sources, ingest, warehouse, transform, orchestrator, partner API, emulated cloud, git repos

@@ -55,5 +55,5 @@ Status checked on 24 Dec 2026 (Windows 11, PowerShell) against the repository at
 ## D. Left for the team before presenting
 
 1. Keep the GitHub repo public (it is public as of 24 Dec 2026).
-2. Add your team name to slide 1 of `docs/AgentM_presentation.pptx` and re-export the PDF.
+2. Upload `docs/AgentM_presentation.pdf` (or the .pptx) to Google Drive, set access to "Anyone with the link can view", and paste that link in the form.
 3. Rehearse the demo twice with the real key, following `docs/demo_script.md`. Use `docs/video/agentm_demo_voiceover.mp4` if the live demo fails.

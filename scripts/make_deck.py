@@ -142,7 +142,7 @@ def new_slide(n, kicker, title, notes):
         ln = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.62), Inches(1.38), Inches(1.1), Inches(0.05))
         ln.fill.solid(); ln.fill.fore_color.rgb = PURPLE; ln.line.fill.background()
     # footer
-    text(s, Inches(0.6), Inches(7.05), Inches(8), Inches(0.3), "AgentM  ·  read-only incident investigator  ·  Level 01", size=10, color=DIM)
+    text(s, Inches(0.6), Inches(7.05), Inches(8), Inches(0.3), "AgentM  ·  Team Iterative Crusaders  ·  Level 01", size=10, color=DIM)
     text(s, Inches(11.4), Inches(7.05), Inches(1.4), Inches(0.3), f"{n} / {TOTAL}", size=10, color=DIM, align=PP_ALIGN.RIGHT)
     s.notes_slide.notes_text_frame.text = notes
     return s
@@ -160,19 +160,20 @@ text(s, Inches(0.6), Inches(0.55), Inches(4.4), Inches(0.7), "IITM FEDEX SMART C
 text(s, Inches(0.6), Inches(1.3), Inches(4.4), Inches(1.2), "AgentM", size=66, bold=True)
 text(s, Inches(0.6), Inches(2.45), Inches(4.4), Inches(1.2), "A read-only incident investigator for live data platforms", size=22, color=MUTED)
 chip(s, Inches(0.62), Inches(3.75), "LEVEL 01  ·  OBSERVE · DETECT · DIAGNOSE", ORANGE, 11, Inches(4.25))
-text(s, Inches(0.6), Inches(4.45), Inches(4.6), Inches(1.0),
+text(s, Inches(0.6), Inches(4.25), Inches(4.4), Inches(0.4), [[("Team ", {"color": MUTED}), ("Iterative Crusaders", {"bold": True, "color": WHITE})]], size=17)
+text(s, Inches(0.6), Inches(4.8), Inches(4.6), Inches(1.0),
      [[("Give it an alert. It tells you ", {}), ("what broke, why, and how sure it is", {"bold": True, "color": WHITE}),
        (", with evidence for every claim, and it cannot change anything.", {})]], size=15, color=MUTED)
 try:
     import segno
     qr = ROOT / "docs" / "_qr.png"
     segno.make(URL, error="m").save(str(qr), scale=8, border=2, dark="#0B0918", light="#FFFFFF")
-    s.shapes.add_picture(str(qr), Inches(0.62), Inches(5.6), Inches(1.2), Inches(1.2))
+    s.shapes.add_picture(str(qr), Inches(0.62), Inches(5.8), Inches(1.15), Inches(1.15))
     qr.unlink()
 except ImportError:
     pass
-text(s, Inches(1.95), Inches(5.75), Inches(4.2), Inches(0.3), "GITHUB", size=11, color=ORANGE, bold=True)
-text(s, Inches(1.95), Inches(6.02), Inches(4.4), Inches(0.7), "github.com/pankajkumar8709/\nagentm-incident-investigator", size=13, color=WHITE, bold=True)
+text(s, Inches(1.95), Inches(5.9), Inches(4.2), Inches(0.3), "GITHUB", size=11, color=ORANGE, bold=True)
+text(s, Inches(1.95), Inches(6.17), Inches(4.4), Inches(0.7), "github.com/pankajkumar8709/\nagentm-incident-investigator", size=13, color=WHITE, bold=True)
 
 # ---------------------------------------------------------------- 2 problem
 s = new_slide(2, "The problem", "Alerts name symptoms. Causes are upstream and earlier.",
@@ -460,7 +461,7 @@ bullets(s, Inches(6.95), Inches(5.45), Inches(5.8), Inches(1.5), [
 
 # ---------------------------------------------------------------- 14 close
 s = new_slide(14, None, None, "Close: read-only, grounded, honest. Point to the repository, the design document and the demo video. Invite questions.")
-text(s, Inches(0.6), Inches(1.0), Inches(12), Inches(0.5), "THANK YOU", size=14, color=ORANGE, bold=True)
+text(s, Inches(0.6), Inches(1.0), Inches(12), Inches(0.5), "THANK YOU  ·  TEAM ITERATIVE CRUSADERS", size=14, color=ORANGE, bold=True)
 text(s, Inches(0.6), Inches(1.5), Inches(12), Inches(1.2), "AgentM", size=60, bold=True)
 text(s, Inches(0.6), Inches(2.65), Inches(12), Inches(0.8), "Read-only by construction  ·  grounded in evidence  ·  honest about what it doesn't know", size=19, color=MUTED)
 links = [("Repository", URL), ("Design document", "docs/design.md  ·  docs/design.pdf"),
