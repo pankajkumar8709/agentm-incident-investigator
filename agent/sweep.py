@@ -176,9 +176,19 @@ def first_sweep(run: Run) -> dict:
         if isinstance(d, dict):
             picks += [(repo, c) for c in _pick(d.get("commits", []), ents + sql_files, blob, at, n,
                                                sc.get("fallback_commit_hours", 3) if repo == "code" else -1)]
+    recent_h = sc.get("recent_entity_change_hours", 6)
     for repo, c in picks[: sc.get("max_diffs", 4)]:
-        if _do(run, "git_diff", {"repo": repo, "commit": c["sha"]}, f"diff of {repo} commit touching related files/recent change"):
+        dev = _do(run, "git_diff", {"repo": repo, "commit": c["sha"]}, f"diff of {repo} commit touching related files/recent change")
+        if dev:
             info["diffs"].append(c["sha"])
+            paths = _file_paths(c)
+            cd = parse_ts(c.get("date"))
+            if (at and cd and timedelta(0) <= at - cd <= timedelta(hours=recent_h) and _related(paths, ents + sql_files, blob)
+                    and not all(_DOC.search(x) for x in paths)):
+                run.hints.append(f"[{dev.id}] {repo} commit {c['sha'][:8]} ({str(c.get('date'))[:19]}) changed {', '.join(paths[:3])}, a file of the alerted entity, "
+                                 f"{int((at - cd).total_seconds() // 60)} min before the alert. Read its diff first: if it plausibly produces the symptom it is the trigger, "
+                                 "and an older, closed or unrelated ticket/maintenance note does not outrank it.")
+                info["hints"] = list(run.hints)
 
     # cloud: audit/IAM events, service status
     _do(run, "get_iam_events", {"since": wide, "limit": 30}, "IAM / audit events around the window")

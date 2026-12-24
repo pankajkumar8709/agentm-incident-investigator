@@ -152,6 +152,9 @@ class Ctx:
 
 
 # ---- undo ---------------------------------------------------------------
+UNDO_HANDLERS: dict = {}     # extra undo ops registered by fault modules: op name -> fn(ctx, op)
+
+
 def apply_undo(ctx: Ctx, ops: list[dict]) -> None:
     for op in reversed(ops):
         k = op["op"]
@@ -174,6 +177,8 @@ def apply_undo(ctx: Ctx, ops: list[dict]) -> None:
         elif k == "ticket":
             rows = [r for r in read_jsonl(ctx.env.paths.tickets) if r.get("ticket_id") != op["ticket_id"]]
             ctx.env.paths.tickets.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        elif k in UNDO_HANDLERS:
+            UNDO_HANDLERS[k](ctx, op)
 
 
 # ---- engine --------------------------------------------------------------

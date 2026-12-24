@@ -3,7 +3,7 @@
 #   .\scripts\e2e-stack.ps1 up   [-Seed 42] [-CycleSeconds 6]
 #   .\scripts\e2e-stack.ps1 down
 param([Parameter(Mandatory, Position = 0)][ValidateSet("up", "down")][string]$Action, [int]$Seed = 42, [int]$CycleSeconds = 6,
-      [int]$Port = 5173, [int]$ApiPort = 8000)
+      [int]$Port = 5173, [int]$ApiPort = 8000, [switch]$Real)
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $py = Join-Path $root ".venv\Scripts\python.exe"
@@ -26,7 +26,8 @@ New-Item -ItemType Directory -Force $t | Out-Null
 $env:PLATFORM_DATA_DIR = Join-Path $t "platform"
 $env:API_RUNS_DIR = Join-Path $t "runs"
 $env:CHAOS_SEALED_DIR = Join-Path $t "sealed"   # keep chaos truth/undo files out of the shared chaos/sealed
-$env:AGENT_LLM = "fake"; $env:GROQ_API_KEY = ""; $env:API_PORT = "$ApiPort"
+if (-not $Real) { $env:AGENT_LLM = "fake"; $env:GROQ_API_KEY = "" }  # -Real: use the Groq key from .env
+$env:API_PORT = "$ApiPort"
 
 $plat = Start-Process $py "-m dataplatform up --seed $Seed --cycle-seconds $CycleSeconds" -WorkingDirectory $root -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput "$t\platform.out" -RedirectStandardError "$t\platform.err"

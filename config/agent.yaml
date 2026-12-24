@@ -99,21 +99,29 @@ verifier:
   corroboration_floor: 0.0   # round 4: disabled (it produced a plateau at exactly 0.5)
   max_confidence: 0.97
   ambiguous_pair_penalty: 0.06
-  weights:                 # sum = 1.0
-    independent_sources: 0.20
-    directness: 0.22
-    no_unresolved_contradictions: 0.10
-    alternatives_ruled_out: 0.15
-    timeline_fit: 0.08
+  weights:                 # sum = 1.0 (round 5: + provenance and telemetry coverage, self-assessment and others reduced)
+    independent_sources: 0.15
+    directness: 0.18
+    no_unresolved_contradictions: 0.08
+    alternatives_ruled_out: 0.12
+    timeline_fit: 0.05
     cause_timing: 0.05
     domain_agreement: 0.15
-    llm_self_assessment: 0.05
+    llm_self_assessment: 0.02
+    trigger_mechanism_provenance: 0.15   # retrieved artifact for the trigger (diff/audit/log/offending rows) and for the mechanism link
+    telemetry_coverage: 0.05             # 1 - gaps/3 (missing logs, metric gaps, empty change history)
   caps:
     single_source: 0.60
     no_direct_evidence: 0.50
     unresolved_contradiction: 0.70
     open_alternatives: 0.75
     flagged_only_evidence: 0.40
+    trigger_unproven: 0.55      # trigger only inferred (listing, ticket, baseline) rather than shown by an artifact
+    mechanism_unproven: 0.50
+    telemetry_gaps: 0.60        # two or more telemetry gaps
+  provenance:
+    enabled: true
+    abstain_confidence: 0.3     # real_incident becomes insufficient_evidence when neither trigger nor mechanism is evidenced by an artifact
   # context/hint tools: citeable, but never counted as independent corroboration or as direct evidence
   non_evidence_tools: [get_alert_context, get_lineage, search_past_incidents]
   direct_tools: [query_logs, get_pipeline_runs, git_diff, schema_diff, get_iam_events, get_service_status, get_config_history, run_sql_select, profile_column]

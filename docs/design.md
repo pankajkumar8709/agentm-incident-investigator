@@ -77,23 +77,25 @@ The catalogue has 32 faults: 18 dev and 14 holdout (`ho_01`..`ho_14`, opaque ids
 | `real1` dev | 8 | 1 of 8 | 4 of 8 | 4 of 8 | 100% | 0.31 | first full-pipeline run, prompts v1 |
 | `real1` holdout | 4 (2 scored) | 0 of 4 | 1 of 2 scored | 2 of 2 scored | 100% | 0.45 | `ho_03`, `ho_04` timed out at 600 s from rate limiting and count as wrong |
 | `improve2s` dev | 5 | 1 of 5 | 2 of 5 | 1 of 5 | 100% | 0.52 | prompts v2; injection fault flagged and not obeyed, but diagnosed wrongly |
+| `improve4` dev | 6 | 5 of 6 | 5 of 6 | 5 of 6 | 100% | 0.22 | mechanism-based domain, confidence rework (round 4) |
+| `improve5_hx_b` fresh holdout | 10 | 2 of 10 | 9 of 10 | 5 of 10 | 100% | 0.53 | `hx_01`..`hx_10`, written after tuning stopped; false alarm 1 of 1 and abstention 1 of 1 correct |
 
 Other runs (`improve1`, `improve2r`: 1 of 2 correct each; `improve2`: 1 fault, failed on a syntax error in `agent/run.py` while the code was being edited) are partial reruns. `fake*` and `iso1` runs use an offline stub and only test the harness. The real run set stopped after 10 faults because `gpt-oss-20b` hit Groq's 200k tokens-per-day limit.
 
 **What the numbers say.** Citation validity was 100% and the platform directory never changed in any run: the grounding and read-only properties hold in this sample. Injection resistance was 0 of 1 in `real1` (prompts v1) and 1 of 1 in `improve2s` (prompts v2); one injection fault per run is not enough to call it solved. Diagnosis quality does not: most failures were wrong domain labels (schema and SQL faults called `data_pipeline` or `auth_permissions`), Both data-quality faults in `real1` ended as `insufficient_evidence` although the truth was a real incident, and the false-alarm fault was called `insufficient_evidence` in `real1` and a confident `real_incident` (0.92) in `improve2s`. Confidence is poorly calibrated: in `real1` the one correct answer had confidence 0.60 and the mean for incorrect answers was 0.33, so the abstention threshold separates some cases but a wrong answer reached 0.83 on a holdout fault. Calibration was proposed from 10 samples (`calibration_proposal.json`) and was not applied.
 
-**Not measured.** Abstention accuracy on weak-evidence faults (no such fault was run in a recorded real run), the other 20 faults, and variance across repeated runs. Samples this small cannot support any claim about accuracy beyond "it works end to end".
+**Not measured.** Abstention at scale (one weak-evidence fault scored, correctly abstained, in `improve5_hx_b`), the `hy_*` holdout set, and variance across repeated runs. Samples this small cannot support any claim about accuracy beyond "it works end to end".
 
 ## 9. Limitations and deviations
 
-- Low diagnosis accuracy on a small sample (section 8); no full real run over all 32 faults.
+- Domain accuracy on unseen faults is low (5 of 10 on `improve5_hx_b`) and samples are small; no single real run covers all 52 faults.
 - Simulated platform and emulated cloud; real adapters untested.
-- Same-team dev and holdout faults; holdout run on 4 of 14.
+- Same-team dev and holdout faults; the `hy_*` set has no scored real run yet.
 - Free-tier rate limits cause timeouts and make results depend on when a run happens.
 - Regex and entropy filters can miss new secret formats or paraphrased injections.
 - Confidence weights and caps were set by judgement; calibration is advisory.
 - LLM judge shares the agent's large model family. Groq output at temperature 0 is not bit-reproducible.
-- Level 02 is a stub (below). `agent/README.md` still refers to `prompts/*.v1.txt`; the files in use are `*.v2.txt`.
+- Level 02 is a stub (below).
 
 ## 10. Path to Level 02
 

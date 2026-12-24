@@ -152,7 +152,7 @@ export interface ToolResultPayload {
 }
 export interface VerifierPayload {
   passed: boolean;
-  rejected_claims: string[];
+  rejected_claims: (string | { claim: string; reason?: string })[];
   confidence: number;
   confidence_breakdown: Record<string, number>;
 }

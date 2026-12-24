@@ -74,7 +74,7 @@ One file per failure class: hypothesis templates, discriminating checks (`tool`,
 ## Models, prompts, config (also in `usage.json` for every run)
 - Provider Groq via the `groq` SDK, `GROQ_API_KEY` from repo-root `.env`.
 - Pinned in `config/agent.yaml`: **fast** `openai/gpt-oss-20b` (triage, hypothesize, investigate_step), **large** `openai/gpt-oss-120b` (diagnose). Temperature 0, seed 42, `reasoning_effort` low/medium. Selected from Groq's live `/models` list; JSON mode, strict `json_schema` and tool calling were all exercised successfully on both. The agent uses JSON mode plus Pydantic validation with one repair retry.
-- Prompts: `prompts/*.v1.txt`; their SHA-256 hashes are written to `usage.json`; every LLM call stores the masked prompt and response in `llm/NN_task.json` and logs both hashes in `trace.jsonl`.
+- Prompts: `prompts/*.v2.txt`; their SHA-256 hashes are written to `usage.json`; every LLM call stores the masked prompt and response in `llm/NN_task.json` and logs both hashes in `trace.jsonl`.
 - Rate limits: `tenacity` retry (exponential backoff + jitter, honours `Retry-After`) for 429/5xx/timeouts/`json_validate_failed`; disk cache keyed by the hash of model+messages+params in `<out>/.cache`; compact evidence summaries (`evidence.llm_summary_chars`, `llm_excerpt_chars`). On the free tier the per-minute token limit of `gpt-oss-20b` is the bottleneck: a full investigation costs about 14k input and 3.5k output tokens and may spend 1-2 minutes in backoff.
 - `FakeLLM` (`agent/llm/fake.py`): deterministic, scripted per task or rule-based default, used by tests and `--llm fake`.
 - Budgets (`budgets`): steps, tool calls, total tokens, LLM calls, false-alarm step cap, send-back retries.

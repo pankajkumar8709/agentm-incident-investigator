@@ -12,6 +12,8 @@ import difflib
 import re
 from typing import Any, Optional
 
+from .timeutil import parse_ts
+
 _COL = re.compile(r"column\s+(?:named|with name)\s+[\"'`]([\w.]+)[\"'`]|referenced column\s+[\"'`]([\w.]+)[\"'`]|"
                   r"no such column:?\s*[\"'`]?([\w.]+)|column\s+[\"'`]([\w.]+)[\"'`]\s+(?:not found|does not exist)|"
                   r"unknown column\s+[\"'`]?([\w.]+)|invalid identifier\s+[\"'`]?([\w.]+)", re.I)
@@ -106,6 +108,13 @@ def dq_hints(ev_id: str, d: Any, related: list[tuple[str, dict, str]], log_ev: O
                   f"{' (' + ', '.join(trans) + ')' if trans else ''}.")
         if related:
             repo, c, lev = related[0]
+            bad_t, com_t = parse_ts(str(o.get("first_bad_ts") or "")), parse_ts(str(c.get("date") or ""))
+            if bad_t and com_t and (com_t - bad_t).total_seconds() > 60:
+                h += (f" The offending rows were first seen at {str(o.get('first_bad_ts'))[:19]}, BEFORE the related {repo} commit "
+                      f"{c.get('sha', '')[:8]} ({str(c.get('date'))[:19]}): that commit cannot have "
+                      "introduced them; the values entered earlier through the source/ingestion path (offending rows predate the commit: data_quality origin).")
+                out.append(h)
+                continue
             h += (f" A recent {repo} commit {c.get('sha', '')[:8]} touched related files [{lev}]: inspect its diff; if it changed the producer or "
                   "transformation code, the origin is that code change.")
         elif carrying:
@@ -120,6 +129,16 @@ _DIFF_FILE = re.compile(r"^diff --git a/(\S+)", re.M)
 _CLOUD_LIMIT = re.compile(r"RESOURCE_EXHAUSTED|quota (?:exceeded|limit|exhausted)|rateLimitExceeded|Quota exceeded", re.I)
 _CRED_LINE = re.compile(r"^[+-]\s*[\w.\-]*(?:token|secret|password|passwd|api[_-]?key|credential)[\w.\-]*\s*[:=]", re.I | re.M)
 _RUNTIME_TOOLS = {"query_logs", "get_pipeline_runs", "get_iam_events", "get_service_status"}
+_DQ_FAIL = re.compile(r"data ?test|DataTestFailure|\bunique\b|accepted_values|not_null|row_count_min|duplicate values", re.I)
+
+
+def _quota_at_limit(cited: list[tuple[str, Any]]) -> Optional[str]:
+    for tool, d in cited:
+        if tool == "get_metrics" and isinstance(d, dict) and "quota" in str(d.get("name", "")).lower() and float((d.get("stats") or {}).get("max") or 0) >= 85:
+            return tool
+        if tool == "get_service_status" and isinstance(d, dict) and any(isinstance(q, dict) and float(q.get("used_pct") or 0) >= 85 for q in d.get("quotas") or []):
+            return tool
+    return None
 
 
 def _texts(data: Any) -> list[str]:
@@ -144,6 +163,9 @@ def mechanism_domain(domain: str, cited: list[tuple[str, Any]], all_ev: Optional
         hit = [tool for tool, d in cited if tool in _RUNTIME_TOOLS and any(_CLOUD_LIMIT.search(s) for s in _texts(d))]
         if hit:
             return "gcp_service", "runtime evidence shows a cloud quota/limit error (" + hit[0] + "); the config change is the trigger, not the failing mechanism"
+        q = _quota_at_limit(cited)
+        if q:
+            return "gcp_service", f"cloud quota usage reached its limit ({q}); a config change that lowered the limit is the trigger, the failing mechanism is the cloud quota"
     if domain in ("auth_permissions", "api_dependency"):
         cfg_diffs = [d for tool, d in cited if tool in ("git_diff", "get_config_history") and _CRED_LINE.search("\n".join(_texts(d)))]
         denied = any(isinstance(d, dict) and (d.get("status_counts") or {}).get("PERMISSION_DENIED")
@@ -163,6 +185,18 @@ def reconcile_domain(domain: str, cited: list[tuple[str, Any]], hints: list[str]
     code_files = [f for f in files if not re.search(r"\.(md|rst|txt)$", f, re.I)]
     if domain in ("app_code_defect", "other", "data_pipeline") and code_files and all(f.lower().endswith(".sql") for f in code_files):
         return "sql_transformation", "cited diff changes only SQL model files"
+    if domain == "data_quality" and all_ev is not None:
+        chk = next((str((d.get("alert") or {}).get("check", "")) for t, d in all_ev if t == "get_alert_context" and isinstance(d, dict)), "")
+        crashed = any(t == "get_pipeline_runs" and isinstance(d, dict) and any(r.get("state") == "failed" and r.get("error") for r in d.get("task_runs", []))
+                      for t, d in all_ev) or any(t == "query_logs" and isinstance(d, dict) and
+                                                 any(str(r.get("level", "")).upper() == "ERROR" for r in d.get("rows", [])) for t, d in cited)
+        dq_proof = any((t == "profile_column" and isinstance(d, dict) and any(o.get("count") for o in d.get("offending", [])))
+                       or any(_DQ_FAIL.search(x) for x in _texts(d) if t in ("get_pipeline_runs", "query_logs", "get_alert_context"))
+                       for t, d in all_ev)
+        if chk == "task_failure" and crashed and not dq_proof:
+            return "data_pipeline", "a task crashed on malformed/missing source input and no data test or profile reports violations"
+    if domain in ("data_pipeline", "other", "sql_transformation", "app_code_defect") and any("offending rows predate the commit" in h for h in hints):
+        return "data_quality", "bad rows were already present before the commit the diagnosis blames; the origin is the data, not the code change"
     if domain in ("data_pipeline", "other") and any("source-data origin" in h for h in hints):
         return "data_quality", "offending values sit in an upstream source batch and no related code/config commit exists"
     if domain in ("data_pipeline", "other") and any("schema-contract origin" in h for h in hints):

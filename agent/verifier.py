@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from .fa_score import false_alarm_score
+from .provenance import alert_info, evidence_data, telemetry_gaps, trigger_provenance
 from .llm.outputs import DiagnoseOut
 from .safety.injection import detect_injection
 from .schemas import (FAILURE_CLASSES, CausalStep, Evidence, Hypothesis, RootCause, TimelineEntry)
@@ -173,6 +174,16 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     addressed = {c.evidence_id for c in draft.contradictions_addressed if c.resolution.strip() and c.evidence_id in by_id}
     unresolved = [e for e in contra if e.id not in addressed]
 
+    # ---- 5b. provenance of the trigger and the mechanism, telemetry coverage (deterministic, from retrieved artifacts)
+    ev_data = {e.id: evidence_data(run_dir, e) for e in evidence if getattr(e, "raw_ref", None)}
+    prov = trigger_provenance(chain, by_id, ev_data, ev_meta)
+    alert_check = str(alert_info(evidence, ev_data).get("check", ""))
+    gaps = telemetry_gaps(evidence, ev_data, alert_check)
+    pc = vc.get("provenance", {})
+    prov_on = bool(pc.get("enabled", True))
+    if gaps and (prov["trigger_only_context"] or not prov["trigger_has_timestamp"]):
+        prov["trigger_level"] = min(prov["trigger_level"], 1)   # an untimed / context-only trigger is not proven when telemetry is missing
+
     # ---- 6. confidence
     w = vc["weights"]
     non_ev = set(vc.get("non_evidence_tools", []))
@@ -209,10 +220,13 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     comp = {"independent_sources": c_sources, "directness": c_direct, "no_unresolved_contradictions": c_contra,
             "alternatives_ruled_out": c_alt, "timeline_fit": timeline_fit, "cause_timing": c_timing,
             "domain_agreement": c_dom, "llm_self_assessment": c_self}
+    if prov_on:
+        comp["trigger_mechanism_provenance"] = (0.6 * prov["trigger_level"] / 2 + 0.4 * prov["mechanism_level"] / 2) if chain else 0.0
+        comp["telemetry_coverage"] = 1.0 - min(1.0, len(gaps) / 3)
     comp_note = "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
     # "absence of problems" only counts when there is real supporting evidence behind the claim
     g = min(1.0, c_sources + c_direct)
-    gated = {"no_unresolved_contradictions", "timeline_fit", "cause_timing", "domain_agreement", "llm_self_assessment"}
+    gated = {"no_unresolved_contradictions", "timeline_fit", "cause_timing", "domain_agreement", "llm_self_assessment", "telemetry_coverage"}
     conf = sum(w.get(k, 0.0) * (v * g if k in gated else v) for k, v in comp.items())
     caps = vc["caps"]
     applied: list[str] = []
@@ -228,6 +242,10 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     cap("open_alternatives", any(h.status == "open" and h not in unsupported for h in others) and len(ruled) < len(others)
         or (any(h.status == "open" for h in others) and not well_supported and len(ruled) < len(others)))
     cap("flagged_only_evidence", bool(scoring) and not sup_unflagged)
+    if prov_on:
+        cap("trigger_unproven", prov["trigger_level"] < 2)
+        cap("mechanism_unproven", prov["mechanism_level"] < 2)
+        cap("telemetry_gaps", len(gaps) >= 2)
     if dom_ambiguous and conf > 0:
         pen = vc.get("ambiguous_pair_penalty", 0.06)
         conf = max(0.0, conf - pen); applied.append(f"ambiguous_domain_pair-{pen}")
@@ -256,12 +274,18 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
         else:
             verdict = "insufficient_evidence"
     fa_info: dict = {}
+    benign_override = False
+    if prov_on and draft.verdict != "false_alarm" and verdict != "false_alarm" and prov["trigger_level"] < 2 and prov["mechanism_level"] < 2:
+        probe = false_alarm_score(evidence, run_dir, alert_ts, vc.get("false_alarm_recent_change_hours", 24))
+        if probe["explained"]:
+            verdict, benign_override = "false_alarm", True
+            applied.append("benign_explanation: " + ", ".join(probe["explained_by"][:2]) + " (ticket quantity matches the observed excess; pipeline and data healthy)")
     if verdict == "false_alarm":
         # scored on its own evidence, never by the real-incident abstain threshold
         fa_info = false_alarm_score(evidence, run_dir, alert_ts, vc.get("false_alarm_recent_change_hours", 24))
         conf = fa_info["score"]
         applied.append("false_alarm_scored_on_own_evidence")
-        if fa_info["veto"] or not chain:
+        if fa_info["veto"] or (not chain and not fa_info.get("explained")):
             verdict, conf = "insufficient_evidence", min(conf, 0.3)
             applied.append("false_alarm_vetoed: " + "; ".join(fa_info["veto"][:2] or ["no verified explanation"]))
         elif conf < vc.get("false_alarm_abstain_below", 0.4):
@@ -270,6 +294,17 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     elif verdict != "insufficient_evidence" and conf < vc["abstain_below"]:
         verdict = "insufficient_evidence"
         applied.append(f"abstained: confidence {conf} < {vc['abstain_below']}")
+    up = pc.get("upgrade_confidence", 0.5)
+    if (prov_on and verdict == "insufficient_evidence" and draft.verdict == "insufficient_evidence" and chain and not structural_fail
+            and prov["trigger_level"] >= 2 and prov["mechanism_level"] >= 2 and conf >= up and not unresolved and support and not gaps):
+        verdict = "real_incident"   # the model hedged, but retrieved artifacts show trigger and mechanism and the evidence score is adequate
+        applied.append(f"upgraded: trigger and mechanism are evidenced by artifacts and confidence {conf} >= {up}")
+    unproven = prov_on and verdict == "real_incident" and ((prov["trigger_level"] < 2 and prov["mechanism_level"] < 2)
+                                                           or (len(gaps) >= 2 and (prov["trigger_level"] < 2 or prov["mechanism_level"] < 2)))
+    if unproven:
+        verdict = "insufficient_evidence"
+        conf = min(conf, pc.get("abstain_confidence", 0.3))
+        applied.append(f"abstained: trigger/mechanism only inferred (trigger proof {prov['trigger_level']}/2, mechanism proof {prov['mechanism_level']}/2, {len(gaps)} telemetry gap(s))")
     if verdict == "insufficient_evidence":
         conf = min(conf, 0.3) if (structural_fail or not support) else conf
 
@@ -291,6 +326,17 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
             missing.append("explanation for contradicting evidence: " + ", ".join(e.id for e in unresolved))
         if pairs == 0:
             missing.append("timestamps proving the cause precedes the effect")
+        if prov_on and verdict != "false_alarm":
+            if prov["trigger_level"] < 2:
+                missing.append("trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause"
+                               + ("" if prov["trigger_has_timestamp"] else " (and it has no timestamp)"))
+            if prov["mechanism_level"] < 2:
+                missing.append("mechanism link not evidenced: no retrieved error text, failed task, denied event or offending rows connect the trigger to the symptom")
+            missing.extend("telemetry gap: " + g for g in gaps)
+            if verdict == "insufficient_evidence":
+                cand = [h.statement[:110] for h in hyps.values() if h.status != "refuted"][:3]
+                if cand:
+                    missing.append("most plausible hypotheses (unproven): " + " | ".join(cand))
         open_alts = [h.id for h in others if h.status == "open"]
         if open_alts:
             missing.append(f"checks to rule out alternative hypotheses {open_alts}")
@@ -298,7 +344,7 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
             missing.append("investigation budget was exhausted before all checks completed")
         for k in (key_evidence or [])[:3] if verdict == "insufficient_evidence" else []:
             missing.append(f"playbook key evidence not confirmed: {k}")
-    missing = _dedupe(missing)[:14]
+    missing = _dedupe(missing)[:16]
 
     # ---- 9. final hypotheses
     final: list[Hypothesis] = []
@@ -325,6 +371,8 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     severity = draft.severity if draft.severity in ("low", "medium", "high", "critical") else triage.get("severity", "medium")
     if verdict == "false_alarm":
         severity = "low"
+        if "other" in allowed:
+            domain = "other"      # a false alarm has no failing mechanism class
     summary = draft.root_cause.summary.strip()
     if detect_injection(summary):
         rejected.append({"claim": summary[:160], "reason": "root cause summary contains instruction-like text"})
@@ -334,7 +382,7 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     rc = RootCause(summary=summary, component=draft.root_cause.component.strip(), confidence=conf,
                    confidence_breakdown={**{k: round(v, 3) for k, v in comp.items()},
                                          "weights": w, "domain_agreement_notes": dom_notes, "gating_factor": round(g, 3), "note": comp_note, "caps_applied": applied,
-                                         "independent_source_families": sorted(fams),
+                                         "independent_source_families": sorted(fams), "provenance": prov, "telemetry_gaps": gaps,
                                          "supporting_evidence": [e.id for e in support],
                                          "scoring_evidence": [e.id for e in scoring],
                                          "unresolved_contradictions": [e.id for e in unresolved],

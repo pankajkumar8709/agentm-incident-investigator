@@ -43,7 +43,7 @@ await shot('03b-investigation-later');
 
 // 4. report
 const incidentId = page.url().split('/').pop();
-await waitFor(async () => (await api('/incidents')).find((i) => i.incident_id === incidentId)?.status === 'completed', { label: 'run done', timeout: 120_000 });
+await waitFor(async () => (await api('/incidents')).find((i) => i.incident_id === incidentId)?.status === 'completed', { label: 'run done', timeout: 600_000 });
 await page.goto(`${WEB}/report/${incidentId}`);
 await page.getByText(/causal path/i).first().waitFor({ timeout: 30_000 }).catch(() => {});
 await waitForScene(page, 8000); // the compact report scene compiles its shaders late under SwiftShader

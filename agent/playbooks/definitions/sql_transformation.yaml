@@ -2,7 +2,7 @@ failure_class: sql_transformation
 title: SQL / transformation logic defect
 description: A transformation query was changed or has a logic error (bad join, filter, aggregation, syntax) causing failures or wrong row counts and metrics without a schema change.
 origin_rule: "a commit changed transformation SQL/model logic (misspelled column, join, filter, aggregation) so that model fails or outputs wrong data"
-disambiguation: "same error text as schema_contract, but a commit edited that model's SQL (the bad column is in the diff) and the source table still has the real column."
+disambiguation: "a commit edited that model's SQL (diff shows the logic: join, filter, cast, dedup, column) and the wrong rows/values or the missing column appear only after the model runs, not in the source table or before the commit. Same error text as schema_contract, but the consumer itself changed. If the bad rows existed before the commit, it is data_quality."
 alert_keywords: ["row[_ ]count", "revenue", "sla", "aggregate", "join", "duplicate", "fan[- ]?out", "sql", "syntax", "mart", "transform"]
 evidence_signatures:
   - {pattern: "models/\\S+\\.sql|own last commit: [0-9a-f]{8}", weight: 2.0, meaning: "a commit touched a transformation model file"}

@@ -2,7 +2,7 @@ failure_class: data_quality
 title: Source data quality issue
 description: Input data is malformed, incomplete, duplicated, late or out of range (nulls, bad batches, missing partitions) while code and infrastructure work as designed.
 origin_rule: "values in an incoming batch violate expectations (nulls, unknown categories, duplicates, out-of-range) while ingestion code and config are unchanged"
-disambiguation: "values or batches are bad (nulls, duplicates, malformed rows, out of range) while schema and code are unchanged and tasks may succeed."
+disambiguation: "a data test or dq alert reports bad VALUES (nulls, duplicates, out-of-range, wrong format, unaccepted values) in a table while the tasks run and schema and code are unchanged; the offending rows first appear before any related commit and sit in a source batch. A task crashing on a malformed source file is data_pipeline; wrong values produced by a changed model are sql_transformation."
 alert_keywords: ["null", "dq", "data quality", "duplicate", "missing", "malformed", "corrupt", "outlier", "completeness", "empty", "batch", "invalid"]
 evidence_signatures:
   - {pattern: "null ?rate|dq_null_rate|not[_ ]null|nulls? (found|detected)", weight: 1.5, meaning: "null spike"}

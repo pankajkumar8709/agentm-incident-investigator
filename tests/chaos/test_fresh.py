@@ -50,7 +50,7 @@ def test_catalogue_is_opaque_and_balanced():
     assert len({f.failure_class for f in FRESH}) >= 7
     # existing ids/order untouched: all pre-existing faults come first
     from chaos.faults import FAULTS
-    assert [f.fault_id for f in FAULTS[-10:]] == IDS
+    assert [f.fault_id for f in FAULTS if f.fault_id.startswith("hx_")] == IDS  # later sets (hy_*) are appended after
 
 
 @pytest.mark.parametrize("fault_id", IDS)

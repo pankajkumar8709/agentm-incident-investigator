@@ -2,7 +2,7 @@ failure_class: schema_contract
 title: Schema / data-contract break
 description: A producer changes columns, types or formats (rename, drop, type change) and consumers that rely on the old contract fail or silently misbehave.
 origin_rule: "a table/column/type/format contract changed (rename, drop, retype) while its consumers or producers were not updated; the consumer's own code did not change"
-disambiguation: "a Binder/column-not-found or Conversion error in a task that READS a table is a symptom; if the table's current columns/types differ from what the unchanged consumer expects (describe_schema/schema_diff) the origin is the schema change = schema_contract, even when the failing task is an ingest/pipeline task."
+disambiguation: "the STRUCTURE (column name/type/presence; a type change shows as a function-signature or conversion error such as sum(VARCHAR)) of a table the consumer reads differs from what the unchanged consumer expects (describe_schema/schema_diff); no commit touched the consumer. A Binder/column-not-found or Conversion error in a task that READS the table is a symptom; the origin is the schema change, even when the failing task is an ingest task."
 alert_keywords: ["schema", "column", "binder", "not found", "no such column", "type mismatch", "conversion", "contract", "field", "parse error"]
 evidence_signatures:
   - {pattern: "binder error|referenced column .* not found|no such column|column .* does not exist|unknown column|invalid column", weight: 1.0, meaning: "consumer references a column that no longer exists (symptom; origin decides the class)"}

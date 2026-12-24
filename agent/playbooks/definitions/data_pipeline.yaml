@@ -2,7 +2,7 @@ failure_class: data_pipeline
 title: Pipeline / orchestration execution failure
 description: A task, schedule, dependency or run fails, hangs, is skipped, duplicates or runs late, so downstream data is stale or incomplete.
 origin_rule: "ingestion/orchestration mechanics failed: bad, late or truncated source batch/file, partial load, retries, schedule or dependency fault, with no code/config/schema/permission change behind it"
-disambiguation: "only when the task/schedule/source batch itself failed with no code, config, schema or permission change behind it; upstream_failed and freshness alerts are symptoms, not origins."
+disambiguation: "a task CRASHED at ingest/run time (error text in the task record or log) because a source batch/file was malformed, missing or late, with no code, config, schema or permission change behind it; where the bad input originates is the source batch. upstream_failed and freshness alerts are symptoms, not origins. If instead a data test/dq alert reports bad values while tasks succeed, it is data_quality."
 alert_keywords: ["freshness", "stale", "task[_ ]failure", "dag", "upstream_failed", "timeout", "timed out", "not run", "skipped", "schedule", "retry", "retries exhausted"]
 evidence_signatures:
   - {pattern: "upstream_failed", weight: 1.0, meaning: "failure propagated through task dependencies"}

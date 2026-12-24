@@ -14,3 +14,7 @@ eval/results/*/agent_runs/
 eval/results/.judge_cache/
 web/shots/
 .kiro/
+
+# local scratch work
+scratch*/
+docs/design.html

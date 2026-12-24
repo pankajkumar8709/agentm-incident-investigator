@@ -305,6 +305,7 @@ def verify(run: Run) -> dict:
                         bool(run.budget_exhausted() or run.budget_exhausted_reason), can_retry, key_ev, set(run.playbooks.classes()),
                         signals=_domain_signals(run))
     if run.deterministic_fallback:
+        res.verdict = "insufficient_evidence"   # an unsynthesised answer is never upgraded by the artifact checks
         if budget_reason(run) not in res.missing_evidence:
             res.missing_evidence.insert(0, budget_reason(run))
         cap = run.cfg["verifier"].get("fallback_max_confidence", 0.3)   # an unsynthesised answer is never confident

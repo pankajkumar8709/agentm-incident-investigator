@@ -80,11 +80,14 @@ export function StepTimeline({ run }: { run: RunState }) {
               return (
                 <motion.div key={e.seq} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={`rounded border p-2 text-xs ${e.payload.passed ? 'border-ok/40 text-ok' : 'border-warn/40 text-warn'}`}>
                   Verifier {e.payload.passed ? 'passed' : 'flagged claims'} · confidence {pct(e.payload.confidence)}
-                  {e.payload.rejected_claims.map((c) => (
-                    <div key={c} className="mt-1 text-white/60">
-                      ✗ {c}
-                    </div>
-                  ))}
+                  {e.payload.rejected_claims.map((c, i) => {
+                    const text = typeof c === 'string' ? c : `${c.claim}${c.reason ? ` (${c.reason})` : ''}`;
+                    return (
+                      <div key={`${i}-${text}`} className="mt-1 text-white/60">
+                        ✗ {text}
+                      </div>
+                    );
+                  })}
                 </motion.div>
               );
             }

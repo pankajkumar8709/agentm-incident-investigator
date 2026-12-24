@@ -31,7 +31,7 @@ the generated markers is rebuilt from the run artifacts by `python scripts/usage
 
 <!-- BEGIN GENERATED (scripts/usage_report.py) -->
 
-Usage files read: **38** (0 from `runs/`, 38 from `eval/results/*/agent_runs/`).
+Usage files read: **116** (0 from `runs/`, 116 from `eval/results/*/agent_runs/`).
 
 ### 3.1 Models and versions
 
@@ -39,31 +39,32 @@ Usage files read: **38** (0 from `runs/`, 38 from `eval/results/*/agent_runs/`).
 |---|---|---|---|---|---|---|
 | fake | `openai/gpt-oss-120b` | 18 | 18 | 0 | 56,343 | 10,994 |
 | fake | `openai/gpt-oss-20b` | 18 | 126 | 0 | 340,433 | 35,541 |
-| groq | `openai/gpt-oss-120b` | 20 | 20 | 0 | 58,293 | 32,753 |
-| groq | `openai/gpt-oss-20b` | 20 | 71 | 0 | 192,127 | 35,089 |
+| groq | `openai/gpt-oss-120b` | 77 | 101 | 0 | 318,291 | 147,003 |
+| groq | `openai/gpt-oss-20b` | 50 | 158 | 0 | 414,241 | 95,570 |
+| groq | `qwen/qwen3.8-27b` | 40 | 79 | 0 | 227,814 | 73,136 |
 
 Provider `fake` is the deterministic offline stub used by tests and `--llm fake`; its token counts are estimates, not billed usage.
 
-Distinct Groq `system_fingerprint` values seen: 42 (first three: `fp_1d46a73b8b`, `fp_2537c0c033`, `fp_461d711d19`). Fingerprints change as Groq redeploys, which is one reason temperature-0 reruns can differ; all are stored per run in `usage.json`.
+Distinct Groq `system_fingerprint` values seen: 75 (first three: `fp_0e5d888e19`, `fp_1d46a73b8b`, `fp_207608cdb4`). Fingerprints change as Groq redeploys, which is one reason temperature-0 reruns can differ; all are stored per run in `usage.json`.
 
-Fallback model switches recorded: 0. Runs where a model quota was exhausted: 0. Runs flagged `llm_degraded`: 1.
+Fallback model switches recorded: 90. Runs where a model quota was exhausted: 53. Runs flagged `llm_degraded`: 11.
 
-Local Ollama calls (evidence compaction): 0.
+Local Ollama calls (evidence compaction): 6.
 
 ### 3.2 Prompt files (SHA-256)
 
 | file | current hash (first 16) | hashes in non-fake runs | status |
 |---|---|---|---|
 | `diagnose.v1.txt` | - | `6d79cb467bf30a7c` x10 | n/a (file removed) |
-| `diagnose.v2.txt` | `c7339436cff551e2` | `8c56dc3af207a47f` x10 | changed since runs |
+| `diagnose.v2.txt` | `86427c969027bbf1` | `c7339436cff551e2` x32<br>`999fcb3cd198de9a` x26<br>`8c56dc3af207a47f` x10<br>`afe77ec71cffa03e` x10<br>`ae9f6fabff644d90` x10 | changed since runs |
 | `hypothesize.v1.txt` | - | `7b2b1a411d67b153` x10 | n/a (file removed) |
-| `hypothesize.v2.txt` | `99b5850981e783b5` | `99b5850981e783b5` x10 | matches |
+| `hypothesize.v2.txt` | `99b5850981e783b5` | `99b5850981e783b5` x88 | matches |
 | `investigate_step.v1.txt` | - | `d4db35259c55f01c` x10 | n/a (file removed) |
-| `investigate_step.v2.txt` | `94b7483d817429f7` | `7ca911e69cbfccc9` x10 | changed since runs |
+| `investigate_step.v2.txt` | `94b7483d817429f7` | `94b7483d817429f7` x78<br>`7ca911e69cbfccc9` x10 | matches |
 | `system_base.v1.txt` | - | `4f1bc578ae61a4d2` x10 | n/a (file removed) |
-| `system_base.v2.txt` | `20ff0161106a43f3` | `20ff0161106a43f3` x7<br>`39c631068fb7450c` x3 | matches |
+| `system_base.v2.txt` | `06310c0c1e7754b5` | `06310c0c1e7754b5` x78<br>`20ff0161106a43f3` x7<br>`39c631068fb7450c` x3 | matches |
 | `triage.v1.txt` | - | `6c2d64c9c15854c8` x10 | n/a (file removed) |
-| `triage.v2.txt` | `bc92f1003f6a897b` | `bc92f1003f6a897b` x10 | matches |
+| `triage.v2.txt` | `e580767202303a1a` | `6b8266102ce51b41` x32<br>`c932faa3e7380ba2` x26<br>`e9aa3ccabb8d493e` x20<br>`bc92f1003f6a897b` x10 | changed since runs |
 
 A run directory also keeps every masked prompt and response in `llm/NN_task.json`, and `trace.jsonl` logs both hashes per call.
 
@@ -71,15 +72,15 @@ A run directory also keeps every masked prompt and response in `llm/NN_task.json
 
 | setting | values seen in non-fake runs (count of runs) |
 |---|---|
-| seed | 42 (x20) |
-| temperature | 0 (x20) |
-| reasoning_effort | {"fast": "low", "large": "medium"} (x20) |
-| config_digest of config/agent.yaml | 2f01935de5e12246 (x3), 9ba0a7e881b920e8 (x10), a5f9e8cb42b39b9d (x7) |
-| budgets | {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 14, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 60000, "max_verify_retries": 1} (x10), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 3, "max_llm_calls": 30, "max_steps": 10, "max_tool_calls": 24, "max_total_tokens": 120000, "max_verify_retries": 1} (x10) |
-| task to model role | {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "triage": "fast"} (x20) |
-| per-run deadline (s) | 300 (x10), None (x10) |
+| seed | 42 (x98) |
+| temperature | 0 (x98) |
+| reasoning_effort | {"fast": "low", "large": "medium"} (x98) |
+| config_digest of config/agent.yaml | 178e28c706a9e084 (x32), 2f01935de5e12246 (x3), 3c095606629236f4 (x26), 9ba0a7e881b920e8 (x10), 9cea5d41aa59b378 (x20), a5f9e8cb42b39b9d (x7) |
+| budgets | {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 14, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 60000, "max_verify_retries": 1} (x88), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 3, "max_llm_calls": 30, "max_steps": 10, "max_tool_calls": 24, "max_total_tokens": 120000, "max_verify_retries": 1} (x10) |
+| task to model role | {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "triage": "fast"} (x98) |
+| per-run deadline (s) | 300 (x88), None (x10) |
 
-Runtime: Python 3.13.7 on Windows-11-10.0.26300-SP0 (x38).
+Runtime: Python 3.13.7 on Windows-11-10.0.26300-SP0 (x116).
 
 Library versions recorded in `usage.json`: duckdb 2.0.1, groq 1.7.0, langgraph 1.3.5, pydantic 2.14.4, rank_bm25 0.2.2, sqlglot 30.41.0, tenacity 9.2.1.
 
@@ -88,30 +89,37 @@ Library versions recorded in `usage.json`: duckdb 2.0.1, groq 1.7.0, langgraph 1
 | provider | runs | LLM calls | cache hits | retries | tokens in | tokens out | tool calls | writes blocked | injections flagged | secrets masked | wall time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | fake | 18 | 144 | 0 | 0 | 396,776 | 46,535 | 272 | 0 | 30 | 90 | 46 |
-| groq | 20 | 91 | 0 | 46 | 250,420 | 67,842 | 244 | 0 | 30 | 21 | 11,393 |
+| groq | 98 | 338 | 0 | 486 | 960,346 | 315,709 | 1438 | 0 | 70 | 287 | 17,229 |
 
 `writes blocked` counts attempts refused by a guard (SQL AST guard, git allow-list, path guard). The agent never issues a write on its own, so 0 is the expected value; evaluation separately proves that no file in the platform directory changed.
 
-Tool calls by tool (all providers): `get_lineage` 69, `git_log` 57, `git_diff` 53, `query_logs` 50, `compare_baseline` 38, `get_alert_context` 38, `search_past_incidents` 38, `search_tickets` 38, `get_pipeline_runs` 36, `get_iam_events` 33, `get_service_status` 22, `schema_diff` 12, `get_config_history` 11, `get_metrics` 9, `describe_schema` 8, `run_sql_select` 4.
+Tool calls by tool (all providers): `get_lineage` 222, `git_log` 218, `query_logs` 181, `git_diff` 168, `compare_baseline` 116, `get_alert_context` 116, `get_pipeline_runs` 116, `search_past_incidents` 116, `search_tickets` 116, `get_iam_events` 113, `get_service_status` 102, `get_metrics` 39, `describe_schema` 22, `run_sql_select` 22, `schema_diff` 17, `profile_column` 14, `get_config_history` 12.
 
-Secrets masked by type: CARD_NUMBER 3, EMAIL 87, HIGH_ENTROPY 15, PHONE 6.
+Secrets masked by type: BEARER_TOKEN 110, CARD_NUMBER 3, EMAIL 143, HIGH_ENTROPY 50, PHONE 62, SECRET_VALUE 9.
 
 ### 3.5 External services seen in runs
 
 | service | runs |
 |---|---|
-| Groq API (api.groq.com) for LLM inference | 20 |
+| Groq API (api.groq.com) for LLM inference | 98 |
 
 ### 3.6 Evaluation runs (`eval/results/*/summary.json`)
 
 | run id | llm | set | n | errors | correct | verdict | domain | semantic root cause | citations | ECE | tokens in/out | tool calls | read-only violations |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `clean1` | groq | dev | 18 | 0 | 78% | 89% | 83% | 83% | 100% | 0.2144 | 129,828/53,808 | 261 | 0 |
+| `clean1` | groq | holdout | 14 | 0 | 36% | 79% | 43% | 50% | 100% | 0.3471 | 106,415/38,418 | 208 | 0 |
 | `fake0` | fake | dev | 6 | 0 | 17% | 33% | 50% | 50% | 100% | 0.1517 | 124,232/11,584 | 53 | 0 |
 | `fake1` | fake | dev | 6 | 0 | 50% | 83% | 50% | 67% | 100% | 0.2433 | 115,623/16,920 | 110 | 0 |
+| `final_hx` | groq | holdout | 10 | 0 | 10% | 40% | 40% | 60% | 100% | 0.367 | 65,409/17,322 | 147 | 0 |
+| `final_hx2` | groq | holdout | 10 | 0 | 20% | 60% | 50% | 30% | 100% | 0.447 | 125,546/44,969 | 169 | 0 |
 | `improve1` | groq | dev | 2 | 0 | 50% | 50% | 50% | 50% | 100% | 0.17 | 19,428/6,478 | 34 | 0 |
 | `improve2` | groq | dev | 1 | 1 | 0% | n/a | n/a | n/a | n/a | 0.0 | 0/0 | 0 | 0 |
 | `improve2r` | groq | dev | 2 | 0 | 50% | 100% | 100% | 0% | 100% | 0.37 | 18,043/4,712 | 31 | 0 |
 | `improve2s` | groq | dev | 5 | 0 | 20% | 40% | 20% | 40% | 100% | 0.524 | 44,304/13,358 | 81 | 0 |
+| `improve4` | groq | dev | 6 | 0 | 83% | 83% | 83% | 100% | 100% | 0.2217 | 46,771/16,413 | 87 | 0 |
+| `improve5_hx` | groq | holdout | 10 | 0 | 10% | 60% | 40% | 30% | 100% | 0.486 | 118,077/37,059 | 162 | 0 |
+| `improve5_hx_b` | groq | holdout | 10 | 0 | 20% | 90% | 50% | 30% | 100% | 0.529 | 117,880/39,878 | 160 | 0 |
 | `iso1` | fake | dev | 6 | 0 | 67% | 100% | 67% | 83% | 100% | 0.2567 | 156,921/18,031 | 109 | 0 |
 | `real1` | groq | dev | 8 | 0 | 12% | 50% | 50% | 25% | 100% | 0.3137 | 124,269/30,751 | 68 | 0 |
 | `real1` | groq | holdout | 4 | 2 | 0% | 50% | 100% | 0% | 100% | 0.45 | 31,783/7,126 | 15 | 0 |
@@ -129,7 +137,6 @@ Secrets masked by type: CARD_NUMBER 3, EMAIL 87, HIGH_ENTROPY 15, PHONE 6.
 | `httpx` | `>=0.27` | 0.29.0 | BSD-3-Clause |
 | `langgraph` | `>=1.0` | 1.3.5 | MIT |
 | `numpy` | `>=1.26` | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
-| `pandas` | any | 3.1.2 | BSD-3-Clause |
 | `pydantic` | `>=2` | 2.14.4 | MIT |
 | `pytest` | `>=8.0` | 9.2.0 | MIT |
 | `python-dotenv` | any | 1.2.4 | BSD-3-Clause |
@@ -158,6 +165,7 @@ Secrets masked by type: CARD_NUMBER 3, EMAIL 87, HIGH_ENTROPY 15, PHONE 6.
 | `three` | runtime | `^0.169.0` | 0.169.0 | MIT |
 | `zustand` | runtime | `^5.0.2` | 5.1.1 | MIT |
 | `@eslint/js` | dev | `^9.17.0` | 9.39.5 | MIT |
+| `@playwright/test` | dev | `^1.66.1` | 1.66.1 | Apache-2.0 |
 | `@types/react` | dev | `^18.3.18` | 18.3.33 | MIT |
 | `@types/react-dom` | dev | `^18.3.5` | 18.3.7 | MIT |
 | `@types/three` | dev | `^0.169.0` | 0.169.0 | MIT |
