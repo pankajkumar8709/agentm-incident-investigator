@@ -1,0 +1,42 @@
+{
+ "id": "ev_020",
+ "tool": "query_logs",
+ "args": {
+  "component": "source_scanner",
+  "level": "WARN",
+  "since": "2026-12-10T00:00:00Z",
+  "limit": 100
+ },
+ "retrieved_at": "2026-12-23T16:39:06.009Z",
+ "ok": true,
+ "summary": "1 log lines matched (component filter 'source_scanner' is not a log component; searched all) (levels {'WARN': 1}); 18:37:09 WARN source_gen/None: Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+ "source": "logs/source_scanner.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T18:37:09.270Z",
+    "level": "WARN",
+    "component": "source_gen",
+    "run_id": "run_0005",
+    "task_id": null,
+    "message": "Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+    "attrs": {}
+   }
+  ],
+  "matched": 1,
+  "by_level": {
+   "WARN": 1
+  },
+  "first_ts": "2026-12-23T18:37:09.270Z",
+  "last_ts": "2026-12-23T18:37:09.270Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": "source_scanner"
+ }
+}

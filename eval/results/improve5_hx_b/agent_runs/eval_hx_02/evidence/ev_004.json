@@ -1,0 +1,165 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "stg_scan_events"
+ },
+ "retrieved_at": "2026-12-23T16:26:48.532Z",
+ "ok": true,
+ "summary": "10 log lines matched (levels {'ERROR': 7, 'WARN': 3}); 19:35:09 ERROR transform/stg_scan_events: Model stg_scan_events failed: Conversion Error: invalid timestamp field format: \"23/12/20\u2026; 19:35:10 ERROR orchestrator/stg_scan_events: [2026-12-23T19:35:10.784Z] {taskinstance.py:1946} ERROR - Task failed with exception: Con\u2026; 19:35:17 ERROR transform/stg_scan_events: Model stg_scan_events failed: Conversion Error: invalid timestamp field format: \"23/12/20\u2026; 19:35:18 ERROR orchestrator/stg_scan_events: [2026-12-23T19:35:18.169Z] {taskinstance.py:1946} ERROR - Task failed with exception: Con\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T19:35:09.676Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "Model stg_scan_events failed: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "error_type": "ConversionException",
+     "sql_file": "models/staging/stg_scan_events.sql",
+     "table": "staging.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:10.820Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-23T19:35:10.784Z] {taskinstance.py:1946} ERROR - Task failed with exception: ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "ConversionException",
+     "try_number": 1,
+     "traceback": "~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\transform.py\", line 87, in run_model\n    sess.execute(f\"CREATE OR REPLACE TABLE {m.table} AS\\n{sql}\", resource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+     "tb_summary": "_duckdb.ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:17.346Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "Model stg_scan_events failed: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "error_type": "ConversionException",
+     "sql_file": "models/staging/stg_scan_events.sql",
+     "table": "staging.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:18.200Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-23T19:35:18.169Z] {taskinstance.py:1946} ERROR - Task failed with exception: ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "ConversionException",
+     "try_number": 2,
+     "traceback": "~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\transform.py\", line 87, in run_model\n    sess.execute(f\"CREATE OR REPLACE TABLE {m.table} AS\\n{sql}\", resource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+     "tb_summary": "_duckdb.ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:24.866Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "Model stg_scan_events failed: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "error_type": "ConversionException",
+     "sql_file": "models/staging/stg_scan_events.sql",
+     "table": "staging.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:25.661Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-23T19:35:25.619Z] {taskinstance.py:1946} ERROR - Task failed with exception: ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "ConversionException",
+     "try_number": 3,
+     "traceback": "~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\transform.py\", line 87, in run_model\n    sess.execute(f\"CREATE OR REPLACE TABLE {m.table} AS\\n{sql}\", resource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+     "tb_summary": "_duckdb.ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:25.759Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-23T19:35:25.742Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=stg_scan_events",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:38.088Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-23T19:35:38.056Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_delivery_sla, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:38.836Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_hub_throughput",
+    "message": "[2026-12-23T19:35:38.804Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_hub_throughput, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:35:49.831Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_hub_status",
+    "message": "[2026-12-23T19:35:49.799Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_hub_status, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 10,
+  "by_level": {
+   "ERROR": 7,
+   "WARN": 3
+  },
+  "first_ts": "2026-12-23T19:35:09.676Z",
+  "last_ts": "2026-12-23T19:35:49.831Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "ev_013",
+ "tool": "get_metrics",
+ "args": {
+  "name": "bigquery_queries_per_hour",
+  "label_contains": "ingest_rates",
+  "since": "2026-12-23T12:00:00Z"
+ },
+ "retrieved_at": "2026-12-23T10:01:32.976Z",
+ "ok": true,
+ "summary": "No points for metric bigquery_queries_per_hour ingest_rates in window.",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "bigquery_queries_per_hour",
+  "stats": {
+   "n": 0
+  },
+  "points": [],
+  "first_ts": null,
+  "last_ts": null
+ }
+}

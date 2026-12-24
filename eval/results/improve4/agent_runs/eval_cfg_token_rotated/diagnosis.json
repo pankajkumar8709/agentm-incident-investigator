@@ -1,0 +1,352 @@
+{
+  "incident_id": "eval_cfg_token_rotated",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "infra_config",
+    "severity": "high",
+    "reasons": [
+      "ev_006",
+      "ev_007",
+      "ev_004",
+      "Task failure flagged as high severity and downstream tables raw.rates and marts.revenue_daily are impacted",
+      "investigation stopped: Direct evidence of credential rotation matches the 401 error; other hypotheses are ruled out."
+    ]
+  },
+  "root_cause": {
+    "summary": "(summary withheld: contained instruction-like text)",
+    "component": "connections.yaml",
+    "confidence": 0.77,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.375,
+      "llm_self_assessment": 0.93,
+      "weights": {
+        "independent_sources": 0.2,
+        "directness": 0.22,
+        "no_unresolved_contradictions": 0.1,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.08,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.05
+      },
+      "domain_agreement_notes": [
+        "triage says auth_permissions",
+        "sweep signature says app_code_defect",
+        "infra_config is a catch-all class"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "ambiguous_domain_pair-0.06"
+      ],
+      "independent_source_families": [
+        "git:config",
+        "logs",
+        "metrics"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_002",
+        "ev_004",
+        "ev_006",
+        "ev_007"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_004",
+        "ev_006",
+        "ev_007"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Trigger – config change rotating partner credential in connections.yaml (commit 42e328a6) by Aisha Khan at 2026-12-23T12:33:12",
+      "evidence_ids": [
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism – ingest_rates task reads the new token from connections.yaml and calls the partner API, which returns 401 UNAUTHENTICATED (invalid/expired token)",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom – ingest_rates task fails with IngestError and marks run as FAILED",
+      "evidence_ids": [
+        "ev_001",
+        "ev_002"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert – monitoring system emits task_failure alert alr_0001",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T12:33:12Z",
+      "event": "Config repo commit rotating partner credential (connections.yaml)",
+      "evidence_ids": [
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    {
+      "ts": "2026-12-23T12:49:04Z",
+      "event": "Ingest_rates task logs 401 UNAUTHENTICATED error from partner API",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T12:49:46Z",
+      "event": "Monitoring alert task_failure for ingest_rates emitted",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "connections.yaml",
+    "ingest_rates task",
+    "raw.rates",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.rates",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The partner credential was rotated in connections.yaml on 2026-12-23, causing the bearer token to be invalid and the ingest_rates task to fail with a 401 UNAUTHENTICATED error.",
+      "status": "confirmed",
+      "confidence": 0.77,
+      "evidence_ids": [
+        "ev_004",
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The partner API changed its authentication scheme, leading to a 401 error even with the old token.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "A configuration value unrelated to authentication was mis‑configured, causing the task to mis‑interpret the token.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "Scheduled maintenance on the partner side caused the API to be unavailable, resulting in a 401 error.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T10:01:45.704Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T10:01:45.716Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T10:01:45.739Z",
+      "summary": "task_runs states {'success': 87, 'failed': 1, 'upstream_failed': 2}; non-success: dq_tests=upstream_failed (upstream failed: mart_revenue_daily); mart_revenue_daily=upstream_failed (upstream failed: ingest_rates); ingest_rates=failed (IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T10:01:45.755Z",
+      "summary": "5 log lines matched (levels {'ERROR': 4, 'WARN': 1}); 12:49:04 ERROR orchestrator/ingest_rates: [2026-12-23T12:49:04.352Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 12:49:08 ERROR orchestrator/ingest_rates: [2026-12-23T12:49:08.182Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 12:49:12 ERROR orchestrator/ingest_rates: [2026-12-23T12:49:12.829Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 12:49:12 ERROR orchestrator/ingest_rates: [2026-12-23T12:49:12.912Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T10:01:45.814Z",
+      "summary": "5 commits in code: a3e9a930 2026-12-23T07:00:49 dag: back to 120s timeout [pipeline/dag.py]; 5866c51b 2026-12-20T06:20:49 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 5c9ef451 2026-12-17T07:28:49 schema.yml: hub_id is required, restore not_null [models/schema.yml]; b3b94a4a 2026-12-14T05:36:49 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T10:01:45.860Z",
+      "summary": "3 commits in config: 42e328a6 2026-12-23T12:33:12 connections: rotate partner credential (SEC-412) [connections.yaml]; c164b480 2026-12-20T07:00:49 README: describe config files []; f127e659 2026-12-13T17:57:04 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T10:01:45.912Z",
+      "summary": "diff 42e328a687 (2 changed lines): -    token: [MASKED:SECRET_VALUE] | +    token: [MASKED:SECRET_VALUE]",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T10:01:45.926Z",
+      "summary": "980 audit events, statuses {'OK': 30}; 10:27:03 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 10:27:11 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 10:27:11 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T10:01:45.934Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T10:11:12.613Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T10:11:12.613Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T10:11:12.613Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T10:11:12.613Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T10:01:45.940Z",
+      "summary": "ingest_rates: upstream=[] downstream=['raw.rates', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T10:01:46.056Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T10:01:46.065Z",
+      "summary": "4 similar past incidents: Wrong partner base URL in connections; Partner API very slow; Partner rate payload field renamed",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T10:01:48.236Z",
+      "summary": "connections.yaml: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Verification that the new token value is accepted by the partner API (e.g., a successful test call)"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "5 sensitive values masked (HIGH_ENTROPYx1, SECRET_VALUEx4)"
+    }
+  ],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "ev_005",
+ "tool": "schema_diff",
+ "args": {
+  "table": "ingest_rates",
+  "base_ref": "main"
+ },
+ "retrieved_at": "2026-12-22T18:57:00.440Z",
+ "ok": true,
+ "summary": "Table ingest_rates not found in warehouse.",
+ "source": "duckdb:information_schema+git:repos/code",
+ "data": {
+  "table": "ingest_rates",
+  "actual_columns": null,
+  "sql_files_checked": 6,
+  "contract_violations": []
+ }
+}

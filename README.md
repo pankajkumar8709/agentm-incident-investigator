@@ -8,6 +8,19 @@ IITM FedEx SMART Center Hackathon, "Self-Healing Platform", **Level 01: Observe,
 
 **Demo video (3 min 48 s, captioned, with voice-over):** [docs/video/agentm_demo_voiceover.mp4](docs/video/agentm_demo_voiceover.mp4). It shows a full run with the real LLM: the healthy platform, a schema fault injected from the Chaos Console, the alert firing, the live investigation, the diagnosis report (real incident, Schema Contract, 90% confidence), the timeline replay, the Safety panel and the Scoreboard. To re-record it: `.\web\scripts\e2e-stack.ps1 up -Real`, then `cd web; node e2e/demo_video.mjs`.
 
+## Submission contents
+
+| Required item | Where it is |
+|---|---|
+| Code | `agent/`, `api/`, `chaos/`, `dataplatform/`, `eval/`, `web/`, `tests/`, `config/`, `prompts/`, `scripts/` |
+| README | this file |
+| Design document | [docs/design.md](docs/design.md) and [docs/design.pdf](docs/design.pdf) (3 pages) |
+| Reasoning traces | Every investigation writes `trace.jsonl` (each graph node, tool call, LLM call, security flag and verifier result, in order), `llm/NN_task.json` (masked prompts and responses), `audit.jsonl`, `evidence/` and the final `diagnosis.json` + `report.md`. Recorded real-LLM traces for every scored fault: [eval/results/improve5_hx_b/agent_runs/](eval/results/improve5_hx_b/agent_runs) (10 holdout faults), [improve4](eval/results/improve4/agent_runs) (6 dev faults), [improve2s](eval/results/improve2s/agent_runs) (includes the prompt-injection fault), [real1](eval/results/real1/agent_runs). Example: [`eval_hx_04/trace.jsonl`](eval/results/improve5_hx_b/agent_runs/eval_hx_04/trace.jsonl). |
+| Approval packages | Level 02 only, not part of this Level 01 submission. Level 01 is diagnosis-only by design: every `diagnosis.json` carries `recommendation: null` and `approval.state: NOT_STARTED`, and the agent has no code path that applies a change. The planned gate is previewed in the UI (`/level2`, [screenshot](docs/screenshots/09-level2-preview.png)) and described in [docs/design.md](docs/design.md) section 10. |
+| Usage declaration | [docs/usage.md](docs/usage.md) (models, tokens, prompts with SHA-256 hashes, seeds, libraries) |
+| Presentation | [docs/AgentM_presentation.pdf](docs/AgentM_presentation.pdf) / [.pptx](docs/AgentM_presentation.pptx) |
+| Demo video | [docs/video/agentm_demo_voiceover.mp4](docs/video/agentm_demo_voiceover.mp4) |
+
 ## What it is
 
 AgentM takes one abnormal signal (an alert) from a running data platform and produces a diagnosis a person can check:

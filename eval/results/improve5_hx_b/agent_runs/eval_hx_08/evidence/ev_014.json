@@ -1,0 +1,96 @@
+{
+ "id": "ev_014",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "row_count raw.shipments"
+ },
+ "retrieved_at": "2026-12-23T16:35:12.348Z",
+ "ok": true,
+ "summary": "4 similar past incidents: New nullable column broke strict INSERT; Ingestion skipped batch files; Ingestion SA lost insert permission",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 3.798,
+    "overlap": 2,
+    "incident_id": "pi_003",
+    "title": "New nullable column broke strict INSERT",
+    "failure_class": "schema_contract",
+    "severity": "medium",
+    "opened_at": "2026-06-20T19:44:23.339Z",
+    "resolved_at": "2026-06-20T20:44:23.339Z",
+    "symptoms": [
+     "INSERT has more target columns than expressions"
+    ],
+    "root_cause": "A column was added to raw.shipments by a manual ALTER; loader still listed old columns.",
+    "resolution": "Aligned loader column list with table DDL and added schema diff check to CI.",
+    "affected_components": [
+     "raw.shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.932,
+    "overlap": 2,
+    "incident_id": "pi_033",
+    "title": "Ingestion skipped batch files",
+    "failure_class": "data_pipeline",
+    "severity": "medium",
+    "opened_at": "2026-11-18T01:44:23.339Z",
+    "resolved_at": "2026-11-18T02:44:23.339Z",
+    "symptoms": [
+     "row count lower than source",
+     "offsets file stale"
+    ],
+    "root_cause": "Offsets state file restored from old snapshot.",
+    "resolution": "Reset offsets and reloaded affected batches.",
+    "affected_components": [
+     "raw.shipments",
+     "ingest_shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.776,
+    "overlap": 2,
+    "incident_id": "pi_015",
+    "title": "Ingestion SA lost insert permission",
+    "failure_class": "auth_permissions",
+    "severity": "high",
+    "opened_at": "2026-08-20T07:44:23.339Z",
+    "resolved_at": "2026-08-20T08:44:23.339Z",
+    "symptoms": [
+     "PERMISSION_DENIED bigquery.tables.insert",
+     "ingest tasks failing"
+    ],
+    "root_cause": "IAM cleanup removed roles/bigquery.dataEditor from sa-ingest.",
+    "resolution": "Restored role binding; added IAM change review for service accounts.",
+    "affected_components": [
+     "sa-ingest",
+     "raw.shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.735,
+    "overlap": 2,
+    "incident_id": "pi_004",
+    "title": "Type change on weight_kg to string",
+    "failure_class": "schema_contract",
+    "severity": "medium",
+    "opened_at": "2026-06-26T12:44:23.339Z",
+    "resolved_at": "2026-06-26T16:44:23.339Z",
+    "symptoms": [
+     "Conversion Error: Could not convert string '12,5' to DOUBLE"
+    ],
+    "root_cause": "Source team started emitting decimal commas for EU hubs.",
+    "resolution": "Normalized decimal separator in ingestion; added accepted-format test.",
+    "affected_components": [
+     "raw.shipments",
+     "stg_shipments"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

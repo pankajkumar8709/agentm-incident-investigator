@@ -1,0 +1,306 @@
+{
+  "incident_id": "eval_dp_corrupt_scan_batch",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_pipeline",
+    "severity": "high",
+    "reasons": [
+      "ev_003",
+      "ev_002",
+      "ev_001",
+      "ev_006",
+      "investigation stopped: budget exhausted (step budget)"
+    ]
+  },
+  "root_cause": {
+    "summary": "A corrupted scans_run_9641.jsonl file contained malformed JSON, causing the ingest_scans task to raise a parsing error and fail.",
+    "component": "scans_run_9641.jsonl (source data file)",
+    "confidence": 0.6,
+    "confidence_breakdown": {
+      "independent_sources": 0.333,
+      "directness": 0.8,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.167,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.68,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "single_source<=0.6"
+      ],
+      "independent_source_families": [
+        "state"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_006",
+        "ev_007"
+      ],
+      "scoring_evidence": [
+        "ev_006",
+        "ev_007"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Trigger: scans_run_9641.jsonl was malformed (unterminated string) when read by the pipeline.",
+      "evidence_ids": [
+        "ev_001",
+        "ev_006"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism: ingest_scans task attempted to parse the file, encountered the malformed JSON and raised IngestError, causing the task to fail.",
+      "evidence_ids": [
+        "ev_001",
+        "ev_006"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom: The pipeline run run_0001 for ingest_scans terminated with error IngestError: Malformed JSON in scans_run_9641.jsonl.",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert: The monitoring system emitted a task_failure alert (alr_0001) for ingest_scans.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-22T19:37:41.992Z",
+      "event": "ingest_scans task run_0001 failed with IngestError (malformed JSON)",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "ts": "2026-12-22T19:38:43.603Z",
+      "event": "Alert alr_0001 fired for ingest_scans failure",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "ingest_scans task",
+    "raw.scan_events",
+    "staging.scan_events",
+    "marts.delivery_sla",
+    "marts.hub_throughput",
+    "staging.hub_status"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.scan_events",
+      "staging.scan_events",
+      "marts.delivery_sla",
+      "marts.hub_throughput",
+      "staging.hub_status"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A malformed JSON file (scans_run_9641.jsonl) caused the ingest_scans task to fail; the error originates from a corrupted source batch.",
+      "status": "confirmed",
+      "confidence": 0.6,
+      "evidence_ids": [
+        "ev_001",
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The ingest_scans task failed because an upstream dependency (e.g., a producer task) produced a batch with an unexpected schema change, leading to JSON parsing errors.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "The failure is a false alarm caused by a scheduled maintenance window that temporarily disabled the ingest_scans task, leading to a retry timeout and subsequent error reporting.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "The ingest_scans task was killed due to resource exhaustion (memory or time limits) during processing of a large batch, causing a crash that surfaced as a malformed JSON error.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "The alert is a benign variation: the ingest_scans task occasionally receives an empty or partially written JSONL file, which is tolerated by the system but triggers a warning; the task ultimately succeeds after retries.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "A column used by downstream models was renamed or dropped in the source/raw layer, breaking consumers that reference the old name.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h7",
+      "statement": "A column's type or format changed (e.g. string vs timestamp, units), causing conversion failures or wrong values.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T18:41:43.316Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_scans', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T18:41:43.333Z",
+      "summary": "task_failure: insufficient data (window n=2, baseline n=0); cannot judge abnormality.",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T18:41:43.819Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T18:41:43.835Z",
+      "summary": "2 similar past incidents: Ingestion crash on empty batch; scan_events load failing after upstream column rename",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "query_logs",
+      "source": "logs/ingest.jsonl",
+      "retrieved_at": "2026-12-22T18:41:47.897Z",
+      "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-22T18:42:04.297Z",
+      "summary": "task_runs states {'failed': 1}; non-success: ingest_scans=failed (IngestError: Malformed JSON in scans_run_9641.jsonl:8: Unterminated string star…)",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-22T18:42:30.789Z",
+      "summary": "task_runs states {}; non-success: none",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:42:54.931Z",
+      "summary": "ingest_scans: upstream=[] downstream=['raw.scan_events', 'staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:42:57.835Z",
+      "summary": "scans_run_9641.jsonl (source data file): upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Inspection of scans_run_9641.jsonl content (e.g., checksum, raw file preview) to directly confirm corruption",
+    "Source system logs showing file write status at generation time",
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "checks to rule out alternative hypotheses ['h2', 'h4', 'h5', 'h6', 'h7']",
+    "investigation budget was exhausted before all checks completed"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

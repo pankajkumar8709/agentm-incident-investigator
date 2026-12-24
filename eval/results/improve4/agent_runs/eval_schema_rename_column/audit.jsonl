@@ -1,0 +1,34 @@
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.001}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "task_failure", "label_contains": "ingest_scans"}, "args_hash": "4ad65a66006d", "ref": "ev_002"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.007}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "get_pipeline_runs", "args": {"limit": 60}, "args_hash": "750d82da0f86", "ref": "ev_003"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "get_pipeline_runs", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.004}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "WARN", "limit": 30, "contains": "ingest_scans"}, "args_hash": "3a3d134c9f03", "ref": "ev_004"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.006}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "code", "since": "2026-12-09T12:48:25.385Z", "limit": 15}, "args_hash": "d1dba4b9f3f4", "ref": "ev_005"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.113}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "config", "since": "2026-12-09T12:48:25.385Z", "limit": 10}, "args_hash": "cc02f9e49b3c", "ref": "ev_006"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.068}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "git_diff", "args": {"repo": "config", "commit": "b316a8e5e5fa752d36c3101aad270b10b2e264ee"}, "args_hash": "ea33a860a474", "ref": "ev_007"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "git_diff", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.067}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "get_iam_events", "args": {"since": "2026-12-22T12:18:25.385Z", "limit": 30}, "args_hash": "0b9e7b901bcd", "ref": "ev_008"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "get_iam_events", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.006}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "get_service_status", "args": {"since": "2026-12-22T12:18:25.385Z"}, "args_hash": "660d5b68fde4", "ref": "ev_009"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "get_service_status", "ok": true, "ref": "ev_009", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "describe_schema", "args": {"table": "scan_events"}, "args_hash": "3ee7249c11dd", "ref": "ev_010"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "describe_schema", "ok": true, "ref": "ev_010", "flagged": false, "blocked": false, "duration_s": 0.134}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "ingest_scans"}, "args_hash": "6d446c023187", "ref": "ev_011"}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_011", "flagged": false, "blocked": false, "duration_s": 0.001}
+{"ts": "2026-12-23T10:03:06Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "maintenance change planned ingest_scans"}, "args_hash": "ff57270300c2", "ref": "ev_012"}
+{"ts": "2026-12-23T10:03:07Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_012", "flagged": false, "blocked": false, "duration_s": 0.208}
+{"ts": "2026-12-23T10:03:07Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "task_failure ingest_scans"}, "args_hash": "2b0036d2ec43", "ref": "ev_013"}
+{"ts": "2026-12-23T10:03:07Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_013", "flagged": false, "blocked": false, "duration_s": 0.003}
+{"ts": "2026-12-23T10:03:09Z", "event": "tool_call", "tool": "schema_diff", "args": {"table": "raw.scan_events", "file": "schema.yml"}, "args_hash": "a7d702c414da", "ref": "ev_014"}
+{"ts": "2026-12-23T10:03:09Z", "event": "tool_result", "tool": "schema_diff", "ok": true, "ref": "ev_014", "flagged": false, "blocked": false, "duration_s": 0.066}
+{"ts": "2026-12-23T10:03:19Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "code", "path": "schema/raw/scan_events.yml", "grep": "event_type", "limit": 5}, "args_hash": "effbce97a839", "ref": "ev_015"}
+{"ts": "2026-12-23T10:03:19Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_015", "flagged": false, "blocked": false, "duration_s": 0.142}
+{"ts": "2026-12-23T10:03:20Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "code", "path": "ingest_scans", "since": "2026-12-13T00:00:00", "limit": 20}, "args_hash": "61f2fce85f20", "ref": "ev_016"}
+{"ts": "2026-12-23T10:03:20Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_016", "flagged": false, "blocked": false, "duration_s": 0.062}
+{"ts": "2026-12-23T10:03:22Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "raw.scan_events"}, "args_hash": "f36a5d45fc09", "ref": "ev_017"}
+{"ts": "2026-12-23T10:03:22Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_017", "flagged": false, "blocked": false, "duration_s": 0.003}

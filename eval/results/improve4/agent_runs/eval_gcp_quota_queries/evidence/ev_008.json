@@ -1,0 +1,326 @@
+{
+ "id": "ev_008",
+ "tool": "get_iam_events",
+ "args": {
+  "since": "2026-12-22T12:20:09.120Z",
+  "limit": 30
+ },
+ "retrieved_at": "2026-12-23T10:01:30.422Z",
+ "ok": true,
+ "summary": "969 audit events, statuses {'OK': 5, 'RESOURCE_EXHAUSTED': 25} | PERMISSION GAP: sa-ingest@fedex-sim.iam denied bigquery.jobs.create although a current role grants it; sa-transform@fedex-sim.iam denied bigquery.jobs.create although a current role grants it; sa-monitor@fedex-sim.iam denied bigquery.jobs.create although a current role grants it; 12:48:43 sa-ingest@fedex-sim.iam bigquery.jobs.create RESOURCE_EXHAUSTED; 12:48:48 sa-ingest@fedex-sim.iam bigquery.jobs.create RESOURCE_EXHAUSTED; 12:48:52 sa-ingest@fedex-sim.iam bigquery.jobs.create RESOURCE_EXHAUSTED; 12:49:20 sa-ingest@fedex-sim.iam",
+ "source": "cloud/audit.jsonl+iam.json",
+ "data": {
+  "events": [
+   {
+    "ts": "2026-12-23T10:27:03.955Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T10:27:11.241Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T10:27:11.340Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T10:27:12.111Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T10:27:15.859Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T12:48:43.965Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.hubs",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:48:48.728Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.hubs",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:48:52.390Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.hubs",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:49:20.628Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.rates",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:49:39.003Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.rates",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:49:55.291Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.rates",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:49:58.270Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:00.815Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:04.045Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:10.627Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.shipments",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:10.763Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.scan_events",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:10.888Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.hubs",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.008Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.rates",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.131Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.shipments",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.251Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.378Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.hub_status",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.499Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/marts.delivery_sla",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.621Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/marts.hub_throughput",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.738Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/marts.revenue_daily",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.858Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.shipments",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:11.990Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.scan_events",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:12.328Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.shipments",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:12.458Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:12.577Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/marts.delivery_sla",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   },
+   {
+    "ts": "2026-12-23T12:50:12.701Z",
+    "principal": "sa-monitor@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/marts.revenue_daily",
+    "status": "RESOURCE_EXHAUSTED",
+    "detail": "Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102)."
+   }
+  ],
+  "matched": 969,
+  "status_counts": {
+   "OK": 5,
+   "RESOURCE_EXHAUSTED": 25
+  },
+  "iam_state": {
+   "roles": {
+    "roles/bigquery.dataEditor": [
+     "bigquery.tables.insert",
+     "bigquery.tables.getData",
+     "bigquery.tables.updateData",
+     "bigquery.tables.create",
+     "bigquery.tables.delete"
+    ],
+    "roles/bigquery.dataViewer": [
+     "bigquery.tables.getData"
+    ],
+    "roles/bigquery.jobUser": [
+     "bigquery.jobs.create"
+    ],
+    "roles/storage.objectViewer": [
+     "storage.objects.get",
+     "storage.objects.list"
+    ],
+    "roles/partnerapi.rateReader": [
+     "partnerapi.rates.read"
+    ],
+    "roles/composer.worker": [
+     "composer.environments.executeAirflowCommand"
+    ]
+   },
+   "service_accounts": {
+    "sa-ingest@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataEditor",
+      "roles/bigquery.jobUser",
+      "roles/storage.objectViewer",
+      "roles/partnerapi.rateReader"
+     ],
+     "disabled": false
+    },
+    "sa-transform@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataEditor",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    },
+    "sa-orchestrator@fedex-sim.iam": {
+     "roles": [
+      "roles/composer.worker",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    },
+    "sa-monitor@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataViewer",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    }
+   },
+   "updated_at": "2026-12-23T10:11:12.526Z"
+  },
+  "permission_gaps": [
+   "sa-ingest@fedex-sim.iam denied bigquery.jobs.create although a current role grants it",
+   "sa-transform@fedex-sim.iam denied bigquery.jobs.create although a current role grants it",
+   "sa-monitor@fedex-sim.iam denied bigquery.jobs.create although a current role grants it"
+  ]
+ }
+}

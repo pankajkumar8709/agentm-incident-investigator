@@ -1,0 +1,18 @@
+{
+ "id": "ev_015",
+ "tool": "git_log",
+ "args": {
+  "repo": "code",
+  "path": "schema/raw/scan_events.yml",
+  "grep": "event_type",
+  "limit": 5
+ },
+ "retrieved_at": "2026-12-23T10:03:19.858Z",
+ "ok": true,
+ "summary": "0 commits in code: ",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commits": []
+ }
+}

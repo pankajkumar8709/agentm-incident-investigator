@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "c712805fe8a56bd63ef4306dc03389c2474cf284"
+ },
+ "retrieved_at": "2026-12-23T16:31:51.057Z",
+ "ok": true,
+ "summary": "diff c712805fe8 (2 changed lines): -WHERE rn = 1 | +WHERE TRUE",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "c712805fe8a56bd63ef4306dc03389c2474cf284",
+  "diff": "commit c712805fe8a56bd63ef4306dc03389c2474cf284\nAuthor: Marcus Webb\nDate: 2026-12-23T19:18:41Z\nSubject: stg_shipments: remove redundant dedup filter (checkpointing guarantees exactly-once loads)\n\n\ndiff --git a/models/staging/stg_shipments.sql b/models/staging/stg_shipments.sql\nindex eb78e1d..2205c82 100644\n--- a/models/staging/stg_shipments.sql\n+++ b/models/staging/stg_shipments.sql\n@@ -15,4 +15,4 @@ FROM (\n     SELECT *, row_number() OVER (PARTITION BY shipment_id ORDER BY _ingested_at DESC) AS rn\n     FROM {{ source('raw', 'shipments') }}\n ) AS s\n-WHERE rn = 1\n+WHERE TRUE\n"
+ }
+}

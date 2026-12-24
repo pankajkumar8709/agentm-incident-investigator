@@ -1,0 +1,93 @@
+{
+ "id": "ev_015",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "dq_null_rate staging.shipments"
+ },
+ "retrieved_at": "2026-12-23T10:02:51.627Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Null customer_id spike; New nullable column broke strict INSERT; Timestamp parsing bug in staging",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 4.554,
+    "overlap": 2,
+    "incident_id": "pi_027",
+    "title": "Null customer_id spike",
+    "failure_class": "data_quality",
+    "severity": "high",
+    "opened_at": "2026-10-18T13:11:50.091Z",
+    "resolved_at": "2026-10-18T14:11:50.091Z",
+    "symptoms": [
+     "not_null test failed on staging.shipments",
+     "null rate 18%"
+    ],
+    "root_cause": "Upstream order system bug skipped customer assignment for one region.",
+    "resolution": "Source fix deployed; backfilled customer ids.",
+    "affected_components": [
+     "staging.shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.347,
+    "overlap": 1,
+    "incident_id": "pi_003",
+    "title": "New nullable column broke strict INSERT",
+    "failure_class": "schema_contract",
+    "severity": "medium",
+    "opened_at": "2026-06-20T13:11:50.091Z",
+    "resolved_at": "2026-06-20T14:11:50.091Z",
+    "symptoms": [
+     "INSERT has more target columns than expressions"
+    ],
+    "root_cause": "A column was added to raw.shipments by a manual ALTER; loader still listed old columns.",
+    "resolution": "Aligned loader column list with table DDL and added schema diff check to CI.",
+    "affected_components": [
+     "raw.shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.044,
+    "overlap": 1,
+    "incident_id": "pi_036",
+    "title": "Timestamp parsing bug in staging",
+    "failure_class": "app_code_defect",
+    "severity": "high",
+    "opened_at": "2026-12-02T22:11:50.091Z",
+    "resolved_at": "2026-12-02T23:11:50.091Z",
+    "symptoms": [
+     "null event_ts after cast"
+    ],
+    "root_cause": "Timestamp format change broke CAST in SQL.",
+    "resolution": "Used try_cast with explicit format and added null test.",
+    "affected_components": [
+     "staging.scan_events"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 1.987,
+    "overlap": 1,
+    "incident_id": "pi_028",
+    "title": "Duplicate scan events",
+    "failure_class": "data_quality",
+    "severity": "medium",
+    "opened_at": "2026-10-24T06:11:50.091Z",
+    "resolved_at": "2026-10-24T10:11:50.091Z",
+    "symptoms": [
+     "unique test failed on event_id",
+     "doubled counts in hub throughput"
+    ],
+    "root_cause": "Scanner retry logic re-sent batches.",
+    "resolution": "Deduplicated in staging by event_id; asked source team to fix retries.",
+    "affected_components": [
+     "staging.scan_events"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

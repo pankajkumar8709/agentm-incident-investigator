@@ -1,0 +1,46 @@
+{
+ "id": "ev_006",
+ "tool": "git_log",
+ "args": {
+  "repo": "config",
+  "since": "2026-12-09T12:58:02.965Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-23T10:06:52.418Z",
+ "ok": true,
+ "summary": "3 commits in config: 4a26d89b 2026-12-23T12:32:09 partner_api: align sandbox throttling with contract limits [partner_api.yaml]; b316a8e5 2026-12-20T07:02:10 README: describe config files []; 6cd7e399 2026-12-13T17:58:25 Alerting: final thresholds after SRE review [thresholds.yaml]",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commits": [
+   {
+    "sha": "4a26d89b7e3fbd81599ac3ddf11ae9ba9a68a4d0",
+    "author": "Diego Alvarez",
+    "date": "2026-12-23T12:32:09Z",
+    "subject": "partner_api: align sandbox throttling with contract limits",
+    "body": "",
+    "files": [
+     "M\tpartner_api.yaml"
+    ]
+   },
+   {
+    "sha": "b316a8e5e5fa752d36c3101aad270b10b2e264ee",
+    "author": "Aisha Khan",
+    "date": "2026-12-20T07:02:10Z",
+    "subject": "README: describe config files",
+    "body": "",
+    "files": []
+   },
+   {
+    "sha": "6cd7e399426829247a1fa9dd83885da2e7a6a9ce",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-13T17:58:25Z",
+    "subject": "Alerting: final thresholds after SRE review",
+    "body": "",
+    "files": [
+     "M\tthresholds.yaml"
+    ]
+   }
+  ]
+ }
+}

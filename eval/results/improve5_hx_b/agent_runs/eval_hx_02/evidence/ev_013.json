@@ -1,0 +1,15 @@
+{
+ "id": "ev_013",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT event_ts FROM source_scan_events WHERE event_ts LIKE '%/%' LIMIT 10",
+  "max_rows": 10
+ },
+ "retrieved_at": "2026-12-23T16:26:53.130Z",
+ "ok": false,
+ "summary": "SQL error: Catalog Error: Table with name source_scan_events does not exist!\nDid you mean \"pg_constraint\"?\n\nLINE 1: SELECT * FROM (SELECT event_ts FROM source_scan_events WHERE event_ts LIKE '%/%' LIMIT 10) AS...\n                                            ^^^^^^^^^^^^^^^^^^",
+ "source": "duckdb:warehouse",
+ "data": {
+  "error": "Catalog Error: Table with name source_scan_events does not exist!\nDid you mean \"pg_constraint\"?\n\nLINE 1: SELECT * FROM (SELECT event_ts FROM source_scan_events WHERE event_ts LIKE '%/%' LIMIT 10) AS...\n                                            ^^^^^^^^^^^^^^^^^^"
+ }
+}

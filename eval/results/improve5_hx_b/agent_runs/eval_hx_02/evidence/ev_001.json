@@ -1,0 +1,29 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T16:26:48.398Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'stg_scan_events', 'dag': 'logistics_daily'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T19:35:54.370Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: stg_scan_events",
+   "description": "Task stg_scan_events of DAG logistics_daily failed in run_0008 after retries. Last error: ConversionException: Conversion Error: invalid timestamp field format: \"23/12/2026 19:08:55\", expected format is (YYYY-MM-DD HH:MM[:SS[.US]][\u00b1HH[:MM[:SS]]| ZONE])\n\nLINE 8:     CAST(replace(event_ts, 'Z', '') AS TIMESTAMP) AS event_ts,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "severity_hint": "high",
+   "labels": {
+    "task": "stg_scan_events",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-23T19:05:54.370Z",
+    "end": "2026-12-23T19:35:54.370Z"
+   }
+  },
+  "related": []
+ }
+}

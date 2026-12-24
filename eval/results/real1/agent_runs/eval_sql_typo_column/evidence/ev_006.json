@@ -1,0 +1,74 @@
+{
+ "id": "ev_006",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "state": "failed",
+  "task_id": "mart_delivery_sla"
+ },
+ "retrieved_at": "2026-12-22T18:45:55.854Z",
+ "ok": true,
+ "summary": "task_runs states {'failed': 1}; non-success: mart_delivery_sla=failed (BinderException: Binder Error: Table \"s\" does not have a column named \"service_\u2026)",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [
+   {
+    "run_id": "run_0005",
+    "task_id": "mart_delivery_sla",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-23T00:02:32.110Z",
+    "ended_at": "2026-12-23T00:02:55.015Z",
+    "error": "BinderException: Binder Error: Table \"s\" does not have a column named \"service_levl\"\n\nCandidate bindings: : \"service_level\"\n\nLINE 11:     s.service_levl,\n             ^^^^^^^^^^^^^^",
+    "upstream": "stg_scan_events,stg_shipments"
+   }
+  ],
+  "dag_runs": [
+   {
+    "run_id": "run_0005",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-23T00:01:16.307Z",
+    "ended_at": "2026-12-23T00:03:21.624Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0004",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T23:41:31.203Z",
+    "ended_at": "2026-12-22T23:44:54.283Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0003",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T21:42:31.768Z",
+    "ended_at": "2026-12-22T21:43:59.614Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0002",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T21:22:22.279Z",
+    "ended_at": "2026-12-22T21:26:05.301Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T19:37:29.375Z",
+    "ended_at": "2026-12-22T19:38:39.966Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T19:17:00.468Z",
+    "ended_at": "2026-12-22T19:22:03.407Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {
+   "failed": 1
+  }
+ }
+}

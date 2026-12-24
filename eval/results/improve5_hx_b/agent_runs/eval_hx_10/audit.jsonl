@@ -1,0 +1,34 @@
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "table_row_count", "label_contains": "raw.scan_events"}, "args_hash": "c2f08e143e4c", "ref": "ev_002"}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.014}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_call", "tool": "get_pipeline_runs", "args": {"limit": 60}, "args_hash": "750d82da0f86", "ref": "ev_003"}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_result", "tool": "get_pipeline_runs", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.004}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "WARN", "limit": 30, "contains": "raw\\.scan_events"}, "args_hash": "14726c0b9399", "ref": "ev_004"}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.012}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "WARN", "limit": 30}, "args_hash": "a8266e6702cb", "ref": "ev_005"}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.011}
+{"ts": "2026-12-23T16:40:21Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "code", "since": "2026-12-09T19:37:09.284Z", "limit": 15}, "args_hash": "64e6f7547563", "ref": "ev_006"}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.115}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "config", "since": "2026-12-09T19:37:09.284Z", "limit": 10}, "args_hash": "e533ae966645", "ref": "ev_007"}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.107}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_call", "tool": "git_diff", "args": {"repo": "config", "commit": "1f433658417c0be73675211c13157049d1926c77"}, "args_hash": "eff8dcbad51c", "ref": "ev_008"}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_result", "tool": "git_diff", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.104}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_call", "tool": "get_iam_events", "args": {"since": "2026-12-22T19:07:09.284Z", "limit": 30}, "args_hash": "176abf67e848", "ref": "ev_009"}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_result", "tool": "get_iam_events", "ok": true, "ref": "ev_009", "flagged": false, "blocked": false, "duration_s": 0.014}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_call", "tool": "get_service_status", "args": {"since": "2026-12-22T19:07:09.284Z"}, "args_hash": "3559b0da0b8c", "ref": "ev_010"}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_result", "tool": "get_service_status", "ok": true, "ref": "ev_010", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "raw.scan_events"}, "args_hash": "f36a5d45fc09", "ref": "ev_011"}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_011", "flagged": false, "blocked": false, "duration_s": 0.001}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "maintenance change planned raw.scan_events"}, "args_hash": "e007ca960490", "ref": "ev_012"}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_012", "flagged": false, "blocked": false, "duration_s": 0.313}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "row_count raw.scan_events"}, "args_hash": "ccd62adba63d", "ref": "ev_013"}
+{"ts": "2026-12-23T16:40:22Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_013", "flagged": false, "blocked": false, "duration_s": 0.007}
+{"ts": "2026-12-23T16:40:30Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "events_ingested", "label_contains": "raw.scan_events", "since": "2026-12-23T00:00:00Z"}, "args_hash": "20e036d9a1e6", "ref": "ev_014"}
+{"ts": "2026-12-23T16:40:30Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_014", "flagged": false, "blocked": false, "duration_s": 0.006}
+{"ts": "2026-12-23T16:40:49Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "freshness_seconds", "label_contains": "raw.scan_events"}, "args_hash": "c7e1fe827216", "ref": "ev_015"}
+{"ts": "2026-12-23T16:40:49Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_015", "flagged": false, "blocked": false, "duration_s": 0.009}
+{"ts": "2026-12-23T16:41:56Z", "event": "tool_call", "tool": "run_sql_select", "args": {"sql": "SELECT COUNT(*) AS total, COUNT(DISTINCT event_id) AS distinct_events, COUNT(*) - COUNT(DISTINCT event_id) AS dup_count FROM raw.scan_events", "max_rows": 10}, "args_hash": "2f666a22f4a1", "ref": "ev_016"}
+{"ts": "2026-12-23T16:41:57Z", "event": "tool_result", "tool": "run_sql_select", "ok": true, "ref": "ev_016", "flagged": false, "blocked": false, "duration_s": 0.404}
+{"ts": "2026-12-23T16:42:00Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "table_row_count", "label_contains": "raw.scan_events", "since": "2026-12-01T00:00:00Z"}, "args_hash": "fd3c85a23969", "ref": "ev_017"}
+{"ts": "2026-12-23T16:42:00Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_017", "flagged": false, "blocked": false, "duration_s": 0.006}

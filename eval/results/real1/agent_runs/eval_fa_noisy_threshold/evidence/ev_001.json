@@ -1,0 +1,40 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-22T18:50:04.355Z",
+ "ok": true,
+ "summary": "alert alr_0008: check=freshness labels={'table': 'raw.scan_events'}; 1 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0008",
+   "ts": "2026-12-23T06:17:46.086Z",
+   "source": "monitor",
+   "check": "freshness",
+   "title": "Stale data: raw.scan_events",
+   "description": "raw.scan_events lag 57 minutes, close to threshold 60.",
+   "severity_hint": "low",
+   "labels": {
+    "table": "raw.scan_events"
+   },
+   "window": {
+    "start": "2026-12-23T05:47:46.000Z",
+    "end": "2026-12-23T06:17:46.086Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0007",
+    "ts": "2026-12-23T04:32:32.119Z",
+    "check": "task_failure",
+    "title": "Task failed: mart_revenue_daily",
+    "severity_hint": "high",
+    "labels": {
+     "task": "mart_revenue_daily",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

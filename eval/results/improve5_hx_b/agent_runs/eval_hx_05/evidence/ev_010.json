@@ -1,0 +1,18 @@
+{
+ "id": "ev_010",
+ "tool": "get_lineage",
+ "args": {
+  "node": "mart_revenue_daily"
+ },
+ "retrieved_at": "2026-12-23T16:29:34.689Z",
+ "ok": true,
+ "summary": "mart_revenue_daily: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "mart_revenue_daily",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

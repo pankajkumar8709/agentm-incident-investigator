@@ -1,0 +1,16 @@
+{
+ "id": "ev_015",
+ "tool": "profile_column",
+ "args": {
+  "table": "mart_revenue_daily",
+  "column": "amount",
+  "test": "type"
+ },
+ "retrieved_at": "2026-12-23T16:30:51.115Z",
+ "ok": false,
+ "summary": "No such table: mart_revenue_daily",
+ "source": "duckdb:information_schema",
+ "data": {
+  "table": "mart_revenue_daily"
+ }
+}

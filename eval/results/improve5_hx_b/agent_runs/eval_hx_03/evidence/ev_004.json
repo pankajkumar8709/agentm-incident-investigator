@@ -1,0 +1,414 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "ingest_rates"
+ },
+ "retrieved_at": "2026-12-23T16:28:45.328Z",
+ "ok": true,
+ "summary": "30 log lines matched (levels {'WARN': 22, 'ERROR': 8}); 20:13:51 WARN ingest/ingest_rates: Partner API returned 429 (page 1, attempt 1/3); retrying in 1s headers={'Authorization': \u2026; 20:14:53 WARN ingest/ingest_rates: Partner API returned 429 (page 1, attempt 2/3); retrying in 1s headers={'Authorization': \u2026; 20:15:56 WARN ingest/ingest_rates: Partner API returned 429 (page 1, attempt 3/3); retrying in 1s headers={'Authorization': \u2026; 20:16:57 ERROR orchestrator/ingest_rates: [2026-12-23T20:16:57.632Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T20:13:51.092Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 1/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 1
+    }
+   },
+   {
+    "ts": "2026-12-23T20:14:53.977Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 2/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 2
+    }
+   },
+   {
+    "ts": "2026-12-23T20:15:56.892Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 3/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 3
+    }
+   },
+   {
+    "ts": "2026-12-23T20:16:57.660Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T20:16:57.632Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 1,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 34, in _get\n    raise IngestError(f\"Partner API rate limit (429) not cleared after {MAX_ATTEMPTS} attempts on page {page}\")\ningestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T20:17:01.922Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 1/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 1
+    }
+   },
+   {
+    "ts": "2026-12-23T20:18:05.005Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 2/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 2
+    }
+   },
+   {
+    "ts": "2026-12-23T20:19:08.199Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 3/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 3
+    }
+   },
+   {
+    "ts": "2026-12-23T20:20:08.939Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T20:20:08.909Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 2,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 34, in _get\n    raise IngestError(f\"Partner API rate limit (429) not cleared after {MAX_ATTEMPTS} attempts on page {page}\")\ningestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T20:20:13.801Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 1/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 1
+    }
+   },
+   {
+    "ts": "2026-12-23T20:21:17.692Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 2/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 2
+    }
+   },
+   {
+    "ts": "2026-12-23T20:22:21.118Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 3/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 3
+    }
+   },
+   {
+    "ts": "2026-12-23T20:23:22.170Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T20:23:22.135Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 3,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 34, in _get\n    raise IngestError(f\"Partner API rate limit (429) not cleared after {MAX_ATTEMPTS} attempts on page {page}\")\ningestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T20:23:28.705Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 1/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 1
+    }
+   },
+   {
+    "ts": "2026-12-23T20:24:32.193Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 2/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 2
+    }
+   },
+   {
+    "ts": "2026-12-23T20:25:35.558Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 3/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 3
+    }
+   },
+   {
+    "ts": "2026-12-23T20:26:38.003Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T20:26:37.958Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 4,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 34, in _get\n    raise IngestError(f\"Partner API rate limit (429) not cleared after {MAX_ATTEMPTS} attempts on page {page}\")\ningestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T20:26:41.924Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 1/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 1
+    }
+   },
+   {
+    "ts": "2026-12-23T20:27:45.378Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 2/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 2
+    }
+   },
+   {
+    "ts": "2026-12-23T20:28:48.786Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 3/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 3
+    }
+   },
+   {
+    "ts": "2026-12-23T20:29:49.462Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T20:29:49.421Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 5,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 34, in _get\n    raise IngestError(f\"Partner API rate limit (429) not cleared after {MAX_ATTEMPTS} attempts on page {page}\")\ningestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T20:29:53.737Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 1/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 1
+    }
+   },
+   {
+    "ts": "2026-12-23T20:30:56.404Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 2/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 2
+    }
+   },
+   {
+    "ts": "2026-12-23T20:32:00.020Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 3/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 3
+    }
+   },
+   {
+    "ts": "2026-12-23T20:33:00.794Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T20:33:00.756Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 6,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 34, in _get\n    raise IngestError(f\"Partner API rate limit (429) not cleared after {MAX_ATTEMPTS} attempts on page {page}\")\ningestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T20:33:05.124Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 1/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 1
+    }
+   },
+   {
+    "ts": "2026-12-23T20:34:08.606Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 2/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 2
+    }
+   },
+   {
+    "ts": "2026-12-23T20:35:11.783Z",
+    "level": "WARN",
+    "component": "ingest",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "Partner API returned 429 (page 1, attempt 3/3); retrying in 1s headers={'Authorization': 'Bearer [MASKED:BEARER_TOKEN]'}",
+    "attrs": {
+     "status": 429,
+     "attempt": 3
+    }
+   },
+   {
+    "ts": "2026-12-23T20:36:12.371Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T20:36:12.340Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 7,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_aii6fwf0\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 34, in _get\n    raise IngestError(f\"Partner API rate limit (429) not cleared after {MAX_ATTEMPTS} attempts on page {page}\")\ningestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API rate limit (429) not cleared after 3 attempts on page 1\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T20:36:12.510Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T20:36:12.483Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_rates",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T20:37:12.161Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0010",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T20:37:12.140Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 30,
+  "by_level": {
+   "WARN": 22,
+   "ERROR": 8
+  },
+  "first_ts": "2026-12-23T20:13:51.092Z",
+  "last_ts": "2026-12-23T20:37:12.161Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

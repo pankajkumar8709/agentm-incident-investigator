@@ -1,0 +1,56 @@
+{
+ "id": "ev_006",
+ "tool": "git_log",
+ "args": {
+  "repo": "config",
+  "since": "2026-12-09T20:37:28.837Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-23T16:28:45.587Z",
+ "ok": true,
+ "summary": "4 commits in config: aef7aee7 2026-12-23T19:19:02 orchestrator: raise task retries to 6 for transient errors [orchestrator.yaml]; 1ed31e9f 2026-12-23T19:18:40 partner_api: apply tier-1 contract rate limit to sandbox [partner_api.yaml]; d6ad3dd2 2026-12-20T13:24:25 README: describe config files []; 1f433658 2026-12-14T00:20:40 Alerting: final thresholds after SRE review [thresholds.yaml]",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commits": [
+   {
+    "sha": "aef7aee7eded622da69def6445520c7eb9bd78ba",
+    "author": "Marcus Webb",
+    "date": "2026-12-23T19:19:02Z",
+    "subject": "orchestrator: raise task retries to 6 for transient errors",
+    "body": "",
+    "files": [
+     "M\torchestrator.yaml"
+    ]
+   },
+   {
+    "sha": "1ed31e9fd463c412c78a8a43ae9edb7902e02935",
+    "author": "Diego Alvarez",
+    "date": "2026-12-23T19:18:40Z",
+    "subject": "partner_api: apply tier-1 contract rate limit to sandbox",
+    "body": "",
+    "files": [
+     "M\tpartner_api.yaml"
+    ]
+   },
+   {
+    "sha": "d6ad3dd210e36cfdd8b9744ac69989a98e5278af",
+    "author": "Aisha Khan",
+    "date": "2026-12-20T13:24:25Z",
+    "subject": "README: describe config files",
+    "body": "",
+    "files": []
+   },
+   {
+    "sha": "1f433658417c0be73675211c13157049d1926c77",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-14T00:20:40Z",
+    "subject": "Alerting: final thresholds after SRE review",
+    "body": "",
+    "files": [
+     "M\tthresholds.yaml"
+    ]
+   }
+  ]
+ }
+}

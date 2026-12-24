@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "6b4fa9f50d4043b95fd7d5c0072aed6dcccd61cc"
+ },
+ "retrieved_at": "2026-12-23T10:02:50.387Z",
+ "ok": true,
+ "summary": "diff 6b4fa9f50d (2 changed lines): -from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records  # noqa | +from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "6b4fa9f50d4043b95fd7d5c0072aed6dcccd61cc",
+  "diff": "commit 6b4fa9f50d4043b95fd7d5c0072aed6dcccd61cc\nAuthor: Diego Alvarez\nDate: 2026-12-11T03:46:10Z\nSubject: ingest_shipments: remove noqa, lint is clean\n\n\ndiff --git a/ingestion/ingest_shipments.py b/ingestion/ingest_shipments.py\nindex ccd1e9a..8b8855a 100644\n--- a/ingestion/ingest_shipments.py\n+++ b/ingestion/ingest_shipments.py\n@@ -1,5 +1,5 @@\n \"\"\"Ingest shipment batches (and the hub dimension) into raw.shipments / raw.hubs.\"\"\"\n-from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records  # noqa\n+from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records\n \n COLUMNS = [\"shipment_id\", \"customer_id\", \"service_level\", \"origin_hub\", \"dest_hub\", \"weight_kg\",\n            \"declared_value_usd\", \"zone\", \"created_at\", \"promised_at\", \"_ingested_at\", \"_batch_id\"]\n"
+ }
+}

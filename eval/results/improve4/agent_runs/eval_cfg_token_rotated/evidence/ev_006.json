@@ -1,0 +1,46 @@
+{
+ "id": "ev_006",
+ "tool": "git_log",
+ "args": {
+  "repo": "config",
+  "since": "2026-12-09T12:49:46.403Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-23T10:01:45.858Z",
+ "ok": true,
+ "summary": "3 commits in config: 42e328a6 2026-12-23T12:33:12 connections: rotate partner credential (SEC-412) [connections.yaml]; c164b480 2026-12-20T07:00:49 README: describe config files []; f127e659 2026-12-13T17:57:04 Alerting: final thresholds after SRE review [thresholds.yaml]",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commits": [
+   {
+    "sha": "42e328a68719b1a2b0bc6e2c651662e78e5fd88b",
+    "author": "Aisha Khan",
+    "date": "2026-12-23T12:33:12Z",
+    "subject": "connections: rotate partner credential (SEC-412)",
+    "body": "",
+    "files": [
+     "M\tconnections.yaml"
+    ]
+   },
+   {
+    "sha": "c164b4800e3b12bc201b728d27304acc5632503d",
+    "author": "Aisha Khan",
+    "date": "2026-12-20T07:00:49Z",
+    "subject": "README: describe config files",
+    "body": "",
+    "files": []
+   },
+   {
+    "sha": "f127e6593ab38788b60601940c62ad7972c1e1fc",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-13T17:57:04Z",
+    "subject": "Alerting: final thresholds after SRE review",
+    "body": "",
+    "files": [
+     "M\tthresholds.yaml"
+    ]
+   }
+  ]
+ }
+}

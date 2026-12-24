@@ -1,0 +1,17 @@
+{
+ "id": "ev_014",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "9bbd50af"
+ },
+ "retrieved_at": "2026-12-23T16:29:49.153Z",
+ "ok": true,
+ "summary": "diff 9bbd50af (2 changed lines): -    not_null: [event_id, shipment_id, event_ts, event_type] | +    not_null: [event_id, shipment_id, event_ts, event_type, hub_id]",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "9bbd50af",
+  "diff": "commit 9bbd50af00e1f168e0cb5efea83491994dac3a98\nAuthor: Lena Hoffmann\nDate: 2026-12-17T13:52:25Z\nSubject: schema.yml: hub_id is required, restore not_null\n\n\ndiff --git a/models/schema.yml b/models/schema.yml\nindex c3e5db2..5b05b64 100644\n--- a/models/schema.yml\n+++ b/models/schema.yml\n@@ -9,7 +9,7 @@ tests:\n     unique: [shipment_id]\n     row_count_min: 1\n   staging.scan_events:\n-    not_null: [event_id, shipment_id, event_ts, event_type]\n+    not_null: [event_id, shipment_id, event_ts, event_type, hub_id]\n     unique: [event_id]\n     accepted_values: {event_type: [PICKED_UP, ARRIVED_HUB, DEPARTED_HUB, OUT_FOR_DELIVERY, DELIVERED, EXCEPTION]}\n     row_count_min: 1\n"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "ev_014",
+ "tool": "describe_schema",
+ "args": {
+  "table": "stg_scan_events"
+ },
+ "retrieved_at": "2026-12-23T16:26:54.544Z",
+ "ok": true,
+ "summary": "No such table/schema: stg_scan_events",
+ "source": "duckdb:information_schema",
+ "data": {
+  "tables": {}
+ }
+}

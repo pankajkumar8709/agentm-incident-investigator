@@ -1,0 +1,332 @@
+{
+ "id": "ev_008",
+ "tool": "get_iam_events",
+ "args": {
+  "since": "2026-12-22T19:04:14.184Z",
+  "limit": 30
+ },
+ "retrieved_at": "2026-12-23T16:29:09.075Z",
+ "ok": true,
+ "summary": "962 audit events, statuses {'OK': 21, 'PERMISSION_DENIED': 9} | PERMISSION GAP: sa-orchestrator@fedex-sim.iam denied composer.environments.executeAirflowCommand although a current role grants it; 19:33:57 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand PERMISSION_DENIED; 19:33:58 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand PERMISSION_DENIED; 19:33:59 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand PERMISSION_DENIED; 19:34:00 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand PERMISSION_DENI",
+ "source": "cloud/audit.jsonl+iam.json",
+ "data": {
+  "events": [
+   {
+    "ts": "2026-12-23T17:00:34.215Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:00:42.973Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:00:43.115Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:00:45.465Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:00:49.753Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:01:50.977Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_scans",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:01:58.358Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:03:18.537Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:03:45.146Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "partnerapi.rates.read",
+    "resource": "partner/v1/rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:03:49.789Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "partnerapi.rates.read",
+    "resource": "partner/v1/rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:03:53.584Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "partnerapi.rates.read",
+    "resource": "partner/v1/rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:03:57.572Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "partnerapi.rates.read",
+    "resource": "partner/v1/rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:07.682Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:07.829Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.updateData",
+    "resource": "warehouse/raw.rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:09.241Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:16.362Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/stg_scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:22.105Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:22.224Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:26.390Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/stg_shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:33.849Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T17:04:34.023Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.create",
+    "resource": "warehouse/staging.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T19:33:57.892Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_shipments",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   },
+   {
+    "ts": "2026-12-23T19:33:58.850Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_shipments",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   },
+   {
+    "ts": "2026-12-23T19:33:59.596Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_shipments",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   },
+   {
+    "ts": "2026-12-23T19:34:00.971Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_scans",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   },
+   {
+    "ts": "2026-12-23T19:34:01.647Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_scans",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   },
+   {
+    "ts": "2026-12-23T19:34:02.234Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_scans",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   },
+   {
+    "ts": "2026-12-23T19:34:03.725Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   },
+   {
+    "ts": "2026-12-23T19:34:04.542Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   },
+   {
+    "ts": "2026-12-23T19:34:05.228Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist"
+   }
+  ],
+  "matched": 962,
+  "status_counts": {
+   "OK": 21,
+   "PERMISSION_DENIED": 9
+  },
+  "iam_state": {
+   "roles": {
+    "roles/bigquery.dataEditor": [
+     "bigquery.tables.insert",
+     "bigquery.tables.getData",
+     "bigquery.tables.updateData",
+     "bigquery.tables.create",
+     "bigquery.tables.delete"
+    ],
+    "roles/bigquery.dataViewer": [
+     "bigquery.tables.getData"
+    ],
+    "roles/bigquery.jobUser": [
+     "bigquery.jobs.create"
+    ],
+    "roles/storage.objectViewer": [
+     "storage.objects.get",
+     "storage.objects.list"
+    ],
+    "roles/partnerapi.rateReader": [
+     "partnerapi.rates.read"
+    ],
+    "roles/composer.worker": [
+     "composer.environments.executeAirflowCommand"
+    ]
+   },
+   "service_accounts": {
+    "sa-ingest@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataEditor",
+      "roles/bigquery.jobUser",
+      "roles/storage.objectViewer",
+      "roles/partnerapi.rateReader"
+     ],
+     "disabled": false
+    },
+    "sa-transform@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataEditor",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    },
+    "sa-orchestrator@fedex-sim.iam": {
+     "roles": [
+      "roles/composer.worker",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": true,
+     "keys": [
+      {
+       "key_id": "k_7d41c2",
+       "created": "2025-09-23T00:00:00Z",
+       "valid_before": "2026-12-23T18:58:39Z",
+       "status": "EXPIRED"
+      }
+     ]
+    },
+    "sa-monitor@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataViewer",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    }
+   },
+   "updated_at": "2026-12-23T16:44:12.508Z"
+  },
+  "permission_gaps": [
+   "sa-orchestrator@fedex-sim.iam denied composer.environments.executeAirflowCommand although a current role grants it"
+  ]
+ }
+}

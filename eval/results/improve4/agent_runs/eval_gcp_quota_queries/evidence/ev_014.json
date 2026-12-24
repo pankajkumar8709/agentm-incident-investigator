@@ -1,0 +1,18 @@
+{
+ "id": "ev_014",
+ "tool": "get_lineage",
+ "args": {
+  "node": "bigquery_queries_per_hour"
+ },
+ "retrieved_at": "2026-12-23T10:01:33.977Z",
+ "ok": true,
+ "summary": "bigquery_queries_per_hour: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "bigquery_queries_per_hour",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

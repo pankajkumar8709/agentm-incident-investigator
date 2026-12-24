@@ -1,0 +1,17 @@
+{
+ "id": "ev_016",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "0e637d66591a4f57fbe3fdc2cdf776815dde8d9e"
+ },
+ "retrieved_at": "2026-12-23T16:31:07.266Z",
+ "ok": true,
+ "summary": "diff 0e637d6659 (2 changed lines): -TASK_TIMEOUT_S = 240 | +TASK_TIMEOUT_S = 120",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "0e637d66591a4f57fbe3fdc2cdf776815dde8d9e",
+  "diff": "commit 0e637d66591a4f57fbe3fdc2cdf776815dde8d9e\nAuthor: Priya Raman\nDate: 2026-12-23T13:24:25Z\nSubject: dag: back to 120s timeout\n\n\ndiff --git a/pipeline/dag.py b/pipeline/dag.py\nindex bec1d2e..437fe10 100644\n--- a/pipeline/dag.py\n+++ b/pipeline/dag.py\n@@ -2,4 +2,4 @@\n DAG_ID = \"logistics_daily\"\n INGEST_TASKS = [\"ingest_shipments\", \"ingest_scans\", \"ingest_rates\"]\n FINAL_TASK = \"dq_tests\"\n-TASK_TIMEOUT_S = 240\n+TASK_TIMEOUT_S = 120\n"
+ }
+}

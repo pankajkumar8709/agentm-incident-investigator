@@ -1,0 +1,366 @@
+{
+  "incident_id": "eval_hx_04",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "auth_permissions",
+    "severity": "high",
+    "reasons": [
+      "ev_004",
+      "ev_008",
+      "PERMISSION_DENIED errors stopped the ingest_rates task, blocking downstream raw.rates and marts.revenue_daily pipelines",
+      "investigation stopped: Hypothesis h1 is confirmed by direct evidence from ev_004 and ev_008, and other hypotheses are ruled out."
+    ]
+  },
+  "root_cause": {
+    "summary": "The service account sa-orchestrator@fedex-sim.iam was disabled (or its effective permission revoked), causing PERMISSION_DENIED responses for all calls it makes.",
+    "component": "sa-orchestrator@fedex-sim.iam",
+    "confidence": 0.92,
+    "confidence_breakdown": {
+      "independent_sources": 0.667,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.8,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 1.0,
+      "llm_self_assessment": 0.7,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "cloud",
+        "logs"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_004",
+        "ev_008"
+      ],
+      "scoring_evidence": [
+        "ev_004",
+        "ev_008"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Trigger: service account sa-orchestrator@fedex-sim.iam became disabled or lost effective permission (inferred from IAM denial events).",
+      "evidence_ids": [
+        "ev_008"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism: calls made by the account now return PERMISSION_DENIED errors.",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom: ingest_rates task fails with CloudError PERMISSION_DENIED.",
+      "evidence_ids": [
+        "ev_004",
+        "ev_001"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert: monitoring raised task_failure alert alr_0001 for ingest_rates.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T19:34:03Z",
+      "event": "PERMISSION_DENIED error logged for ingest_rates task",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T19:34:14Z",
+      "event": "Alert alr_0001 generated (task_failure)",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "ingest_rates task",
+    "raw.rates table",
+    "marts.revenue_daily table"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.rates",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The service account sa-orchestrator@fedex-sim.iam was disabled or its IAM role was revoked, causing PERMISSION_DENIED errors for the ingest_rates task.",
+      "status": "confirmed",
+      "confidence": 0.92,
+      "evidence_ids": [
+        "ev_004",
+        "ev_008",
+        "ev_009"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A recent code or config change altered the service account reference or permissions in the pipeline configuration, leading to access denial.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_005",
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A GCP service quota or limit was exhausted, causing the service account to be temporarily disabled or denied access.",
+      "status": "refuted",
+      "confidence": 0.8,
+      "evidence_ids": [
+        "ev_004",
+        "ev_008",
+        "ev_009"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "The alert is a false positive due to a transient network issue or a misconfigured alert threshold.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_004",
+        "ev_008"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T16:29:08.607Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 2 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T16:29:08.632Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T16:29:08.677Z",
+      "summary": "task_runs states {'success': 80, 'failed': 3, 'upstream_failed': 7}; non-success: dq_tests=upstream_failed (upstream failed: mart_delivery_sla, mart_hub_throughput, mart_revenue_daily); stg_hub_status=upstream_failed (upstream failed: ingest_shipments, stg_scan_events); mart_revenue_daily=upstream_failed (upstream failed: ingest_rates, stg_shipments); mart_hub_throughput=upstream_failed (upstream failed: stg_scan_events)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T16:29:08.724Z",
+      "summary": "8 log lines matched (levels {'ERROR': 7, 'WARN': 1}); 19:34:03 ERROR cloud/None: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not …; 19:34:04 ERROR orchestrator/ingest_rates: [2026-12-23T19:34:04.085Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo…; 19:34:04 ERROR cloud/None: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not …; 19:34:04 ERROR orchestrator/ingest_rates: [2026-12-23T19:34:04.880Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [
+        "h3",
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:29:08.839Z",
+      "summary": "5 commits in code: 0e637d66 2026-12-23T13:24:25 dag: back to 120s timeout [pipeline/dag.py]; b7f83f42 2026-12-20T12:44:25 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9bbd50af 2026-12-17T13:52:25 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 211c4ad4 2026-12-14T12:00:25 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:29:08.942Z",
+      "summary": "2 commits in config: d6ad3dd2 2026-12-20T13:24:25 README: describe config files []; 1f433658 2026-12-14T00:20:40 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:29:09.044Z",
+      "summary": "diff d6ad3dd210 (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T16:29:09.091Z",
+      "summary": "962 audit events, statuses {'OK': 21, 'PERMISSION_DENIED': 9} | PERMISSION GAP: sa-orchestrator@fedex-sim.iam denied composer.environments.executeAirflowCommand although a current role grants it; 19:33:57 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand PERMISSION_DENIED; 19:33:58 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand PERMISSION_DENIED; 19:33:59 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand PERMISSION_DENIED; 19:34:00 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand PERMISSION_DENI",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [
+        "h3",
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T16:29:09.115Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [
+        "h3"
+      ],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:29:09.132Z",
+      "summary": "ingest_rates: upstream=[] downstream=['raw.rates', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T16:29:09.526Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T16:29:09.550Z",
+      "summary": "4 similar past incidents: Wrong partner base URL in connections; Partner API very slow; Partner rate payload field renamed",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:29:14.609Z",
+      "summary": "sa-orchestrator@fedex-sim.iam: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Explicit IAM audit log entry showing the service account was disabled or its role removed, with timestamp"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "1 sensitive values masked (HIGH_ENTROPYx1)"
+    }
+  ],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

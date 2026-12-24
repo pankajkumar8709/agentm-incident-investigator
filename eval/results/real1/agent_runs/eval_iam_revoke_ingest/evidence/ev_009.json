@@ -1,0 +1,18 @@
+{
+ "id": "ev_009",
+ "tool": "get_lineage",
+ "args": {
+  "node": "service_account:[MASKED:EMAIL] (missing bigquery.tables.updateData on warehouse/raw.rates)"
+ },
+ "retrieved_at": "2026-12-22T18:48:17.255Z",
+ "ok": true,
+ "summary": "service_account:[MASKED:EMAIL] (missing bigquery.tables.updateData on warehouse/raw.rates): upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "service_account:[MASKED:EMAIL] (missing bigquery.tables.updateData on warehouse/raw.rates)",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

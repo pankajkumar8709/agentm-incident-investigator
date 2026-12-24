@@ -1,0 +1,39 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T16:40:21.793Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=row_count labels={'table': 'raw.scan_events'}; 1 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T19:37:09.284Z",
+   "source": "monitor",
+   "check": "row_count",
+   "title": "Row count drop: raw.scan_events",
+   "description": "raw.scan_events fell from 482 to 290 rows (40% drop, threshold 20%).",
+   "severity_hint": "medium",
+   "labels": {
+    "table": "raw.scan_events"
+   },
+   "window": {
+    "start": "2026-12-23T19:07:09.284Z",
+    "end": "2026-12-23T19:37:09.284Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-23T19:37:09.284Z",
+    "check": "row_count",
+    "title": "Row count drop: staging.scan_events",
+    "severity_hint": "medium",
+    "labels": {
+     "table": "staging.scan_events"
+    }
+   }
+  ]
+ }
+}

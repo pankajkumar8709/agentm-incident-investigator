@@ -1,0 +1,18 @@
+{
+ "id": "ev_013",
+ "tool": "get_lineage",
+ "args": {
+  "node": "quotas.yaml"
+ },
+ "retrieved_at": "2026-12-23T16:34:51.641Z",
+ "ok": true,
+ "summary": "quotas.yaml: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "quotas.yaml",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

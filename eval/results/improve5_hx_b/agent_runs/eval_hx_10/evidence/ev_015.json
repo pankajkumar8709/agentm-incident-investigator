@@ -1,0 +1,84 @@
+{
+ "id": "ev_015",
+ "tool": "get_metrics",
+ "args": {
+  "name": "freshness_seconds",
+  "label_contains": "raw.scan_events"
+ },
+ "retrieved_at": "2026-12-23T16:40:49.397Z",
+ "ok": true,
+ "summary": "freshness_seconds: n=8 min=162.542953 max=177.335821 mean=168.6799 last=165.042719",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "freshness_seconds",
+  "stats": {
+   "n": 8,
+   "min": 162.542953,
+   "max": 177.335821,
+   "mean": 168.6799,
+   "std": 4.9079,
+   "last": 165.042719,
+   "first": 177.335821
+  },
+  "points": [
+   [
+    "2026-12-23T17:25:24.594Z",
+    177.335821,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T17:44:16.676Z",
+    168.22045,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:03:12.822Z",
+    173.563884,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:21:55.155Z",
+    164.261184,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:40:40.813Z",
+    165.868588,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:59:27.725Z",
+    162.542953,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T19:18:22.431Z",
+    172.603418,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T19:37:35.639Z",
+    165.042719,
+    {
+     "table": "raw.scan_events"
+    }
+   ]
+  ],
+  "first_ts": "2026-12-23T17:25:24.594Z",
+  "last_ts": "2026-12-23T19:37:35.639Z"
+ }
+}

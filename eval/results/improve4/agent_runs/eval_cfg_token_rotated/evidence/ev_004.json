@@ -1,0 +1,102 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "ingest_rates"
+ },
+ "retrieved_at": "2026-12-23T10:01:45.751Z",
+ "ok": true,
+ "summary": "5 log lines matched (levels {'ERROR': 4, 'WARN': 1}); 12:49:04 ERROR orchestrator/ingest_rates: [2026-12-23T12:49:04.352Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing\u2026; 12:49:08 ERROR orchestrator/ingest_rates: [2026-12-23T12:49:08.182Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing\u2026; 12:49:12 ERROR orchestrator/ingest_rates: [2026-12-23T12:49:12.829Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing\u2026; 12:49:12 ERROR orchestrator/ingest_rates: [2026-12-23T12:49:12.912Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T12:49:04.371Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T12:49:04.352Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 1,
+     "traceback": "l last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_7sqg64k9\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_7sqg64k9\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 33, in _get\n    raise IngestError(f\"Partner API error {resp.status_code} on page {page}: {resp.text[:200]}\")\ningestion.common.IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T12:49:08.202Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T12:49:08.182Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 2,
+     "traceback": "l last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_7sqg64k9\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_7sqg64k9\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 33, in _get\n    raise IngestError(f\"Partner API error {resp.status_code} on page {page}: {resp.text[:200]}\")\ningestion.common.IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T12:49:12.848Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T12:49:12.829Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 3,
+     "traceback": "l last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_7sqg64k9\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_7sqg64k9\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 33, in _get\n    raise IngestError(f\"Partner API error {resp.status_code} on page {page}: {resp.text[:200]}\")\ningestion.common.IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API error 401 on page 1: {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"invalid or expired bearer token\"}}\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T12:49:12.928Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T12:49:12.912Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_rates",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T12:49:36.989Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T12:49:36.969Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 5,
+  "by_level": {
+   "ERROR": 4,
+   "WARN": 1
+  },
+  "first_ts": "2026-12-23T12:49:04.371Z",
+  "last_ts": "2026-12-23T12:49:36.989Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

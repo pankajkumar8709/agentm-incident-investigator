@@ -1,0 +1,18 @@
+{
+ "id": "ev_017",
+ "tool": "get_lineage",
+ "args": {
+  "node": "models/staging/stg_shipments.sql"
+ },
+ "retrieved_at": "2026-12-23T16:31:59.062Z",
+ "ok": true,
+ "summary": "models/staging/stg_shipments.sql: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "models/staging/stg_shipments.sql",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

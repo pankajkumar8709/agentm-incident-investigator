@@ -1,0 +1,22 @@
+{
+ "id": "ev_018",
+ "tool": "get_metrics",
+ "args": {
+  "name": "api_429_count",
+  "label_contains": "partner_api",
+  "since": "2026-12-20T00:00:00Z"
+ },
+ "retrieved_at": "2026-12-23T16:38:20.907Z",
+ "ok": true,
+ "summary": "No points for metric api_429_count partner_api in window.",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "api_429_count",
+  "stats": {
+   "n": 0
+  },
+  "points": [],
+  "first_ts": null,
+  "last_ts": null
+ }
+}

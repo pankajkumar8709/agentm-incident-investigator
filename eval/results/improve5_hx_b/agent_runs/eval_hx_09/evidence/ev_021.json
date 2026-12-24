@@ -1,0 +1,18 @@
+{
+ "id": "ev_021",
+ "tool": "get_lineage",
+ "args": {
+  "node": "monitoring/alert system (alert alr_0001)"
+ },
+ "retrieved_at": "2026-12-23T16:39:51.364Z",
+ "ok": true,
+ "summary": "monitoring/alert system (alert alr_0001): upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "monitoring/alert system (alert alr_0001)",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

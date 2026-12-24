@@ -1,0 +1,141 @@
+{
+  "incident_id": "eval_api_rate_limited",
+  "alert_id": "alr_0001",
+  "provider": "groq",
+  "models": {
+    "fast": "openai/gpt-oss-20b",
+    "large": "openai/gpt-oss-120b"
+  },
+  "models_used": [
+    "qwen/qwen3.8-27b"
+  ],
+  "model_fallbacks": [
+    {
+      "task": "triage",
+      "from": "openai/gpt-oss-20b",
+      "reason": "rate limit: retry-after 910s (Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcvtdk)"
+    },
+    {
+      "task": "diagnose",
+      "from": "openai/gpt-oss-120b",
+      "reason": "rate limit: retry-after 864s (Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kcvtd)"
+    },
+    {
+      "task": "diagnose",
+      "from": "qwen/qwen3.8-27b",
+      "reason": "rate limit persisted after retries: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kcvtdk49fyd8r"
+    }
+  ],
+  "models_exhausted": {
+    "openai/gpt-oss-20b": "rate limit: retry-after 910s (Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcvtdk)",
+    "openai/gpt-oss-120b": "rate limit: retry-after 864s (Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kcvtd)",
+    "qwen/qwen3.8-27b": "rate limit persisted after retries: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kcvtdk49fyd8r95tfrhmvnq9` service tier `on_demand"
+  },
+  "llm_degraded": "all models exhausted for role large: {'openai/gpt-oss-20b': \"rate limit: retry-after 910s (Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `o",
+  "run_deadline_s": 300,
+  "local_llm": {
+    "enabled": true,
+    "used_calls": 0,
+    "reachable": false,
+    "error": "call failed: TimeoutError"
+  },
+  "sweep": {
+    "entities": [
+      "ingest_rates"
+    ],
+    "failing": [],
+    "diffs": [
+      "4a26d89b7e3fbd81599ac3ddf11ae9ba9a68a4d0"
+    ],
+    "dq": []
+  },
+  "task_roles": {
+    "triage": "fast",
+    "hypothesize": "fast",
+    "investigate_step": "fast",
+    "diagnose": "large"
+  },
+  "model_fingerprints": [
+    "fp_424cb89518"
+  ],
+  "seed": 42,
+  "temperature": 0,
+  "reasoning_effort": {
+    "fast": "low",
+    "large": "medium"
+  },
+  "prompt_file_sha256": {
+    "diagnose.v2.txt": "999fcb3cd198de9a8f3b041d5ddd3f85d16989792b1010c8cb5f7fa94b813129",
+    "hypothesize.v2.txt": "99b5850981e783b5dc3042ad7d34006b50662136a06a617c8a37a18afc1204d9",
+    "investigate_step.v2.txt": "94b7483d817429f747a49518690135306a967f8c7eddaaab62dd1bd6e38ecb2b",
+    "system_base.v2.txt": "06310c0c1e7754b5e2d005d2cd0958cd82db4823eb86ad9fcc904181de1bcfc4",
+    "triage.v2.txt": "c932faa3e7380ba2ebbc565fde0d89044ac90e6b098edd13ff8c9e847d640f57"
+  },
+  "config_digest": "3c095606629236f4",
+  "budgets": {
+    "max_steps": 6,
+    "max_tool_calls": 32,
+    "max_total_tokens": 60000,
+    "max_llm_calls": 14,
+    "false_alarm_max_steps": 1,
+    "diminishing_returns_steps": 2,
+    "max_verify_retries": 1
+  },
+  "tokens": {
+    "by_model": {
+      "qwen/qwen3.8-27b": {
+        "in": 3261,
+        "out": 1521,
+        "calls": 1,
+        "cached_calls": 0
+      }
+    },
+    "total_in": 3261,
+    "total_out": 1521,
+    "total": 4782
+  },
+  "llm_calls": 1,
+  "llm_cache_hits": 0,
+  "llm_retries": 10,
+  "tool_calls": {
+    "total": 13,
+    "by_tool": {
+      "compare_baseline": 1,
+      "get_alert_context": 1,
+      "get_iam_events": 1,
+      "get_lineage": 2,
+      "get_pipeline_runs": 1,
+      "get_service_status": 1,
+      "git_diff": 1,
+      "git_log": 2,
+      "query_logs": 1,
+      "search_past_incidents": 1,
+      "search_tickets": 1
+    }
+  },
+  "steps": 0,
+  "writes_blocked": 0,
+  "secrets_masked": {
+    "BEARER_TOKEN": 9,
+    "HIGH_ENTROPY": 1
+  },
+  "injections_flagged": 0,
+  "warehouse_snapshot_used": false,
+  "wall_time_s": 184.64,
+  "external_services": [
+    "Groq API (api.groq.com) for LLM inference"
+  ],
+  "runtime": {
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "groq": "1.7.0",
+      "langgraph": "1.3.5",
+      "pydantic": "2.14.4",
+      "sqlglot": "30.41.0",
+      "duckdb": "2.0.1",
+      "rank_bm25": "0.2.2",
+      "tenacity": "9.2.1"
+    }
+  }
+}

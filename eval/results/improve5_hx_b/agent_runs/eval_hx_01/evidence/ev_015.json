@@ -1,0 +1,158 @@
+{
+ "id": "ev_015",
+ "tool": "get_metrics",
+ "args": {
+  "name": "table_row_count",
+  "label_contains": "staging.scan_events",
+  "since": "2026-12-23T00:00:00Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-23T16:25:34.793Z",
+ "ok": true,
+ "summary": "table_row_count: n=17 min=283.0 max=506.0 mean=397.7059 last=506.0",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "table_row_count",
+  "stats": {
+   "n": 17,
+   "min": 283.0,
+   "max": 506.0,
+   "mean": 397.7059,
+   "std": 67.5302,
+   "last": 506.0,
+   "first": 283.0
+  },
+  "points": [
+   [
+    "2026-12-23T17:04:23.957Z",
+    283.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T17:22:56.403Z",
+    315.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T17:25:25.393Z",
+    315.0,
+    {
+     "table": "staging.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T17:41:49.618Z",
+    340.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T17:44:17.645Z",
+    340.0,
+    {
+     "table": "staging.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:00:44.470Z",
+    365.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:03:13.724Z",
+    365.0,
+    {
+     "table": "staging.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:19:32.614Z",
+    383.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:21:56.457Z",
+    383.0,
+    {
+     "table": "staging.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:38:16.132Z",
+    408.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:40:41.952Z",
+    408.0,
+    {
+     "table": "staging.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:57:07.635Z",
+    440.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:59:28.680Z",
+    440.0,
+    {
+     "table": "staging.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T19:15:54.163Z",
+    482.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T19:18:23.393Z",
+    482.0,
+    {
+     "table": "staging.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T19:35:32.868Z",
+    506.0,
+    {
+     "table": "staging.scan_events",
+     "task": "stg_scan_events"
+    }
+   ],
+   [
+    "2026-12-23T19:38:01.988Z",
+    506.0,
+    {
+     "table": "staging.scan_events"
+    }
+   ]
+  ],
+  "first_ts": "2026-12-23T17:04:23.957Z",
+  "last_ts": "2026-12-23T19:38:01.988Z"
+ }
+}

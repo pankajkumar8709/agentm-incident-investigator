@@ -1,0 +1,471 @@
+{
+  "incident_id": "eval_hx_10",
+  "alert_id": "alr_0001",
+  "verdict": "insufficient_evidence",
+  "classification": {
+    "domain": "data_pipeline",
+    "severity": "medium",
+    "reasons": [
+      "ev_002",
+      "ev_003",
+      "ev_012",
+      "row count drop observed but no failing task or clear change linking to symptom",
+      "investigation stopped: Row count (290) equals the historical minimum and baseline z-score (2.58) is within normal range; no failing tasks, no latency spike, no duplicates, no schema/permission changes. Evidence supports natural variance (h2) and contradicts source-maintenance (h1) and config-change (h3) hypotheses. No further read-only call can discriminate remaining low-confidence hypotheses."
+    ]
+  },
+  "root_cause": {
+    "summary": "Insufficient evidence for a confirmed root cause. Best candidate: Row count for raw.scan_events dropped; evidence shows lower ingestion event volume but no definitive trigger such as a confirmed source‑batch delay or a proven timeout‑induced truncation.",
+    "component": "raw.scan_events",
+    "confidence": 0.44,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 0.24,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.4,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.667,
+      "llm_self_assessment": 0.35,
+      "trigger_mechanism_provenance": 0.5,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "sweep signature says data_quality"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "no_direct_evidence<=0.5",
+        "ambiguous_domain_pair-0.06"
+      ],
+      "independent_source_families": [
+        "git:code",
+        "metrics",
+        "tickets"
+      ],
+      "provenance": {
+        "trigger_level": 1,
+        "mechanism_level": 1,
+        "trigger_only_context": true,
+        "trigger_has_timestamp": true
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_006",
+        "ev_012",
+        "ev_013",
+        "ev_014"
+      ],
+      "scoring_evidence": [
+        "ev_006",
+        "ev_012",
+        "ev_014"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Potential trigger: source scanner network maintenance scheduled for 2026‑12‑11 expecting late batches",
+      "evidence_ids": [
+        "ev_012"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Potential trigger: DAG timeout reduced to 120 s in pipeline code commit",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Mechanism: ingestion pipeline processed fewer events (events_ingested metric dropped to 24)",
+      "evidence_ids": [
+        "ev_014"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Symptom: raw.scan_events row count fell to 290 rows",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 5,
+      "statement": "Alert fired by row‑count monitor",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T13:24:25Z",
+      "event": "Pipeline DAG timeout changed to 120 s (commit 0e637d66)",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "ts": "2026-12-23T18:37:09Z",
+      "event": "WARN log about duplicate recipient (unrelated)",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "ts": "2026-12-23T19:07:09Z",
+      "event": "Metrics window start for row‑count check",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "ts": "2026-12-23T19:37:09.284Z",
+      "event": "Row‑count drop alert fired",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "raw.scan_events",
+    "ingest_scans"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "ingest_scans"
+    ],
+    "downstream": [
+      "staging.scan_events",
+      "marts.delivery_sla",
+      "marts.hub_throughput",
+      "staging.hub_status"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Source scanner network maintenance (ticket 2026-12-11) caused late or truncated scan batches, leading to the row count drop.",
+      "status": "open",
+      "confidence": 0.44,
+      "evidence_ids": [
+        "ev_002",
+        "ev_012",
+        "ev_013",
+        "ev_014",
+        "ev_015",
+        "ev_017"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The row count drop is a false alarm due to natural variance, as the metric is within the normal baseline range (z=2.58).",
+      "status": "open",
+      "confidence": 0.7,
+      "evidence_ids": [
+        "ev_002",
+        "ev_003",
+        "ev_014",
+        "ev_017"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A recent change in the ingestion pipeline or configuration (e.g., timeout changes in dag.py) altered the ingestion behavior, causing fewer rows to be loaded.",
+      "status": "open",
+      "confidence": 0.15,
+      "evidence_ids": [
+        "ev_002",
+        "ev_003",
+        "ev_006",
+        "ev_017"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "Data quality issues in the incoming batch (e.g., duplicates or nulls) caused the row count to appear lower, although ingestion code is unchanged.",
+      "status": "refuted",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_002",
+        "ev_005",
+        "ev_014",
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "A column used by downstream models was renamed or dropped in the source/raw layer, breaking consumers that reference the old name.",
+      "status": "open",
+      "confidence": 0.05,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "A column's type or format changed (e.g. string vs timestamp, units), causing conversion failures or wrong values.",
+      "status": "open",
+      "confidence": 0.05,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T16:40:21.796Z",
+      "summary": "alert alr_0001: check=row_count labels={'table': 'raw.scan_events'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T16:40:21.818Z",
+      "summary": "table_row_count: window peak 482 vs baseline mean 375.2 (sd 41.4), z=2.58; within_normal_range; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h2"
+      ],
+      "contradicts": [
+        "h1",
+        "h3",
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T16:40:21.854Z",
+      "summary": "task_runs states {'success': 90}; non-success: none",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h2"
+      ],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T16:40:21.873Z",
+      "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T16:40:21.890Z",
+      "summary": "1 log lines matched (levels {'WARN': 1}); 18:37:09 WARN source_gen/None: Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h4"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:40:22.018Z",
+      "summary": "5 commits in code: 0e637d66 2026-12-23T13:24:25 dag: back to 120s timeout [pipeline/dag.py]; b7f83f42 2026-12-20T12:44:25 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9bbd50af 2026-12-17T13:52:25 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 211c4ad4 2026-12-14T12:00:25 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:40:22.139Z",
+      "summary": "2 commits in config: d6ad3dd2 2026-12-20T13:24:25 README: describe config files []; 1f433658 2026-12-14T00:20:40 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:40:22.254Z",
+      "summary": "diff 1f43365841 (10 changed lines): -  max_null_rate: 0.02 | +  max_null_rate: 0.01 | -  row_count_drop_pct: 25 | +  row_count_drop_pct: 20 | -  quota_used_pct: 90 | -  freshness_minutes: 90",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T16:40:22.290Z",
+      "summary": "1040 audit events, statuses {'OK': 30}; 17:00:34 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 17:00:42 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 17:00:43 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T16:40:22.307Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:40:22.316Z",
+      "summary": "raw.scan_events: upstream=['ingest_scans'] downstream=['staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T16:40:22.636Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T16:40:22.654Z",
+      "summary": "4 similar past incidents: Late source batches caused freshness alert; scan_events load failing after upstream column rename; Insert quota hit during replay",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T16:40:30.881Z",
+      "summary": "events_ingested: n=9 min=18.0 max=283.0 mean=56.2222 last=24.0",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [
+        "h1",
+        "h4"
+      ],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T16:40:49.402Z",
+      "summary": "freshness_seconds: n=8 min=162.542953 max=177.335821 mean=168.6799 last=165.042719",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "run_sql_select",
+      "source": "duckdb:raw.scan_events",
+      "retrieved_at": "2026-12-23T16:41:57.303Z",
+      "summary": "1 rows, columns ['total', 'distinct_events', 'dup_count']; [[290, 290, 0]]",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T16:42:00.491Z",
+      "summary": "table_row_count: n=8 min=290.0 max=482.0 mean=377.875 last=290.0",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [
+        "h2"
+      ],
+      "contradicts": [
+        "h1",
+        "h3"
+      ],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Task‑level logs showing whether the ingestion run hit the 120 s timeout and terminated early",
+    "Exact timestamps and row counts of source scan batches arriving during the window",
+    "Audit of any batch truncation or partial load events",
+    "direct evidence of the mechanism (error text, diff or audit event stating the cause)",
+    "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause",
+    "mechanism link not evidenced: no retrieved error text, failed task, denied event or offending rows connect the trigger to the symptom",
+    "most plausible hypotheses (unproven): Source scanner network maintenance (ticket 2026-12-11) caused late or truncated scan batches, leading to the r | The row count drop is a false alarm due to natural variance, as the metric is within the normal baseline range | A recent change in the ingestion pipeline or configuration (e.g., timeout changes in dag.py) altered the inges",
+    "checks to rule out alternative hypotheses ['h2', 'h3', 'h5', 'h6']",
+    "playbook key evidence not confirmed: earliest failed task run with error text",
+    "playbook key evidence not confirmed: timeline showing the first failure precedes the alert"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "4 sensitive values masked (EMAILx2, PHONEx2)"
+    }
+  ],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

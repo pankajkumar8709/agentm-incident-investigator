@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "950c704b98d2200d2690304c1d7b62c329a24200"
+ },
+ "retrieved_at": "2026-12-23T16:32:41.155Z",
+ "ok": true,
+ "summary": "diff 950c704b98 (4 changed lines): +    not_null: [shipment_id, customer_id, service_level, origin_hub, dest_hub, weight_kg, declared_value_usd, zone, created_at, promised_at] | +    not_null: [event_id, shipment_id, hub_id, event_type, event_ts, scan_source, _ingested_at] | +  raw.rates: | +    not_null: [service_level, zone, rate_per_kg, fuel_surcharge_pct, effective_date, _ingested_at]",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "950c704b98d2200d2690304c1d7b62c329a24200",
+  "diff": "commit 950c704b98d2200d2690304c1d7b62c329a24200\nAuthor: Priya Raman\nDate: 2026-12-23T19:19:08Z\nSubject: schema.yml: add not_null contracts on raw tables (data contract rollout)\n\n\ndiff --git a/models/schema.yml b/models/schema.yml\nindex 5b05b64..b1b3309 100644\n--- a/models/schema.yml\n+++ b/models/schema.yml\n@@ -2,8 +2,12 @@\n tests:\n   raw.shipments:\n     freshness: _ingested_at\n+    not_null: [shipment_id, customer_id, service_level, origin_hub, dest_hub, weight_kg, declared_value_usd, zone, created_at, promised_at]\n   raw.scan_events:\n     freshness: _ingested_at\n+    not_null: [event_id, shipment_id, hub_id, event_type, event_ts, scan_source, _ingested_at]\n+  raw.rates:\n+    not_null: [service_level, zone, rate_per_kg, fuel_surcharge_pct, effective_date, _ingested_at]\n   staging.shipments:\n     not_null: [shipment_id, created_at, service_level, origin_hub, dest_hub]\n     unique: [shipment_id]\n"
+ }
+}

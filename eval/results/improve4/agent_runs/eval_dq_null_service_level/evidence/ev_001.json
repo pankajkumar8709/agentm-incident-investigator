@@ -1,0 +1,41 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T10:02:50.149Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=dq_null_rate labels={'table': 'staging.shipments', 'column': 'service_level'}; 1 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T12:51:03.438Z",
+   "source": "monitor",
+   "check": "dq_null_rate",
+   "title": "High null rate: staging.shipments.service_level",
+   "description": "Null rate of staging.shipments.service_level is 19.1% (threshold 1.0%).",
+   "severity_hint": "medium",
+   "labels": {
+    "table": "staging.shipments",
+    "column": "service_level"
+   },
+   "window": {
+    "start": "2026-12-23T12:21:03.438Z",
+    "end": "2026-12-23T12:51:03.438Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-23T12:51:03.438Z",
+    "check": "task_failure",
+    "title": "Task failed: dq_tests",
+    "severity_hint": "high",
+    "labels": {
+     "task": "dq_tests",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

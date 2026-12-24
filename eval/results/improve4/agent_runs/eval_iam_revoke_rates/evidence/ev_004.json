@@ -1,0 +1,102 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "ingest_rates"
+ },
+ "retrieved_at": "2026-12-23T10:04:50.148Z",
+ "ok": true,
+ "summary": "5 log lines matched (levels {'ERROR': 4, 'WARN': 1}); 12:48:00 ERROR orchestrator/ingest_rates: [2026-12-23T12:48:00.444Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo\u2026; 12:48:01 ERROR orchestrator/ingest_rates: [2026-12-23T12:48:01.149Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo\u2026; 12:48:01 ERROR orchestrator/ingest_rates: [2026-12-23T12:48:01.752Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo\u2026; 12:48:01 ERROR orchestrator/ingest_rates: [2026-12-23T12:48:01.798Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T12:48:00.463Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T12:48:00.444Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 1,
+     "traceback": " ctx.cloud.check(PRINCIPAL, \"partnerapi.rates.read\", \"partner/v1/rates\", service=\"partnerapi\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T12:48:01.159Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T12:48:01.149Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 2,
+     "traceback": " ctx.cloud.check(PRINCIPAL, \"partnerapi.rates.read\", \"partner/v1/rates\", service=\"partnerapi\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T12:48:01.762Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T12:48:01.752Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 3,
+     "traceback": " ctx.cloud.check(PRINCIPAL, \"partnerapi.rates.read\", \"partner/v1/rates\", service=\"partnerapi\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 86, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Permission '{permission}' denied on resource '{resource}' (or it may not exist).\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T12:48:01.806Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T12:48:01.798Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_rates",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T12:48:25.456Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T12:48:25.439Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 5,
+  "by_level": {
+   "ERROR": 4,
+   "WARN": 1
+  },
+  "first_ts": "2026-12-23T12:48:00.463Z",
+  "last_ts": "2026-12-23T12:48:25.456Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

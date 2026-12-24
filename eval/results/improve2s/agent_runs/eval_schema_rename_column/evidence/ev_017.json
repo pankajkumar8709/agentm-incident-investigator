@@ -1,0 +1,486 @@
+{
+ "id": "ev_017",
+ "tool": "get_iam_events",
+ "args": {
+  "since": "2026-12-22T10:00:00.000Z",
+  "limit": 50
+ },
+ "retrieved_at": "2026-12-23T05:34:41.215Z",
+ "ok": true,
+ "summary": "987 audit events, statuses {'OK': 41, 'PERMISSION_DENIED': 9} | PERMISSION GAP: sa-ingest@fedex-sim.iam denied bigquery.tables.getData although a current role grants it; sa-ingest@fedex-sim.iam denied bigquery.tables.insert although a current role grants it; sa-ingest@fedex-sim.iam denied bigquery.tables.updateData although a current role grants it; 06:24:55 sa-ingest@fedex-sim.iam bigquery.tables.getData PERMISSION_DENIED; 06:25:01 sa-ingest@fedex-sim.iam bigquery.tables.getData PERMISSION_DENIED; 06:25:08 sa-ingest@fedex-sim.iam bigquery.tables.getData PERMISSION_DENIED; 06:25:16 sa-ingest@f",
+ "source": "cloud/audit.jsonl+iam.json",
+ "data": {
+  "events": [
+   {
+    "ts": "2026-12-23T06:04:57.584Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:05:07.158Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:05:07.252Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:05:10.789Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.hubs",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:05:15.824Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:06:01.530Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_scans",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:06:10.333Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:03.157Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/ingest_rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:22.936Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "partnerapi.rates.read",
+    "resource": "partner/v1/rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:29.796Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "partnerapi.rates.read",
+    "resource": "partner/v1/rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:33.743Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "partnerapi.rates.read",
+    "resource": "partner/v1/rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:37.775Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "partnerapi.rates.read",
+    "resource": "partner/v1/rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:44.993Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:45.048Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.updateData",
+    "resource": "warehouse/raw.rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:45.631Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.rates",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:48.303Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/stg_scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:52.342Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:07:52.487Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.create",
+    "resource": "warehouse/staging.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:01.228Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/stg_shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:06.338Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:06.545Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.create",
+    "resource": "warehouse/staging.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:10.304Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/mart_delivery_sla",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:14.277Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/marts.delivery_sla",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:14.389Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.create",
+    "resource": "warehouse/marts.delivery_sla",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:21.769Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/mart_hub_throughput",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:27.287Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/marts.hub_throughput",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:27.442Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.create",
+    "resource": "warehouse/marts.hub_throughput",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:32.224Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/mart_revenue_daily",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:35.915Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/marts.revenue_daily",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:35.973Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.create",
+    "resource": "warehouse/marts.revenue_daily",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:40.578Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/stg_hub_status",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:43.807Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/staging.hub_status",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:43.973Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.create",
+    "resource": "warehouse/staging.hub_status",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:47.915Z",
+    "principal": "sa-orchestrator@fedex-sim.iam",
+    "method": "composer.environments.executeAirflowCommand",
+    "resource": "composer/logistics_daily/dq_tests",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:52.171Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:52.224Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:52.888Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:52.960Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.shipments",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:53.330Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:53.505Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:08:54.052Z",
+    "principal": "sa-transform@fedex-sim.iam",
+    "method": "bigquery.jobs.create",
+    "resource": "warehouse/raw.scan_events",
+    "status": "OK",
+    "detail": ""
+   },
+   {
+    "ts": "2026-12-23T06:24:55.627Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.hubs",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-23T06:25:01.939Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.hubs",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-23T06:25:08.168Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.getData",
+    "resource": "warehouse/raw.hubs",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.getData' denied on resource 'warehouse/raw.hubs' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-23T06:25:16.062Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.scan_events",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-23T06:25:19.557Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.scan_events",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-23T06:25:23.012Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.insert",
+    "resource": "warehouse/raw.scan_events",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.insert' denied on resource 'warehouse/raw.scan_events' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-23T06:25:45.183Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.updateData",
+    "resource": "warehouse/raw.rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-23T06:26:09.796Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.updateData",
+    "resource": "warehouse/raw.rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-23T06:26:31.406Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.updateData",
+    "resource": "warehouse/raw.rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist)."
+   }
+  ],
+  "matched": 987,
+  "status_counts": {
+   "OK": 41,
+   "PERMISSION_DENIED": 9
+  },
+  "iam_state": {
+   "roles": {
+    "roles/bigquery.dataEditor": [
+     "bigquery.tables.insert",
+     "bigquery.tables.getData",
+     "bigquery.tables.updateData",
+     "bigquery.tables.create",
+     "bigquery.tables.delete"
+    ],
+    "roles/bigquery.dataViewer": [
+     "bigquery.tables.getData"
+    ],
+    "roles/bigquery.jobUser": [
+     "bigquery.jobs.create"
+    ],
+    "roles/storage.objectViewer": [
+     "storage.objects.get",
+     "storage.objects.list"
+    ],
+    "roles/partnerapi.rateReader": [
+     "partnerapi.rates.read"
+    ],
+    "roles/composer.worker": [
+     "composer.environments.executeAirflowCommand"
+    ]
+   },
+   "service_accounts": {
+    "sa-ingest@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataEditor",
+      "roles/bigquery.jobUser",
+      "roles/storage.objectViewer",
+      "roles/partnerapi.rateReader"
+     ],
+     "disabled": false
+    },
+    "sa-transform@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataEditor",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    },
+    "sa-orchestrator@fedex-sim.iam": {
+     "roles": [
+      "roles/composer.worker",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    },
+    "sa-monitor@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataViewer",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    }
+   },
+   "updated_at": "2026-12-23T05:48:50.719Z"
+  },
+  "permission_gaps": [
+   "sa-ingest@fedex-sim.iam denied bigquery.tables.getData although a current role grants it",
+   "sa-ingest@fedex-sim.iam denied bigquery.tables.insert although a current role grants it",
+   "sa-ingest@fedex-sim.iam denied bigquery.tables.updateData although a current role grants it"
+  ]
+ }
+}

@@ -1,0 +1,393 @@
+{
+  "incident_id": "eval_hx_06",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_quality",
+    "severity": "high",
+    "reasons": [
+      "ev_004",
+      "ev_005",
+      "ev_007",
+      "ev_011",
+      "duplicate shipment_id values propagate to downstream marts causing unique‑constraint failures and potential revenue mis‑calculations",
+      "investigation stopped: Hypothesis h1 is confirmed by direct evidence from two sources: the git diff (ev_007) showing the removal of the dedup filter and the data profile (ev_011) showing duplicates appearing after the commit. Other hypotheses are ruled out by the evidence."
+    ]
+  },
+  "root_cause": {
+    "summary": "The source system emitted duplicate shipment_id values in the raw.shipments batch ingested on 2026‑12‑23, resulting in 44 duplicate rows in staging.shipments and marts.delivery_sla and triggering unique‑constraint data test failures.",
+    "component": "raw.shipments",
+    "confidence": 0.82,
+    "confidence_breakdown": {
+      "independent_sources": 0.667,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.375,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.667,
+      "llm_self_assessment": 0.93,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "triage says sql_transformation"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "duckdb",
+        "logs"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_004",
+        "ev_011",
+        "ev_012"
+      ],
+      "scoring_evidence": [
+        "ev_004",
+        "ev_011",
+        "ev_012"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Trigger: source batch emitted duplicate shipment_id values (first seen 2026‑12‑23T18:40:49Z in marts.delivery_sla and 2026‑12‑23T18:55:58Z in staging.shipments).",
+      "evidence_ids": [
+        "ev_012",
+        "ev_011"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism: data_quality – duplicate values violate unique constraints on shipment_id in staging.shipments and marts.delivery_sla.",
+      "evidence_ids": [
+        "ev_011",
+        "ev_012"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom: dq_tests task failed with unique‑constraint errors for shipment_id.",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T18:55:58Z",
+      "event": "First duplicate shipment_id rows appear in staging.shipments (same offending values).",
+      "evidence_ids": [
+        "ev_011"
+      ]
+    },
+    {
+      "ts": "2026-12-23T19:37:42Z",
+      "event": "dq_tests task logs DataTestFailure: 22 duplicate values in staging.shipments and marts.delivery_sla.",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    }
+  ],
+  "affected_components": [
+    "raw.shipments",
+    "ingest_shipments",
+    "staging.shipments",
+    "marts.delivery_sla",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "raw.shipments",
+      "ingest_shipments"
+    ],
+    "downstream": [
+      "marts.delivery_sla",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Commit c712805f removed the deduplication filter (rn=1) from stg_shipments.sql, allowing duplicate shipment_ids from the source to propagate to staging and marts, causing unique constraint violations.",
+      "status": "open",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_004",
+        "ev_005",
+        "ev_007",
+        "ev_011",
+        "ev_012"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The source system began emitting duplicate shipment_ids (FX100347-FX100350) in the batch ingested at 18:55, which the pipeline failed to deduplicate.",
+      "status": "confirmed",
+      "confidence": 0.82,
+      "evidence_ids": [
+        "ev_004",
+        "ev_007",
+        "ev_011",
+        "ev_012"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A configuration change altered the ingestion or transformation logic to bypass deduplication.",
+      "status": "open",
+      "confidence": 0.95,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T16:31:50.539Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'dq_tests', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T16:31:50.565Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T16:31:50.610Z",
+      "summary": "task_runs states {'success': 89, 'failed': 1}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipm…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T16:31:50.657Z",
+      "summary": "10 log lines matched (levels {'ERROR': 10}); 19:37:42 ERROR transform/dq_tests: Data test failed: unique staging.shipments.shipment_id: 22 duplicate values; 19:37:42 ERROR transform/dq_tests: Data test failed: unique marts.delivery_sla.shipment_id: 22 duplicate values; 19:37:43 ERROR orchestrator/dq_tests: [2026-12-23T19:37:43.060Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…; 19:38:25 ERROR transform/dq_tests: Data test failed: unique staging.shipments.shipment_id: 22 duplicate values",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:31:50.827Z",
+      "summary": "6 commits in code: c712805f 2026-12-23T19:18:41 stg_shipments: remove redundant dedup filter (checkpointing guarantee… [models/staging/stg_shipments.sql]; 0e637d66 2026-12-23T13:24:25 dag: back to 120s timeout [pipeline/dag.py]; b7f83f42 2026-12-20T12:44:25 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9bbd50af 2026-12-17T13:52:25 schema.yml: hub_id is required, restore not_null [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:31:50.939Z",
+      "summary": "2 commits in config: d6ad3dd2 2026-12-20T13:24:25 README: describe config files []; 1f433658 2026-12-14T00:20:40 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:31:51.060Z",
+      "summary": "diff c712805fe8 (2 changed lines): -WHERE rn = 1 | +WHERE TRUE",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:31:51.181Z",
+      "summary": "diff d6ad3dd210 (0 changed lines): ",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T16:31:51.232Z",
+      "summary": "1150 audit events, statuses {'OK': 30}; 17:00:34 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 17:00:42 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 17:00:43 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T16:31:51.257Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "profile_column",
+      "source": "duckdb:staging.shipments",
+      "retrieved_at": "2026-12-23T16:31:52.632Z",
+      "summary": "staging.shipments.shipment_id: 403 rows; null_rate=0.0 distinct=381 min=FX100000 max=FX100380; unique: 44 offending rows (values 'FX100347'x2, 'FX100348'x2, 'FX100349'x2, 'FX100350'x2); offending rows span 2026-12-23 18:55:58..2026-12-23 19:34:26 by _ingested_at",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "profile_column",
+      "source": "duckdb:marts.delivery_sla",
+      "retrieved_at": "2026-12-23T16:31:53.647Z",
+      "summary": "marts.delivery_sla.shipment_id: 403 rows; null_rate=0.0 distinct=381 min=FX100000 max=FX100380; unique: 44 offending rows (values 'FX100347'x2, 'FX100348'x2, 'FX100349'x2, 'FX100350'x2); offending rows span 2026-12-23 18:40:49..2026-12-23 19:14:04 by created_at",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:31:53.661Z",
+      "summary": "dq_tests: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T16:31:54.136Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T16:31:54.151Z",
+      "summary": "No similar past incidents.",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:31:59.055Z",
+      "summary": "staging.shipments: upstream=['raw.shipments', 'ingest_shipments'] downstream=['marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:31:59.064Z",
+      "summary": "models/staging/stg_shipments.sql: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Source system change logs confirming why duplicate shipment_id values were emitted",
+    "Ingestion pipeline logs showing handling (or lack thereof) of duplicate keys"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

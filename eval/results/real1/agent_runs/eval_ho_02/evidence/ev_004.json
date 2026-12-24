@@ -1,0 +1,94 @@
+{
+ "id": "ev_004",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "dq_null_rate staging.scan_events"
+ },
+ "retrieved_at": "2026-12-22T18:55:15.034Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Timestamp parsing bug in staging; Duplicate scan events; Invalid event_type values",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 3.666,
+    "overlap": 2,
+    "incident_id": "pi_036",
+    "title": "Timestamp parsing bug in staging",
+    "failure_class": "app_code_defect",
+    "severity": "high",
+    "opened_at": "2026-12-02T07:07:27.090Z",
+    "resolved_at": "2026-12-02T08:07:27.090Z",
+    "symptoms": [
+     "null event_ts after cast"
+    ],
+    "root_cause": "Timestamp format change broke CAST in SQL.",
+    "resolution": "Used try_cast with explicit format and added null test.",
+    "affected_components": [
+     "staging.scan_events"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.546,
+    "overlap": 2,
+    "incident_id": "pi_028",
+    "title": "Duplicate scan events",
+    "failure_class": "data_quality",
+    "severity": "medium",
+    "opened_at": "2026-10-23T15:07:27.090Z",
+    "resolved_at": "2026-10-23T19:07:27.090Z",
+    "symptoms": [
+     "unique test failed on event_id",
+     "doubled counts in hub throughput"
+    ],
+    "root_cause": "Scanner retry logic re-sent batches.",
+    "resolution": "Deduplicated in staging by event_id; asked source team to fix retries.",
+    "affected_components": [
+     "staging.scan_events"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.14,
+    "overlap": 2,
+    "incident_id": "pi_029",
+    "title": "Invalid event_type values",
+    "failure_class": "data_quality",
+    "severity": "medium",
+    "opened_at": "2026-10-28T08:07:27.090Z",
+    "resolved_at": "2026-10-28T15:07:27.090Z",
+    "symptoms": [
+     "accepted_values test failed",
+     "event_type=UNKNOWN"
+    ],
+    "root_cause": "New scanner model sends event types not in the contract.",
+    "resolution": "Extended contract and mappings.",
+    "affected_components": [
+     "staging.scan_events"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.235,
+    "overlap": 1,
+    "incident_id": "pi_031",
+    "title": "Late source batches caused freshness alert",
+    "failure_class": "data_pipeline",
+    "severity": "low",
+    "opened_at": "2026-11-07T18:07:27.090Z",
+    "resolved_at": "2026-11-07T22:07:27.090Z",
+    "symptoms": [
+     "freshness alert on raw.scan_events",
+     "later recovered"
+    ],
+    "root_cause": "Source system delivery was delayed by upstream maintenance.",
+    "resolution": "No fix needed; added maintenance calendar to alert suppressions.",
+    "affected_components": [
+     "raw.scan_events"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

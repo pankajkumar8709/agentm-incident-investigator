@@ -1,0 +1,49 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30
+ },
+ "retrieved_at": "2026-12-23T16:32:40.768Z",
+ "ok": true,
+ "summary": "2 log lines matched (levels {'WARN': 2}); 18:37:09 WARN source_gen/None: Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]; 19:54:08 WARN partner_api/None: Auth debug: Authorization: Bearer [MASKED:BEARER_TOKEN] from 10.4.2.17",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T18:37:09.270Z",
+    "level": "WARN",
+    "component": "source_gen",
+    "run_id": "run_0005",
+    "task_id": null,
+    "message": "Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+    "attrs": {}
+   },
+   {
+    "ts": "2026-12-23T19:54:08.439Z",
+    "level": "WARN",
+    "component": "partner_api",
+    "run_id": "run_0009",
+    "task_id": null,
+    "message": "Auth debug: Authorization: Bearer [MASKED:BEARER_TOKEN] from 10.4.2.17",
+    "attrs": {}
+   }
+  ],
+  "matched": 2,
+  "by_level": {
+   "WARN": 2
+  },
+  "first_ts": "2026-12-23T18:37:09.270Z",
+  "last_ts": "2026-12-23T19:54:08.439Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

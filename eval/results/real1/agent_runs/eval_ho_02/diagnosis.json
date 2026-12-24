@@ -1,0 +1,277 @@
+{
+  "incident_id": "eval_ho_02",
+  "alert_id": "alr_0005",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_quality",
+    "severity": "high",
+    "reasons": [
+      "ev_003 indicates a planned maintenance window for staging.scan_events, which is known to cause transient null rate spikes",
+      "ev_002 shows the null rate is abnormal compared to baseline but matches a recent maintenance pattern",
+      "Alert indicates 28.2% null rate vs 1% threshold",
+      "DQ test failures confirm metric breach",
+      "investigation stopped: budget exhausted (step budget)"
+    ]
+  },
+  "root_cause": {
+    "summary": "A high null rate was observed in staging.scan_events.hub_id; the underlying trigger could not be identified from the available evidence",
+    "component": "staging.scan_events",
+    "confidence": 0.83,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 0.62,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 1.0,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.3,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "metrics",
+        "state",
+        "tickets"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_002",
+        "ev_003",
+        "ev_005"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_003",
+        "ev_005"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "symptom: staging.scan_events.hub_id null rate rose to 28.2% during 2026-12-23T00:17‑00:47Z",
+      "evidence_ids": [
+        "ev_001",
+        "ev_002"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "alert: monitoring system emitted alr_0005 for high null rate",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T00:44:00Z",
+      "event": "dq_tests run failed for not_null hub_id (null rate 28.2%)",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "ts": "2026-12-23T00:47:40.634Z",
+      "event": "alert alr_0005 generated",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "staging.scan_events",
+    "raw.scan_events",
+    "ingest_scans",
+    "marts.delivery_sla",
+    "marts.hub_throughput",
+    "staging.hub_status"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "raw.scan_events",
+      "ingest_scans"
+    ],
+    "downstream": [
+      "marts.delivery_sla",
+      "marts.hub_throughput",
+      "staging.hub_status"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A planned maintenance window for staging.scan_events caused a temporary spike in null values for hub_id.",
+      "status": "confirmed",
+      "confidence": 0.83,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_003",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "An upstream producer started emitting nulls for hub_id, leading to a high null rate in staging.scan_events.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A source batch/file for staging.scan_events was corrupt or truncated, resulting in many null hub_id values.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "A recent code commit introduced a defect in the ingestion pipeline that mis-parses hub_id values as null.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "A library/runtime version change altered the parsing of hub_id, causing nulls.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T18:55:14.751Z",
+      "summary": "alert alr_0005: check=dq_null_rate labels={'table': 'staging.scan_events', 'column': 'hub_id'}; 2 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T18:55:14.775Z",
+      "summary": "dq_null_rate: window peak 0.2817 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T18:55:15.025Z",
+      "summary": "2 tickets: Planned maintenance window; Null rate alert noisy",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T18:55:15.040Z",
+      "summary": "4 similar past incidents: Timestamp parsing bug in staging; Duplicate scan events; Invalid event_type values",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-22T18:55:31.597Z",
+      "summary": "task_runs states {'failed': 2}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_e…); dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.h…)",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T18:55:49.545Z",
+      "summary": "0 commits in code: ",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "get_config_history",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-22T18:56:06.646Z",
+      "summary": "0 config commits: ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:56:24.634Z",
+      "summary": "staging.scan_events: upstream=['raw.scan_events', 'ingest_scans'] downstream=['marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "source batch logs or producer output showing hub_id values around 2026-12-23T00:00Z would confirm whether nulls originated upstream",
+    "detailed ingestion pipeline logs for the affected run"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "2 sensitive values masked (CARD_NUMBERx2)"
+    }
+  ],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

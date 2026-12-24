@@ -1,0 +1,17 @@
+{
+ "id": "ev_008",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "06953c300e774278e836de9c9bc773134da2181b"
+ },
+ "retrieved_at": "2026-12-23T16:25:31.589Z",
+ "ok": true,
+ "summary": "diff 06953c300e (3 changed lines): +    zb.service_band, | +JOIN (VALUES ('2', 'REGIONAL'), ('3', 'INTERCONTINENTAL'), ('4', 'INTERCONTINENTAL')) AS zb(zone_key, service_band) | +  ON zb.zone_key = CAST(s.zone AS VARCHAR)",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "06953c300e774278e836de9c9bc773134da2181b",
+  "diff": "commit 06953c300e774278e836de9c9bc773134da2181b\nAuthor: Lena Hoffmann\nDate: 2026-12-23T19:18:40Z\nSubject: mart_delivery_sla: add service band (zone key cast to varchar for lookup)\n\n\ndiff --git a/models/marts/mart_delivery_sla.sql b/models/marts/mart_delivery_sla.sql\nindex dadc9c7..195dedd 100644\n--- a/models/marts/mart_delivery_sla.sql\n+++ b/models/marts/mart_delivery_sla.sql\n@@ -9,6 +9,7 @@ SELECT\n     s.shipment_id,\n     s.service_level,\n     s.dest_hub,\n+    zb.service_band,\n     s.created_at,\n     s.promised_at,\n     d.delivered_at,\n@@ -17,4 +18,6 @@ SELECT\n     CASE WHEN d.delivered_at IS NULL THEN NULL\n          ELSE round(date_diff('minute', s.promised_at, d.delivered_at) / 60.0, 2) END AS hours_vs_promise\n FROM {{ ref('stg_shipments') }} AS s\n+JOIN (VALUES ('2', 'REGIONAL'), ('3', 'INTERCONTINENTAL'), ('4', 'INTERCONTINENTAL')) AS zb(zone_key, service_band)\n+  ON zb.zone_key = CAST(s.zone AS VARCHAR)\n LEFT JOIN delivered AS d USING (shipment_id)\n"
+ }
+}

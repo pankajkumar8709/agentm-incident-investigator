@@ -1,0 +1,29 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T16:29:34.140Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'mart_revenue_daily', 'dag': 'logistics_daily'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T19:36:37.012Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: mart_revenue_daily",
+   "description": "Task mart_revenue_daily of DAG logistics_daily failed in run_0008 after retries. Last error: BinderException: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg",
+   "severity_hint": "high",
+   "labels": {
+    "task": "mart_revenue_daily",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-23T19:06:37.012Z",
+    "end": "2026-12-23T19:36:37.012Z"
+   }
+  },
+  "related": []
+ }
+}

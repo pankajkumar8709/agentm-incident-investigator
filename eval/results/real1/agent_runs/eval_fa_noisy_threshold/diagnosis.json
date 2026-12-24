@@ -1,0 +1,260 @@
+{
+  "incident_id": "eval_fa_noisy_threshold",
+  "alert_id": "alr_0008",
+  "verdict": "insufficient_evidence",
+  "classification": {
+    "domain": "data_pipeline",
+    "severity": "low",
+    "reasons": [
+      "ev_002 shows freshness within normal range",
+      "ev_003 indicates planned maintenance window for raw.scan_events",
+      "freshness within normal range (ev_002)",
+      "investigation stopped: h1 confirmed by direct evidence from alert context and baseline comparison; all alternative hypotheses refuted or unsupported."
+    ]
+  },
+  "root_cause": {
+    "summary": "Insufficient evidence for a confirmed root cause. Best candidate: The alert was a false alarm; raw.scan_events freshness lag of 57 minutes falls within normal variation and no underlying pipeline failure occurred.",
+    "component": "raw.scan_events",
+    "confidence": 0.29,
+    "confidence_breakdown": {
+      "independent_sources": 0.333,
+      "directness": 0.12,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.167,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.95,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 0.453,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "abstained: confidence 0.29 < 0.35"
+      ],
+      "independent_source_families": [
+        "metrics"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_002"
+      ],
+      "scoring_evidence": [
+        "ev_002"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Normal variation in raw.scan_events freshness kept lag at 57 minutes, well within baseline (ev_002)",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "The freshness monitor evaluated the metric and found it below the alert threshold (ev_001)",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "The monitor generated an alert for stale data despite the lag being acceptable (ev_001)",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert alr_0008 was emitted (ev_001)",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T06:17:46.086Z",
+      "event": "Alert alr_0008 fired for raw.scan_events freshness lag",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "raw.scan_events"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "ingest_scans"
+    ],
+    "downstream": [
+      "staging.scan_events",
+      "marts.delivery_sla",
+      "marts.hub_throughput",
+      "staging.hub_status"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The alert is a false alarm due to normal variation in data freshness for raw.scan_events, with no underlying failure.",
+      "status": "open",
+      "confidence": 0.29,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A planned maintenance window for raw.scan_events caused a temporary delay in data ingestion, leading to the observed freshness lag.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_002",
+        "ev_003"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "An upstream task failure (e.g., column rename or load failure) caused raw.scan_events to miss its scheduled load, resulting in stale data.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "A resource exhaustion event (e.g., memory or quota limit) caused the raw.scan_events load to be killed or delayed, leading to staleness.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "A misconfiguration in the schedule or dependency order caused raw.scan_events to run late or not at all.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h6",
+      "statement": "A column used by downstream models was renamed or dropped in the source/raw layer, breaking consumers that reference the old name.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h7",
+      "statement": "A column's type or format changed (e.g. string vs timestamp, units), causing conversion failures or wrong values.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T18:50:04.356Z",
+      "summary": "alert alr_0008: check=freshness labels={'table': 'raw.scan_events'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T18:50:04.372Z",
+      "summary": "freshness_seconds: window peak 192.2 vs baseline mean 533.1 (sd 517), z=-0.66; within_normal_range; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T18:50:04.652Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T18:50:04.662Z",
+      "summary": "4 similar past incidents: Late source batches caused freshness alert; scan_events load failing after upstream column rename; Insert quota hit during replay",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "get_config_history",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-22T18:50:41.141Z",
+      "summary": "6 config commits: 3dfcbf7f 2026-12-19T15:41:08 README: describe config files; 9c27bced 2026-12-13T02:37:23 Alerting: final thresholds after SRE review; dc270046 2026-12-06T15:41:38 Quota: raise queries/hour to 600; 81204041 2026-11-30T01:45:53 Quota: raise rows/day to 60k",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:51:00.511Z",
+      "summary": "raw.scan_events: upstream=['ingest_scans'] downstream=['staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "direct evidence of the mechanism (error text, diff or audit event stating the cause)",
+    "checks to rule out alternative hypotheses ['h3', 'h4', 'h5', 'h6', 'h7']",
+    "playbook key evidence not confirmed: earliest failed task run with error text",
+    "playbook key evidence not confirmed: timeline showing the first failure precedes the alert"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

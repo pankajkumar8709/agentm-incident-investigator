@@ -1,0 +1,62 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T10:01:30.157Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 3 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T12:50:09.120Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: ingest_rates",
+   "description": "Task ingest_rates of DAG logistics_daily failed in run_0008 after retries. Last error: CloudError: RESOURCE_EXHAUSTED: Quota exceeded: 'bigquery_queries_per_hour' limit 20 per hour (used 102).",
+   "severity_hint": "high",
+   "labels": {
+    "task": "ingest_rates",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-23T12:20:09.120Z",
+    "end": "2026-12-23T12:50:09.120Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-23T12:50:09.120Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_shipments",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_shipments",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0003",
+    "ts": "2026-12-23T12:50:09.120Z",
+    "check": "task_failure",
+    "title": "Task failed: stg_scan_events",
+    "severity_hint": "high",
+    "labels": {
+     "task": "stg_scan_events",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0004",
+    "ts": "2026-12-23T12:50:09.120Z",
+    "check": "quota",
+    "title": "Quota nearly exhausted: bigquery_queries_per_hour",
+    "severity_hint": "critical",
+    "labels": {
+     "quota": "bigquery_queries_per_hour"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T10:04:50.104Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T12:48:33.199Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: ingest_rates",
+   "description": "Task ingest_rates of DAG logistics_daily failed in run_0008 after retries. Last error: CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on resource 'partner/v1/rates' (or it may not exist).",
+   "severity_hint": "high",
+   "labels": {
+    "task": "ingest_rates",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-23T12:18:33.199Z",
+    "end": "2026-12-23T12:48:33.199Z"
+   }
+  },
+  "related": []
+ }
+}

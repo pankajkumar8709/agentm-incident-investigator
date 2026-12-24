@@ -1,0 +1,379 @@
+{
+  "incident_id": "eval_dq_null_service_level",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_quality",
+    "severity": "medium",
+    "reasons": [
+      "ev_011",
+      "ev_012",
+      "null_rate 19.1% exceeds threshold 1% affecting staging.shipments and downstream marts",
+      "investigation stopped: deterministic sufficiency: confirmed hypothesis with direct, multi-source evidence; alternatives ruled out"
+    ]
+  },
+  "root_cause": {
+    "summary": "A source batch (shipments_run_9759) loaded null values into raw.shipments.service_level, which propagated to staging.shipments.service_level and triggered the null‑rate breach",
+    "component": "raw.shipments",
+    "confidence": 0.9,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.75,
+      "timeline_fit": 0.667,
+      "cause_timing": 1.0,
+      "domain_agreement": 1.0,
+      "llm_self_assessment": 0.93,
+      "weights": {
+        "independent_sources": 0.2,
+        "directness": 0.22,
+        "no_unresolved_contradictions": 0.1,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.08,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.05
+      },
+      "domain_agreement_notes": [],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "causal_order_violation-0.033"
+      ],
+      "independent_source_families": [
+        "duckdb",
+        "logs",
+        "metrics"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_002",
+        "ev_004",
+        "ev_011",
+        "ev_012"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_004",
+        "ev_011",
+        "ev_012"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Trigger: source batch shipments_run_9759 contained nulls in service_level and was loaded into raw.shipments",
+      "evidence_ids": [
+        "ev_011"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism: ingest_shipments pipeline ingested the batch, propagating the nulls to staging.shipments",
+      "evidence_ids": [
+        "ev_011",
+        "ev_012"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom: Data quality test not_null on staging.shipments.service_level failed (null rate 19.1%)",
+      "evidence_ids": [
+        "ev_004",
+        "ev_011"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert: dq_null_rate monitor raised alert alr_0001 for staging.shipments.service_level",
+      "evidence_ids": [
+        "ev_001",
+        "ev_002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T12:47:26Z",
+      "event": "Null values first seen in raw.shipments (batch shipments_run_9759)",
+      "evidence_ids": [
+        "ev_011"
+      ]
+    },
+    {
+      "ts": "2026-12-23T12:49:51Z",
+      "event": "Data test failure logged for staging.shipments.service_level not_null constraint",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T12:51:03Z",
+      "event": "dq_null_rate alert alr_0001 generated",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "staging.shipments",
+    "raw.shipments",
+    "marts.delivery_sla",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "raw.shipments",
+      "ingest_shipments"
+    ],
+    "downstream": [
+      "marts.delivery_sla",
+      "marts.revenue_daily",
+      "staging.shipments"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The high null rate in staging.shipments.service_level is caused by upstream source data containing nulls in raw.shipments for batch shipments_run_9759.",
+      "status": "confirmed",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_011",
+        "ev_012"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A recent schema change made service_level nullable, causing the null rate alert.",
+      "status": "open",
+      "confidence": 0.1,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "A code commit introduced a defect in the ingestion pipeline that incorrectly sets service_level to null.",
+      "status": "refuted",
+      "confidence": 0.05,
+      "evidence_ids": [
+        "ev_003",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "An IAM permission was revoked, preventing ingestion of non-null values.",
+      "status": "refuted",
+      "confidence": 0.02,
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "The alert is a false alarm due to a temporary spike in nulls that will resolve automatically.",
+      "status": "open",
+      "confidence": 0.03,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T10:02:50.151Z",
+      "summary": "alert alr_0001: check=dq_null_rate labels={'table': 'staging.shipments', 'column': 'service_level'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T10:02:50.162Z",
+      "summary": "dq_null_rate: window peak 0.1911 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T10:02:50.180Z",
+      "summary": "task_runs states {'success': 89, 'failed': 1}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.shipments.ser…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T10:02:50.193Z",
+      "summary": "6 log lines matched (levels {'ERROR': 6}); 12:49:51 ERROR transform/dq_tests: Data test failed: not_null staging.shipments.service_level: null rate 0.191 > 0.01 (90/47…; 12:49:52 ERROR orchestrator/dq_tests: [2026-12-23T12:49:52.122Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…; 12:50:24 ERROR transform/dq_tests: Data test failed: not_null staging.shipments.service_level: null rate 0.191 > 0.01 (90/47…; 12:50:24 ERROR orchestrator/dq_tests: [2026-12-23T12:50:24.645Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T10:02:50.280Z",
+      "summary": "5 commits in code: 3f3fee7b 2026-12-23T07:02:10 dag: back to 120s timeout [pipeline/dag.py]; 3f02dada 2026-12-20T06:22:10 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 3026364c 2026-12-17T07:30:10 schema.yml: hub_id is required, restore not_null [models/schema.yml]; cace8511 2026-12-14T05:38:10 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T10:02:50.330Z",
+      "summary": "2 commits in config: b316a8e5 2026-12-20T07:02:10 README: describe config files []; 6cd7e399 2026-12-13T17:58:25 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T10:02:50.389Z",
+      "summary": "diff 6b4fa9f50d (2 changed lines): -from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records  # noqa | +from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T10:02:50.436Z",
+      "summary": "diff 6cd7e39942 (10 changed lines): -  max_null_rate: 0.02 | +  max_null_rate: 0.01 | -  row_count_drop_pct: 25 | +  row_count_drop_pct: 20 | -  quota_used_pct: 90 | -  freshness_minutes: 90",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T10:02:50.452Z",
+      "summary": "1150 audit events, statuses {'OK': 30}; 10:27:28 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 10:27:33 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 10:27:33 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T10:02:50.461Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T10:11:35.143Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T10:11:35.143Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T10:11:35.143Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T10:11:35.143Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "profile_column",
+      "source": "duckdb:staging.shipments",
+      "retrieved_at": "2026-12-23T10:02:51.297Z",
+      "summary": "staging.shipments.service_level: 471 rows; null_rate=0.1911 distinct=4 min=EXPRESS_SAVER max=STANDARD_OVERNIGHT; not_null: 90 offending rows (values Nonex90); offending rows span 2026-12-23 12:47:26..2026-12-23 12:47:26 by _ingested_at; same values upstream in raw.shipments: 90 rows batch shipments_run_9759 (90/90); row_count 471 vs min 1",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T10:02:51.327Z",
+      "summary": "27 log lines matched (levels {'INFO': 27}); 10:27:27 INFO orchestrator/ingest_shipments: [2026-12-23T10:27:27.586Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=…; 10:28:11 INFO ingest/ingest_shipments: Loaded 288 rows into raw.shipments from 1 batch file(s); 10:28:11 INFO orchestrator/ingest_shipments: [2026-12-23T10:28:11.556Z] {taskinstance.py:1946} INFO - Marking task as SUCCESS. dag_id=…; 10:46:07 INFO orchestrator/ingest_shipments: [2026-12-23T10:46:07.855Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=…",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T10:02:51.341Z",
+      "summary": "staging.shipments: upstream=['raw.shipments', 'ingest_shipments'] downstream=['marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T10:02:51.621Z",
+      "summary": "2 tickets: Planned maintenance window; Null rate alert noisy",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T10:02:51.629Z",
+      "summary": "4 similar past incidents: Null customer_id spike; New nullable column broke strict INSERT; Timestamp parsing bug in staging",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T10:02:54.072Z",
+      "summary": "raw.shipments: upstream=['ingest_shipments'] downstream=['staging.shipments', 'marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "direct inspection of the source file that produced batch shipments_run_9759 to confirm nulls originated upstream"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

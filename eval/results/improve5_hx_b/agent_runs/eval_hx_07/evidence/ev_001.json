@@ -1,0 +1,28 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T16:32:40.671Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=quota labels={'quota': 'bigquery_queries_per_hour'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T20:57:49.813Z",
+   "source": "monitor",
+   "check": "quota",
+   "title": "Quota nearly exhausted: bigquery_queries_per_hour",
+   "description": "Quota bigquery_queries_per_hour is at 94% of its limit.",
+   "severity_hint": "high",
+   "labels": {
+    "quota": "bigquery_queries_per_hour"
+   },
+   "window": {
+    "start": "2026-12-23T20:27:49.813Z",
+    "end": "2026-12-23T20:57:49.813Z"
+   }
+  },
+  "related": []
+ }
+}

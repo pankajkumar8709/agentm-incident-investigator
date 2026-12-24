@@ -1,0 +1,35 @@
+{
+ "id": "ev_013",
+ "tool": "search_tickets",
+ "args": {
+  "query": "maintenance change planned raw.shipments"
+ },
+ "retrieved_at": "2026-12-23T16:35:12.331Z",
+ "ok": true,
+ "summary": "2 tickets: Planned maintenance window; BF-77: approved historical shipments backfill",
+ "source": "tickets/tickets.jsonl",
+ "data": {
+  "tickets": [
+   {
+    "score": 5.255,
+    "overlap": 2,
+    "ticket_id": "TCK-1009",
+    "ts": "2026-12-11T07:44:23.339Z",
+    "author": "Sam Patel",
+    "title": "Planned maintenance window",
+    "body": "Source scanner network maintenance Sunday 02:00-04:00 UTC. Expect late scan batches.",
+    "status": "closed"
+   },
+   {
+    "score": 4.868,
+    "overlap": 2,
+    "ticket_id": "TCK-1013",
+    "ts": "2026-12-23T19:18:38.943Z",
+    "author": "Marcus Webb",
+    "title": "BF-77: approved historical shipments backfill",
+    "body": "Backfilling 240 historical shipments (last 6 days) from the archive for the quarterly audit. Expect a one-off volume spike in raw.shipments today. Approved by data governance; no action needed.",
+    "status": "open"
+   }
+  ]
+ }
+}

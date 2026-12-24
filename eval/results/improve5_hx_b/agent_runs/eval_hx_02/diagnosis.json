@@ -1,0 +1,375 @@
+{
+  "incident_id": "eval_hx_02",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_quality",
+    "severity": "high",
+    "reasons": [
+      "ev_002",
+      "ev_004",
+      "ev_005",
+      "Task failure stops downstream processing and affects downstream analytics",
+      "investigation stopped: diminishing returns: 2 consecutive steps without new support/contradiction"
+    ]
+  },
+  "root_cause": {
+    "summary": "Incoming source batch rows contain timestamps in DD/MM/YYYY format, which the unchanged stg_scan_events SQL model cannot cast to TIMESTAMP, causing a conversion error.",
+    "component": "source_scan_events",
+    "confidence": 0.76,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 0.7,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.7,
+      "timeline_fit": 0.333,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.667,
+      "llm_self_assessment": 0.85,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "sweep signature says app_code_defect"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "causal_order_violation-0.067"
+      ],
+      "independent_source_families": [
+        "git:code",
+        "logs",
+        "metrics"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_002",
+        "ev_004",
+        "ev_005"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_004",
+        "ev_005"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Source batch rows have timestamp strings like \"23/12/2026 19:08:55\" (DD/MM/YYYY) instead of the expected YYYY-MM-DD format.",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "During the CAST operation in the stg_scan_events model, the malformed timestamps trigger a ConversionException.",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "The task stg_scan_events fails, recorded as a task_failure metric anomaly.",
+      "evidence_ids": [
+        "ev_002",
+        "ev_004"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Monitoring raises a task_failure alert for stg_scan_events.",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T19:35:09Z",
+      "event": "Error log entry showing malformed timestamp and ConversionException",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T19:35:10Z",
+      "event": "Task instance logs record task failure due to the exception",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T19:35:54Z",
+      "event": "Alert generated for task_failure on stg_scan_events",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "affected_components": [
+    "stg_scan_events",
+    "downstream marts consuming its output"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": []
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Incoming source batch contains timestamps in DD/MM/YYYY format instead of expected YYYY-MM-DD, causing conversion failure in unchanged SQL.",
+      "status": "confirmed",
+      "confidence": 0.76,
+      "evidence_ids": [
+        "ev_004",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A recent code commit modified the SQL transformation logic or timestamp parsing, introducing the conversion error.",
+      "status": "refuted",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A schema contract change altered the expected format of the event_ts column, causing the consumer to fail on valid data.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "The task failure is a false alarm or transient noise, as the baseline shows low variance and no other tasks are failing.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.15,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.5,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T16:26:48.402Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'stg_scan_events', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T16:26:48.433Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T16:26:48.487Z",
+      "summary": "task_runs states {'success': 85, 'failed': 1, 'upstream_failed': 4}; non-success: dq_tests=upstream_failed (upstream failed: mart_delivery_sla, mart_hub_throughput); stg_hub_status=upstream_failed (upstream failed: stg_scan_events); mart_hub_throughput=upstream_failed (upstream failed: stg_scan_events); mart_delivery_sla=upstream_failed (upstream failed: stg_scan_events)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T16:26:48.552Z",
+      "summary": "10 log lines matched (levels {'ERROR': 7, 'WARN': 3}); 19:35:09 ERROR transform/stg_scan_events: Model stg_scan_events failed: Conversion Error: invalid timestamp field format: \"23/12/20…; 19:35:10 ERROR orchestrator/stg_scan_events: [2026-12-23T19:35:10.784Z] {taskinstance.py:1946} ERROR - Task failed with exception: Con…; 19:35:17 ERROR transform/stg_scan_events: Model stg_scan_events failed: Conversion Error: invalid timestamp field format: \"23/12/20…; 19:35:18 ERROR orchestrator/stg_scan_events: [2026-12-23T19:35:18.169Z] {taskinstance.py:1946} ERROR - Task failed with exception: Con…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:26:48.687Z",
+      "summary": "5 commits in code: 0e637d66 2026-12-23T13:24:25 dag: back to 120s timeout [pipeline/dag.py]; b7f83f42 2026-12-20T12:44:25 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9bbd50af 2026-12-17T13:52:25 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 211c4ad4 2026-12-14T12:00:25 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:26:48.803Z",
+      "summary": "2 commits in config: d6ad3dd2 2026-12-20T13:24:25 README: describe config files []; 1f433658 2026-12-14T00:20:40 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:26:48.905Z",
+      "summary": "diff d6ad3dd210 (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T16:26:48.942Z",
+      "summary": "982 audit events, statuses {'OK': 30}; 17:00:34 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 17:00:42 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 17:00:43 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T16:26:48.964Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:26:48.980Z",
+      "summary": "stg_scan_events: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T16:26:49.312Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T16:26:49.330Z",
+      "summary": "No similar past incidents.",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "run_sql_select",
+      "source": "duckdb:warehouse",
+      "retrieved_at": "2026-12-23T16:26:53.134Z",
+      "summary": "SQL error: Catalog Error: Table with name source_scan_events does not exist!\nDid you mean \"pg_constraint\"?\n\nLINE 1: SELECT * FROM (SELECT event_ts FROM source_scan_events WHERE event_ts LIKE '%/%' LIMIT 10) AS...\n                                            ^^^^^^^^^^^^^^^^^^",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "describe_schema",
+      "source": "duckdb:information_schema",
+      "retrieved_at": "2026-12-23T16:26:54.547Z",
+      "summary": "No such table/schema: stg_scan_events",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:27:54.449Z",
+      "summary": "source_scan_events: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Raw source file sample showing the DD/MM/YYYY timestamps",
+    "Schema description of source_scan_events to confirm no recent contract change",
+    "Data quality test results for the source batch",
+    "run_sql_select returned no usable data (SQL error: Catalog Error: Table with name source_scan_events does not exist!\nDid you mean )"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

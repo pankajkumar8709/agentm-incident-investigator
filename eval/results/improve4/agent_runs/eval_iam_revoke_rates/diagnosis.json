@@ -1,0 +1,355 @@
+{
+  "incident_id": "eval_iam_revoke_rates",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "auth_permissions",
+    "severity": "high",
+    "reasons": [
+      "ev_004",
+      "ev_008",
+      "The failure blocks the ingest_rates task, which is the sole upstream for raw.rates and marts.revenue_daily (ev_010), causing data staleness in downstream marts.",
+      "The IAM state confirms the required role 'roles/partnerapi.rateReader' is missing from the principal, and audit events show PERMISSION_DENIED (ev_008).",
+      "investigation stopped: Hypothesis h1 is confirmed by direct evidence from ev_004 (error text) and ev_008 (IAM audit showing missing role). Other hypotheses are refuted by ev_005, ev_006, ev_007, and ev_009."
+    ]
+  },
+  "root_cause": {
+    "summary": "The IAM role 'roles/partnerapi.rateReader' was removed from the service account 'sa-ingest@fedex-sim.iam', causing the 'ingest_rates' task to fail with PERMISSION_DENIED when attempting to read 'partner/v1/rates'.",
+    "component": "sa-ingest@fedex-sim.iam",
+    "confidence": 0.77,
+    "confidence_breakdown": {
+      "independent_sources": 0.667,
+      "directness": 0.62,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.8,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.667,
+      "llm_self_assessment": 0.95,
+      "weights": {
+        "independent_sources": 0.2,
+        "directness": 0.22,
+        "no_unresolved_contradictions": 0.1,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.08,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.05
+      },
+      "domain_agreement_notes": [
+        "sweep signature says app_code_defect"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "cloud",
+        "metrics"
+      ],
+      "supporting_evidence": [
+        "ev_002",
+        "ev_004",
+        "ev_008"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_008"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "The service account 'sa-ingest@fedex-sim.iam' lost the 'roles/partnerapi.rateReader' role, which is the only role granting 'partnerapi.rates.read'.",
+      "evidence_ids": [
+        "ev_008"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "The 'ingest_rates' task executed a request to 'partner/v1/rates' using the service account, resulting in a PERMISSION_DENIED error because the required permission was no longer granted.",
+      "evidence_ids": [
+        "ev_004",
+        "ev_008"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "The task failed after retries, triggering a task_failure alert.",
+      "evidence_ids": [
+        "ev_002",
+        "ev_004"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T10:29:35Z",
+      "event": "Last successful (OK) IAM event for the principal before the failure window.",
+      "evidence_ids": [
+        "ev_008"
+      ]
+    },
+    {
+      "ts": "2026-12-23T12:48:00Z",
+      "event": "ingest_rates task failed with CloudError: PERMISSION_DENIED.",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T12:48:33Z",
+      "event": "Alert alr_0001 raised for task_failure of ingest_rates.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "ingest_rates",
+    "raw.rates",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.rates",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The IAM role 'roles/partnerapi.rateReader' was removed from the service account 'sa-ingest@fedex-sim.iam', causing the 'partnerapi.rates.read' permission to be denied.",
+      "status": "confirmed",
+      "confidence": 0.77,
+      "evidence_ids": [
+        "ev_004",
+        "ev_008"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A configuration change altered the connection string or resource scope to point to a resource the principal is not authorized to access.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_004",
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "The partner API service itself is degraded or returning 403 errors due to an external issue.",
+      "status": "refuted",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_004",
+        "ev_008",
+        "ev_009"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "A code change in the ingestion logic introduced a bug that triggers a permission check incorrectly.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_004",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T10:04:50.106Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T10:04:50.116Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T10:04:50.134Z",
+      "summary": "task_runs states {'success': 87, 'failed': 1, 'upstream_failed': 2}; non-success: dq_tests=upstream_failed (upstream failed: mart_revenue_daily); mart_revenue_daily=upstream_failed (upstream failed: ingest_rates); ingest_rates=failed (CloudError: PERMISSION_DENIED: Permission 'partnerapi.rates.read' denied on res…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T10:04:50.152Z",
+      "summary": "5 log lines matched (levels {'ERROR': 4, 'WARN': 1}); 12:48:00 ERROR orchestrator/ingest_rates: [2026-12-23T12:48:00.444Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo…; 12:48:01 ERROR orchestrator/ingest_rates: [2026-12-23T12:48:01.149Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo…; 12:48:01 ERROR orchestrator/ingest_rates: [2026-12-23T12:48:01.752Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo…; 12:48:01 ERROR orchestrator/ingest_rates: [2026-12-23T12:48:01.798Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T10:04:50.253Z",
+      "summary": "5 commits in code: 3f3fee7b 2026-12-23T07:02:10 dag: back to 120s timeout [pipeline/dag.py]; 3f02dada 2026-12-20T06:22:10 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 3026364c 2026-12-17T07:30:10 schema.yml: hub_id is required, restore not_null [models/schema.yml]; cace8511 2026-12-14T05:38:10 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T10:04:50.323Z",
+      "summary": "2 commits in config: b316a8e5 2026-12-20T07:02:10 README: describe config files []; 6cd7e399 2026-12-13T17:58:25 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T10:04:50.385Z",
+      "summary": "diff b316a8e5e5 (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T10:04:50.413Z",
+      "summary": "980 audit events, statuses {'OK': 27, 'PERMISSION_DENIED': 3} | PERMISSION GAP: sa-ingest@fedex-sim.iam lacks partnerapi.rates.read: current roles ['roles/bigquery.dataEditor', 'roles/bigquery.jobUser', 'roles/storage.objectViewer'] do not grant it (granted by ['roles/partnerapi.rateReader']); last OK at 10:29:35; 12:48:00 sa-ingest@fedex-sim.iam partnerapi.rates.read PERMISSION_DENIED; 12:48:00 sa-ingest@fedex-sim.iam partnerapi.rates.read PERMISSION_DENIED; 12:48:01 sa-ingest@fedex-sim.iam partnerapi.rates.read PERMISSION_DENIED",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T10:04:50.428Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T10:11:35.143Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T10:11:35.143Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T10:11:35.143Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T10:11:35.143Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T10:04:50.436Z",
+      "summary": "ingest_rates: upstream=[] downstream=['raw.rates', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T10:04:50.752Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T10:04:50.766Z",
+      "summary": "4 similar past incidents: Wrong partner base URL in connections; Partner API very slow; Partner rate payload field renamed",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T10:04:55.402Z",
+      "summary": "sa-ingest@fedex-sim.iam: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "The exact timestamp and author of the IAM role removal are not present in the evidence log; ev_008 shows the current state and last OK event but not the specific change event."
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "1 sensitive values masked (HIGH_ENTROPYx1)"
+    }
+  ],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

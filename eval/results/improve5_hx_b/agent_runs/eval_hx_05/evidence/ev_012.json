@@ -1,0 +1,14 @@
+{
+ "id": "ev_012",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "task_failure mart_revenue_daily"
+ },
+ "retrieved_at": "2026-12-23T16:29:35.121Z",
+ "ok": true,
+ "summary": "No similar past incidents.",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": []
+ }
+}

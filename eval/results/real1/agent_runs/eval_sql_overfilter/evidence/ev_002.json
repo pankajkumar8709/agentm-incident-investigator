@@ -1,0 +1,45 @@
+{
+ "id": "ev_002",
+ "tool": "compare_baseline",
+ "args": {
+  "metric": "table_row_count",
+  "label_contains": "staging.shipments"
+ },
+ "retrieved_at": "2026-12-22T19:44:07.805Z",
+ "ok": true,
+ "summary": "table_row_count: window peak 198 vs baseline mean 302.2 (sd 7.75), z=-13.43; abnormal; similar to 24h earlier: False",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "metric": "table_row_count",
+  "window": [
+   "2026-12-23T17:16:49.514Z",
+   "2026-12-23T17:46:49.514Z"
+  ],
+  "window_stats": {
+   "n": 3,
+   "min": 198.0,
+   "max": 335.0,
+   "mean": 289.3333,
+   "std": 64.5824,
+   "last": 198.0,
+   "first": 335.0
+  },
+  "baseline_stats": {
+   "n": 6,
+   "min": 288.0,
+   "max": 309.0,
+   "mean": 302.1667,
+   "std": 7.7549,
+   "last": 309.0,
+   "first": 288.0
+  },
+  "same_window_24h_earlier": {
+   "n": 0
+  },
+  "z_score": -13.43,
+  "relative_change": -0.345,
+  "abnormal_vs_baseline": true,
+  "similar_to_24h_earlier": false,
+  "assessment": "abnormal"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "mart_revenue_daily"
+ },
+ "retrieved_at": "2026-12-23T16:29:34.241Z",
+ "ok": true,
+ "summary": "8 log lines matched (levels {'ERROR': 7, 'WARN': 1}); 19:36:07 ERROR transform/mart_revenue_daily: Model mart_revenue_daily failed: Binder Error: No function matches the given name and arg\u2026; 19:36:08 ERROR orchestrator/mart_revenue_daily: [2026-12-23T19:36:08.643Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin\u2026; 19:36:16 ERROR transform/mart_revenue_daily: Model mart_revenue_daily failed: Binder Error: No function matches the given name and arg\u2026; 19:36:17 ERROR orchestrator/mart_revenue_daily: [2026-12-23T19:36:17.215Z] {taskinstance.py:1946} ERROR - Task failed with exception",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T19:36:07.688Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "Model mart_revenue_daily failed: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "error_type": "BinderException",
+     "sql_file": "models/marts/mart_revenue_daily.sql",
+     "table": "marts.revenue_daily"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:36:08.683Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T19:36:08.643Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 1,
+     "traceback": "esource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.BinderException: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^\n",
+     "tb_summary": "tion: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:36:16.439Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "Model mart_revenue_daily failed: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "error_type": "BinderException",
+     "sql_file": "models/marts/mart_revenue_daily.sql",
+     "table": "marts.revenue_daily"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:36:17.248Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T19:36:17.215Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 2,
+     "traceback": "esource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.BinderException: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^\n",
+     "tb_summary": "tion: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:36:22.982Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "Model mart_revenue_daily failed: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "error_type": "BinderException",
+     "sql_file": "models/marts/mart_revenue_daily.sql",
+     "table": "marts.revenue_daily"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:36:23.819Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T19:36:23.786Z] {taskinstance.py:1946} ERROR - Task failed with exception: BinderException: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "BinderException",
+     "try_number": 3,
+     "traceback": "esource=f\"warehouse/{m.table}\",\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 permission=\"bigquery.tables.create\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\warehouse.py\", line 40, in execute\n    self.con.execute(sql)\n    ~~~~~~~~~~~~~~~~^^^^^\n_duckdb.BinderException: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^\n",
+     "tb_summary": "tion: Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -> HUGEINT\n\tsum(arg SMALLINT, /) -> HUGEINT\n\tsum(arg INTEGER, /) -> HUGEINT\n\tsum(arg BIGINT, /) -> HUGEINT\n\tsum(arg HUGEINT, /) -> HUGEINT\n\tsum(arg DOUBLE, /) -> DOUBLE\n\tsum(arg BIGNUM, /) -> BIGNUM\n\n\nLINE 7:     round(sum(s.weight_kg), 2) AS total_weight_kg,\n                  ^^^^^^^^^^^^^^^^\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:36:23.954Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T19:36:23.933Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:36:33.365Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T19:36:33.348Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_revenue_daily']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 8,
+  "by_level": {
+   "ERROR": 7,
+   "WARN": 1
+  },
+  "first_ts": "2026-12-23T19:36:07.688Z",
+  "last_ts": "2026-12-23T19:36:33.365Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

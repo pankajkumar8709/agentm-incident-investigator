@@ -1,0 +1,44 @@
+{
+ "id": "ev_002",
+ "tool": "compare_baseline",
+ "args": {
+  "metric": "quota_used_pct"
+ },
+ "retrieved_at": "2026-12-23T16:32:40.700Z",
+ "ok": true,
+ "summary": "quota_used_pct: window peak 87.08 vs baseline mean 14.21 (sd 19.7), z=3.71; abnormal; similar to 24h earlier: False",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "metric": "quota_used_pct",
+  "window": [
+   "2026-12-23T20:27:49.813Z",
+   "2026-12-23T20:57:49.813Z"
+  ],
+  "window_stats": {
+   "n": 6,
+   "min": 2.39,
+   "max": 87.08,
+   "mean": 35.4517,
+   "std": 34.3584,
+   "last": 2.52,
+   "first": 55.83
+  },
+  "baseline_stats": {
+   "n": 42,
+   "min": 1.02,
+   "max": 83.75,
+   "mean": 14.2088,
+   "std": 19.664,
+   "last": 2.25,
+   "first": 5.83
+  },
+  "same_window_24h_earlier": {
+   "n": 0
+  },
+  "z_score": 3.71,
+  "relative_change": 5.129,
+  "abnormal_vs_baseline": true,
+  "similar_to_24h_earlier": false,
+  "assessment": "abnormal"
+ }
+}

@@ -10,7 +10,7 @@ web/dist/
 .pytest_cache/
 *.duckdb
 
-eval/results/*/agent_runs/
+eval/results/*/agent_runs/.cache/
 eval/results/.judge_cache/
 web/shots/
 .kiro/

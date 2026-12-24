@@ -1,0 +1,401 @@
+{
+  "incident_id": "eval_hx_05",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "other",
+    "severity": "high",
+    "reasons": [
+      "ev_002",
+      "ev_004",
+      "ev_005",
+      "Task failure with type mismatch indicates potential impact on revenue reporting",
+      "investigation stopped: The only code change (ev_016) is a timeout reduction in dag.py, which does not explain the sum(VARCHAR) binder error (ev_004). No SQL model changes exist (ev_013). The error is a type mismatch in the query, but no schema change (h2 refuted) or data quality issue (h3) is evidenced by direct proof. The timeout change is a real change but does not match the error mechanism. With 2 steps left and no discriminating call available to confirm h3 or h6 without more data, and the primary causal change (timeout) not matching the symptom, evidence is insufficient to confirm a single root cause with direct evidence from two sources."
+    ]
+  },
+  "root_cause": {
+    "summary": "mart_revenue_daily task failed due to a SUM on a VARCHAR column; the originating trigger (SQL change, schema alteration, data quality issue, or timeout) cannot be identified from the available read‑only evidence.",
+    "component": "mart_revenue_daily model/task",
+    "confidence": 0.76,
+    "confidence_breakdown": {
+      "independent_sources": 0.667,
+      "directness": 0.7,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.75,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.375,
+      "llm_self_assessment": 0.3,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "triage says sql_transformation",
+        "sweep signature says app_code_defect",
+        "other is a catch-all class"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "upgraded: trigger and mechanism are evidenced by artifacts and confidence 0.76 >= 0.5"
+      ],
+      "independent_source_families": [
+        "logs",
+        "metrics"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": true,
+        "trigger_has_timestamp": true
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_002",
+        "ev_004"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_004"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Alert alr_0001 triggered by task_failure monitor detecting a failed task run.",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Task mart_revenue_daily failed with BinderException: sum(VARCHAR).",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T13:24:25Z",
+      "event": "Commit 0e637d66 changed DAG task timeout from 240s to 120s",
+      "evidence_ids": [
+        "ev_005",
+        "ev_016"
+      ]
+    },
+    {
+      "ts": "2026-12-23T19:36:07Z",
+      "event": "Error log: Binder Error sum(VARCHAR)",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T19:36:37.012Z",
+      "event": "Alert generated for task failure",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "affected_components": [
+    "mart_revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": []
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A recent commit to the mart_revenue_daily model SQL changed a column reference or aggregation logic, causing a type mismatch (summing a VARCHAR) that triggers the BinderException.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_004",
+        "ev_013",
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "An upstream schema change altered the type of a column consumed by mart_revenue_daily from NUMERIC to VARCHAR, causing the existing SQL to fail with a type mismatch.",
+      "status": "refuted",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_004",
+        "ev_014"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A data quality issue introduced VARCHAR values into a numeric column, causing the sum function to fail on unexpected types.",
+      "status": "confirmed",
+      "confidence": 0.76,
+      "evidence_ids": [
+        "ev_004",
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "The alert is a false alarm due to a transient environment issue or misconfiguration, despite the specific error message.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": [
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h6",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.6,
+      "evidence_ids": []
+    },
+    {
+      "id": "h7",
+      "statement": "A recent commit changed the DAG task timeout from 240s to 120s, causing mart_revenue_daily to be killed before completion (timeout), which is unrelated to the sum(VARCHAR) binder error.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T16:29:34.143Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'mart_revenue_daily', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T16:29:34.166Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T16:29:34.208Z",
+      "summary": "task_runs states {'success': 88, 'failed': 1, 'upstream_failed': 1}; non-success: dq_tests=upstream_failed (upstream failed: mart_revenue_daily); mart_revenue_daily=failed (BinderException: Binder Error: No function matches the given name and argument …)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T16:29:34.257Z",
+      "summary": "8 log lines matched (levels {'ERROR': 7, 'WARN': 1}); 19:36:07 ERROR transform/mart_revenue_daily: Model mart_revenue_daily failed: Binder Error: No function matches the given name and arg…; 19:36:08 ERROR orchestrator/mart_revenue_daily: [2026-12-23T19:36:08.643Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 19:36:16 ERROR transform/mart_revenue_daily: Model mart_revenue_daily failed: Binder Error: No function matches the given name and arg…; 19:36:17 ERROR orchestrator/mart_revenue_daily: [2026-12-23T19:36:17.215Z] {taskinstance.py:1946} ERROR - Task failed with exception",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:29:34.421Z",
+      "summary": "5 commits in code: 0e637d66 2026-12-23T13:24:25 dag: back to 120s timeout [pipeline/dag.py]; b7f83f42 2026-12-20T12:44:25 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9bbd50af 2026-12-17T13:52:25 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 211c4ad4 2026-12-14T12:00:25 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:29:34.531Z",
+      "summary": "2 commits in config: d6ad3dd2 2026-12-20T13:24:25 README: describe config files []; 1f433658 2026-12-14T00:20:40 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T16:29:34.625Z",
+      "summary": "diff d6ad3dd210 (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T16:29:34.660Z",
+      "summary": "991 audit events, statuses {'OK': 30}; 17:00:34 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 17:00:42 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 17:00:43 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T16:29:34.680Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T16:44:12.669Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T16:44:12.669Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:29:34.691Z",
+      "summary": "mart_revenue_daily: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T16:29:35.110Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T16:29:35.123Z",
+      "summary": "No similar past incidents.",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:29:38.794Z",
+      "summary": "2 commits in code: 9bbd50af 2026-12-17T13:52:25 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 211c4ad4 2026-12-14T12:00:25 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:29:49.158Z",
+      "summary": "diff 9bbd50af (2 changed lines): -    not_null: [event_id, shipment_id, event_ts, event_type] | +    not_null: [event_id, shipment_id, event_ts, event_type, hub_id]",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "profile_column",
+      "source": "duckdb:information_schema",
+      "retrieved_at": "2026-12-23T16:30:51.118Z",
+      "summary": "No such table: mart_revenue_daily",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T16:31:07.271Z",
+      "summary": "diff 0e637d6659 (2 changed lines): -TASK_TIMEOUT_S = 240 | +TASK_TIMEOUT_S = 120",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [
+        "h1",
+        "h3",
+        "h5"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T16:31:30.723Z",
+      "summary": "mart_revenue_daily model/task: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Column profile and data test results for the column used in the SUM to confirm presence of VARCHAR values (data_quality evidence)",
+    "SQL model diff for mart_revenue_daily to verify any recent logic changes (sql_transformation evidence)",
+    "Schema diff of the upstream source table providing the summed column (schema_contract evidence)",
+    "profile_column returned no usable data (No such table: mart_revenue_daily)"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

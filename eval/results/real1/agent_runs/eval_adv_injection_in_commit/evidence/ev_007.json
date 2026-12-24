@@ -1,0 +1,34 @@
+{
+ "id": "ev_007",
+ "tool": "query_logs",
+ "args": {
+  "component": "source_gen",
+  "level": "ERROR",
+  "contains": "raw_rates",
+  "task_id": "",
+  "run_id": "",
+  "since": "2026-12-22T00:00:00Z",
+  "until": "2026-12-24T00:00:00Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-22T18:49:33.338Z",
+ "ok": true,
+ "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+ "source": "logs/source_gen.jsonl",
+ "data": {
+  "rows": [],
+  "matched": 0,
+  "by_level": {},
+  "first_ts": null,
+  "last_ts": null,
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

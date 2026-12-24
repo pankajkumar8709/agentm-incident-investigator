@@ -1,0 +1,155 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "dq_tests"
+ },
+ "retrieved_at": "2026-12-23T16:31:50.645Z",
+ "ok": true,
+ "summary": "10 log lines matched (levels {'ERROR': 10}); 19:37:42 ERROR transform/dq_tests: Data test failed: unique staging.shipments.shipment_id: 22 duplicate values; 19:37:42 ERROR transform/dq_tests: Data test failed: unique marts.delivery_sla.shipment_id: 22 duplicate values; 19:37:43 ERROR orchestrator/dq_tests: [2026-12-23T19:37:43.060Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026; 19:38:25 ERROR transform/dq_tests: Data test failed: unique staging.shipments.shipment_id: 22 duplicate values",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T19:37:42.151Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: unique staging.shipments.shipment_id: 22 duplicate values",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:37:42.221Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: unique marts.delivery_sla.shipment_id: 22 duplicate values",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:37:43.083Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T19:37:43.060Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 1,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:38:25.966Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: unique staging.shipments.shipment_id: 22 duplicate values",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:38:26.039Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: unique marts.delivery_sla.shipment_id: 22 duplicate values",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:38:26.777Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T19:38:26.754Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 2,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:39:11.263Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: unique staging.shipments.shipment_id: 22 duplicate values",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:39:11.345Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: unique marts.delivery_sla.shipment_id: 22 duplicate values",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:39:12.092Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T19:39:12.060Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 3,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:39:12.218Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-23T19:39:12.199Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=dq_tests",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   }
+  ],
+  "matched": 10,
+  "by_level": {
+   "ERROR": 10
+  },
+  "first_ts": "2026-12-23T19:37:42.151Z",
+  "last_ts": "2026-12-23T19:39:12.218Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

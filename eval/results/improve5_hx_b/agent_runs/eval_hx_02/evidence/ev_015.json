@@ -1,0 +1,18 @@
+{
+ "id": "ev_015",
+ "tool": "get_lineage",
+ "args": {
+  "node": "source_scan_events"
+ },
+ "retrieved_at": "2026-12-23T16:27:54.445Z",
+ "ok": true,
+ "summary": "source_scan_events: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "source_scan_events",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

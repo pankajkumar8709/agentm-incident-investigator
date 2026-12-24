@@ -1,0 +1,27 @@
+{
+ "id": "ev_007",
+ "tool": "get_lineage",
+ "args": {
+  "node": "ingest_shipments"
+ },
+ "retrieved_at": "2026-12-22T18:52:15.436Z",
+ "ok": true,
+ "summary": "ingest_shipments: upstream=[] downstream=['raw.hubs', 'raw.shipments', 'staging.hub_status', 'staging.shipments', 'marts.delivery_sla', 'marts.revenue_daily']",
+ "source": "lineage.json",
+ "data": {
+  "node": "ingest_shipments",
+  "matched": [
+   "ingest_shipments"
+  ],
+  "upstream": [],
+  "downstream": [
+   "raw.hubs",
+   "raw.shipments",
+   "staging.hub_status",
+   "staging.shipments",
+   "marts.delivery_sla",
+   "marts.revenue_daily"
+  ],
+  "edge_count": 13
+ }
+}

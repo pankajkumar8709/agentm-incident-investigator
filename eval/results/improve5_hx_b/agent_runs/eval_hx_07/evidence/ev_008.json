@@ -1,0 +1,17 @@
+{
+ "id": "ev_008",
+ "tool": "git_diff",
+ "args": {
+  "repo": "config",
+  "commit": "dd05e8558f607ffca449cfb35d1be7b897c24354"
+ },
+ "retrieved_at": "2026-12-23T16:32:41.259Z",
+ "ok": true,
+ "summary": "diff dd05e8558f (2 changed lines): -    limit: 600 | +    limit: 240",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commit": "dd05e8558f607ffca449cfb35d1be7b897c24354",
+  "diff": "commit dd05e8558f607ffca449cfb35d1be7b897c24354\nAuthor: Aisha Khan\nDate: 2026-12-20T19:18:37Z\nSubject: Quota: right-size BigQuery query reservation (FinOps review)\n\n\ndiff --git a/quotas.yaml b/quotas.yaml\nindex 37a805a..3849a9b 100644\n--- a/quotas.yaml\n+++ b/quotas.yaml\n@@ -1,6 +1,6 @@\n quotas:\n   bigquery_queries_per_hour:\n-    limit: 600\n+    limit: 240\n     window: hour\n     service: bigquery\n   bigquery_rows_inserted_per_day:\n"
+ }
+}

@@ -1,0 +1,417 @@
+{
+  "incident_id": "eval_schema_rename_column",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "schema_contract",
+    "severity": "high",
+    "reasons": [
+      "ev_010",
+      "ingest_scans failure blocks downstream tables (marts.delivery_sla, marts.hub_throughput, staging.hub_status)",
+      "column rename breaks contract for multiple consumers",
+      "investigation stopped: h1 is supported by direct evidence from two independent sources (ev_010 schema shows event_kind not event_type; ev_013 past incident of same mechanism) plus ev_004 error text and ev_014 schema diff; competing code-change hypotheses h2/h6 are refuted by ev_015 and ev_016 (no code commits touching the schema file or ingest_scans path). No further read-only call can discriminate."
+    ]
+  },
+  "root_cause": {
+    "summary": "The column event_type in raw.scan_events was renamed to event_kind, so ingest_scans, which still expects event_type, fails with a BinderException.",
+    "component": "raw.scan_events",
+    "confidence": 0.89,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 0.8,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.917,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.667,
+      "llm_self_assessment": 0.85,
+      "weights": {
+        "independent_sources": 0.2,
+        "directness": 0.22,
+        "no_unresolved_contradictions": 0.1,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.08,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.05
+      },
+      "domain_agreement_notes": [
+        "sweep signature says app_code_defect"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "duckdb",
+        "logs",
+        "metrics"
+      ],
+      "supporting_evidence": [
+        "ev_002",
+        "ev_004",
+        "ev_010",
+        "ev_013",
+        "ev_014"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_004",
+        "ev_010",
+        "ev_014"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Schema change: raw.scan_events column event_type renamed to event_kind (trigger)",
+      "evidence_ids": [
+        "ev_010"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism: ingest_scans reads raw.scan_events and looks for column event_type, which no longer exists",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom: Task ingest_scans fails with BinderException (missing column)",
+      "evidence_ids": [
+        "ev_004",
+        "ev_002"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert: Monitoring raised a task_failure alert for ingest_scans",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T12:47:40.825Z",
+      "event": "ingest_scans task logged BinderException for missing column event_type",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-23T12:48:25.385Z",
+      "event": "monitoring alert task_failure for ingest_scans",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "affected_components": [
+    "raw.scan_events",
+    "ingest_scans",
+    "staging.scan_events",
+    "marts.delivery_sla",
+    "marts.hub_throughput",
+    "staging.hub_status"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "ingest_scans"
+    ],
+    "downstream": [
+      "staging.scan_events",
+      "marts.delivery_sla",
+      "marts.hub_throughput",
+      "staging.hub_status",
+      "raw.scan_events"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The raw.scan_events table had its column renamed from event_type to event_kind, breaking ingest_scans that expects event_type.",
+      "status": "confirmed",
+      "confidence": 0.89,
+      "evidence_ids": [
+        "ev_004",
+        "ev_010",
+        "ev_013",
+        "ev_014"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A recent code change in ingest_scans now references event_type instead of event_kind.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_004",
+        "ev_015",
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "The source batch for ingest_scans was empty or missing the event_type column, causing the binder error.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "A planned maintenance window caused delayed batches, leading to a timeout and failure.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_012"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "This is a false alarm; the error is transient and will resolve automatically.",
+      "status": "refuted",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_009"
+      ]
+    },
+    {
+      "id": "h6",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "refuted",
+      "confidence": 0.8,
+      "evidence_ids": [
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h7",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-23T10:03:06.302Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_scans', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-23T10:03:06.313Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-23T10:03:06.334Z",
+      "summary": "task_runs states {'success': 84, 'failed': 1, 'upstream_failed': 5}; non-success: dq_tests=upstream_failed (upstream failed: mart_delivery_sla, mart_hub_throughput); stg_hub_status=upstream_failed (upstream failed: stg_scan_events); mart_hub_throughput=upstream_failed (upstream failed: stg_scan_events); mart_delivery_sla=upstream_failed (upstream failed: stg_scan_events)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-23T10:03:06.352Z",
+      "summary": "5 log lines matched (levels {'ERROR': 4, 'WARN': 1}); 12:47:40 ERROR orchestrator/ingest_scans: [2026-12-23T12:47:40.825Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 12:47:46 ERROR orchestrator/ingest_scans: [2026-12-23T12:47:46.055Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 12:47:50 ERROR orchestrator/ingest_scans: [2026-12-23T12:47:50.443Z] {taskinstance.py:1946} ERROR - Task failed with exception: Bin…; 12:47:50 ERROR orchestrator/ingest_scans: [2026-12-23T12:47:50.502Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T10:03:06.474Z",
+      "summary": "5 commits in code: 3f3fee7b 2026-12-23T07:02:10 dag: back to 120s timeout [pipeline/dag.py]; 3f02dada 2026-12-20T06:22:10 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 3026364c 2026-12-17T07:30:10 schema.yml: hub_id is required, restore not_null [models/schema.yml]; cace8511 2026-12-14T05:38:10 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T10:03:06.551Z",
+      "summary": "2 commits in config: b316a8e5 2026-12-20T07:02:10 README: describe config files []; 6cd7e399 2026-12-13T17:58:25 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-23T10:03:06.624Z",
+      "summary": "diff b316a8e5e5 (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-23T10:03:06.640Z",
+      "summary": "977 audit events, statuses {'OK': 30}; 10:27:28 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 10:27:33 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 10:27:33 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-23T10:03:06.650Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-23T10:11:35.143Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T10:11:35.143Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-23T10:11:35.143Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-23T10:11:35.143Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [
+        "h5"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "describe_schema",
+      "source": "duckdb:information_schema",
+      "retrieved_at": "2026-12-23T10:03:06.793Z",
+      "summary": "raw.scan_events(event_id, shipment_id, hub_id, event_kind, event_ts, scan_source, exception_code, _ingested_at, _batch_id) rows=455; staging.scan_events(event_id, shipment_id, hub_id, event_type, event_ts, scan_source, exception_code, _ingested_at) rows=455",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T10:03:06.803Z",
+      "summary": "ingest_scans: upstream=[] downstream=['raw.scan_events', 'staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-23T10:03:07.016Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [
+        "h4"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-23T10:03:07.023Z",
+      "summary": "2 similar past incidents: Ingestion crash on empty batch; scan_events load failing after upstream column rename",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "schema_diff",
+      "source": "duckdb:information_schema+git:repos/code",
+      "retrieved_at": "2026-12-23T10:03:09.551Z",
+      "summary": "raw.scan_events: all columns referenced by 0 SQL file(s) exist in the real tables they read.",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T10:03:19.860Z",
+      "summary": "0 commits in code: ",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-23T10:03:20.988Z",
+      "summary": "0 commits in code: ",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [
+        "h2",
+        "h6"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-23T10:03:22.262Z",
+      "summary": "raw.scan_events: upstream=['ingest_scans'] downstream=['staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Explicit record (DDL change log or config repo commit) showing when and by whom the column rename in raw.scan_events was performed"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

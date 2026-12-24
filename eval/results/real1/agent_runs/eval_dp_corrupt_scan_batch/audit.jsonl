@@ -1,0 +1,18 @@
+{"ts": "2026-12-22T18:41:43Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-22T18:41:43Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.004}
+{"ts": "2026-12-22T18:41:43Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "task_failure", "label_contains": "ingest_scans"}, "args_hash": "4ad65a66006d", "ref": "ev_002"}
+{"ts": "2026-12-22T18:41:43Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.01}
+{"ts": "2026-12-22T18:41:43Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "planned maintenance change window ingest_scans"}, "args_hash": "51d3fe27e05a", "ref": "ev_003"}
+{"ts": "2026-12-22T18:41:43Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.477}
+{"ts": "2026-12-22T18:41:43Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "task_failure ingest_scans"}, "args_hash": "2b0036d2ec43", "ref": "ev_004"}
+{"ts": "2026-12-22T18:41:43Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.006}
+{"ts": "2026-12-22T18:41:47Z", "event": "tool_call", "tool": "query_logs", "args": {"component": "ingest", "level": "ERROR", "contains": "Malformed JSON", "since": "2026-12-22T19:08:43.603Z", "until": "2026-12-22T19:38:43.603Z"}, "args_hash": "2b60055bfb97", "ref": "ev_005"}
+{"ts": "2026-12-22T18:41:47Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.005}
+{"ts": "2026-12-22T18:42:04Z", "event": "tool_call", "tool": "get_pipeline_runs", "args": {"state": "failed", "task_id": "ingest_scans", "since": "2026-12-22T19:08:43.603Z"}, "args_hash": "c84a1e3140d4", "ref": "ev_006"}
+{"ts": "2026-12-22T18:42:04Z", "event": "tool_result", "tool": "get_pipeline_runs", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.007}
+{"ts": "2026-12-22T18:42:30Z", "event": "tool_call", "tool": "get_pipeline_runs", "args": {"state": "all", "task_id": "", "since": "2026-12-22T19:00:00.000Z", "until": "2026-12-22T20:00:00.000Z"}, "args_hash": "1eca109d298a", "ref": "ev_007"}
+{"ts": "2026-12-22T18:42:30Z", "event": "tool_result", "tool": "get_pipeline_runs", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.003}
+{"ts": "2026-12-22T18:42:54Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "ingest_scans"}, "args_hash": "6d446c023187", "ref": "ev_008"}
+{"ts": "2026-12-22T18:42:54Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-22T18:42:57Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "scans_run_9641.jsonl (source data file)"}, "args_hash": "ed9b44b9affd", "ref": "ev_009"}
+{"ts": "2026-12-22T18:42:57Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_009", "flagged": false, "blocked": false, "duration_s": 0.002}

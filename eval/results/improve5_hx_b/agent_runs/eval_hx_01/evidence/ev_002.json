@@ -1,0 +1,45 @@
+{
+ "id": "ev_002",
+ "tool": "compare_baseline",
+ "args": {
+  "metric": "table_row_count",
+  "label_contains": "marts.delivery_sla"
+ },
+ "retrieved_at": "2026-12-23T16:25:31.168Z",
+ "ok": true,
+ "summary": "table_row_count: window peak 176 vs baseline mean 325.4 (sd 22.5), z=-6.64; abnormal; similar to 24h earlier: False",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "metric": "table_row_count",
+  "window": [
+   "2026-12-23T19:07:28.912Z",
+   "2026-12-23T19:37:28.912Z"
+  ],
+  "window_stats": {
+   "n": 3,
+   "min": 176.0,
+   "max": 369.0,
+   "mean": 304.6667,
+   "std": 90.9811,
+   "last": 176.0,
+   "first": 369.0
+  },
+  "baseline_stats": {
+   "n": 13,
+   "min": 288.0,
+   "max": 358.0,
+   "mean": 325.3846,
+   "std": 22.5065,
+   "last": 358.0,
+   "first": 288.0
+  },
+  "same_window_24h_earlier": {
+   "n": 0
+  },
+  "z_score": -6.64,
+  "relative_change": -0.459,
+  "abnormal_vs_baseline": true,
+  "similar_to_24h_earlier": false,
+  "assessment": "abnormal"
+ }
+}

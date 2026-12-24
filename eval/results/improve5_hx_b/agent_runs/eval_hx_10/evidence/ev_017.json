@@ -1,0 +1,85 @@
+{
+ "id": "ev_017",
+ "tool": "get_metrics",
+ "args": {
+  "name": "table_row_count",
+  "label_contains": "raw.scan_events",
+  "since": "2026-12-01T00:00:00Z"
+ },
+ "retrieved_at": "2026-12-23T16:42:00.487Z",
+ "ok": true,
+ "summary": "table_row_count: n=8 min=290.0 max=482.0 mean=377.875 last=290.0",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "table_row_count",
+  "stats": {
+   "n": 8,
+   "min": 290.0,
+   "max": 482.0,
+   "mean": 377.875,
+   "std": 60.1154,
+   "last": 290.0,
+   "first": 315.0
+  },
+  "points": [
+   [
+    "2026-12-23T17:25:25.126Z",
+    315.0,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T17:44:17.283Z",
+    340.0,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:03:13.429Z",
+    365.0,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:21:56.107Z",
+    383.0,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:40:41.616Z",
+    408.0,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T18:59:28.279Z",
+    440.0,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T19:18:23.149Z",
+    482.0,
+    {
+     "table": "raw.scan_events"
+    }
+   ],
+   [
+    "2026-12-23T19:37:36.431Z",
+    290.0,
+    {
+     "table": "raw.scan_events"
+    }
+   ]
+  ],
+  "first_ts": "2026-12-23T17:25:25.126Z",
+  "last_ts": "2026-12-23T19:37:36.431Z"
+ }
+}

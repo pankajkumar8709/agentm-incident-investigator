@@ -1,0 +1,28 @@
+{
+ "id": "ev_014",
+ "tool": "schema_diff",
+ "args": {
+  "table": "raw.scan_events",
+  "file": "schema.yml"
+ },
+ "retrieved_at": "2026-12-23T10:03:09.549Z",
+ "ok": true,
+ "summary": "raw.scan_events: all columns referenced by 0 SQL file(s) exist in the real tables they read.",
+ "source": "duckdb:information_schema+git:repos/code",
+ "data": {
+  "table": "raw.scan_events",
+  "actual_columns": {
+   "event_id": "VARCHAR",
+   "shipment_id": "VARCHAR",
+   "hub_id": "VARCHAR",
+   "event_kind": "VARCHAR",
+   "event_ts": "VARCHAR",
+   "scan_source": "VARCHAR",
+   "exception_code": "VARCHAR",
+   "_ingested_at": "VARCHAR",
+   "_batch_id": "VARCHAR"
+  },
+  "sql_files_checked": 0,
+  "contract_violations": []
+ }
+}

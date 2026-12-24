@@ -1,0 +1,101 @@
+{
+ "id": "ev_014",
+ "tool": "get_metrics",
+ "args": {
+  "name": "events_ingested",
+  "label_contains": "raw.scan_events",
+  "since": "2026-12-23T00:00:00Z"
+ },
+ "retrieved_at": "2026-12-23T16:40:30.877Z",
+ "ok": true,
+ "summary": "events_ingested: n=9 min=18.0 max=283.0 mean=56.2222 last=24.0",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "events_ingested",
+  "stats": {
+   "n": 9,
+   "min": 18.0,
+   "max": 283.0,
+   "mean": 56.2222,
+   "std": 80.4346,
+   "last": 24.0,
+   "first": 283.0
+  },
+  "points": [
+   [
+    "2026-12-23T17:03:17.279Z",
+    283.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ],
+   [
+    "2026-12-23T17:22:15.062Z",
+    32.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ],
+   [
+    "2026-12-23T17:41:12.233Z",
+    25.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ],
+   [
+    "2026-12-23T18:00:06.154Z",
+    25.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ],
+   [
+    "2026-12-23T18:18:55.162Z",
+    18.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ],
+   [
+    "2026-12-23T18:37:42.890Z",
+    25.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ],
+   [
+    "2026-12-23T18:56:29.738Z",
+    32.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ],
+   [
+    "2026-12-23T19:15:16.413Z",
+    42.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ],
+   [
+    "2026-12-23T19:34:42.157Z",
+    24.0,
+    {
+     "table": "raw.scan_events",
+     "task": "ingest_scans"
+    }
+   ]
+  ],
+  "first_ts": "2026-12-23T17:03:17.279Z",
+  "last_ts": "2026-12-23T19:34:42.157Z"
+ }
+}

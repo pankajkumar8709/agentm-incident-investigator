@@ -1,0 +1,52 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T16:29:08.604Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 2 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T19:34:14.184Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: ingest_rates",
+   "description": "Task ingest_rates of DAG logistics_daily failed in run_0008 after retries. Last error: CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist",
+   "severity_hint": "high",
+   "labels": {
+    "task": "ingest_rates",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-23T19:04:14.184Z",
+    "end": "2026-12-23T19:34:14.184Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-23T19:34:14.184Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_scans",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_scans",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0003",
+    "ts": "2026-12-23T19:34:14.184Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_shipments",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_shipments",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

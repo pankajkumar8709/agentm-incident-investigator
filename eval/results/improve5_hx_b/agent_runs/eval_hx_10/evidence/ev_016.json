@@ -1,0 +1,31 @@
+{
+ "id": "ev_016",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT COUNT(*) AS total, COUNT(DISTINCT event_id) AS distinct_events, COUNT(*) - COUNT(DISTINCT event_id) AS dup_count FROM raw.scan_events",
+  "max_rows": 10
+ },
+ "retrieved_at": "2026-12-23T16:41:57.299Z",
+ "ok": true,
+ "summary": "1 rows, columns ['total', 'distinct_events', 'dup_count']; [[290, 290, 0]]",
+ "source": "duckdb:raw.scan_events",
+ "data": {
+  "columns": [
+   "total",
+   "distinct_events",
+   "dup_count"
+  ],
+  "rows": [
+   [
+    290,
+    290,
+    0
+   ]
+  ],
+  "row_count": 1,
+  "truncated": false,
+  "tables": [
+   "raw.scan_events"
+  ]
+ }
+}

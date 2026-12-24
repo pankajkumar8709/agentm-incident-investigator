@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "config",
+  "commit": "4a26d89b7e3fbd81599ac3ddf11ae9ba9a68a4d0"
+ },
+ "retrieved_at": "2026-12-23T10:06:52.464Z",
+ "ok": true,
+ "summary": "diff 4a26d89b7e (2 changed lines): -mode: normal            # normal | rate_limited | server_error | slow | auth_failure | schema_drift | flaky | +mode: rate_limited            # normal | rate_limited | server_error | slow | auth_failure | schema_drift | flaky",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commit": "4a26d89b7e3fbd81599ac3ddf11ae9ba9a68a4d0",
+  "diff": "commit 4a26d89b7e3fbd81599ac3ddf11ae9ba9a68a4d0\nAuthor: Diego Alvarez\nDate: 2026-12-23T12:32:09Z\nSubject: partner_api: align sandbox throttling with contract limits\n\n\ndiff --git a/partner_api.yaml b/partner_api.yaml\nindex f66f8e2..ee23d25 100644\n--- a/partner_api.yaml\n+++ b/partner_api.yaml\n@@ -1,4 +1,4 @@\n-mode: normal            # normal | rate_limited | server_error | slow | auth_failure | schema_drift | flaky\n+mode: rate_limited            # normal | rate_limited | server_error | slow | auth_failure | schema_drift | flaky\n latency_ms: 30\n rate_limit_per_min: 120\n error_rate: 0.0\n"
+ }
+}

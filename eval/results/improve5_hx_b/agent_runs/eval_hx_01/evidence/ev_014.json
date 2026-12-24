@@ -1,0 +1,95 @@
+{
+ "id": "ev_014",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "row_count marts.delivery_sla"
+ },
+ "retrieved_at": "2026-12-23T16:25:32.119Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Delivery SLA row count doubled; Revenue mart returns zero rows; Mart build failing after model refactor",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 5.895,
+    "overlap": 2,
+    "incident_id": "pi_006",
+    "title": "Delivery SLA row count doubled",
+    "failure_class": "sql_transformation",
+    "severity": "high",
+    "opened_at": "2026-07-05T22:44:23.339Z",
+    "resolved_at": "2026-07-05T23:44:23.339Z",
+    "symptoms": [
+     "marts.delivery_sla rows up 100%",
+     "duplicate shipment_id"
+    ],
+    "root_cause": "Join to delivered events lost its GROUP BY, fanning out on duplicate DELIVERED scans.",
+    "resolution": "Restored aggregation; added unique test on shipment_id.",
+    "affected_components": [
+     "marts.delivery_sla"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 5.426,
+    "overlap": 2,
+    "incident_id": "pi_007",
+    "title": "Revenue mart returns zero rows",
+    "failure_class": "sql_transformation",
+    "severity": "high",
+    "opened_at": "2026-07-11T15:44:23.339Z",
+    "resolved_at": "2026-07-11T19:44:23.339Z",
+    "symptoms": [
+     "marts.revenue_daily empty",
+     "row_count test failed"
+    ],
+    "root_cause": "Join key changed from zone to zone_name, matching nothing in rates.",
+    "resolution": "Fixed join condition and added row_count_min test.",
+    "affected_components": [
+     "marts.revenue_daily"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 4.086,
+    "overlap": 2,
+    "incident_id": "pi_005",
+    "title": "Mart build failing after model refactor",
+    "failure_class": "sql_transformation",
+    "severity": "high",
+    "opened_at": "2026-07-01T05:44:23.339Z",
+    "resolved_at": "2026-07-01T12:44:23.339Z",
+    "symptoms": [
+     "mart_delivery_sla failed",
+     "Binder Error: Referenced column not found"
+    ],
+    "root_cause": "A refactor commit dropped a column still used downstream.",
+    "resolution": "Reverted commit, added column-level lineage check to review checklist.",
+    "affected_components": [
+     "marts.delivery_sla"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 1.547,
+    "overlap": 1,
+    "incident_id": "pi_009",
+    "title": "Timezone shift in daily aggregates",
+    "failure_class": "sql_transformation",
+    "severity": "low",
+    "opened_at": "2026-07-21T01:44:23.339Z",
+    "resolved_at": "2026-07-21T02:44:23.339Z",
+    "symptoms": [
+     "hub_throughput day boundaries shifted",
+     "counts differ at midnight"
+    ],
+    "root_cause": "Cast to DATE moved from UTC to local time during a refactor.",
+    "resolution": "Reverted to UTC; documented time handling.",
+    "affected_components": [
+     "marts.hub_throughput"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

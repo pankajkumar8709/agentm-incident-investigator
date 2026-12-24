@@ -1,0 +1,284 @@
+{
+  "incident_id": "eval_iam_revoke_ingest",
+  "alert_id": "alr_0004",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "auth_permissions",
+    "severity": "high",
+    "reasons": [
+      "ev_003 indicates a planned maintenance window that likely caused the permission error",
+      "ev_002 confirms abnormal task_failure metric but no other evidence of persistent issue",
+      "Permission denied prevented data write to critical raw table",
+      "investigation stopped: h2 confirmed by direct IAM audit and IAM state evidence; h1 refuted by lack of config change; other hypotheses remain unconfirmed."
+    ]
+  },
+  "root_cause": {
+    "summary": "The service account used by ingest_rates lost the bigquery.tables.updateData permission on warehouse/raw.rates, so the task could not write data.",
+    "component": "service_account:[MASKED:EMAIL] (missing bigquery.tables.updateData on warehouse/raw.rates)",
+    "confidence": 0.55,
+    "confidence_breakdown": {
+      "independent_sources": 0.333,
+      "directness": 0.5,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.333,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.95,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 0.833,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "cloud"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_002",
+        "ev_005"
+      ],
+      "scoring_evidence": [
+        "ev_005"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Service account used by ingest_rates lost the bigquery.tables.updateData permission on warehouse/raw.rates",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Ingest_rates task attempted to write to warehouse/raw.rates and BigQuery denied the operation",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Task failed with PERMISSION_DENIED error, reflected in task_failure metric",
+      "evidence_ids": [
+        "ev_001",
+        "ev_002"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Monitoring system emitted alert alr_0004 for the task_failure",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T02:31:58.998Z",
+      "event": "Alert alr_0004 raised: ingest_rates task failed with PERMISSION_DENIED on warehouse/raw.rates",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "ingest_rates",
+    "warehouse/raw.rates",
+    "service_account:[MASKED:EMAIL]"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.rates",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A recent configuration change updated the BigQuery connection string or dataset reference for the ingest_rates task, causing the task to target a dataset where the service account lacks the 'bigquery.tables.updateData' permission.",
+      "status": "refuted",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_005",
+        "ev_006"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The service account used by ingest_rates had its 'bigquery.tables.updateData' role revoked during the maintenance window, leading to permission denial when the task attempted to write to 'warehouse/raw.rates'.",
+      "status": "confirmed",
+      "confidence": 0.55,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "The ingest_rates task was misconfigured to use a partner API endpoint that no longer returns the expected payload field, causing the task to fail before reaching BigQuery, and the subsequent error message is misleading.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_002",
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "The task failure is a false alarm caused by transient network latency to BigQuery during the maintenance window, and the PERMISSION_DENIED message is a misattributed error from a retry timeout.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_002",
+        "ev_003"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T18:47:04.905Z",
+      "summary": "alert alr_0004: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 5 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T18:47:04.924Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T18:47:05.306Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h4"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T18:47:05.325Z",
+      "summary": "4 similar past incidents: Wrong partner base URL in connections; Partner API very slow; Partner rate payload field renamed",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-22T18:47:40.088Z",
+      "summary": "0 audit events, statuses {}; ",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h2"
+      ],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "get_config_history",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-22T18:47:58.823Z",
+      "summary": "0 config commits: ",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:48:14.283Z",
+      "summary": "warehouse/raw.rates: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:48:14.295Z",
+      "summary": "ingest_rates: upstream=[] downstream=['raw.rates', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:48:17.259Z",
+      "summary": "service_account:[MASKED:EMAIL] (missing bigquery.tables.updateData on warehouse/raw.rates): upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Exact IAM audit log entry with timestamp of permission revocation",
+    "Network latency logs for BigQuery during the failure window to rule out transient errors",
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "checks to rule out alternative hypotheses ['h3', 'h4']"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "5 sensitive values masked (EMAILx5)"
+    }
+  ],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

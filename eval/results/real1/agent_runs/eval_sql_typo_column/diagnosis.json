@@ -1,0 +1,296 @@
+{
+  "incident_id": "eval_sql_typo_column",
+  "alert_id": "alr_0003",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_pipeline",
+    "severity": "low",
+    "reasons": [
+      "ev_002 indicates task_failure metric within normal range",
+      "ev_003 shows planned maintenance ticket covering this task",
+      "Only the mart_delivery_sla task failed; no downstream tasks impacted per lineage",
+      "investigation stopped: budget exhausted (step budget)"
+    ]
+  },
+  "root_cause": {
+    "summary": "The mart_delivery_sla task failed because the source table \"s\" did not contain the expected column \"service_level\", likely due to a recent schema change that dropped or renamed the column.",
+    "component": "table s",
+    "confidence": 0.47,
+    "confidence_breakdown": {
+      "independent_sources": 0.333,
+      "directness": 0.5,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.167,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.4,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 0.833,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "state"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_006"
+      ],
+      "scoring_evidence": [
+        "ev_006"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Schema change removed/renamed column \"service_level\" in table \"s\" causing it to be missing at runtime",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "During execution mart_delivery_sla referenced \"service_levl\", triggering a BinderException",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "The task mart_delivery_sla failed with BinderException",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Monitoring system emitted a task_failure alert for mart_delivery_sla",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-23T00:02:32.110Z",
+      "event": "mart_delivery_sla pipeline run run_0005 failed with BinderException (missing column)",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "ts": "2026-12-23T00:03:23.330Z",
+      "event": "Alert alr_0003 fired for task_failure on mart_delivery_sla",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "mart_delivery_sla task",
+    "table s"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": []
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A recent code commit introduced a defect in the mart_delivery_sla task that references a misspelled column name \"service_levl\" instead of \"service_level\", causing a BinderException.",
+      "status": "refuted",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_004",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The task failed due to a dependency change: a library or runtime update altered the SQL parser behavior, making the misspelled column name trigger an error that previously was ignored.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "The task was scheduled to run during a planned maintenance window, and the maintenance caused the underlying table \"s\" to be temporarily unavailable or schema‑changed, leading to the column error.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "The task failed because an upstream task that populates table \"s\" did not run or produced a schema without the \"service_level\" column, causing the downstream task to error.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_004",
+        "ev_006"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "The failure is a false alarm: the task failure metric is within normal range and the alert was triggered by a transient, non‑critical error that does not affect downstream data quality.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "id": "h6",
+      "statement": "A column used by downstream models was renamed or dropped in the source/raw layer, breaking consumers that reference the old name.",
+      "status": "confirmed",
+      "confidence": 0.47,
+      "evidence_ids": []
+    },
+    {
+      "id": "h7",
+      "statement": "A column's type or format changed (e.g. string vs timestamp, units), causing conversion failures or wrong values.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T18:45:05.759Z",
+      "summary": "alert alr_0003: check=task_failure labels={'task': 'mart_delivery_sla', 'dag': 'logistics_daily'}; 2 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T18:45:05.775Z",
+      "summary": "task_failure: window peak 0 vs baseline mean 0.5 (sd 0.5), z=-1.0; within_normal_range; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h5"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T18:45:06.105Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T18:45:06.116Z",
+      "summary": "1 similar past incidents: Mart build failing after model refactor",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1",
+        "h4"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T18:45:39.712Z",
+      "summary": "0 commits in code: ",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-22T18:45:55.859Z",
+      "summary": "task_runs states {'failed': 1}; non-success: mart_delivery_sla=failed (BinderException: Binder Error: Table \"s\" does not have a column named \"service_…)",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [
+        "h2",
+        "h4"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-22T18:46:14.692Z",
+      "summary": "task_runs states {'success': 4}; non-success: none",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:46:43.813Z",
+      "summary": "mart_delivery_sla: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:46:46.625Z",
+      "summary": "table s: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "DDL change log for table s around 2026-12-22",
+    "Schema snapshot of table s before and after the failure",
+    "Audit of any upstream tasks that populate table s",
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5', 'h7']",
+    "investigation budget was exhausted before all checks completed"
+  ],
+  "security_notes": [],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

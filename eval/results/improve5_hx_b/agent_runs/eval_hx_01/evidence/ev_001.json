@@ -1,0 +1,28 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T16:25:31.145Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=row_count labels={'table': 'marts.delivery_sla'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T19:37:28.912Z",
+   "source": "monitor",
+   "check": "row_count",
+   "title": "Row count drop: marts.delivery_sla",
+   "description": "marts.delivery_sla fell from 369 to 176 rows (52% drop, threshold 20%).",
+   "severity_hint": "high",
+   "labels": {
+    "table": "marts.delivery_sla"
+   },
+   "window": {
+    "start": "2026-12-23T19:07:28.912Z",
+    "end": "2026-12-23T19:37:28.912Z"
+   }
+  },
+  "related": []
+ }
+}

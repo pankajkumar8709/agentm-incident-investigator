@@ -1,0 +1,18 @@
+{
+ "id": "ev_013",
+ "tool": "get_lineage",
+ "args": {
+  "node": "connections.yaml"
+ },
+ "retrieved_at": "2026-12-23T10:01:48.234Z",
+ "ok": true,
+ "summary": "connections.yaml: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "connections.yaml",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

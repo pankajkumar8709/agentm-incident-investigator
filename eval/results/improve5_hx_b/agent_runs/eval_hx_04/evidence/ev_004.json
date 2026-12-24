@@ -1,0 +1,144 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "ingest_rates"
+ },
+ "retrieved_at": "2026-12-23T16:29:08.714Z",
+ "ok": true,
+ "summary": "8 log lines matched (levels {'ERROR': 7, 'WARN': 1}); 19:34:03 ERROR cloud/None: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not \u2026; 19:34:04 ERROR orchestrator/ingest_rates: [2026-12-23T19:34:04.085Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo\u2026; 19:34:04 ERROR cloud/None: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not \u2026; 19:34:04 ERROR orchestrator/ingest_rates: [2026-12-23T19:34:04.880Z] {taskinstance.py:1946} ERROR - Task failed with exception: Clo\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-23T19:34:03.852Z",
+    "level": "ERROR",
+    "component": "cloud",
+    "run_id": null,
+    "task_id": null,
+    "message": "PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist",
+    "attrs": {
+     "principal": "sa-orchestrator@fedex-sim.iam",
+     "method": "composer.environments.executeAirflowCommand",
+     "resource": "composer/logistics_daily/ingest_rates",
+     "error_type": "PERMISSION_DENIED"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:34:04.118Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T19:34:04.085Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 1,
+     "traceback": "r.environments.executeAirflowCommand\", f\"composer/{DAG_ID}/{task_id}\",\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     service=\"composer\")\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 82, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Service account {principal} is disabled or does not exist\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:34:04.618Z",
+    "level": "ERROR",
+    "component": "cloud",
+    "run_id": null,
+    "task_id": null,
+    "message": "PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist",
+    "attrs": {
+     "principal": "sa-orchestrator@fedex-sim.iam",
+     "method": "composer.environments.executeAirflowCommand",
+     "resource": "composer/logistics_daily/ingest_rates",
+     "error_type": "PERMISSION_DENIED"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:34:04.909Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T19:34:04.880Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 2,
+     "traceback": "r.environments.executeAirflowCommand\", f\"composer/{DAG_ID}/{task_id}\",\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     service=\"composer\")\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 82, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Service account {principal} is disabled or does not exist\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:34:05.362Z",
+    "level": "ERROR",
+    "component": "cloud",
+    "run_id": null,
+    "task_id": null,
+    "message": "PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist",
+    "attrs": {
+     "principal": "sa-orchestrator@fedex-sim.iam",
+     "method": "composer.environments.executeAirflowCommand",
+     "resource": "composer/logistics_daily/ingest_rates",
+     "error_type": "PERMISSION_DENIED"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:34:05.607Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T19:34:05.575Z] {taskinstance.py:1946} ERROR - Task failed with exception: CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "CloudError",
+     "try_number": 3,
+     "traceback": "r.environments.executeAirflowCommand\", f\"composer/{DAG_ID}/{task_id}\",\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     service=\"composer\")\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 82, in check\n    self._deny(principal, permission, resource, \"PERMISSION_DENIED\",\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               f\"Service account {principal} is disabled or does not exist\", service)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\cloud.py\", line 70, in _deny\n    raise CloudError(code, detail)\ndataplatform.cloud.CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist\n",
+     "tb_summary": "dataplatform.cloud.CloudError: PERMISSION_DENIED: Service account sa-orchestrator@fedex-sim.iam is disabled or does not exist\n"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:34:05.724Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-23T19:34:05.693Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_rates",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-23T19:34:10.212Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-23T19:34:10.186Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates', 'stg_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 8,
+  "by_level": {
+   "ERROR": 7,
+   "WARN": 1
+  },
+  "first_ts": "2026-12-23T19:34:03.852Z",
+  "last_ts": "2026-12-23T19:34:10.212Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

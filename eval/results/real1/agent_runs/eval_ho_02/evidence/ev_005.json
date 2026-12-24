@@ -1,0 +1,100 @@
+{
+ "id": "ev_005",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "state": "failed",
+  "since": "2026-12-22T22:00:00Z",
+  "until": "2026-12-23T01:00:00Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-22T18:55:31.591Z",
+ "ok": true,
+ "summary": "task_runs states {'failed': 2}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_e\u2026); dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.h\u2026)",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [
+   {
+    "run_id": "run_0005",
+    "task_id": "dq_tests",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-22T22:56:36.394Z",
+    "ended_at": "2026-12-22T22:59:54.834Z",
+    "error": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.scan_events.event_type: 70 rows outside expected set",
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "dq_tests",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-23T00:44:04.853Z",
+    "ended_at": "2026-12-23T00:47:36.617Z",
+    "error": "RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.hub_id: null rate 0.282 > 0.01 (200/710)",
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   }
+  ],
+  "dag_runs": [
+   {
+    "run_id": "run_0007",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-23T00:42:01.079Z",
+    "ended_at": "2026-12-23T00:47:37.779Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0006",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-23T00:22:00.337Z",
+    "ended_at": "2026-12-23T00:25:36.324Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0005",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T22:54:20.756Z",
+    "ended_at": "2026-12-22T22:59:55.311Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0004",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T22:34:25.382Z",
+    "ended_at": "2026-12-22T22:37:47.507Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0003",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T21:04:58.297Z",
+    "ended_at": "2026-12-22T21:10:45.591Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0002",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T20:45:21.144Z",
+    "ended_at": "2026-12-22T20:48:37.017Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T19:44:17.645Z",
+    "ended_at": "2026-12-22T19:45:35.051Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-22T19:23:26.126Z",
+    "ended_at": "2026-12-22T19:28:50.229Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {
+   "failed": 2
+  }
+ }
+}

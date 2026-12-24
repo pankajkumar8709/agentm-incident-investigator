@@ -1,0 +1,288 @@
+{
+  "incident_id": "eval_dq_null_service_level",
+  "alert_id": "alr_0002",
+  "verdict": "insufficient_evidence",
+  "classification": {
+    "domain": "data_quality",
+    "severity": "medium",
+    "reasons": [
+      "ev_003",
+      "ev_002",
+      "Alert indicates high null rate; downstream marts may be impacted.",
+      "investigation stopped: diminishing returns: 2 consecutive steps without new support/contradiction"
+    ]
+  },
+  "root_cause": {
+    "summary": "",
+    "component": "",
+    "confidence": 0.0,
+    "confidence_breakdown": {
+      "independent_sources": 0.0,
+      "directness": 0.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.0,
+      "timeline_fit": 1.0,
+      "llm_self_assessment": 0.0,
+      "weights": {
+        "independent_sources": 0.25,
+        "directness": 0.25,
+        "no_unresolved_contradictions": 0.15,
+        "alternatives_ruled_out": 0.15,
+        "timeline_fit": 0.1,
+        "llm_self_assessment": 0.1
+      },
+      "gating_factor": 0.0,
+      "note": "credit for no contradictions, timeline fit and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_002",
+        "ev_004"
+      ],
+      "scoring_evidence": [],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Metric dq_null_rate for staging.shipments.service_level breached its 1.0% threshold (21.8%).",
+      "evidence_ids": [
+        "ev_001",
+        "ev_002"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Alert alr_0002 was generated for the breach.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-22T20:00:00Z",
+      "event": "Checked ingest component logs (20:00‑22:00 UTC); no ERROR entries found",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "ts": "2026-12-22T20:00:00Z",
+      "event": "Checked code repository for ingest changes (20:00‑22:00 UTC); no commits found",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "ts": "2026-12-22T20:40:48.927Z",
+      "event": "Monitoring window start for null‑rate check",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    {
+      "ts": "2026-12-22T21:10:48.927Z",
+      "event": "Alert alr_0002 fired due to high null rate",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "staging.shipments"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "raw.shipments",
+      "ingest_shipments"
+    ],
+    "downstream": [
+      "marts.delivery_sla",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "A source batch for staging.shipments arrived with a high proportion of nulls in the service_level column, causing the dq_null_rate metric to spike.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "An upstream producer began emitting nulls for the service_level field, leading to a sustained increase in null rate.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "Duplicate or late-arriving records with null service_level values distorted the null rate metric.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "A recent code commit introduced a defect in the ingestion pipeline that mis-parsed the service_level field, resulting in nulls.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002"
+      ]
+    },
+    {
+      "id": "h5",
+      "statement": "The alert is a false positive caused by noisy thresholding during a planned maintenance window, not an actual data quality issue.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_003"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-22T18:52:38.163Z",
+      "summary": "alert alr_0002: check=dq_null_rate labels={'table': 'staging.shipments', 'column': 'service_level'}; 2 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-22T18:52:38.187Z",
+      "summary": "dq_null_rate: window peak 0.2179 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-22T18:52:38.489Z",
+      "summary": "2 tickets: Planned maintenance window; Null rate alert noisy",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h5"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-22T18:52:38.503Z",
+      "summary": "4 similar past incidents: Null customer_id spike; New nullable column broke strict INSERT; Timestamp parsing bug in staging",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "query_logs",
+      "source": "logs/ingest.jsonl",
+      "retrieved_at": "2026-12-22T18:52:50.023Z",
+      "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-22T18:53:14.616Z",
+      "summary": "0 commits in code: ",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:53:34.289Z",
+      "summary": "staging.shipments: upstream=['raw.shipments', 'ingest_shipments'] downstream=['marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-22T18:53:34.306Z",
+      "summary": "staging.shipments.service_level: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Query raw.shipments.service_level null rate during the alert window to confirm source‑data issue",
+    "Upstream producer logs for null values during the same period",
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "direct evidence of the mechanism (error text, diff or audit event stating the cause)",
+    "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5']",
+    "playbook key evidence not confirmed: data-level evidence (query result) showing the anomaly",
+    "playbook key evidence not confirmed: onset aligned with a batch/load run",
+    "playbook key evidence not confirmed: no code or config change in the window"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "1 sensitive values masked (CARD_NUMBERx1)"
+    }
+  ],
+  "recommendation": null,
+  "approval": {
+    "state": "NOT_STARTED"
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-23T16:31:50.537Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'dq_tests', 'dag': 'logistics_daily'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-23T19:39:15.227Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: dq_tests",
+   "description": "Task dq_tests of DAG logistics_daily failed in run_0008 after retries. Last error: RuntimeError: DataTestFailure: 2 test(s) failed: unique staging.shipments.shipment_id: 22 duplicate values; unique marts.delivery_sla.shipment_id: 22 duplicate values",
+   "severity_hint": "high",
+   "labels": {
+    "task": "dq_tests",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-23T19:09:15.227Z",
+    "end": "2026-12-23T19:39:15.227Z"
+   }
+  },
+  "related": []
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-22T18:51:45.837Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_shipments', 'dag': 'logistics_daily'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-22T19:45:38.426Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: ingest_shipments",
+   "description": "Task ingest_shipments of DAG logistics_daily failed in run_0001 after retries. Last error: IngestError: Invalid shipment record shipments_run_9462.jsonl:5: ValueError: could not convert string to float: 'N/A'",
+   "severity_hint": "high",
+   "labels": {
+    "task": "ingest_shipments",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-22T19:15:38.426Z",
+    "end": "2026-12-22T19:45:38.426Z"
+   }
+  },
+  "related": []
+ }
+}

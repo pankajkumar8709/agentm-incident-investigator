@@ -1,0 +1,165 @@
+{
+ "id": "ev_011",
+ "tool": "profile_column",
+ "args": {
+  "table": "staging.shipments",
+  "column": "shipment_id",
+  "test": "unique"
+ },
+ "retrieved_at": "2026-12-23T16:31:52.627Z",
+ "ok": true,
+ "summary": "staging.shipments.shipment_id: 403 rows; null_rate=0.0 distinct=381 min=FX100000 max=FX100380; unique: 44 offending rows (values 'FX100347'x2, 'FX100348'x2, 'FX100349'x2, 'FX100350'x2); offending rows span 2026-12-23 18:55:58..2026-12-23 19:34:26 by _ingested_at",
+ "source": "duckdb:staging.shipments",
+ "data": {
+  "table": "staging.shipments",
+  "column": "shipment_id",
+  "dtype": "VARCHAR",
+  "definition": {
+   "tests": [
+    {
+     "kind": "unique",
+     "column": "shipment_id",
+     "source": "models/schema.yml"
+    }
+   ],
+   "sql_tests": [],
+   "files": [
+    "models/schema.yml"
+   ]
+  },
+  "batch_column": null,
+  "ts_column": "_ingested_at",
+  "rows": 403,
+  "stats": {
+   "rows": 403,
+   "nulls": 0,
+   "null_rate": 0.0,
+   "distinct": 381,
+   "min": "FX100000",
+   "max": "FX100380"
+  },
+  "top_values": [
+   [
+    "FX100347",
+    2
+   ],
+   [
+    "FX100348",
+    2
+   ],
+   [
+    "FX100349",
+    2
+   ],
+   [
+    "FX100350",
+    2
+   ],
+   [
+    "FX100351",
+    2
+   ],
+   [
+    "FX100352",
+    2
+   ],
+   [
+    "FX100353",
+    2
+   ],
+   [
+    "FX100354",
+    2
+   ]
+  ],
+  "offending": [
+   {
+    "test": "unique",
+    "count": 44,
+    "rate": 0.1092,
+    "values": [
+     [
+      "FX100347",
+      2
+     ],
+     [
+      "FX100348",
+      2
+     ],
+     [
+      "FX100349",
+      2
+     ],
+     [
+      "FX100350",
+      2
+     ],
+     [
+      "FX100351",
+      2
+     ],
+     [
+      "FX100352",
+      2
+     ],
+     [
+      "FX100353",
+      2
+     ],
+     [
+      "FX100354",
+      2
+     ]
+    ],
+    "samples": [
+     {
+      "shipment_id": "FX100347",
+      "_ingested_at": "2026-12-23T18:55:58.218Z"
+     },
+     {
+      "shipment_id": "FX100348",
+      "_ingested_at": "2026-12-23T18:55:58.218Z"
+     },
+     {
+      "shipment_id": "FX100349",
+      "_ingested_at": "2026-12-23T18:55:58.218Z"
+     },
+     {
+      "shipment_id": "FX100350",
+      "_ingested_at": "2026-12-23T18:55:58.218Z"
+     },
+     {
+      "shipment_id": "FX100351",
+      "_ingested_at": "2026-12-23T18:55:58.218Z"
+     }
+    ],
+    "ts_column": "_ingested_at",
+    "first_bad_ts": "2026-12-23 18:55:58.218",
+    "last_bad_ts": "2026-12-23 19:34:26.822",
+    "before_first_bad": {
+     "rows": 347,
+     "bad": 0,
+     "last_ts": "2026-12-23 18:37:11.859"
+    },
+    "last_good_ts": "2026-12-23 18:37:11.859",
+    "since_first_bad": {
+     "rows": 56,
+     "bad": 44,
+     "bad_rate": 0.7857
+    },
+    "window_compare": {
+     "alert_window": {
+      "rows": 45,
+      "bad": 33
+     },
+     "previous_window": {
+      "rows": 11,
+      "bad": 11
+     }
+    },
+    "batches": [],
+    "upstream": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "config",
+  "commit": "42e328a68719b1a2b0bc6e2c651662e78e5fd88b"
+ },
+ "retrieved_at": "2026-12-23T10:01:45.910Z",
+ "ok": true,
+ "summary": "diff 42e328a687 (2 changed lines): -    token: [MASKED:SECRET_VALUE] | +    token: [MASKED:SECRET_VALUE]",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commit": "42e328a68719b1a2b0bc6e2c651662e78e5fd88b",
+  "diff": "commit 42e328a68719b1a2b0bc6e2c651662e78e5fd88b\nAuthor: Aisha Khan\nDate: 2026-12-23T12:33:12Z\nSubject: connections: rotate partner credential (SEC-412)\n\n\ndiff --git a/connections.yaml b/connections.yaml\nindex b2db0ce..9491561 100644\n--- a/connections.yaml\n+++ b/connections.yaml\n@@ -1,6 +1,6 @@\n connections:\n   partner_rates:\n-    token: [MASKED:SECRET_VALUE]\n+    token: [MASKED:SECRET_VALUE]\n     timeout_s: 5\n   warehouse:\n     project: fedex-sim-logistics\n"
+ }
+}

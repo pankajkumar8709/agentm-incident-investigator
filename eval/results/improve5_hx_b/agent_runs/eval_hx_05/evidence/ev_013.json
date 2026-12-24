@@ -1,0 +1,39 @@
+{
+ "id": "ev_013",
+ "tool": "git_log",
+ "args": {
+  "repo": "code",
+  "path": "models",
+  "since": "2026-12-09",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-23T16:29:38.790Z",
+ "ok": true,
+ "summary": "2 commits in code: 9bbd50af 2026-12-17T13:52:25 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 211c4ad4 2026-12-14T12:00:25 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commits": [
+   {
+    "sha": "9bbd50af00e1f168e0cb5efea83491994dac3a98",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-17T13:52:25Z",
+    "subject": "schema.yml: hub_id is required, restore not_null",
+    "body": "",
+    "files": [
+     "M\tmodels/schema.yml"
+    ]
+   },
+   {
+    "sha": "211c4ad42a1c2888c6f7d823fe17502b7611734c",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-14T12:00:25Z",
+    "subject": "schema.yml: relax hub_id not_null on scan events",
+    "body": "",
+    "files": [
+     "M\tmodels/schema.yml"
+    ]
+   }
+  ]
+ }
+}
