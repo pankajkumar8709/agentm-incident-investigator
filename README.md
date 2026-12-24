@@ -2,7 +2,7 @@
 
 IITM FedEx SMART Center Hackathon, "Self-Healing Platform", **Level 01: Observe, Detect, Diagnose**.
 
-**GitHub:** https://github.com/pankajkumar8709/agentm-incident-investigator | Design doc: [docs/design.md](docs/design.md) | Usage declaration: [docs/usage.md](docs/usage.md) | Demo script: [docs/demo_script.md](docs/demo_script.md) | Checklist: [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md)
+**GitHub:** https://github.com/pankajkumar8709/agentm-incident-investigator | Design doc: [docs/design.md](docs/design.md) | Presentation: [PPTX](docs/AgentM_presentation.pptx) / [PDF](docs/AgentM_presentation.pdf) | Usage declaration: [docs/usage.md](docs/usage.md) | Demo script: [docs/demo_script.md](docs/demo_script.md) | Checklist: [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md)
 
 ![AgentM diagnosis report for a schema change, produced by the real LLM](docs/screenshots/04-diagnosis-report.png)
 
@@ -325,7 +325,7 @@ eval/             harness, scoring, judge, calibration, aggregate; scored runs c
 web/              React + TypeScript + three.js UI (Control Tower, Investigation, Report, Replay, Safety, Chaos, Scoreboard, Level 02 preview)
 config/agent.yaml models, seeds, budgets, verifier weights and caps (no incident-specific values)
 prompts/          versioned prompt files (*.v2.txt)
-scripts/          setup.ps1, run_demo.ps1, dev.ps1, stop.ps1, usage_report.py, design_pdf.py
+scripts/          setup.ps1, run_demo.ps1, dev.ps1, stop.ps1, usage_report.py, design_pdf.py, make_deck.py
 docs/             design.md (+ design.pdf), usage.md, demo_script.md, presentation_outline.md, SUBMISSION_CHECKLIST.md, BUILD_PLAN.md, CONTRACTS.md, ASSUMPTIONS_*.md,
                   screenshots/ (README images), video/agentm_demo_voiceover.mp4 (demo video)
 tests/            agent/, api/, chaos/, eval/, platform/ (pytest); web tests under web/src (vitest)

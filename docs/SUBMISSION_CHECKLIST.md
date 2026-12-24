@@ -18,7 +18,7 @@ Status checked on 24 Dec 2026 (Windows 11, PowerShell) against the repository at
 | A9 | Design document, max 4 pages | `docs/design.md`, `docs/design.pdf` | **done** | PDF is 3 A4 pages. Regenerate with `python scripts/design_pdf.py` then `cd web; node e2e/print_pdf.mjs` (needs `pip install markdown`). |
 | A10 | Live demo (injection, abstention, read-only proof) | `docs/demo_script.md`, Chaos Console, Safety panel | **partial** | The stack and the real-LLM flow were run end to end on 24 Dec. **todo (team):** rehearse the spoken demo twice. |
 | A11 | Usage declaration | `docs/usage.md`, `scripts/usage_report.py` | **done** | Regenerated 24 Dec. |
-| A12 | Presentation with GitHub link on slide 1 | `docs/presentation_outline.md` | **partial** | Outline, speaker notes and URL done. **todo (team):** build the slides from the outline and the screenshots in `docs/screenshots/`. |
+| A12 | Presentation with GitHub link on slide 1 | `docs/AgentM_presentation.pptx`, `docs/AgentM_presentation.pdf` | **done** | 14 slides: problem, solution, architecture, workflow, implementation (agent, grounding, safety, platform and faults, stack and tests), product, results, limitations and Level 02, close. GitHub URL and QR code on slides 1 and 14; speaker notes on every slide. Rebuild with `python scripts/make_deck.py`. |
 | A13 | Backup: recorded demo video, pre-cached runs | `docs/video/agentm_demo_voiceover.mp4`, `docs/screenshots/`, `eval/results/` | **done** | 3:48 captioned walkthrough with voice-over, recorded from a real-LLM run (`web/e2e/demo_video.mjs`). Screenshots and the scored evaluation results cited in the README are committed. Per-incident agent traces (`agent_runs/`) stay local because of size. |
 | A14 | LICENSE and attributions | `LICENSE` (MIT), `THIRD_PARTY.md` | **done** | |
 | A15 | Dependencies installable | `requirements.txt` (includes the four `requirements-*.txt`), `web/package-lock.json` | **done** | Unused `pandas` removed from `requirements-api.txt`. Python versions are lower bounds. |
@@ -55,5 +55,5 @@ Status checked on 24 Dec 2026 (Windows 11, PowerShell) against the repository at
 ## D. Left for the team before presenting
 
 1. Keep the GitHub repo public (it is public as of 24 Dec 2026).
-2. Build the slide deck from `docs/presentation_outline.md` using `docs/screenshots/`.
+2. Add your team name to slide 1 of `docs/AgentM_presentation.pptx` and re-export the PDF.
 3. Rehearse the demo twice with the real key, following `docs/demo_script.md`. Use `docs/video/agentm_demo_voiceover.mp4` if the live demo fails.
