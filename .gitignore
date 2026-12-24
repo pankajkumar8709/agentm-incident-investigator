@@ -18,3 +18,4 @@ web/shots/
 # local scratch work
 scratch*/
 docs/design.html
+docs/video/*.webm

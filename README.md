@@ -6,6 +6,8 @@ IITM FedEx SMART Center Hackathon, "Self-Healing Platform", **Level 01: Observe,
 
 ![AgentM diagnosis report for a schema change, produced by the real LLM](docs/screenshots/04-diagnosis-report.png)
 
+**Demo video (3 min 44 s, captioned, no audio):** [docs/video/agentm_demo.mp4](docs/video/agentm_demo.mp4). It shows a full run with the real LLM: the healthy platform, a schema fault injected from the Chaos Console, the alert firing, the live investigation, the diagnosis report (real incident, Schema Contract, 90% confidence), the timeline replay, the Safety panel and the Scoreboard. To re-record it: `.\web\scripts\e2e-stack.ps1 up -Real`, then `cd web; node e2e/demo_video.mjs`.
+
 ## What it is
 
 AgentM takes one abnormal signal (an alert) from a running data platform and produces a diagnosis a person can check:

@@ -19,7 +19,7 @@ Status checked on 24 Dec 2026 (Windows 11, PowerShell) against the repository at
 | A10 | Live demo (injection, abstention, read-only proof) | `docs/demo_script.md`, Chaos Console, Safety panel | **partial** | The stack and the real-LLM flow were run end to end on 24 Dec. **todo (team):** rehearse the spoken demo twice. |
 | A11 | Usage declaration | `docs/usage.md`, `scripts/usage_report.py` | **done** | Regenerated 24 Dec. |
 | A12 | Presentation with GitHub link on slide 1 | `docs/presentation_outline.md` | **partial** | Outline, speaker notes and URL done. **todo (team):** build the slides from the outline and the screenshots in `docs/screenshots/`. |
-| A13 | Backup: recorded demo video, pre-cached runs | `eval/results/*/agent_runs/`, `docs/screenshots/` | **partial** | Recorded runs and screenshots are committed. **todo (team):** record the backup video. |
+| A13 | Backup: recorded demo video, pre-cached runs | `docs/video/agentm_demo.mp4`, `eval/results/*/agent_runs/`, `docs/screenshots/` | **done** | 3:44 captioned walkthrough recorded from a real-LLM run (`web/e2e/demo_video.mjs`). Recorded runs and screenshots are committed. |
 | A14 | LICENSE and attributions | `LICENSE` (MIT), `THIRD_PARTY.md` | **done** | |
 | A15 | Dependencies installable | `requirements.txt` (includes the four `requirements-*.txt`), `web/package-lock.json` | **done** | Unused `pandas` removed from `requirements-api.txt`. Python versions are lower bounds. |
 | A16 | `.env` not committed | `.gitignore`, `.env.example` | **done** | Checked: `.env` is ignored and absent from git history. |
@@ -54,7 +54,6 @@ Status checked on 24 Dec 2026 (Windows 11, PowerShell) against the repository at
 
 ## D. Left for the team before presenting
 
-1. Make the GitHub repo public (or invite the judges).
+1. Keep the GitHub repo public (it is public as of 24 Dec 2026).
 2. Build the slide deck from `docs/presentation_outline.md` using `docs/screenshots/`.
-3. Rehearse the demo twice with the real key, following `docs/demo_script.md`.
-4. Record the backup demo video.
+3. Rehearse the demo twice with the real key, following `docs/demo_script.md`. Use `docs/video/agentm_demo.mp4` if the live demo fails.
