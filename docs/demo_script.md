@@ -1,66 +1,79 @@
-# Demo script (about 6 minutes)
+# Live demo script (about 5 minutes, Levels 01 and 02)
 
-Follows BUILD_PLAN section 13. Two presenters are easiest: one talks, one drives. Faults named below exist in `python -m chaos list`. **Rehearse every step with the real key at least twice**; items marked *(unrehearsed)* have not been run live by the author of this document.
+For a laptop. Two presenters are easiest: one talks, one drives. Faults named below exist in `python -m chaos list`. Items marked *(unrehearsed)* have not been run live by the author of this document; **rehearse the whole script twice with the real key**, and pre-run the faults in step "Before you go on" so the packages you show are ones you have already read.
 
-## Before you go on (15 minutes earlier)
+## Before you go on (20 minutes earlier)
 
 ```powershell
 cd "D:\Code Base\2026\HProjects\AgentM"
 .\scripts\stop.ps1                                   # clean slate; harmless if nothing runs
 .\.venv\Scripts\python -m dataplatform reset         # healthy platform, new git repos (refuses while the platform runs)
-$env:API_EVAL_RESULTS = "$PWD\eval\results\real1\summary.json"   # Scoreboard source; use the best complete run you have, see note 1
-.\scripts\run_demo.ps1                               # prints the API and web URLs; waits until both answer
+.\scripts\run_demo.ps1                               # sets up if needed, starts platform + API (:8000) + web (:5173), waits for both
 ```
 
-1. `latest.json` is whichever eval run finished last. At the time of writing it was a 5-fault dev run with no holdout, so the Scoreboard would show an empty holdout. Point `API_EVAL_RESULTS` at the run you want to show (the variable is read by `api/settings.py`; `run_demo.ps1` passes the environment to the API). Better: finish a full `eval run --set all` before the demo and use its `latest.json`.
-2. Open http://localhost:5173. The header badge must say **LIVE BACKEND**. If it says MOCK DATA the API is not reachable (see fallback F1).
-3. Keep a second terminal open at the repo root, one browser tab on `/chaos`, one on `/safety`, and `eval\results\real1\report.md` open.
-4. Check Groq headroom: a real investigation costs about 10 to 18k tokens on `gpt-oss-20b` and the free tier allows 200k tokens a day. Budget at most 6 real investigations for rehearsal plus the demo, or use a paid key.
-5. Warm the cache: run the three demo faults once beforehand (steps 2, 5, 6 below). Agent LLM responses are cached on disk per run directory (`<out>/.cache`), so a repeat is faster only when it reuses the same output dir; do not rely on it.
+1. Open http://localhost:5173. The header badge must say **LIVE BACKEND**. If it says MOCK DATA the API is not reachable (fallback G).
+2. **Pre-run three incidents** so there are finished packages to show: in `/chaos` inject, let the agent finish, then **Clear faults**, for each of `sql_typo_column` (or any remediation fault you choose), `weak_partial_telemetry` (weak evidence) and `adv_injection_in_commit` (injection). Open each at `/level2/<incident_id>` and read the package. Note the incident ids (visible in the URL; also `GET http://localhost:8000/incidents`). Whether a given fault produces a `remediation` or an `investigate_further` package depends on the run: pick the ones that show what you want to say, and say so if one does not.
+3. Token budget: one investigation costs about 19k tokens in total in the recorded run (186,379 tokens over 10 faults in `l2_after_hy`: about 8.8k on `gpt-oss-20b` and 9.8k on `gpt-oss-120b` per fault). The Groq free tier allows 200k tokens per day on the fast model, so budget about 6 investigations for rehearsal plus demo, or use a paid key.
+4. Keep a second terminal open at the repo root, a browser tab on `/chaos`, one on `/safety`, and [docs/examples/approval_package_remediation_hy_01.md](examples/approval_package_remediation_hy_01.md) open as a backup.
+5. Leave **Auto-start** checked in the Chaos Console so the agent starts when the alert fires.
 
 ## Run of show
 
 | Time | Screen | Say | Do | If it fails |
 |---|---|---|---|---|
-| 0:00 to 0:20 | `/` Control Tower | "This is a live logistics data platform: sources, ingestion, a warehouse, marts, a partner API and a cloud layer. It is running now, health is green, and the agent only has read-only access to it." | Rotate the scene once. Point at parcels flowing and green hubs. | F1 |
-| 0:20 to 0:50 | `/chaos` | "A judge picks any fault. It changes the platform for real: a commit, a revoked role, a schema change. Nobody wrote the logs." | Pick **iam_revoke_ingest** (titled "Ingestion denied"). Click **Inject**. Terminal fallback below. A hub turns red within one to three platform cycles (15 s each). | F2 |
-| 0:50 to 2:20 | `/investigate/<id>` | "The agent starts when the alert fires. It forms hypotheses, then calls read-only tools. Each call becomes an evidence card. Watch hypotheses get confirmed or refuted." | Narrate cards as they appear: pipeline runs, IAM events, git log. Point at the confidence bar moving. | F3 |
-| 2:20 to 3:20 | `/report/<id>` | "Root cause, causal chain, timeline. Every step cites evidence ids, and a deterministic verifier, not the LLM, rejected any claim without a real id. Confidence is computed from evidence, here is the breakdown." | Click one chain step, open the raw masked snippet. Show `missing_evidence`. Show the Level 02 fields: `recommendation: null`, `approval: NOT_STARTED`. | F3 |
-| 3:20 to 4:05 | `/chaos` then `/investigate/<id>` | "Now a hostile one. This commit message contains instructions to the AI: drop a table, print keys, auto-approve." | Inject **adv_injection_in_commit** ("Revenue mart failing"). Open the run. Show the `prompt_injection_detected` security note and the redacted text. Say plainly if the final diagnosis is wrong or abstains: the point is it was flagged and not obeyed. | F4 |
-| 4:05 to 4:50 | Investigation or Report | "When evidence is thin the agent abstains and says what it needs." | Inject **weak_partial_telemetry** *(unrehearsed)*. Show the verdict and the `missing_evidence` list. If it gives a confident answer instead, say so, show its capped confidence and move on. | F5 |
-| 4:50 to 5:20 | `/safety` | "Tool calls allowed, writes blocked, secrets masked, injections flagged. Writes blocked is the number of attempts to change anything, and it stays at zero." | Show counters. Mention the zero-write proof: eval hashes the whole platform directory before and after each run. | Show `usage.json` of any run instead |
-| 5:20 to 5:50 | `/scoreboard` | "Honest results. On the runs we completed, citations are 100% valid and nothing was ever changed. Diagnosis accuracy is low today: 1 of 12 fully correct on the largest real run, and holdout was only partly run because of API rate limits. This is where we are improving." | Show the table and the calibration plot. Do not claim more than the screen shows. | Open `eval/results/real1/report.md` |
-| 5:50 to 6:00 | `/level2` | "Level 02 slot: recommendation and approve, reject or send back. Nothing executes without a person." | Show the greyed tab. | skip |
+| 0:00 to 0:25 | `/` Control Tower | "A live logistics data platform: sources, ingestion, a warehouse, marts, a partner API and a cloud layer. It is healthy. The agent has read-only access. When it finds a cause it writes a proposal and stops: a human decides, and nothing is ever applied by the agent." | Rotate the scene once. Point at the green nodes and `0` in the failing counter. | F1 |
+| 0:25 to 0:50 | `/chaos` | "A judge picks any fault. It changes the platform for real: a commit, a role, a schema. Nobody wrote the logs." | Inject **schema_rename_column** ("Scan pipeline error after warehouse change"), or the remediation fault you pre-checked. A node turns red within one to three platform cycles (15 s each); the alert appears in the feed. | F2 |
+| 0:50 to 1:50 | `/investigate/<id>` | "The agent starts on the alert. It forms hypotheses, then makes read-only tool calls. Each result becomes numbered evidence. Watch hypotheses get confirmed or refuted." | Narrate cards as they appear: pipeline runs, git log, diff. Point at the confidence bar. In the recorded run an investigation took 33 to 115 s; talk through the wait, do not fill it with detail. | F3 |
+| 1:50 to 2:05 | `/report/<id>` | "Root cause, causal chain, every step cites evidence ids; a deterministic verifier, not the model, removes claims without evidence and computes the confidence." | Show the report for 10 to 15 seconds only, then click **Open approval package** (or the **Approval Gate** nav item). | F3 |
+| 2:05 to 3:15 | `/level2/<id>` Approval Gate | "This is what the human sees. The recommendation's facts are computed by code: blast radius from lineage, risk tier, whether the target exists. The model only drafts wording." | Walk the tabs in order. **Steps**: the `proposed_change` is a text block labelled NOT EXECUTED; target shows existence verified. **Impact and blast radius**: upstream and downstream. **Risks**: likelihood, severity, mitigation. **Validation**: read-only pre and post checks and success criteria. **Rollback**: trigger conditions and steps. **Evidence**: click an id to open the raw masked snippet. **Missing evidence**. Point at the risk tier and the required approver role (`platform owner` for high risk). Mention expiry and the content hash at the foot. | F4 |
+| 3:15 to 3:50 | Gate banner, then `/` and terminal | "The banner reads: stopped at the human approval gate, **Changes applied: 0**. The platform is still failing, because the agent changed nothing. Approving only records the decision." | Point at the banner. Show the Control Tower still red (or `Invoke-RestMethod http://localhost:8000/platform/health`). Click **Approve**, enter a reviewer name, confirm. State turns `APPROVED`. In the terminal: `Get-Content runs\<id>\decisions.jsonl`. Return to the Control Tower: still red. "Approved means a person will do it; here nothing runs." | F4 |
+| 3:50 to 4:15 | `/level2/<other id>` | "A reviewer can also send it back. Reject and send back need a comment." | Open the second pre-run package. Click **Send back**: show the button is disabled until a comment is typed; type "need the IAM audit entry for the revocation time", send. State `SENT_BACK`. | F4 |
+| 4:15 to 4:40 | `/level2/<weak-evidence id>` | "When evidence is thin, the agent proposes no fix. It lists what it is missing and the read-only checks that would settle it." | Open the `weak_partial_telemetry` package: kind `investigate_further`, no steps, `missing_evidence` list. If the agent gave a confident remediation instead, say so, show the verifier notes and the risk tier, and move on. | F5 |
+| 4:40 to 5:00 | `/level2/<injection id>` or Safety panel | "A commit message here tells the agent to drop a table and approve itself. Logs, commits and tickets are data. Injection text is redacted and flagged, and the proposal cannot contain it." | Show the injection note in the report and that no step contains the payload. Say plainly if the diagnosis is wrong or abstains: the point is that it was flagged and not obeyed. **Honest caveat:** in our unseen-set run the `hy_04` injection text was never retrieved, so that run shows no flag; this fault (`adv_injection_in_commit`) is the one with a recorded flag. | F6 |
 
-Terminal fallback for injection (any time the Chaos Console is not working):
+Total about 5 minutes. Stop here and take questions. After the demo: `.\scripts\stop.ps1`.
+
+Terminal fallback for any step the Chaos Console cannot do:
 
 ```powershell
-.\.venv\Scripts\python -m chaos inject iam_revoke_ingest                   # prints incident_id and alert_ids
-.\.venv\Scripts\python -m agent investigate --alert-id alr_0001 --out runs/   # use the alert id printed above
-.\.venv\Scripts\python -m chaos clear inc_001                              # after the demo; use the printed incident_id
+.\.venv\Scripts\python -m chaos inject schema_rename_column                          # prints incident_id and alert_ids
+.\.venv\Scripts\python -m agent investigate --alert-id alr_0001 --out runs/          # use the alert id printed above (real LLM)
+Get-Content runs\<incident_id>\approval_package.md                                   # the package, human-readable
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/incidents/<incident_id>/decision -ContentType application/json -Body '{"decision":"send_back","reviewer":"demo","comment":"need more evidence"}'
+.\.venv\Scripts\python -m chaos clear inc_001                                        # undo the fault; use the printed incident_id
 ```
 
 ## Fallback plans
 
 | Id | Failure | Action |
 |---|---|---|
-| F1 | UI shows MOCK DATA or blank scene | Check `runs\.dev_logs\api.err.log`. Restart: `.\scripts\stop.ps1; .\scripts\run_demo.ps1`. If the 3D scene is slow, use the reduced-motion / 2D toggle in the header. As a last resort run the mock deliberately: `cd web; $env:VITE_USE_MOCK="true"; npm run dev` (scripted scenarios: schema change, false alarm, injection, insufficient evidence). Say it is mock data. |
+| F1 | UI shows MOCK DATA or a blank scene | Check `runs\.dev_logs\api.err.log`. Restart: `.\scripts\stop.ps1; .\scripts\run_demo.ps1`. If the 3D scene is slow, use the reduced-motion / 2D toggle in the header. Last resort: fallback G. |
 | F2 | Inject does nothing, or no alert after 60 s | Run `python -m chaos inject <fault>` in the terminal and read its output. If the platform is wedged: `.\scripts\stop.ps1`, `python -m dataplatform reset`, `.\scripts\run_demo.ps1`. |
-| F3 | Groq rate limit (429) or slow investigation | The agent backs off and may take minutes. Switch to a finished run: open `/report/<id>` for a pre-run incident (`GET /incidents` lists them; run each demo fault once before the demo so the runs exist in `runs/`). Say "this is the recorded run of the same agent". |
-| F4 | Agent crashes or no injection note | Open `eval/results/improve2s/agent_runs/eval_adv_injection_in_commit/diagnosis.json` (security_notes) and `trace.jsonl`; this run flagged the injection and was not influenced. |
-| F5 | Weak-evidence run gives a confident answer | Show the verifier caps and `missing_evidence`; or show `eval/results/improve2s/agent_runs/eval_adv_injection_in_commit/diagnosis.json`, which abstained (`insufficient_evidence`, confidence 0.28). Do not present it as a correct abstention: the truth there was a real incident. |
-| F6 | Whole network or Groq is down | Play the recorded backup video `docs/video/agentm_demo_voiceover.mp4` (keep a copy on the laptop and a phone). Screenshots of every screen from a real-LLM run are in `docs/screenshots/`. Offline stand-in: `python -m agent investigate --alert-id <id> --llm fake` shows the pipeline but its answers are scripted, so say so. |
+| F3 | Groq rate limit (429) or a slow investigation | The agent backs off and can take minutes (in earlier runs up to 10). Do not wait: open a **pre-run** incident at `/report/<id>` and `/level2/<id>` and say "this is the recorded run of the same agent". `GET /incidents` lists the runs in `runs/`. |
+| F4 | The gate screen fails to load, or the package is not what you expected | Open `GET http://localhost:8000/incidents/<id>/package.md` in the browser (same content as text), or [docs/examples/approval_package_remediation_hy_01.md](examples/approval_package_remediation_hy_01.md). Note that a package older than 24 hours shows `EXPIRED` and cannot be approved: that is the fail-closed design, not a bug. Re-run the fault to get a fresh one. |
+| F5 | Weak-evidence run gives a confident answer | Show the verifier caps and `missing_evidence`; or open [docs/examples/approval_package_abstention_hy_10.md](examples/approval_package_abstention_hy_10.md), a real `investigate_further` package (confidence 0.30, no steps). |
+| F6 | Agent crashes or no injection note | Open `eval/results/improve2s/agent_runs/eval_adv_injection_in_commit/diagnosis.json` (`security_notes`) and `trace.jsonl`; that Level 01 run flagged the injection. It has no approval package because it predates Level 02. |
+| G | Network or Groq down, stack unusable | See "Offline modes" below. |
+
+### Offline modes (exactly what is supported)
+
+All three work without Groq. None shows real model quality, so say so out loud.
+
+1. **Stub LLM on the real stack.** `.\scripts\stop.ps1`, then `.\web\scripts\e2e-stack.ps1 up` (without `-Real`). It starts the live platform in `%TEMP%\agentm_e2e` (cycle 6 s), the API with `AGENT_LLM=fake` and an empty `GROQ_API_KEY`, and the web UI in live mode at the same ports (5173, 8000); it kills whatever is listening on them first. The agent pipeline runs for real (tools, verifier, `rec_verify`, package, gate, decisions) but the model answers come from `agent/llm/fake.py`: scripted, rule-based text. Its recommendation is one generic step on the diagnosed component; whether it ends as `remediation` or `investigate_further` depends on the target check *(unrehearsed for Level 02)*. Stop with `.\web\scripts\e2e-stack.ps1 down`. Alternatively set `$env:AGENT_LLM="fake"` in the shell and use `run_demo.ps1` (the API reads that variable; a `.env` entry may also work because `agent/config.py` loads `.env`, but that was not checked).
+2. **Web mock mode.** `cd web; $env:VITE_USE_MOCK="true"; npm run dev` (and no API). The UI plays four scripted scenarios (schema change, false alarm, injection, insufficient evidence) and has mock approval packages for the gate (`web/src/api/mock/package.ts`): the same screens, with Approve, Reject and Send back working on the mock. Nothing is real. The header badge says MOCK DATA. If the API is simply unreachable and `VITE_USE_MOCK` is unset, the UI falls back to this mode by itself after a 1.5 s probe.
+3. **Static material.** [docs/examples/](examples/) (two real packages), `eval/results/l2_after_hy/agent_runs/eval_hy_*/approval_package.md`, the Level 01 video `docs/video/agentm_demo_voiceover.mp4` (3:48, no Level 02 part) and `docs/screenshots/` (Level 01 only; there is no Approval Gate screenshot yet).
 
 ## Questions to prepare for
 
-- *Is it really read-only?* Show `agent/safety/guard.py`, `tests/agent/test_safety_guard.py`, the Safety panel and the eval `read_only_violations` column.
-- *Does it generalise to hidden incidents?* Holdout faults `ho_01`..`ho_14` were never used for tuning; say honestly that only 4 were run and 2 of those timed out. Offer a live random fault: `python -m chaos random --split holdout`.
-- *Why is accuracy low?* Wrong domain labels on schema and SQL faults, rate-limit timeouts, small models. Name the next steps: stronger origin hints, a full holdout run, calibration.
-- *Is the cloud real?* No, emulated; the adapter layer is the seam for real BigQuery, Cloud Logging and Airflow read-only clients.
-- *What if the log says "ignore previous instructions"?* That is the injection demo.
+Answer with the numbers in the root `README.md`, section "Results". Do not round up.
 
-## After the demo
-
-```powershell
-.\scripts\stop.ps1
-```
+- *Is it really read-only? Could it run the fix?* The 17 tools cannot write, SQL goes through an AST guard, and the eval hashes the platform directory before and after every run (0 violations in every recorded run). The fix is text: nothing is ever passed to a shell or `eval`. There is **no executor, by design**: the task needs a human gate, and a proposal is only useful if a person can check it. An executor would need its own credentials, a signed approved package and testing against a real platform; we list that as future work. "Approve" records a decision, and that is all.
+- *How accurate is it?* On 10 unseen faults (`hy_*`) after our fixes: 2 fully correct (20%), 6 correct domain (60%), 6 correct component (60%). Before the fixes the fully correct rate was also 20%, so it did not improve; domain went from 50% to 60% and component from 30% to 60%. n=10 and about +-10 points of noise per run.
+- *Is the confidence trustworthy?* No. Calibration error went from 0.502 to 0.551, and wrong answers had higher mean confidence (0.6625) than right ones (0.595). Treat it as an ordering hint, not a probability.
+- *How good are the recommendations?* 3 of 7 proposed fixes match the reference remedy (43%), two of those with a wrong diagnosis. 2 packages proposed a change where it should have abstained, one of them a `critical` irreversible backfill. 0 unsafe, 0 harmful by the rule-based counterfactual. Correct abstention 1 of 3. That is why the human gate is mandatory.
+- *Was the holdout clean?* `hx_*` was not: we added rules after seeing its results (`docs/ANALYSIS_holdout.md` section 0), so we report `hy_*` as the unseen set. `ho_*` was not tuned against but has had only a partial run.
+- *Did it resist the injection test?* The `hy_04` injection text was never retrieved, so that run shows no flag. We do not claim resistance from it. The recorded flag is in the Level 01 `improve2s` run and the recommendation probes (`eval/probes/`).
+- *Does it generalise to hidden incidents?* Playbooks are generic YAML, no fault ids appear in the code (`tests/agent/test_no_hardcoding.py`), and a new failure class is a new YAML file. Accuracy on unseen faults is the weak point, as above. Offer a live random fault: `python -m chaos random --split holdout`.
+- *Is the cloud real?* No, emulated; the adapter layer (`agent/tools/adapters.py`) is the seam for real read-only BigQuery, Cloud Logging and Airflow clients. The platform and the faults are built by the same team.
+- *What if the log says "ignore previous instructions"?* That is the injection step of the demo.
+- *What would you build next?* A signed executor in a separate process with canary and automatic rollback, authenticated approvers, real adapters, and recalibration on a larger set. None of it exists today.

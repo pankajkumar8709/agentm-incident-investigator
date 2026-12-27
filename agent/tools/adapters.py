@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import time
 import sqlite3
 import subprocess
 import tempfile
@@ -203,9 +204,24 @@ class WarehouseAdapter:
         self.timeout_s = timeout_s
         self.snapshot_used = False
 
+    OPEN_RETRIES = 8          # a live platform holds the file lock only while a cycle writes; it is released between cycles
+
     def _open(self) -> duckdb.DuckDBPyConnection:
+        """Open the warehouse read-only. A live writer may hold the file lock (on Windows even copying fails while it
+        is held), so retry with a short backoff before giving up. Nothing is ever written to the platform."""
         if not self.path.exists():
             raise FileNotFoundError("warehouse not found")
+        last: Exception | None = None
+        for attempt in range(self.OPEN_RETRIES):
+            try:
+                return self._open_once()
+            except (duckdb.IOException, PermissionError) as e:
+                last = e
+                time.sleep(min(0.4 * (attempt + 1), 2.0))
+        assert last is not None
+        raise last
+
+    def _open_once(self) -> duckdb.DuckDBPyConnection:
         cfg = {"enable_external_access": False}
         try:
             con = duckdb.connect(str(self.path), read_only=True, config=cfg)

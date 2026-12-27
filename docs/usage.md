@@ -1,29 +1,31 @@
 # Usage declaration
 
-Level 01 (Observe, Detect, Diagnose) of AgentM. Sections 1 and 2 are written by hand. Section 3 and everything between
-the generated markers is rebuilt from the run artifacts by `python scripts/usage_report.py`; do not edit it by hand.
+Levels 01 (Observe, Detect, Diagnose) and 02 (Recommend, approval package) of AgentM. Sections 1 and 2 are written by hand. Section 3 and
+everything between the generated markers is rebuilt from the run artifacts by `python scripts/usage_report.py`; do not edit it by hand.
 
 ## 1. Declaration (hand-written)
 
 | Item | Declaration |
 |---|---|
-| LLM provider | Groq API (`api.groq.com`), key from `GROQ_API_KEY` in the git-ignored `.env`. |
-| Models | Pinned in `config/agent.yaml`: `openai/gpt-oss-20b` (triage, hypothesize, investigate step), `openai/gpt-oss-120b` (final diagnosis). Fallbacks listed in the same file are used only when a model's quota is exhausted; every run records the models actually used in `usage.json`. |
-| Optional local model | Ollama `llama3.2:1b` at `localhost:11434`, last resort for evidence compaction only, never for triage or diagnosis. Switches itself off when the server is unreachable. No run in the tables below used it unless "local calls" says otherwise. |
-| Decoding | Temperature 0, seed 42, `reasoning_effort` low (fast) and medium (large). Groq does not guarantee bit-identical output at temperature 0, so reruns can differ. |
-| Prompts | `prompts/*.txt`, versioned by file name (`*.v2.txt`). SHA-256 of each file is written to every `usage.json`; section 3 shows the hashes seen. |
-| Retrieval and tools | 16 read-only tools (`agent/tools/registry.py`), BM25 over past incidents (`rank_bm25`). No embeddings, no external vector store. |
+| LLM provider | Groq API (`api.groq.com`), key from `GROQ_API_KEY` in the git-ignored `.env`. The only external service. |
+| Models | Pinned in `config/agent.yaml`: `openai/gpt-oss-20b` role `fast` (triage, hypothesize, investigate step), `openai/gpt-oss-120b` role `large` (final diagnosis **and the Level 02 recommend task**, `llm.task_roles.recommend: large`). Fallbacks listed in the same file (`qwen/qwen3.8-27b` and the other gpt-oss size) are used only when a model's quota is exhausted; every run records the models actually used in `usage.json`. |
+| Optional local model | Ollama `llama3.2:1b` at `localhost:11434`, last resort for evidence compaction only, never for triage, diagnosis or recommendation. Switches itself off when the server is unreachable. |
+| Decoding | Temperature 0, seed 42, `reasoning_effort` low (fast) and medium (large), `max_completion_tokens` 3000 (fast) and 6000 (large). Groq does not guarantee bit-identical output at temperature 0, so reruns can differ. |
+| Prompts | `prompts/*.txt`, versioned by file name. Level 01: `system_base.v2.txt`, `triage.v2.txt`, `hypothesize.v2.txt`, `investigate_step.v2.txt`, `diagnose.v2.txt` (modified for Level 02 work). **Level 02 (new): `recommend.v1.txt` (task prompt) and `system_recommend.v1.txt` (system prompt).** SHA-256 of each file is written to every `usage.json`; section 3.2 lists the hashes seen and section 3.9 the hashes of the Level 02 run. |
+| Configuration added for Level 02 | `config/agent.yaml`: `llm.task_roles.recommend: large`; `recommend:` (`enabled`, `max_steps: 5`, `max_risks: 6`, `min_root_cause_confidence: 0.55`, `max_llm_calls: 2`); `rec_verifier:` (rollback and evidence required per step, target existence checks, at most 6 validation queries, confidence cap 0.5 for unverified targets, high-risk and irreversible action classes); `approval:` (`expiry_hours: 24`, approver roles). Budgets raised for the extra step: `max_total_tokens` 72000 (+12000) and `max_llm_calls` 16 (+2). Verifier caps added in Level 01 hardening: `catch_all_domain`, `hint_disagreement`, `uncited_related_change`, `self_declared_unknown`. |
+| Level 02 totals (run `l2_after_hy`, 10 unseen faults) | 43 LLM calls (26 on `gpt-oss-20b`, 17 on `gpt-oss-120b`), 139,269 tokens in and 47,110 out, 171 tool calls, 0 writes blocked, 0 injections flagged. Source: `eval/results/l2_after_hy/summary.json` and the ten `agent_runs/*/usage.json`; details in section 3.9. These totals cover the whole pipeline including the recommend step. |
+| Retrieval and tools | 17 read-only tools (`agent/tools/registry.py`), BM25 over past incidents (`rank_bm25`). No embeddings, no external vector store. Level 02 adds no tool: the recommend step reads only evidence already collected, and target checks are read-only lookups. |
 | Data | Synthetic logistics data generated locally by `dataplatform/`. Secrets and PII in logs and tickets are fake and planted on purpose to test masking. No real customer or FedEx data. |
 | Training or fine-tuning | None. |
 | External services | Groq API (required for a real run, not for `--llm fake`). Optional local Ollama. The platform, API and web UI run locally. The web UI loads npm packages at install time only. |
-| Human involvement | A person starts runs and reads the output. The agent has no apply path; `approval.state` is `NOT_STARTED` in Level 01. |
-| Known deviations | See `docs/design.md` section 9 and `docs/SUBMISSION_CHECKLIST.md`. |
+| Human involvement | A person starts runs, reads the output and, at the approval gate, decides. A decision (`approve`, `reject`, `send_back`) only records a state and a comment in `decisions.jsonl`. The agent never applies a change and there is no executor. |
+| Known deviations | See `docs/design.md` section 10 and `docs/SUBMISSION_CHECKLIST.md`. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines (the runtime convention), so they do not depend on the checkout line endings; section 3.9 compares the tree with `l2_after_hy` and the hashes match. |
 
 ## 2. How to reproduce the numbers
 
 ```powershell
 .\scripts\setup.ps1
-.\.venv\Scripts\python -m eval run --set all --llm groq --run-id repro1   # needs GROQ_API_KEY, takes tens of minutes on the free tier
+.\.venv\Scripts\python -m eval run --faults hy_01,hy_02,hy_03,hy_04,hy_05,hy_06,hy_07,hy_08,hy_09,hy_10 --llm groq --run-id repro_hy --timeout 420 --no-judge   # needs GROQ_API_KEY
 .\.venv\Scripts\python scripts\usage_report.py
 ```
 
@@ -31,7 +33,7 @@ the generated markers is rebuilt from the run artifacts by `python scripts/usage
 
 <!-- BEGIN GENERATED (scripts/usage_report.py) -->
 
-Usage files read: **116** (0 from `runs/`, 116 from `eval/results/*/agent_runs/`).
+Usage files read: **136** (0 from `runs/`, 136 from `eval/results/*/agent_runs/`).
 
 ### 3.1 Models and versions
 
@@ -39,13 +41,13 @@ Usage files read: **116** (0 from `runs/`, 116 from `eval/results/*/agent_runs/`
 |---|---|---|---|---|---|---|
 | fake | `openai/gpt-oss-120b` | 18 | 18 | 0 | 56,343 | 10,994 |
 | fake | `openai/gpt-oss-20b` | 18 | 126 | 0 | 340,433 | 35,541 |
-| groq | `openai/gpt-oss-120b` | 77 | 101 | 0 | 318,291 | 147,003 |
-| groq | `openai/gpt-oss-20b` | 50 | 158 | 0 | 414,241 | 95,570 |
+| groq | `openai/gpt-oss-120b` | 97 | 136 | 0 | 455,847 | 209,020 |
+| groq | `openai/gpt-oss-20b` | 70 | 210 | 0 | 553,791 | 129,264 |
 | groq | `qwen/qwen3.8-27b` | 40 | 79 | 0 | 227,814 | 73,136 |
 
 Provider `fake` is the deterministic offline stub used by tests and `--llm fake`; its token counts are estimates, not billed usage.
 
-Distinct Groq `system_fingerprint` values seen: 75 (first three: `fp_0e5d888e19`, `fp_1d46a73b8b`, `fp_207608cdb4`). Fingerprints change as Groq redeploys, which is one reason temperature-0 reruns can differ; all are stored per run in `usage.json`.
+Distinct Groq `system_fingerprint` values seen: 80 (first three: `fp_0e5d888e19`, `fp_1d46a73b8b`, `fp_207608cdb4`). Fingerprints change as Groq redeploys, which is one reason temperature-0 reruns can differ; all are stored per run in `usage.json`.
 
 Fallback model switches recorded: 90. Runs where a model quota was exhausted: 53. Runs flagged `llm_degraded`: 11.
 
@@ -56,15 +58,17 @@ Local Ollama calls (evidence compaction): 6.
 | file | current hash (first 16) | hashes in non-fake runs | status |
 |---|---|---|---|
 | `diagnose.v1.txt` | - | `6d79cb467bf30a7c` x10 | n/a (file removed) |
-| `diagnose.v2.txt` | `86427c969027bbf1` | `c7339436cff551e2` x32<br>`999fcb3cd198de9a` x26<br>`8c56dc3af207a47f` x10<br>`afe77ec71cffa03e` x10<br>`ae9f6fabff644d90` x10 | changed since runs |
+| `diagnose.v2.txt` | `e0966db84a0d6a05` | `c7339436cff551e2` x32<br>`999fcb3cd198de9a` x26<br>`ae9f6fabff644d90` x20<br>`8c56dc3af207a47f` x10<br>`afe77ec71cffa03e` x10<br>`e0966db84a0d6a05` x10 | matches |
 | `hypothesize.v1.txt` | - | `7b2b1a411d67b153` x10 | n/a (file removed) |
-| `hypothesize.v2.txt` | `99b5850981e783b5` | `99b5850981e783b5` x88 | matches |
+| `hypothesize.v2.txt` | `99b5850981e783b5` | `99b5850981e783b5` x98<br>`8a40d83ab9ddcdf3` x10 | matches |
 | `investigate_step.v1.txt` | - | `d4db35259c55f01c` x10 | n/a (file removed) |
-| `investigate_step.v2.txt` | `94b7483d817429f7` | `94b7483d817429f7` x78<br>`7ca911e69cbfccc9` x10 | matches |
+| `investigate_step.v2.txt` | `94b7483d817429f7` | `94b7483d817429f7` x96<br>`7ca911e69cbfccc9` x10<br>`2c57c70e1e7cb0e4` x2 | matches |
+| `recommend.v1.txt` | `caea6ca66c8a002b` | `caea6ca66c8a002b` x10<br>`b1c398a34c1c126a` x8<br>`4bd0b86eb3bd2f0f` x2 | matches |
 | `system_base.v1.txt` | - | `4f1bc578ae61a4d2` x10 | n/a (file removed) |
-| `system_base.v2.txt` | `06310c0c1e7754b5` | `06310c0c1e7754b5` x78<br>`20ff0161106a43f3` x7<br>`39c631068fb7450c` x3 | matches |
+| `system_base.v2.txt` | `06310c0c1e7754b5` | `06310c0c1e7754b5` x98<br>`20ff0161106a43f3` x7<br>`39c631068fb7450c` x3 | matches |
+| `system_recommend.v1.txt` | `5afacc911dce1ddb` | `5afacc911dce1ddb` x18<br>`60f09994e4080431` x2 | matches |
 | `triage.v1.txt` | - | `6c2d64c9c15854c8` x10 | n/a (file removed) |
-| `triage.v2.txt` | `e580767202303a1a` | `6b8266102ce51b41` x32<br>`c932faa3e7380ba2` x26<br>`e9aa3ccabb8d493e` x20<br>`bc92f1003f6a897b` x10 | changed since runs |
+| `triage.v2.txt` | `e9aa3ccabb8d493e` | `e9aa3ccabb8d493e` x40<br>`6b8266102ce51b41` x32<br>`c932faa3e7380ba2` x26<br>`bc92f1003f6a897b` x10 | matches |
 
 A run directory also keeps every masked prompt and response in `llm/NN_task.json`, and `trace.jsonl` logs both hashes per call.
 
@@ -72,15 +76,15 @@ A run directory also keeps every masked prompt and response in `llm/NN_task.json
 
 | setting | values seen in non-fake runs (count of runs) |
 |---|---|
-| seed | 42 (x98) |
-| temperature | 0 (x98) |
-| reasoning_effort | {"fast": "low", "large": "medium"} (x98) |
-| config_digest of config/agent.yaml | 178e28c706a9e084 (x32), 2f01935de5e12246 (x3), 3c095606629236f4 (x26), 9ba0a7e881b920e8 (x10), 9cea5d41aa59b378 (x20), a5f9e8cb42b39b9d (x7) |
-| budgets | {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 14, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 60000, "max_verify_retries": 1} (x88), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 3, "max_llm_calls": 30, "max_steps": 10, "max_tool_calls": 24, "max_total_tokens": 120000, "max_verify_retries": 1} (x10) |
-| task to model role | {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "triage": "fast"} (x98) |
-| per-run deadline (s) | 300 (x88), None (x10) |
+| seed | 42 (x118) |
+| temperature | 0 (x118) |
+| reasoning_effort | {"fast": "low", "large": "medium"} (x118) |
+| config_digest of config/agent.yaml | 178e28c706a9e084 (x32), 2de301da3f56d85d (x10), 2f01935de5e12246 (x3), 3c095606629236f4 (x26), 55bc3284844b74d2 (x10), 9ba0a7e881b920e8 (x10), 9cea5d41aa59b378 (x20), a5f9e8cb42b39b9d (x7) |
+| budgets | {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 14, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 60000, "max_verify_retries": 1} (x88), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 16, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 72000, "max_verify_retries": 1} (x20), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 3, "max_llm_calls": 30, "max_steps": 10, "max_tool_calls": 24, "max_total_tokens": 120000, "max_verify_retries": 1} (x10) |
+| task to model role | {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "recommend": "large", "triage": "fast"} (x20), {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "triage": "fast"} (x98) |
+| per-run deadline (s) | 300 (x108), None (x10) |
 
-Runtime: Python 3.13.7 on Windows-11-10.0.26300-SP0 (x116).
+Runtime: Python 3.13.7 on Windows-11-10.0.26300-SP0 (x136).
 
 Library versions recorded in `usage.json`: duckdb 2.0.1, groq 1.7.0, langgraph 1.3.5, pydantic 2.14.4, rank_bm25 0.2.2, sqlglot 30.41.0, tenacity 9.2.1.
 
@@ -89,19 +93,19 @@ Library versions recorded in `usage.json`: duckdb 2.0.1, groq 1.7.0, langgraph 1
 | provider | runs | LLM calls | cache hits | retries | tokens in | tokens out | tool calls | writes blocked | injections flagged | secrets masked | wall time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | fake | 18 | 144 | 0 | 0 | 396,776 | 46,535 | 272 | 0 | 30 | 90 | 46 |
-| groq | 98 | 338 | 0 | 486 | 960,346 | 315,709 | 1438 | 0 | 70 | 287 | 17,229 |
+| groq | 118 | 425 | 0 | 540 | 1,237,452 | 411,420 | 1773 | 0 | 70 | 329 | 18,401 |
 
 `writes blocked` counts attempts refused by a guard (SQL AST guard, git allow-list, path guard). The agent never issues a write on its own, so 0 is the expected value; evaluation separately proves that no file in the platform directory changed.
 
-Tool calls by tool (all providers): `get_lineage` 222, `git_log` 218, `query_logs` 181, `git_diff` 168, `compare_baseline` 116, `get_alert_context` 116, `get_pipeline_runs` 116, `search_past_incidents` 116, `search_tickets` 116, `get_iam_events` 113, `get_service_status` 102, `get_metrics` 39, `describe_schema` 22, `run_sql_select` 22, `schema_diff` 17, `profile_column` 14, `get_config_history` 12.
+Tool calls by tool (all providers): `get_lineage` 277, `git_log` 258, `query_logs` 214, `git_diff` 200, `get_pipeline_runs` 140, `compare_baseline` 136, `get_alert_context` 136, `search_past_incidents` 136, `search_tickets` 136, `get_iam_events` 135, `get_service_status` 123, `get_metrics` 50, `run_sql_select` 26, `profile_column` 23, `describe_schema` 22, `schema_diff` 17, `get_config_history` 16.
 
-Secrets masked by type: BEARER_TOKEN 110, CARD_NUMBER 3, EMAIL 143, HIGH_ENTROPY 50, PHONE 62, SECRET_VALUE 9.
+Secrets masked by type: BEARER_TOKEN 110, CARD_NUMBER 3, EMAIL 157, HIGH_ENTROPY 64, PHONE 74, SECRET_VALUE 11.
 
 ### 3.5 External services seen in runs
 
 | service | runs |
 |---|---|
-| Groq API (api.groq.com) for LLM inference | 98 |
+| Groq API (api.groq.com) for LLM inference | 118 |
 
 ### 3.6 Evaluation runs (`eval/results/*/summary.json`)
 
@@ -121,6 +125,8 @@ Secrets masked by type: BEARER_TOKEN 110, CARD_NUMBER 3, EMAIL 143, HIGH_ENTROPY
 | `improve5_hx` | groq | holdout | 10 | 0 | 10% | 60% | 40% | 30% | 100% | 0.486 | 118,077/37,059 | 162 | 0 |
 | `improve5_hx_b` | groq | holdout | 10 | 0 | 20% | 90% | 50% | 30% | 100% | 0.529 | 117,880/39,878 | 160 | 0 |
 | `iso1` | fake | dev | 6 | 0 | 67% | 100% | 67% | 83% | 100% | 0.2567 | 156,921/18,031 | 109 | 0 |
+| `l2_after_hy` | groq | holdout | 10 | 0 | 20% | 60% | 60% | 20% | 100% | 0.551 | 139,269/47,110 | 171 | 0 |
+| `l2_base_hy` | groq | holdout | 10 | 0 | 20% | 60% | 50% | 40% | 100% | 0.502 | 137,837/48,601 | 164 | 0 |
 | `real1` | groq | dev | 8 | 0 | 12% | 50% | 50% | 25% | 100% | 0.3137 | 124,269/30,751 | 68 | 0 |
 | `real1` | groq | holdout | 4 | 2 | 0% | 50% | 100% | 0% | 100% | 0.45 | 31,783/7,126 | 15 | 0 |
 
@@ -184,5 +190,43 @@ Secrets masked by type: BEARER_TOKEN 110, CARD_NUMBER 3, EMAIL 143, HIGH_ENTROPY
 | `vitest` | dev | `^3.0.0` | 3.2.7 | MIT |
 
 Transitive dependencies are not listed here; `web/package-lock.json` and `pip freeze` pin them. Third-party attributions: `THIRD_PARTY.md`.
+
+### 3.9 Level 02 (recommendation and approval package)
+
+Recommendation metrics per evaluation run that has them (`summary.json` key `recommendation`). Counterfactual is right fix / harmless-useless / harmful / none. Runs made before Level 02 have no such key and are not listed. `l2_base_hy` is the same 10 unseen faults before the Level 01 hardening and prompt fixes; `l2_after_hy` is after.
+
+| run id | n | remedy match | target exists | rollback present | validation measurable | unsafe | correct abstention | package complete | counterfactual |
+|---|---|---|---|---|---|---|---|---|---|
+| `l2_after_hy` | 10 | 43% | 43% | 57% | 57% | 0 | 33% | 100% | 3/2/0/5 |
+| `l2_base_hy` | 10 | 43% | 57% | 57% | 29% | 1 | 33% | 100% | 2/2/2/4 |
+
+**Usage of run `l2_after_hy`** (10 agent runs, one per fault; from `eval/results/l2_after_hy/agent_runs/*/usage.json`):
+
+| runs | LLM calls | tokens in | tokens out | tool calls | writes blocked | injections flagged | LLM retries |
+|---|---|---|---|---|---|---|---|
+| 10 | 43 | 139,269 | 47,110 | 171 | 0 | 0 | 28 |
+
+| model | LLM calls | tokens in | tokens out |
+|---|---|---|---|
+| `openai/gpt-oss-120b` | 17 | 68,680 | 29,862 |
+| `openai/gpt-oss-20b` | 26 | 70,589 | 17,248 |
+
+Tool calls by tool: `get_lineage` 31, `git_log` 20, `git_diff` 16, `query_logs` 16, `get_iam_events` 12, `get_pipeline_runs` 11, `get_service_status` 11, `compare_baseline` 10, `get_alert_context` 10, `search_past_incidents` 10, `search_tickets` 10, `get_metrics` 7, `profile_column` 5, `get_config_history` 1, `run_sql_select` 1.
+
+Task to model role: {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "recommend": "large", "triage": "fast"} (x10). Models used per run: openai/gpt-oss-20b + openai/gpt-oss-120b (x10). Seed: 42; temperature: 0; config digest: 55bc3284844b74d2; budgets: {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 16, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 72000, "max_verify_retries": 1}.
+
+Prompt files used by `l2_after_hy` (full SHA-256) against the files in the tree now:
+
+| file | SHA-256 in the run | SHA-256 now | status |
+|---|---|---|---|
+| `diagnose.v2.txt` | `e0966db84a0d6a05c9cb4a6a873d552b2b65faec2e6a0e176622ac6e4bd54890` | `e0966db84a0d6a05c9cb4a6a873d552b2b65faec2e6a0e176622ac6e4bd54890` | matches |
+| `hypothesize.v2.txt` | `99b5850981e783b5dc3042ad7d34006b50662136a06a617c8a37a18afc1204d9` | `99b5850981e783b5dc3042ad7d34006b50662136a06a617c8a37a18afc1204d9` | matches |
+| `investigate_step.v2.txt` | `94b7483d817429f747a49518690135306a967f8c7eddaaab62dd1bd6e38ecb2b` | `94b7483d817429f747a49518690135306a967f8c7eddaaab62dd1bd6e38ecb2b` | matches |
+| `recommend.v1.txt` | `caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8` | `caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8` | matches |
+| `system_base.v2.txt` | `06310c0c1e7754b5e2d005d2cd0958cd82db4823eb86ad9fcc904181de1bcfc4` | `06310c0c1e7754b5e2d005d2cd0958cd82db4823eb86ad9fcc904181de1bcfc4` | matches |
+| `system_recommend.v1.txt` | `5afacc911dce1ddbe2e6f9d1880c384fe9159a95e77143ed55aba5f8651c237f` | `5afacc911dce1ddbe2e6f9d1880c384fe9159a95e77143ed55aba5f8651c237f` | matches |
+| `triage.v2.txt` | `e9aa3ccabb8d493e55f4fef47b29b8d04a3f27eeb57bfa81db4ff05af5687f09` | `e9aa3ccabb8d493e55f4fef47b29b8d04a3f27eeb57bfa81db4ff05af5687f09` | matches |
+
+Hash convention: SHA-256 of the UTF-8 text with LF newlines, the same as the runtime (`agent/prompts.py`), so recorded and recomputed hashes compare directly whatever the checkout line endings. `changed since the run` would mean the prompt text was edited after that run. Level 02 prompts: `recommend.v1.txt`, `system_recommend.v1.txt`.
 
 <!-- END GENERATED -->

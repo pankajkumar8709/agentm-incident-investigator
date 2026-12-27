@@ -26,5 +26,5 @@ def render(template: str, **vars: object) -> str:
 
 def prompt_hashes() -> dict[str, str]:
     for p in PROMPTS_DIR.glob("*.txt"):
-        _USED.setdefault(p.name, hashlib.sha256(p.read_bytes()).hexdigest())
+        _USED.setdefault(p.name, hashlib.sha256(p.read_text(encoding="utf-8").encode("utf-8")).hexdigest())   # same as load_prompt: LF-normalised, platform independent
     return dict(sorted(_USED.items()))

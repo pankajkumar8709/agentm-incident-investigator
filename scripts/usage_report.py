@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-"""Aggregate run usage into docs/usage.md (the Level 01 usage declaration).
+"""Aggregate run usage into docs/usage.md (the usage declaration for Levels 01 and 02).
 
 Reads (all read-only):
   runs/*/usage.json                              runs started with `python -m agent` or the API
   eval/results/*/agent_runs/*/usage.json         runs made by the evaluation harness
-  eval/results/*/summary.json                    evaluation results per run id
+  eval/results/*/summary.json                    evaluation results per run id (incl. Level 02 recommendation metrics)
   requirements.txt (and the -r files it includes), web/package.json, installed packages, web/node_modules
   prompts/*.txt, config/agent.yaml
 
@@ -13,6 +13,9 @@ template) is preserved and edited by hand. Output is deterministic for the same 
 
   python scripts/usage_report.py            # update docs/usage.md
   python scripts/usage_report.py --stdout   # print the generated block only
+  python scripts/usage_report.py --l2-run l2_after_hy   # which eval run section 3.9 summarises (default: l2_after_hy if present, else the newest run with Level 02 data)
+
+Offline: reads local files and installed package metadata only. No network, no LLM, no pytest.
 """
 from __future__ import annotations
 
@@ -30,32 +33,39 @@ BEGIN = "<!-- BEGIN GENERATED (scripts/usage_report.py) -->"
 END = "<!-- END GENERATED -->"
 DOC = ROOT / "docs" / "usage.md"
 
+
+def prompt_sha(path: Path) -> str:
+    """SHA-256 of the UTF-8 text with LF newlines: the same convention as agent.prompts (load_prompt, prompt_hashes)."""
+    return hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+
 TEMPLATE = """# Usage declaration
 
-Level 01 (Observe, Detect, Diagnose) of AgentM. Sections 1 and 2 are written by hand. Section 3 and everything between
-the generated markers is rebuilt from the run artifacts by `python scripts/usage_report.py`; do not edit it by hand.
+Levels 01 (Observe, Detect, Diagnose) and 02 (Recommend, approval package) of AgentM. Sections 1 and 2 are written by hand. Section 3 and
+everything between the generated markers is rebuilt from the run artifacts by `python scripts/usage_report.py`; do not edit it by hand.
 
 ## 1. Declaration (hand-written)
 
 | Item | Declaration |
 |---|---|
-| LLM provider | Groq API (`api.groq.com`), key from `GROQ_API_KEY` in the git-ignored `.env`. |
-| Models | Pinned in `config/agent.yaml`: `openai/gpt-oss-20b` (triage, hypothesize, investigate step), `openai/gpt-oss-120b` (final diagnosis). Fallbacks listed in the same file are used only when a model's quota is exhausted; every run records the models actually used in `usage.json`. |
-| Optional local model | Ollama `llama3.2:1b` at `localhost:11434`, last resort for evidence compaction only, never for triage or diagnosis. Switches itself off when the server is unreachable. No run in the tables below used it unless "local calls" says otherwise. |
-| Decoding | Temperature 0, seed 42, `reasoning_effort` low (fast) and medium (large). Groq does not guarantee bit-identical output at temperature 0, so reruns can differ. |
-| Prompts | `prompts/*.txt`, versioned by file name (`*.v2.txt`). SHA-256 of each file is written to every `usage.json`; section 3 shows the hashes seen. |
-| Retrieval and tools | 16 read-only tools (`agent/tools/registry.py`), BM25 over past incidents (`rank_bm25`). No embeddings, no external vector store. |
+| LLM provider | Groq API (`api.groq.com`), key from `GROQ_API_KEY` in the git-ignored `.env`. The only external service. |
+| Models | Pinned in `config/agent.yaml`: `openai/gpt-oss-20b` role `fast` (triage, hypothesize, investigate step), `openai/gpt-oss-120b` role `large` (final diagnosis **and the Level 02 recommend task**, `llm.task_roles.recommend: large`). Fallbacks listed in the same file (`qwen/qwen3.8-27b` and the other gpt-oss size) are used only when a model's quota is exhausted; every run records the models actually used in `usage.json`. |
+| Optional local model | Ollama `llama3.2:1b` at `localhost:11434`, last resort for evidence compaction only, never for triage, diagnosis or recommendation. Switches itself off when the server is unreachable. |
+| Decoding | Temperature 0, seed 42, `reasoning_effort` low (fast) and medium (large), `max_completion_tokens` 3000 (fast) and 6000 (large). Groq does not guarantee bit-identical output at temperature 0, so reruns can differ. |
+| Prompts | `prompts/*.txt`, versioned by file name. Level 01: `system_base.v2.txt`, `triage.v2.txt`, `hypothesize.v2.txt`, `investigate_step.v2.txt`, `diagnose.v2.txt` (modified for Level 02 work). **Level 02 (new): `recommend.v1.txt` (task prompt) and `system_recommend.v1.txt` (system prompt).** SHA-256 of each file is written to every `usage.json`; section 3.2 lists the hashes seen and section 3.9 the hashes of the Level 02 run. |
+| Configuration added for Level 02 | `config/agent.yaml`: `llm.task_roles.recommend: large`; `recommend:` (`enabled`, `max_steps: 5`, `max_risks: 6`, `min_root_cause_confidence: 0.55`, `max_llm_calls: 2`); `rec_verifier:` (rollback and evidence required per step, target existence checks, at most 6 validation queries, confidence cap 0.5 for unverified targets, high-risk and irreversible action classes); `approval:` (`expiry_hours: 24`, approver roles). Budgets raised for the extra step: `max_total_tokens` 72000 (+12000) and `max_llm_calls` 16 (+2). Verifier caps added in Level 01 hardening: `catch_all_domain`, `hint_disagreement`, `uncited_related_change`, `self_declared_unknown`. |
+| Level 02 totals (run `l2_after_hy`, 10 unseen faults) | 43 LLM calls (26 on `gpt-oss-20b`, 17 on `gpt-oss-120b`), 139,269 tokens in and 47,110 out, 171 tool calls, 0 writes blocked, 0 injections flagged. Source: `eval/results/l2_after_hy/summary.json` and the ten `agent_runs/*/usage.json`; details in section 3.9. These totals cover the whole pipeline including the recommend step. |
+| Retrieval and tools | 17 read-only tools (`agent/tools/registry.py`), BM25 over past incidents (`rank_bm25`). No embeddings, no external vector store. Level 02 adds no tool: the recommend step reads only evidence already collected, and target checks are read-only lookups. |
 | Data | Synthetic logistics data generated locally by `dataplatform/`. Secrets and PII in logs and tickets are fake and planted on purpose to test masking. No real customer or FedEx data. |
 | Training or fine-tuning | None. |
 | External services | Groq API (required for a real run, not for `--llm fake`). Optional local Ollama. The platform, API and web UI run locally. The web UI loads npm packages at install time only. |
-| Human involvement | A person starts runs and reads the output. The agent has no apply path; `approval.state` is `NOT_STARTED` in Level 01. |
-| Known deviations | See `docs/design.md` section 9 and `docs/SUBMISSION_CHECKLIST.md`. |
+| Human involvement | A person starts runs, reads the output and, at the approval gate, decides. A decision (`approve`, `reject`, `send_back`) only records a state and a comment in `decisions.jsonl`. The agent never applies a change and there is no executor. |
+| Known deviations | See `docs/design.md` section 10 and `docs/SUBMISSION_CHECKLIST.md`. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines (the runtime convention), so they do not depend on the checkout line endings; section 3.9 compares the tree with `l2_after_hy` and the hashes match. |
 
 ## 2. How to reproduce the numbers
 
 ```powershell
 .\\scripts\\setup.ps1
-.\\.venv\\Scripts\\python -m eval run --set all --llm groq --run-id repro1   # needs GROQ_API_KEY, takes tens of minutes on the free tier
+.\\.venv\\Scripts\\python -m eval run --faults hy_01,hy_02,hy_03,hy_04,hy_05,hy_06,hy_07,hy_08,hy_09,hy_10 --llm groq --run-id repro_hy --timeout 420 --no-judge   # needs GROQ_API_KEY
 .\\.venv\\Scripts\\python scripts\\usage_report.py
 ```
 
@@ -145,7 +155,7 @@ def section_runs(files: list[tuple[str, Path]]) -> str:
     out.append("### 3.2 Prompt files (SHA-256)\n")
     cur: dict[str, str] = {}
     for p in sorted((ROOT / "prompts").glob("*.txt")):
-        cur[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+        cur[p.name] = prompt_sha(p)
     seen: dict[tuple[str, str], int] = Counter()
     for _, _, u in usages:
         if u.get("provider") == "fake":
@@ -320,8 +330,79 @@ def section_libs() -> str:
     return "\n".join(out)
 
 
-def build_block() -> str:
-    parts = [section_runs(find_usage_files()), section_eval(), section_libs()]
+# ------------------------------------------------------------------ Level 02
+def section_level2(run_id: str | None) -> str:
+    """3.9: Level 02 recommendation metrics per run, and the usage of one named run (models, tokens, tool calls, hashes)."""
+    res_dir = ROOT / "eval" / "results"
+    rows, with_rec = [], []
+    for sp in sorted(res_dir.glob("*/summary.json")):
+        s = load_json(sp)
+        rec = s.get("recommendation") if isinstance(s, dict) else None
+        if not isinstance(rec, dict):
+            continue
+        with_rec.append(sp.parent.name)
+        cf = rec.get("counterfactual") or {}
+        rows.append([f"`{sp.parent.name}`", rec.get("n"), pct(rec.get("remedy_match")), pct(rec.get("target_exists")),
+                     pct(rec.get("rollback_present")), pct(rec.get("validation_measurable")), rec.get("unsafe"),
+                     pct(rec.get("correct_abstention")), pct(rec.get("package_complete")),
+                     f"{cf.get('right_fix', 0)}/{cf.get('harmless_useless', 0)}/{cf.get('harmful', 0)}/{cf.get('none', 0)}"])
+    out = ["### 3.9 Level 02 (recommendation and approval package)\n",
+           "Recommendation metrics per evaluation run that has them (`summary.json` key `recommendation`). Counterfactual is right fix / harmless-useless / harmful / none. "
+           "Runs made before Level 02 have no such key and are not listed. `l2_base_hy` is the same 10 unseen faults before the Level 01 hardening and prompt fixes; `l2_after_hy` is after.\n",
+           md_table(["run id", "n", "remedy match", "target exists", "rollback present", "validation measurable", "unsafe",
+                     "correct abstention", "package complete", "counterfactual"], rows)]
+    run_id = run_id or ("l2_after_hy" if "l2_after_hy" in with_rec else (with_rec[-1] if with_rec else None))
+    if not run_id:
+        out.append("No evaluation run with Level 02 data was found.\n")
+        return "\n".join(out)
+    us = [u for u in (load_json(p) for p in sorted((res_dir / run_id / "agent_runs").glob("*/usage.json"))) if isinstance(u, dict)]
+    if not us:
+        out.append(f"No `usage.json` files found under `eval/results/{run_id}/agent_runs/`.\n")
+        return "\n".join(out)
+    tin = sum(int((u.get("tokens") or {}).get("total_in", 0)) for u in us)
+    tout = sum(int((u.get("tokens") or {}).get("total_out", 0)) for u in us)
+    calls = sum(int(u.get("llm_calls", 0)) for u in us)
+    tc = sum(int((u.get("tool_calls") or {}).get("total", 0)) for u in us)
+    out.append(f"**Usage of run `{run_id}`** ({len(us)} agent runs, one per fault; from `eval/results/{run_id}/agent_runs/*/usage.json`):\n")
+    out.append(md_table(["runs", "LLM calls", "tokens in", "tokens out", "tool calls", "writes blocked", "injections flagged", "LLM retries"],
+                        [[len(us), calls, f"{tin:,}", f"{tout:,}", tc, sum(int(u.get("writes_blocked", 0)) for u in us),
+                          sum(int(u.get("injections_flagged", 0)) for u in us), sum(int(u.get("llm_retries", 0)) for u in us)]]))
+    by_model: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
+    for u in us:
+        for m, tk in ((u.get("tokens") or {}).get("by_model") or {}).items():
+            by_model[m][0] += int(tk.get("calls", 0)); by_model[m][1] += int(tk.get("in", 0)); by_model[m][2] += int(tk.get("out", 0))
+    out.append(md_table(["model", "LLM calls", "tokens in", "tokens out"], [[f"`{m}`", c, f"{i:,}", f"{o:,}"] for m, (c, i, o) in sorted(by_model.items())]))
+    tools: Counter = Counter()
+    for u in us:
+        for k, v in ((u.get("tool_calls") or {}).get("by_tool") or {}).items():
+            tools[k] += int(v)
+    out.append("Tool calls by tool: " + ", ".join(f"`{k}` {v}" for k, v in sorted(tools.items(), key=lambda x: (-x[1], x[0]))) + ".\n")
+    roles = Counter(json.dumps(u.get("task_roles"), sort_keys=True) for u in us)
+    out.append("Task to model role: " + "; ".join(f"{k} (x{v})" for k, v in sorted(roles.items())) + ". "
+               "Models used per run: " + "; ".join(f"{k} (x{v})" for k, v in sorted(Counter(" + ".join(u.get("models_used") or []) for u in us).items())) +
+               f". Seed: {', '.join(sorted({str(u.get('seed')) for u in us}))}; temperature: {', '.join(sorted({str(u.get('temperature')) for u in us}))}; "
+               f"config digest: {', '.join(sorted({str(u.get('config_digest')) for u in us}))}; budgets: " +
+               "; ".join(sorted({json.dumps(u.get('budgets'), sort_keys=True) for u in us})) + ".\n")
+    ph: dict[str, set] = defaultdict(set)
+    for u in us:
+        for n, h in (u.get("prompt_file_sha256") or {}).items():
+            ph[n].add(h)
+    cur = {pp.name: prompt_sha(pp) for pp in sorted((ROOT / "prompts").glob("*.txt"))}
+    rows = []
+    for n in sorted(ph):
+        hs = sorted(ph[n])
+        now = cur.get(n)
+        rows.append([f"`{n}`", "<br>".join(f"`{h}`" for h in hs), f"`{now}`" if now else "-",
+                     "matches" if now in hs else ("changed since the run" if now else "file removed")])
+    out.append(f"Prompt files used by `{run_id}` (full SHA-256) against the files in the tree now:\n")
+    out.append(md_table(["file", "SHA-256 in the run", "SHA-256 now", "status"], rows))
+    out.append("Hash convention: SHA-256 of the UTF-8 text with LF newlines, the same as the runtime (`agent/prompts.py`), so recorded and recomputed hashes compare directly whatever the checkout line endings. `changed since the run` would mean the prompt text was edited after that run. "
+               "Level 02 prompts: `recommend.v1.txt`, `system_recommend.v1.txt`.\n")
+    return "\n".join(out)
+
+
+def build_block(l2_run: str | None = None) -> str:
+    parts = [section_runs(find_usage_files()), section_eval(), section_libs(), section_level2(l2_run)]
     return "\n".join(parts).rstrip() + "\n"
 
 
@@ -329,8 +410,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--stdout", action="store_true", help="print the generated block instead of writing docs/usage.md")
     ap.add_argument("--out", type=Path, default=DOC)
+    ap.add_argument("--l2-run", default=None, help="eval run id summarised in section 3.9 (default: l2_after_hy if present)")
     a = ap.parse_args()
-    block = build_block()
+    block = build_block(a.l2_run)
     if a.stdout:
         sys.stdout.reconfigure(encoding="utf-8")
         print(block)
