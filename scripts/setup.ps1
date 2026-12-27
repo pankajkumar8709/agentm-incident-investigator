@@ -63,8 +63,9 @@ if (-not $SkipWeb) {
         Ok ("node " + (& node --version) + ", npm " + (& npm.cmd --version))
         Push-Location (Join-Path $root "web")
         try {
-            if ((Test-Path "package-lock.json") -and -not (Test-Path "node_modules")) { & npm.cmd ci --no-audit --no-fund 2>&1 | Select-Object -Last 3 | Out-Host }
-            else { & npm.cmd install --no-audit --no-fund 2>&1 | Select-Object -Last 3 | Out-Host }
+            # cmd /c: npm prints warnings on stderr; under ErrorActionPreference=Stop PowerShell would turn them into a terminating error.
+            if ((Test-Path "package-lock.json") -and -not (Test-Path "node_modules")) { cmd /c "npm.cmd ci --no-audit --no-fund 2>&1" | Select-Object -Last 3 | Out-Host }
+            else { cmd /c "npm.cmd install --no-audit --no-fund 2>&1" | Select-Object -Last 3 | Out-Host }
             if ($LASTEXITCODE -ne 0) { Fail "npm install failed" }
         } finally { Pop-Location }
         Ok "web/node_modules ready"
