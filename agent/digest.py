@@ -24,6 +24,16 @@ def _files(c: dict) -> str:
     return ",".join(fs)
 
 
+def hidden_failures(d: Any) -> int:
+    """Failing runs that state_counts reports but the (possibly truncated) task_runs list no longer contains."""
+    counts = d.get("state_counts") if isinstance(d, dict) else None
+    if not isinstance(counts, dict):
+        return 0
+    total = sum(int(v) for k, v in counts.items() if k in ("failed", "upstream_failed") and isinstance(v, (int, float)))
+    shown = sum(1 for r in d.get("task_runs", []) if isinstance(r, dict) and r.get("state") in ("failed", "upstream_failed"))
+    return max(0, total - shown)
+
+
 def digest(tool: str, data: Any, summary: str, cap: int = 520) -> str:
     try:
         text = _digest(tool, data, summary)
@@ -39,9 +49,12 @@ def _digest(tool: str, d: Any, summary: str) -> str:
         bad = [r for r in d.get("task_runs", []) if r.get("state") not in ("success", "running", "skipped")]
         bad.sort(key=lambda r: str(r.get("started_at")), reverse=True)            # most recent first
         bad.sort(key=lambda r: r.get("state") != "failed")
-        return f"states={d.get('state_counts')}; " + " | ".join(
-            f"{r.get('task_id')}={r.get('state')} start={r.get('started_at')} err={_s(r.get('error') or '', 150)}" for r in bad[:4]) \
-            if bad else f"states={d.get('state_counts')}; no failing task_runs"
+        hidden = hidden_failures(d)
+        note = f"; {hidden} failing run(s) not shown (list truncated, see stored evidence)" if hidden else ""
+        if bad:
+            return f"states={d.get('state_counts')}; " + " | ".join(
+                f"{r.get('task_id')}={r.get('state')} start={r.get('started_at')} err={_s(r.get('error') or '', 150)}" for r in bad[:4]) + note
+        return f"states={d.get('state_counts')}; " + (note.lstrip("; ") if hidden else "no failing task_runs")
     if tool == "query_logs":
         rows = d.get("rows", [])
         seen, parts = set(), []

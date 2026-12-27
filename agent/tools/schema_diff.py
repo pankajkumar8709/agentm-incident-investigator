@@ -35,7 +35,7 @@ def _subseq(a: str, b: str) -> bool:
 
 
 def resolve_model(name: str, known: Optional[set[str]]) -> str:
-    """Map a model name ('stg_scan_events') to the real warehouse table ('staging.scan_events') when unambiguous."""
+    """Map a model name ('stg_orders') to the real warehouse table ('staging.orders') when unambiguous (naming convention only)."""
     if not known:
         return name
     n = name.lower()

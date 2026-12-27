@@ -1,4 +1,4 @@
-"""python -m eval run|calibrate|report"""
+"""python -m eval run|calibrate|report|replay"""
 from __future__ import annotations
 
 import argparse
@@ -89,6 +89,11 @@ def cmd_report(a) -> int:
     return 0
 
 
+def cmd_replay(a) -> int:
+    from .replay import cmd_replay as run_replay
+    return run_replay(a)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m eval")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -108,7 +113,12 @@ def main(argv=None) -> int:
     p = sub.add_parser("report")
     p.add_argument("--out", default=str(DEFAULT_OUT))
     p.add_argument("--run-id", required=True)
+    q = sub.add_parser("replay", help="re-run the current verifier on a saved run's evidence and diagnose draft (no LLM)")
+    q.add_argument("--out", default=str(DEFAULT_OUT))
+    q.add_argument("--run-id", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "replay":
+        return cmd_replay(a)
     if a.cmd == "run":
         return cmd_run(a)
     if a.cmd == "report":

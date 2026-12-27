@@ -80,5 +80,5 @@ def test_triage_prompt_contains_guide_and_sweep_digests(make_platform, tmp_path)
 def test_token_footprint_of_a_fake_investigation_is_compact(make_platform, tmp_path):
     root, alert = make_platform("schema")
     diag, _, llm = go(root, alert, tmp_path / "runs", script={"triage": MERGED})
-    total_in = sum(len(m["content"]) for p in llm.seen_prompts for m in p["messages"]) / 4
+    total_in = sum(len(m["content"]) for p in llm.seen_prompts if p["task"] != "recommend" for m in p["messages"]) / 4   # Level 01 budget; Level 02 adds the recommend call
     assert total_in <= 9000, total_in

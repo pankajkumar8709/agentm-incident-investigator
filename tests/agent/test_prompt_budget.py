@@ -49,8 +49,9 @@ def _scripted_run(root, alert, out, scenario_tool_hints=None):
 def test_three_call_run_stays_within_the_input_token_budget(make_platform, tmp_path):
     root, alert = make_platform("schema")
     diag, llm = _scripted_run(root, alert, tmp_path / "runs")
-    sizes = {p["task"]: _est_tokens(p) for p in llm.seen_prompts}
-    assert [p["task"] for p in llm.seen_prompts] == ["triage", "investigate_step", "diagnose"]
+    # Level 02 adds a fourth call (recommend) after diagnose; the Level 01 input-token budget applies to the first three.
+    assert [p["task"] for p in llm.seen_prompts] == ["triage", "investigate_step", "diagnose", "recommend"]
+    sizes = {p["task"]: _est_tokens(p) for p in llm.seen_prompts if p["task"] != "recommend"}
     assert sum(sizes.values()) <= 8500, sizes                 # target: average <= 8k input tokens for a 3-call run (chars/4 estimate)
     assert sizes["investigate_step"] <= 1900, sizes
     assert sizes["diagnose"] <= 3650, sizes

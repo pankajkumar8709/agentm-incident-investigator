@@ -8,12 +8,13 @@ self-assessment (minor). Caps and abstention are applied here, never by the mode
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
 from .fa_score import false_alarm_score
-from .provenance import alert_info, evidence_data, telemetry_gaps, trigger_provenance
+from .provenance import alert_info, evidence_data, proof_level, telemetry_gaps, trigger_provenance
 from .llm.outputs import DiagnoseOut
 from .safety.injection import detect_injection
 from .schemas import (FAILURE_CLASSES, CausalStep, Evidence, Hypothesis, RootCause, TimelineEntry)
@@ -46,6 +47,54 @@ AMBIGUOUS_PAIRS = [frozenset(p) for p in (
     ("data_pipeline", "data_quality"), ("schema_contract", "sql_transformation"), ("sql_transformation", "app_code_defect"),
     ("schema_contract", "data_pipeline"), ("app_code_defect", "data_pipeline"))]
 CATCH_ALL = {"other", "infra_config"}
+
+# the root-cause summary itself says the cause was not found ("the trigger cannot be identified", "unknown root cause")
+_UNKNOWN_WORDS = (r"unknown|unverified|undetermined|unidentified|not (?:been )?(?:identified|determined|confirmed|verified|found)|"
+                  r"(?:cannot|can not|could not|unable to) (?:be )?(?:identified|determined|confirmed|verified|found)")
+_SELF_UNKNOWN = re.compile(rf"\b(?:cause|trigger\w*|origin|reason)\b[^.;]{{0,60}}?\b(?:{_UNKNOWN_WORDS})\b|"
+                           r"\b(?:unknown|unverified|undetermined|unidentified) (?:root )?(?:cause|trigger|origin)\b|\bno concrete (?:cause|trigger)\b", re.I)
+_CHANGE_TOOLS = ("git_diff", "get_config_history")
+
+
+def self_declared_unknown(summary: str) -> bool:
+    """True when the model's own root-cause summary states that the cause/trigger is unknown or unverified."""
+    return bool(_SELF_UNKNOWN.search(summary or ""))
+
+
+def _diff_files(d: dict) -> list[str]:
+    diff = str(d.get("diff") or "")
+    files = re.findall(r"^diff --git a/(\S+)", diff, re.M) or [re.sub(r"^[A-Z]\d*\t", "", str(f)).strip() for f in d.get("files", [])]
+    for c in d.get("commits", []) if isinstance(d.get("commits"), list) else []:
+        files += [re.sub(r"^[A-Z]\d*\t", "", str(f)).strip() for f in c.get("files", [])]
+    return files
+
+
+def _commit_age_hours(d: dict, alert_ts: str) -> Optional[float]:
+    """Hours between the commit date in a git_diff/config-history payload and the alert (None when either is unknown)."""
+    m = re.search(r"^Date:\s*(\S+)", str(d.get("diff") or ""), re.M)
+    c, a = parse_ts(m.group(1) if m else d.get("date")), parse_ts(alert_ts)
+    return (a - c).total_seconds() / 3600 if c and a else None
+
+
+def uncited_related_changes(evidence: list[Evidence], ev_data: dict[str, dict], chain_ids: set[str], entities: list[str], blob: str,
+                            alert_ts: str = "", max_age_hours: float = 24.0) -> list[str]:
+    """Retrieved, unflagged diffs with changed lines on a file related to the failing entity that no chain step cites.
+
+    Only recent changes count (up to ``max_age_hours`` before the alert, not after it): an old related-looking commit is
+    background noise, not an unexplained co-cause. A diff with no readable date is kept (it cannot be ruled out).
+    Flagged-untrusted evidence is excluded on purpose: prompt-injection payloads must never be forced into the chain."""
+    from .sweep import _related    # local import: sweep depends on the run machinery
+    out = []
+    for e in evidence:
+        if e.tool not in _CHANGE_TOOLS or e.flagged_untrusted or e.id in chain_ids:
+            continue
+        d = ev_data.get(e.id, {})
+        age = _commit_age_hours(d, alert_ts)
+        if age is not None and not (-0.1 <= age <= max_age_hours):
+            continue
+        if proof_level(e.tool, d) >= 2 and _related(_diff_files(d), entities, blob):
+            out.append(e.id)
+    return out
 
 
 def domain_agreement(domain: str, signals: Optional[dict]) -> tuple[float, list[str], bool]:
@@ -207,6 +256,11 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     c_direct = sum(dirs[:2]) / 2 if dirs else 0.0
     c_contra = 1.0 if not contra else 1 - min(1.0, len(unresolved) / len(contra) * 0.8 + (0.2 if unresolved else 0))
     others = [h for hid, h in hyps.items() if hid != rc_h]
+    dstat = {s.id: s.status for s in draft.hypothesis_status}      # the draft's final statuses override the investigate-time ones
+
+    def status_of(h: Hypothesis) -> str:
+        return dstat[h.id] if dstat.get(h.id) in ("confirmed", "refuted", "open") else h.status
+
     ruled = [h for h in others if h.status == "refuted" and any(h.id in e.contradicts for e in evidence)]
     unsupported = [h for h in others if h not in ruled and not any(h.id in e.supports for e in evidence)]
     well_supported = len(scoring) >= 2 and len(fams) >= 2
@@ -233,15 +287,28 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
 
     def cap(name: str, cond: bool) -> None:
         nonlocal conf
-        if cond and conf > caps[name]:
+        if cond and name in caps and conf > caps[name]:
             conf = caps[name]
             applied.append(f"{name}<={caps[name]}")
     cap("single_source", len(fams) < 2)
     cap("no_direct_evidence", not any(d >= 0.9 for d in dirs))
     cap("unresolved_contradiction", bool(unresolved))
-    cap("open_alternatives", any(h.status == "open" and h not in unsupported for h in others) and len(ruled) < len(others)
-        or (any(h.status == "open" for h in others) and not well_supported and len(ruled) < len(others)))
+    cap("open_alternatives", any(status_of(h) == "open" and h not in unsupported for h in others) and len(ruled) < len(others)
+        or (any(status_of(h) == "open" for h in others) and not well_supported and len(ruled) < len(others)))
     cap("flagged_only_evidence", bool(scoring) and not sup_unflagged)
+    # calibration caps for answers that the evidence does not settle (generic, deterministic)
+    cited_change = any(by_id[i].tool in _CHANGE_TOOLS and not by_id[i].flagged_untrusted and proof_level(by_id[i].tool, ev_data.get(i, {})) >= 2
+                       for i in chain_ids if i in by_id)
+    cap("catch_all_domain", draft.verdict == "real_incident" and final_domain in CATCH_ALL and not cited_change)
+    hint_doms = [(signals or {}).get(k) for k in ("triage_domain", "hint_domain")]
+    cap("hint_disagreement", any(h and h != "other" and h != final_domain for h in hint_doms))
+    alert = alert_info(evidence, ev_data)
+    ents = [str(v) for v in (alert.get("labels") or {}).values()] + [draft.root_cause.component]
+    blob = f"{alert.get('title', '')} {alert.get('description', '')}".lower()
+    cap("uncited_related_change", bool(uncited_related_changes(evidence, ev_data, chain_ids, [x for x in ents if x], blob, alert_ts,
+                                                       vc.get("uncited_change_hours", 24.0))))
+    unknown = self_declared_unknown(draft.root_cause.summary)
+    cap("self_declared_unknown", unknown)
     if prov_on:
         cap("trigger_unproven", prov["trigger_level"] < 2)
         cap("mechanism_unproven", prov["mechanism_level"] < 2)
@@ -294,9 +361,17 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
     elif verdict != "insufficient_evidence" and conf < vc["abstain_below"]:
         verdict = "insufficient_evidence"
         applied.append(f"abstained: confidence {conf} < {vc['abstain_below']}")
+    if unknown and verdict == "real_incident":
+        verdict = "insufficient_evidence"      # the model itself says it does not know the cause: do not present it as a confirmed incident
+        applied.append("abstained: root-cause summary declares the cause unknown/unverified")
     up = pc.get("upgrade_confidence", 0.5)
+    # an honest abstention is only overridden by artifacts: never when the "trigger" is context only, the answer sits in a
+    # catch-all class, or the first causal step cites no change-type artifact (symptom logs alone do not prove a trigger)
+    upgrade_blocked = bool(pc.get("upgrade_requires_change_artifact", True)) and (
+        prov["trigger_only_context"] or final_domain in CATCH_ALL or not prov["trigger_has_change_artifact"])
     if (prov_on and verdict == "insufficient_evidence" and draft.verdict == "insufficient_evidence" and chain and not structural_fail
-            and prov["trigger_level"] >= 2 and prov["mechanism_level"] >= 2 and conf >= up and not unresolved and support and not gaps):
+            and prov["trigger_level"] >= 2 and prov["mechanism_level"] >= 2 and conf >= up and not unresolved and support and not gaps
+            and not upgrade_blocked):
         verdict = "real_incident"   # the model hedged, but retrieved artifacts show trigger and mechanism and the evidence score is adequate
         applied.append(f"upgraded: trigger and mechanism are evidenced by artifacts and confidence {conf} >= {up}")
     unproven = prov_on and verdict == "real_incident" and ((prov["trigger_level"] < 2 and prov["mechanism_level"] < 2)
@@ -348,7 +423,6 @@ def verify(draft: DiagnoseOut, evidence: list[Evidence], ev_meta: dict[str, dict
 
     # ---- 9. final hypotheses
     final: list[Hypothesis] = []
-    dstat = {s.id: s.status for s in draft.hypothesis_status}
     for hid, h in hyps.items():
         sup_n = sum(1 for e in evidence if hid in e.supports)
         con_n = sum(1 for e in evidence if hid in e.contradicts)

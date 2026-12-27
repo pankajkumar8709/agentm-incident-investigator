@@ -11,6 +11,7 @@ from datetime import timedelta
 from pathlib import PurePosixPath
 from typing import Any, Optional
 
+from .digest import hidden_failures
 from .origin import column_hints, dq_hints, parse_column_error
 from .run import Run
 from .timeutil import iso, parse_ts, shift
@@ -140,6 +141,7 @@ def first_sweep(run: Run) -> dict:
     pr = _do(run, "get_pipeline_runs", {"limit": 60}, "which tasks fail now, and with what error?")
     failing = _failing(run, pr)
     info["failing"] = [r.get("task_id") for r in failing]
+    info["failing_not_shown"] = hidden_failures(run.ev_data.get(pr.id)) if pr else 0   # truncated away: never read as "no failing runs"
     ents = [str(x) for x in dict.fromkeys([kn.get("task"), kn.get("table"), *(r.get("task_id") for r in failing[:4])]) if x]
     info["entities"] = ents
     errors = " ".join(str(r.get("error") or "") for r in failing)

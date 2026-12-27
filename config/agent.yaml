@@ -97,6 +97,7 @@ verifier:
   abstain_below: 0.35        # applies to real_incident verdicts only
   false_alarm_abstain_below: 0.40   # applies to false_alarm verdicts, scored on their own evidence (agent/fa_score.py)
   false_alarm_recent_change_hours: 24
+  uncited_change_hours: 24   # a related diff counts as an uncited co-cause only when it is at most this old at alert time
   corroboration_floor: 0.0   # round 4: disabled (it produced a plateau at exactly 0.5)
   max_confidence: 0.97
   ambiguous_pair_penalty: 0.06
@@ -120,9 +121,14 @@ verifier:
     trigger_unproven: 0.55      # trigger only inferred (listing, ticket, baseline) rather than shown by an artifact
     mechanism_unproven: 0.50
     telemetry_gaps: 0.60        # two or more telemetry gaps
+    catch_all_domain: 0.60      # real_incident filed under a catch-all class and no change artifact (diff/config history) is cited
+    hint_disagreement: 0.70     # the final domain differs from the triage class or the sweep signature class (any pair)
+    uncited_related_change: 0.65  # a retrieved, unflagged diff on a file related to the failing entity is not cited by the chain
+    self_declared_unknown: 0.45   # the summary says the cause is unknown/unverified; the verdict also becomes insufficient_evidence
   provenance:
     enabled: true
     abstain_confidence: 0.3     # real_incident becomes insufficient_evidence when neither trigger nor mechanism is evidenced by an artifact
+    upgrade_requires_change_artifact: true   # insufficient_evidence -> real_incident only if chain[0] cites a change artifact, is not context-only and not a catch-all domain
   # context/hint tools: citeable, but never counted as independent corroboration or as direct evidence
   non_evidence_tools: [get_alert_context, get_lineage, search_past_incidents]
   direct_tools: [query_logs, get_pipeline_runs, git_diff, schema_diff, get_iam_events, get_service_status, get_config_history, run_sql_select, profile_column]

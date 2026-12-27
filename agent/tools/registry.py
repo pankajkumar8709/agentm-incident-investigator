@@ -64,7 +64,10 @@ def _clip_strings(o: Any, n: int) -> tuple[Any, bool]:
 
 
 def shrink(data: Any, max_chars: int, str_max: int = 700) -> tuple[Any, bool]:
-    """Bound a JSON-like payload: clip long strings, then halve the longest list until it fits."""
+    """Bound a JSON-like payload: clip long strings, then shorten the longest list until it fits.
+
+    A shortened list keeps its head AND its tail: lists are often chronological, so the newest items (usually the ones that
+    matter for an incident) must survive as well as the oldest. Items are dropped from the middle."""
     d, changed = _clip_strings(copy.deepcopy(data), str_max)
     for _ in range(40):
         s = json.dumps(d, default=str)
@@ -91,7 +94,9 @@ def shrink(data: Any, max_chars: int, str_max: int = 700) -> tuple[Any, bool]:
                 return {"_truncated_json": s[:max_chars]}, True
             return d, True
         lst = best[0]
-        del lst[max(2, len(lst) // 2):]
+        keep = max(2, len(lst) // 2)
+        head = (keep + 1) // 2
+        del lst[head:len(lst) - (keep - head)]
         changed = True
     return d, True
 

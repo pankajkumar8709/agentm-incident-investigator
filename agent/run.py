@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from .config import Config
-from .digest import digest as make_digest
+from .digest import digest as make_digest, hidden_failures
 from .llm.base import BaseLLM, LLMRecord, sha
 from .playbooks import PlaybookRegistry
 from .rec_schemas import Recommendation
@@ -215,7 +215,8 @@ class Run:
         self.evidence.append(ev)
         self.ev_meta[ev_id] = {"ok": out.result.ok, "family": family_of(out.result.source), "strength": None,
                                "event_ts": None, "note": "", "assessed": False, "args": out.args, "tests": tests}
-        self.ev_data[ev_id] = out.result.data
+        self.ev_data[ev_id] = out.result.data     # shrunk copy (head and tail of long lists); the full masked payload is in raw_ref
+        self.ev_meta[ev_id]["hidden_failures"] = hidden_failures(out.result.data)   # failing runs counted in state_counts but cut from the list
         self.ev_meta[ev_id]["digest"] = make_digest(tool, out.result.data, out.result.summary, self.cfg["evidence"].get("digest_chars", 520))
         self.event("tool_result", node, {"tool": tool, "ok": out.result.ok, "summary": out.result.summary, "evidence_id": ev_id,
                                          "truncated": out.result.truncated})

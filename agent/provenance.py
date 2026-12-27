@@ -2,7 +2,7 @@
 
 A diagnosis is only as good as the artifacts behind it. Two questions are answered from the retrieved evidence:
 
-* TRIGGER provenance: does a retrieved artifact (a diff with changed lines, an audit event, a failed task/log line with
+* TRIGGER provenance (taken from the first causal step only): does a retrieved artifact (a diff with changed lines, an audit event, a failed task/log line with
   error text, a data profile with offending rows, a schema difference) show the change/event the chain names as its
   first step? A commit listing alone (message and file names, no diff) is partial proof; a ticket, a baseline number,
   lineage or a past incident is no proof of a trigger. Ticket text is untrusted data and never proves anything alone.
@@ -27,6 +27,11 @@ _ERR_WORDS = re.compile(r"error|exception|failed|failure|denied|exhausted|timeou
 _DIFF_BODY = re.compile(r"^[+-](?![+-]{2})\s*\S", re.M)
 _TRIGGER_TOOLS = {"git_diff", "get_config_history", "get_iam_events", "get_service_status", "schema_diff", "describe_schema",
                   "profile_column", "run_sql_select", "query_logs", "get_pipeline_runs", "git_log"}
+# artifacts that can show a CHANGE (diff, config history, audit event, status history, schema difference, offending data)
+CHANGE_ARTIFACT_TOOLS = {"git_diff", "get_config_history", "get_iam_events", "get_service_status", "schema_diff", "profile_column"}
+# a causal step that names a change event (as opposed to a symptom such as an error or a failed task)
+_NAMES_CHANGE = re.compile(r"\b(commits?|committed|config(?:uration)?s?|permissions?|roles?|iam|grant(?:ed|s)?|revok\w+|schema|renam\w+|"
+                           r"migrat\w+|deploy\w*|merged?|chang(?:e|es|ed)|modif\w+|updated?|edit(?:ed|s)?)\b", re.I)
 _MECH_TOOLS = {"get_iam_events", "get_service_status", "schema_diff", "profile_column", "run_sql_select", "query_logs",
                "get_pipeline_runs", "describe_schema"}
 
@@ -93,7 +98,11 @@ def proof_level(tool: str, d: dict, ok: bool = True) -> int:
 
 
 def trigger_provenance(chain: list, by_id: dict, ev_data: dict[str, dict], ev_meta: dict[str, dict]) -> dict:
-    """Levels for the first causal step (trigger) and the chain as a whole (mechanism link)."""
+    """Levels for the first causal step (trigger) and the chain as a whole (mechanism link).
+
+    The trigger is proven by the evidence of chain[0] only. When that step names a change (commit, config, permission,
+    schema ...), only a change-type artifact counts (CHANGE_ARTIFACT_TOOLS): symptom logs or run states alone prove the
+    symptom, not the change. ``trigger_has_change_artifact`` tells whether chain[0] cites such an artifact with proof."""
     def lvl(eids: Iterable[str], allowed: set) -> int:
         best = 0
         for i in eids:
@@ -103,9 +112,10 @@ def trigger_provenance(chain: list, by_id: dict, ev_data: dict[str, dict], ev_me
             best = max(best, proof_level(e.tool, ev_data.get(i, {}), ev_meta.get(i, {}).get("ok", True)))
         return best
     first = chain[0].evidence_ids if chain else []
-    first2 = [i for c in chain[:2] for i in c.evidence_ids]
     every = [i for c in chain for i in c.evidence_ids]
-    trig = lvl(first2, _TRIGGER_TOOLS)
+    names_change = bool(chain) and bool(_NAMES_CHANGE.search(chain[0].statement or ""))
+    has_change_artifact = lvl(first, CHANGE_ARTIFACT_TOOLS) >= 2
+    trig = lvl(first, CHANGE_ARTIFACT_TOOLS if names_change else _TRIGGER_TOOLS)
     # a trigger that is only a ticket / baseline / lineage / past incident is unproven
     only_context = bool(first) and all(by_id[i].tool in ("search_tickets", "search_past_incidents", "get_alert_context", "get_lineage",
                                                          "compare_baseline", "get_metrics") for i in first if i in by_id)
@@ -113,8 +123,9 @@ def trigger_provenance(chain: list, by_id: dict, ev_data: dict[str, dict], ev_me
     # weak mechanism link: only metric deviations show the symptom
     if mech == 0 and lvl(every, {"compare_baseline", "get_metrics"}) >= 1:
         mech = 1
-    trig_ts = any(ev_meta.get(i, {}).get("event_ts") for i in first2)
-    return {"trigger_level": trig, "mechanism_level": mech, "trigger_only_context": only_context, "trigger_has_timestamp": trig_ts}
+    trig_ts = any(ev_meta.get(i, {}).get("event_ts") for i in first)
+    return {"trigger_level": trig, "mechanism_level": mech, "trigger_only_context": only_context, "trigger_has_timestamp": trig_ts,
+            "trigger_names_change": names_change, "trigger_has_change_artifact": has_change_artifact}
 
 
 def telemetry_gaps(evidence: list, ev_data: dict[str, dict], alert_check: str = "") -> list[str]:

@@ -127,18 +127,36 @@ _DIFF_FILE = re.compile(r"^diff --git a/(\S+)", re.M)
 
 
 _CLOUD_LIMIT = re.compile(r"RESOURCE_EXHAUSTED|quota (?:exceeded|limit|exhausted)|rateLimitExceeded|Quota exceeded", re.I)
+_LIMIT_METRIC = re.compile(r"quota", re.I)      # usage-vs-limit series of a bounded platform resource
+_CEILING_PCT = 85.0                             # usage at or above this share of the limit counts as "at the ceiling"
 _CRED_LINE = re.compile(r"^[+-]\s*[\w.\-]*(?:token|secret|password|passwd|api[_-]?key|credential)[\w.\-]*\s*[:=]", re.I | re.M)
 _RUNTIME_TOOLS = {"query_logs", "get_pipeline_runs", "get_iam_events", "get_service_status"}
 _DQ_FAIL = re.compile(r"data ?test|DataTestFailure|\bunique\b|accepted_values|not_null|row_count_min|duplicate values", re.I)
 
 
-def _quota_at_limit(cited: list[tuple[str, Any]]) -> Optional[str]:
+def _resource_at_ceiling(cited: list[tuple[str, Any]]) -> Optional[str]:
+    """Tool whose cited data shows a bounded platform resource used up to its limit (a usage series or a status sample)."""
     for tool, d in cited:
-        if tool == "get_metrics" and isinstance(d, dict) and "quota" in str(d.get("name", "")).lower() and float((d.get("stats") or {}).get("max") or 0) >= 85:
+        if tool == "get_metrics" and isinstance(d, dict) and _LIMIT_METRIC.search(str(d.get("name", ""))) and float((d.get("stats") or {}).get("max") or 0) >= _CEILING_PCT:
             return tool
-        if tool == "get_service_status" and isinstance(d, dict) and any(isinstance(q, dict) and float(q.get("used_pct") or 0) >= 85 for q in d.get("quotas") or []):
+        if tool == "get_service_status" and isinstance(d, dict) and any(isinstance(q, dict) and float(q.get("used_pct") or 0) >= _CEILING_PCT for q in d.get("quotas") or []):
             return tool
     return None
+
+
+def _task_crash_without_violation(cited: list[tuple[str, Any]], all_ev: list[tuple[str, Any]]) -> bool:
+    """Execution-vs-data tie-break: a task alert, a task that stopped with an error, and no data test or profile reporting violations.
+
+    The class follows what stopped the work. Bad values that a test or profile reports while tasks run are a data-quality
+    finding; the same values surfacing as a crashed task are an execution failure, whatever their origin."""
+    chk = next((str((d.get("alert") or {}).get("check", "")) for t, d in all_ev if t == "get_alert_context" and isinstance(d, dict)), "")
+    crashed = any(t == "get_pipeline_runs" and isinstance(d, dict) and any(r.get("state") == "failed" and r.get("error") for r in d.get("task_runs", []))
+                  for t, d in all_ev) or any(t == "query_logs" and isinstance(d, dict) and
+                                             any(str(r.get("level", "")).upper() == "ERROR" for r in d.get("rows", [])) for t, d in cited)
+    violations = any((t == "profile_column" and isinstance(d, dict) and any(o.get("count") for o in d.get("offending", [])))
+                     or any(_DQ_FAIL.search(x) for x in _texts(d) if t in ("get_pipeline_runs", "query_logs", "get_alert_context"))
+                     for t, d in all_ev)
+    return chk == "task_failure" and crashed and not violations
 
 
 def _texts(data: Any) -> list[str]:
@@ -154,8 +172,9 @@ def _texts(data: Any) -> list[str]:
 def mechanism_domain(domain: str, cited: list[tuple[str, Any]], all_ev: Optional[list[tuple[str, Any]]] = None) -> tuple[str, str]:
     """Classify by the mechanism that produced the failure symptom, not by what changed first.
 
-    1. A cloud quota/limit error (RESOURCE_EXHAUSTED, quota exceeded) in runtime evidence is gcp_service even when a
-       config commit lowered the limit: the config change is the trigger, the failing mechanism is the cloud limit.
+    1. A bounded platform resource that refuses work (cloud limit error in runtime evidence) or is used up to its ceiling
+       is gcp_service even when a config or workload change brought it there: the change is the trigger, the failing
+       mechanism is the exhausted resource.
     2. An authentication error caused by a credential/secret VALUE changed in our own config, while no audit event shows
        a denied grant (no PERMISSION_DENIED anywhere), is infra_config; a revoked or missing grant is auth_permissions.
     """
@@ -163,9 +182,9 @@ def mechanism_domain(domain: str, cited: list[tuple[str, Any]], all_ev: Optional
         hit = [tool for tool, d in cited if tool in _RUNTIME_TOOLS and any(_CLOUD_LIMIT.search(s) for s in _texts(d))]
         if hit:
             return "gcp_service", "runtime evidence shows a cloud quota/limit error (" + hit[0] + "); the config change is the trigger, not the failing mechanism"
-        q = _quota_at_limit(cited)
+        q = _resource_at_ceiling(cited)
         if q:
-            return "gcp_service", f"cloud quota usage reached its limit ({q}); a config change that lowered the limit is the trigger, the failing mechanism is the cloud quota"
+            return "gcp_service", f"a platform resource is used up to its limit ({q}); the change that lowered the limit or raised the load is the trigger, the failing mechanism is the exhausted resource"
     if domain in ("auth_permissions", "api_dependency"):
         cfg_diffs = [d for tool, d in cited if tool in ("git_diff", "get_config_history") and _CRED_LINE.search("\n".join(_texts(d)))]
         denied = any(isinstance(d, dict) and (d.get("status_counts") or {}).get("PERMISSION_DENIED")
@@ -185,16 +204,8 @@ def reconcile_domain(domain: str, cited: list[tuple[str, Any]], hints: list[str]
     code_files = [f for f in files if not re.search(r"\.(md|rst|txt)$", f, re.I)]
     if domain in ("app_code_defect", "other", "data_pipeline") and code_files and all(f.lower().endswith(".sql") for f in code_files):
         return "sql_transformation", "cited diff changes only SQL model files"
-    if domain == "data_quality" and all_ev is not None:
-        chk = next((str((d.get("alert") or {}).get("check", "")) for t, d in all_ev if t == "get_alert_context" and isinstance(d, dict)), "")
-        crashed = any(t == "get_pipeline_runs" and isinstance(d, dict) and any(r.get("state") == "failed" and r.get("error") for r in d.get("task_runs", []))
-                      for t, d in all_ev) or any(t == "query_logs" and isinstance(d, dict) and
-                                                 any(str(r.get("level", "")).upper() == "ERROR" for r in d.get("rows", [])) for t, d in cited)
-        dq_proof = any((t == "profile_column" and isinstance(d, dict) and any(o.get("count") for o in d.get("offending", [])))
-                       or any(_DQ_FAIL.search(x) for x in _texts(d) if t in ("get_pipeline_runs", "query_logs", "get_alert_context"))
-                       for t, d in all_ev)
-        if chk == "task_failure" and crashed and not dq_proof:
-            return "data_pipeline", "a task crashed on malformed/missing source input and no data test or profile reports violations"
+    if domain == "data_quality" and all_ev is not None and _task_crash_without_violation(cited, all_ev):
+        return "data_pipeline", "the observed failure is a task execution error and no data test or profile reports violations (execution mechanism)"
     if domain in ("data_pipeline", "other", "sql_transformation", "app_code_defect") and any("offending rows predate the commit" in h for h in hints):
         return "data_quality", "bad rows were already present before the commit the diagnosis blames; the origin is the data, not the code change"
     if domain in ("data_pipeline", "other") and any("source-data origin" in h for h in hints):
