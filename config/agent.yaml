@@ -19,6 +19,7 @@ llm:
     hypothesize: fast
     investigate_step: fast
     diagnose: large
+    recommend: large
   seed: 42
   reasoning_effort:
     fast: low
@@ -138,3 +139,26 @@ paths:
   platform_data_dir_env: PLATFORM_DATA_DIR
   platform_data_default: ./platform_data
   runs_dir: runs
+
+# ---------------------------------------------------------------- Level 02 (recommendation + approval package)
+recommend:
+  enabled: true
+  max_steps: 5                 # remediation steps per recommendation
+  max_risks: 6
+  min_root_cause_confidence: 0.55   # below this (or verdict != real_incident) the agent emits investigate_further / close_false_alarm, never a fix
+  max_llm_calls: 2
+
+rec_verifier:
+  require_rollback_per_step: true
+  require_evidence_per_step: true
+  verify_targets_exist: true        # commit sha, file path, table, role are looked up read-only on the platform
+  max_validation_queries: 6
+  confidence_cap_unverified_target: 0.5
+  # risk tier is computed from rules (agent/rec_verifier.py), never from the LLM
+  high_risk_action_classes: [restore_permission, rotate_credential, backfill_data, adjust_quota, scale_resource]
+  irreversible_action_classes: [backfill_data]
+
+approval:
+  expiry_hours: 24                  # stale packages fail closed (EXPIRED)
+  required_approver_role: on-call engineer
+  high_risk_approver_role: platform owner

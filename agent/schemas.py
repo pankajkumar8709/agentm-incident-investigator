@@ -100,7 +100,10 @@ class SecurityNote(BaseModel):
 
 
 class Approval(BaseModel):
-    state: str = "NOT_STARTED"
+    state: str = "NOT_STARTED"          # Level 02 sets PENDING_APPROVAL once a package exists (see agent/rec_schemas.py)
+    package_id: Optional[str] = None
+    expires_at: Optional[str] = None
+    content_sha256: Optional[str] = None
 
 
 class Diagnosis(BaseModel):
