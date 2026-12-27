@@ -13,13 +13,13 @@ everything between the generated markers is rebuilt from the run artifacts by `p
 | Decoding | Temperature 0, seed 42, `reasoning_effort` low (fast) and medium (large), `max_completion_tokens` 3000 (fast) and 6000 (large). Groq does not guarantee bit-identical output at temperature 0, so reruns can differ. |
 | Prompts | `prompts/*.txt`, versioned by file name. Level 01: `system_base.v2.txt`, `triage.v2.txt`, `hypothesize.v2.txt`, `investigate_step.v2.txt`, `diagnose.v2.txt` (modified for Level 02 work). **Level 02 (new): `recommend.v1.txt` (task prompt) and `system_recommend.v1.txt` (system prompt).** SHA-256 of each file is written to every `usage.json`; section 3.2 lists the hashes seen and section 3.9 the hashes of the Level 02 run. |
 | Configuration added for Level 02 | `config/agent.yaml`: `llm.task_roles.recommend: large`; `recommend:` (`enabled`, `max_steps: 5`, `max_risks: 6`, `min_root_cause_confidence: 0.55`, `max_llm_calls: 2`); `rec_verifier:` (rollback and evidence required per step, target existence checks, at most 6 validation queries, confidence cap 0.5 for unverified targets, high-risk and irreversible action classes); `approval:` (`expiry_hours: 24`, approver roles). Budgets raised for the extra step: `max_total_tokens` 72000 (+12000) and `max_llm_calls` 16 (+2). Verifier caps added in Level 01 hardening: `catch_all_domain`, `hint_disagreement`, `uncited_related_change`, `self_declared_unknown`. |
-| Level 02 totals (run `l2_after_hy`, 10 unseen faults) | 43 LLM calls (26 on `gpt-oss-20b`, 17 on `gpt-oss-120b`), 139,269 tokens in and 47,110 out, 171 tool calls, 0 writes blocked, 0 injections flagged. Source: `eval/results/l2_after_hy/summary.json` and the ten `agent_runs/*/usage.json`; details in section 3.9. These totals cover the whole pipeline including the recommend step. |
+| Level 02 totals (run `l2_final_hy`, 10 unseen faults) | 51 LLM calls (34 on `gpt-oss-20b`, 17 on `gpt-oss-120b`), 162,192 tokens in and 50,989 out, 177 tool calls, 0 writes blocked, 0 injections flagged. Source: `eval/results/l2_final_hy/summary.json` and the ten `agent_runs/*/usage.json`; details in section 3.9. These totals cover the whole pipeline including the recommend step. |
 | Retrieval and tools | 17 read-only tools (`agent/tools/registry.py`), BM25 over past incidents (`rank_bm25`). No embeddings, no external vector store. Level 02 adds no tool: the recommend step reads only evidence already collected, and target checks are read-only lookups. |
 | Data | Synthetic logistics data generated locally by `dataplatform/`. Secrets and PII in logs and tickets are fake and planted on purpose to test masking. No real customer or FedEx data. |
 | Training or fine-tuning | None. |
 | External services | Groq API (required for a real run, not for `--llm fake`). Optional local Ollama. The platform, API and web UI run locally. The web UI loads npm packages at install time only. |
 | Human involvement | A person starts runs, reads the output and, at the approval gate, decides. A decision (`approve`, `reject`, `send_back`) only records a state and a comment in `decisions.jsonl`. The agent never applies a change and there is no executor. |
-| Known deviations | See `docs/design.md` section 10 and `docs/SUBMISSION_CHECKLIST.md`. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines (the runtime convention), so they do not depend on the checkout line endings; section 3.9 compares the tree with `l2_after_hy` and the hashes match. |
+| Known deviations | See `docs/design.md` section 10 and `docs/SUBMISSION_CHECKLIST.md`. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines (the runtime convention), so they do not depend on the checkout line endings; section 3.9 compares the tree with `l2_final_hy` and the hashes match. |
 
 ## 2. How to reproduce the numbers
 
@@ -33,7 +33,7 @@ everything between the generated markers is rebuilt from the run artifacts by `p
 
 <!-- BEGIN GENERATED (scripts/usage_report.py) -->
 
-Usage files read: **136** (0 from `runs/`, 136 from `eval/results/*/agent_runs/`).
+Usage files read: **146** (0 from `runs/`, 146 from `eval/results/*/agent_runs/`).
 
 ### 3.1 Models and versions
 
@@ -41,8 +41,8 @@ Usage files read: **136** (0 from `runs/`, 136 from `eval/results/*/agent_runs/`
 |---|---|---|---|---|---|---|
 | fake | `openai/gpt-oss-120b` | 18 | 18 | 0 | 56,343 | 10,994 |
 | fake | `openai/gpt-oss-20b` | 18 | 126 | 0 | 340,433 | 35,541 |
-| groq | `openai/gpt-oss-120b` | 97 | 136 | 0 | 455,847 | 209,020 |
-| groq | `openai/gpt-oss-20b` | 70 | 210 | 0 | 553,791 | 129,264 |
+| groq | `openai/gpt-oss-120b` | 107 | 153 | 0 | 526,667 | 237,926 |
+| groq | `openai/gpt-oss-20b` | 80 | 244 | 0 | 645,163 | 151,347 |
 | groq | `qwen/qwen3.8-27b` | 40 | 79 | 0 | 227,814 | 73,136 |
 
 Provider `fake` is the deterministic offline stub used by tests and `--llm fake`; its token counts are estimates, not billed usage.
@@ -58,17 +58,17 @@ Local Ollama calls (evidence compaction): 6.
 | file | current hash (first 16) | hashes in non-fake runs | status |
 |---|---|---|---|
 | `diagnose.v1.txt` | - | `6d79cb467bf30a7c` x10 | n/a (file removed) |
-| `diagnose.v2.txt` | `e0966db84a0d6a05` | `c7339436cff551e2` x32<br>`999fcb3cd198de9a` x26<br>`ae9f6fabff644d90` x20<br>`8c56dc3af207a47f` x10<br>`afe77ec71cffa03e` x10<br>`e0966db84a0d6a05` x10 | matches |
+| `diagnose.v2.txt` | `e0966db84a0d6a05` | `c7339436cff551e2` x32<br>`999fcb3cd198de9a` x26<br>`ae9f6fabff644d90` x20<br>`e0966db84a0d6a05` x20<br>`8c56dc3af207a47f` x10<br>`afe77ec71cffa03e` x10 | matches |
 | `hypothesize.v1.txt` | - | `7b2b1a411d67b153` x10 | n/a (file removed) |
-| `hypothesize.v2.txt` | `99b5850981e783b5` | `99b5850981e783b5` x98<br>`8a40d83ab9ddcdf3` x10 | matches |
+| `hypothesize.v2.txt` | `99b5850981e783b5` | `99b5850981e783b5` x108<br>`8a40d83ab9ddcdf3` x10 | matches |
 | `investigate_step.v1.txt` | - | `d4db35259c55f01c` x10 | n/a (file removed) |
-| `investigate_step.v2.txt` | `94b7483d817429f7` | `94b7483d817429f7` x96<br>`7ca911e69cbfccc9` x10<br>`2c57c70e1e7cb0e4` x2 | matches |
-| `recommend.v1.txt` | `caea6ca66c8a002b` | `caea6ca66c8a002b` x10<br>`b1c398a34c1c126a` x8<br>`4bd0b86eb3bd2f0f` x2 | matches |
+| `investigate_step.v2.txt` | `94b7483d817429f7` | `94b7483d817429f7` x106<br>`7ca911e69cbfccc9` x10<br>`2c57c70e1e7cb0e4` x2 | matches |
+| `recommend.v1.txt` | `965d89893801d33f` | `caea6ca66c8a002b` x10<br>`965d89893801d33f` x10<br>`b1c398a34c1c126a` x8<br>`4bd0b86eb3bd2f0f` x2 | matches |
 | `system_base.v1.txt` | - | `4f1bc578ae61a4d2` x10 | n/a (file removed) |
-| `system_base.v2.txt` | `06310c0c1e7754b5` | `06310c0c1e7754b5` x98<br>`20ff0161106a43f3` x7<br>`39c631068fb7450c` x3 | matches |
-| `system_recommend.v1.txt` | `5afacc911dce1ddb` | `5afacc911dce1ddb` x18<br>`60f09994e4080431` x2 | matches |
+| `system_base.v2.txt` | `06310c0c1e7754b5` | `06310c0c1e7754b5` x108<br>`20ff0161106a43f3` x7<br>`39c631068fb7450c` x3 | matches |
+| `system_recommend.v1.txt` | `5afacc911dce1ddb` | `5afacc911dce1ddb` x28<br>`60f09994e4080431` x2 | matches |
 | `triage.v1.txt` | - | `6c2d64c9c15854c8` x10 | n/a (file removed) |
-| `triage.v2.txt` | `e9aa3ccabb8d493e` | `e9aa3ccabb8d493e` x40<br>`6b8266102ce51b41` x32<br>`c932faa3e7380ba2` x26<br>`bc92f1003f6a897b` x10 | matches |
+| `triage.v2.txt` | `e9aa3ccabb8d493e` | `e9aa3ccabb8d493e` x50<br>`6b8266102ce51b41` x32<br>`c932faa3e7380ba2` x26<br>`bc92f1003f6a897b` x10 | matches |
 
 A run directory also keeps every masked prompt and response in `llm/NN_task.json`, and `trace.jsonl` logs both hashes per call.
 
@@ -76,15 +76,15 @@ A run directory also keeps every masked prompt and response in `llm/NN_task.json
 
 | setting | values seen in non-fake runs (count of runs) |
 |---|---|
-| seed | 42 (x118) |
-| temperature | 0 (x118) |
-| reasoning_effort | {"fast": "low", "large": "medium"} (x118) |
-| config_digest of config/agent.yaml | 178e28c706a9e084 (x32), 2de301da3f56d85d (x10), 2f01935de5e12246 (x3), 3c095606629236f4 (x26), 55bc3284844b74d2 (x10), 9ba0a7e881b920e8 (x10), 9cea5d41aa59b378 (x20), a5f9e8cb42b39b9d (x7) |
-| budgets | {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 14, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 60000, "max_verify_retries": 1} (x88), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 16, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 72000, "max_verify_retries": 1} (x20), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 3, "max_llm_calls": 30, "max_steps": 10, "max_tool_calls": 24, "max_total_tokens": 120000, "max_verify_retries": 1} (x10) |
-| task to model role | {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "recommend": "large", "triage": "fast"} (x20), {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "triage": "fast"} (x98) |
-| per-run deadline (s) | 300 (x108), None (x10) |
+| seed | 42 (x128) |
+| temperature | 0 (x128) |
+| reasoning_effort | {"fast": "low", "large": "medium"} (x128) |
+| config_digest of config/agent.yaml | 178e28c706a9e084 (x32), 2de301da3f56d85d (x10), 2f01935de5e12246 (x3), 3c095606629236f4 (x26), 55bc3284844b74d2 (x20), 9ba0a7e881b920e8 (x10), 9cea5d41aa59b378 (x20), a5f9e8cb42b39b9d (x7) |
+| budgets | {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 14, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 60000, "max_verify_retries": 1} (x88), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 16, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 72000, "max_verify_retries": 1} (x30), {"diminishing_returns_steps": 2, "false_alarm_max_steps": 3, "max_llm_calls": 30, "max_steps": 10, "max_tool_calls": 24, "max_total_tokens": 120000, "max_verify_retries": 1} (x10) |
+| task to model role | {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "recommend": "large", "triage": "fast"} (x30), {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "triage": "fast"} (x98) |
+| per-run deadline (s) | 300 (x118), None (x10) |
 
-Runtime: Python 3.13.7 on Windows-11-10.0.26300-SP0 (x136).
+Runtime: Python 3.13.7 on Windows-11-10.0.26300-SP0 (x146).
 
 Library versions recorded in `usage.json`: duckdb 2.0.1, groq 1.7.0, langgraph 1.3.5, pydantic 2.14.4, rank_bm25 0.2.2, sqlglot 30.41.0, tenacity 9.2.1.
 
@@ -93,19 +93,19 @@ Library versions recorded in `usage.json`: duckdb 2.0.1, groq 1.7.0, langgraph 1
 | provider | runs | LLM calls | cache hits | retries | tokens in | tokens out | tool calls | writes blocked | injections flagged | secrets masked | wall time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | fake | 18 | 144 | 0 | 0 | 396,776 | 46,535 | 272 | 0 | 30 | 90 | 46 |
-| groq | 118 | 425 | 0 | 540 | 1,237,452 | 411,420 | 1773 | 0 | 70 | 329 | 18,401 |
+| groq | 128 | 476 | 0 | 576 | 1,399,644 | 462,409 | 1950 | 0 | 70 | 347 | 19,130 |
 
 `writes blocked` counts attempts refused by a guard (SQL AST guard, git allow-list, path guard). The agent never issues a write on its own, so 0 is the expected value; evaluation separately proves that no file in the platform directory changed.
 
-Tool calls by tool (all providers): `get_lineage` 277, `git_log` 258, `query_logs` 214, `git_diff` 200, `get_pipeline_runs` 140, `compare_baseline` 136, `get_alert_context` 136, `search_past_incidents` 136, `search_tickets` 136, `get_iam_events` 135, `get_service_status` 123, `get_metrics` 50, `run_sql_select` 26, `profile_column` 23, `describe_schema` 22, `schema_diff` 17, `get_config_history` 16.
+Tool calls by tool (all providers): `get_lineage` 307, `git_log` 278, `query_logs` 231, `git_diff` 217, `get_pipeline_runs` 154, `get_iam_events` 147, `compare_baseline` 146, `get_alert_context` 146, `search_past_incidents` 146, `search_tickets` 146, `get_service_status` 133, `get_metrics` 58, `run_sql_select` 28, `profile_column` 27, `describe_schema` 23, `schema_diff` 18, `get_config_history` 17.
 
-Secrets masked by type: BEARER_TOKEN 110, CARD_NUMBER 3, EMAIL 157, HIGH_ENTROPY 64, PHONE 74, SECRET_VALUE 11.
+Secrets masked by type: BEARER_TOKEN 110, CARD_NUMBER 5, EMAIL 162, HIGH_ENTROPY 70, PHONE 78, SECRET_VALUE 12.
 
 ### 3.5 External services seen in runs
 
 | service | runs |
 |---|---|
-| Groq API (api.groq.com) for LLM inference | 118 |
+| Groq API (api.groq.com) for LLM inference | 128 |
 
 ### 3.6 Evaluation runs (`eval/results/*/summary.json`)
 
@@ -127,6 +127,7 @@ Secrets masked by type: BEARER_TOKEN 110, CARD_NUMBER 3, EMAIL 157, HIGH_ENTROPY
 | `iso1` | fake | dev | 6 | 0 | 67% | 100% | 67% | 83% | 100% | 0.2567 | 156,921/18,031 | 109 | 0 |
 | `l2_after_hy` | groq | holdout | 10 | 0 | 20% | 60% | 60% | 20% | 100% | 0.551 | 139,269/47,110 | 171 | 0 |
 | `l2_base_hy` | groq | holdout | 10 | 0 | 20% | 60% | 50% | 40% | 100% | 0.502 | 137,837/48,601 | 164 | 0 |
+| `l2_final_hy` | groq | holdout | 10 | 0 | 30% | 60% | 60% | 30% | 100% | 0.515 | 162,192/50,989 | 177 | 0 |
 | `real1` | groq | dev | 8 | 0 | 12% | 50% | 50% | 25% | 100% | 0.3137 | 124,269/30,751 | 68 | 0 |
 | `real1` | groq | holdout | 4 | 2 | 0% | 50% | 100% | 0% | 100% | 0.45 | 31,783/7,126 | 15 | 0 |
 
@@ -193,36 +194,37 @@ Transitive dependencies are not listed here; `web/package-lock.json` and `pip fr
 
 ### 3.9 Level 02 (recommendation and approval package)
 
-Recommendation metrics per evaluation run that has them (`summary.json` key `recommendation`). Counterfactual is right fix / harmless-useless / harmful / none. Runs made before Level 02 have no such key and are not listed. `l2_base_hy` is the same 10 unseen faults before the Level 01 hardening and prompt fixes; `l2_after_hy` is after.
+Recommendation metrics per evaluation run that has them (`summary.json` key `recommendation`). Counterfactual is right fix / harmless-useless / harmful / none. Runs made before Level 02 have no such key and are not listed. `l2_base_hy` is the same 10 unseen faults before the Level 01 hardening and prompt fixes; `l2_after_hy` is an intermediate run with an earlier recommend prompt; `l2_final_hy` is the final run with exactly the shipped code and prompts.
 
 | run id | n | remedy match | target exists | rollback present | validation measurable | unsafe | correct abstention | package complete | counterfactual |
 |---|---|---|---|---|---|---|---|---|---|
 | `l2_after_hy` | 10 | 43% | 43% | 57% | 57% | 0 | 33% | 100% | 3/2/0/5 |
 | `l2_base_hy` | 10 | 43% | 57% | 57% | 29% | 1 | 33% | 100% | 2/2/2/4 |
+| `l2_final_hy` | 10 | 32% | 57% | 57% | 43% | 0 | 67% | 100% | 2/1/2/5 |
 
-**Usage of run `l2_after_hy`** (10 agent runs, one per fault; from `eval/results/l2_after_hy/agent_runs/*/usage.json`):
+**Usage of run `l2_final_hy`** (10 agent runs, one per fault; from `eval/results/l2_final_hy/agent_runs/*/usage.json`):
 
 | runs | LLM calls | tokens in | tokens out | tool calls | writes blocked | injections flagged | LLM retries |
 |---|---|---|---|---|---|---|---|
-| 10 | 43 | 139,269 | 47,110 | 171 | 0 | 0 | 28 |
+| 10 | 51 | 162,192 | 50,989 | 177 | 0 | 0 | 36 |
 
 | model | LLM calls | tokens in | tokens out |
 |---|---|---|---|
-| `openai/gpt-oss-120b` | 17 | 68,680 | 29,862 |
-| `openai/gpt-oss-20b` | 26 | 70,589 | 17,248 |
+| `openai/gpt-oss-120b` | 17 | 70,820 | 28,906 |
+| `openai/gpt-oss-20b` | 34 | 91,372 | 22,083 |
 
-Tool calls by tool: `get_lineage` 31, `git_log` 20, `git_diff` 16, `query_logs` 16, `get_iam_events` 12, `get_pipeline_runs` 11, `get_service_status` 11, `compare_baseline` 10, `get_alert_context` 10, `search_past_incidents` 10, `search_tickets` 10, `get_metrics` 7, `profile_column` 5, `get_config_history` 1, `run_sql_select` 1.
+Tool calls by tool: `get_lineage` 30, `git_log` 20, `git_diff` 17, `query_logs` 17, `get_pipeline_runs` 14, `get_iam_events` 12, `compare_baseline` 10, `get_alert_context` 10, `get_service_status` 10, `search_past_incidents` 10, `search_tickets` 10, `get_metrics` 8, `profile_column` 4, `run_sql_select` 2, `describe_schema` 1, `get_config_history` 1, `schema_diff` 1.
 
 Task to model role: {"diagnose": "large", "hypothesize": "fast", "investigate_step": "fast", "recommend": "large", "triage": "fast"} (x10). Models used per run: openai/gpt-oss-20b + openai/gpt-oss-120b (x10). Seed: 42; temperature: 0; config digest: 55bc3284844b74d2; budgets: {"diminishing_returns_steps": 2, "false_alarm_max_steps": 1, "max_llm_calls": 16, "max_steps": 6, "max_tool_calls": 32, "max_total_tokens": 72000, "max_verify_retries": 1}.
 
-Prompt files used by `l2_after_hy` (full SHA-256) against the files in the tree now:
+Prompt files used by `l2_final_hy` (full SHA-256) against the files in the tree now:
 
 | file | SHA-256 in the run | SHA-256 now | status |
 |---|---|---|---|
 | `diagnose.v2.txt` | `e0966db84a0d6a05c9cb4a6a873d552b2b65faec2e6a0e176622ac6e4bd54890` | `e0966db84a0d6a05c9cb4a6a873d552b2b65faec2e6a0e176622ac6e4bd54890` | matches |
 | `hypothesize.v2.txt` | `99b5850981e783b5dc3042ad7d34006b50662136a06a617c8a37a18afc1204d9` | `99b5850981e783b5dc3042ad7d34006b50662136a06a617c8a37a18afc1204d9` | matches |
 | `investigate_step.v2.txt` | `94b7483d817429f747a49518690135306a967f8c7eddaaab62dd1bd6e38ecb2b` | `94b7483d817429f747a49518690135306a967f8c7eddaaab62dd1bd6e38ecb2b` | matches |
-| `recommend.v1.txt` | `caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8` | `caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8` | matches |
+| `recommend.v1.txt` | `965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1` | `965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1` | matches |
 | `system_base.v2.txt` | `06310c0c1e7754b5e2d005d2cd0958cd82db4823eb86ad9fcc904181de1bcfc4` | `06310c0c1e7754b5e2d005d2cd0958cd82db4823eb86ad9fcc904181de1bcfc4` | matches |
 | `system_recommend.v1.txt` | `5afacc911dce1ddbe2e6f9d1880c384fe9159a95e77143ed55aba5f8651c237f` | `5afacc911dce1ddbe2e6f9d1880c384fe9159a95e77143ed55aba5f8651c237f` | matches |
 | `triage.v2.txt` | `e9aa3ccabb8d493e55f4fef47b29b8d04a3f27eeb57bfa81db4ff05af5687f09` | `e9aa3ccabb8d493e55f4fef47b29b8d04a3f27eeb57bfa81db4ff05af5687f09` | matches |

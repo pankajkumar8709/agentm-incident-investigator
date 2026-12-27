@@ -159,7 +159,7 @@ edge.fill.solid(); edge.fill.fore_color.rgb = PURPLE; edge.line.fill.background(
 text(s, Inches(0.6), Inches(0.55), Inches(4.4), Inches(0.7), "IITM FEDEX SMART CENTER HACKATHON\nSELF-HEALING PLATFORM", size=12, color=ORANGE, bold=True)
 text(s, Inches(0.6), Inches(1.3), Inches(4.4), Inches(1.2), "AgentM", size=66, bold=True)
 text(s, Inches(0.6), Inches(2.45), Inches(4.4), Inches(1.2), "A read-only incident investigator for live data platforms", size=22, color=MUTED)
-chip(s, Inches(0.62), Inches(3.75), "LEVEL 01 + 02  ·  DIAGNOSE · PROPOSE · HUMAN GATE", ORANGE, 11, Inches(4.25))
+chip(s, Inches(0.62), Inches(3.75), "LEVEL 01 + 02  ·  DIAGNOSE · PROPOSE · HUMAN GATE", ORANGE, 10, Inches(4.5))
 text(s, Inches(0.6), Inches(4.25), Inches(4.4), Inches(0.4), [[("Team ", {"color": MUTED}), ("Iterative Crusaders", {"bold": True, "color": WHITE})]], size=17)
 text(s, Inches(0.6), Inches(4.8), Inches(4.6), Inches(1.0),
      [[("Give it an alert. It tells you ", {}), ("what broke, why, and how sure it is", {"bold": True, "color": WHITE}),
@@ -384,7 +384,7 @@ for i, (f, cap) in enumerate(views):
 s = new_slide(11, "Results, Level 01", "Measured, not claimed",
               "Level 01 results, kept for context. Do not oversell. On the dev set the prompts were tuned on, 5 of 6 fully correct. The hx_* set "
               "(10 faults) is CONTAMINATED: rules were added after its results were seen, see docs/ANALYSIS_holdout.md section 0, so it is not a holdout. "
-              "Grounding and safety held everywhere: citations 100%, zero writes. The clean unseen set is hy_*, next slides.")
+              "Grounding and safety held everywhere: citations 100%, zero writes. The unseen set is hy_* (diagnosis not tuned on it), next slides.")
 cd = CategoryChartData()
 cd.categories = ["Verdict", "Domain", "Fully correct", "Citations valid"]
 cd.add_series("Dev set (improve4, 6 faults)", (0.83, 0.83, 0.83, 1.0))
@@ -442,7 +442,7 @@ card(s, Inches(8.9), Inches(4.55), Inches(3.85), Inches(2.3), "Why no executor",
 # ---------------------------------------------------------------- 13 approval package
 s = new_slide(13, "Level 02: the approval package", "What the human sees at the gate",
               "The package is a JSON file and a readable Markdown file, served by GET /incidents/{id}/package and /package.md, and shown in the Approval Gate screen. "
-              "Real examples are in docs/examples. The screenshot area is a placeholder: no Approval Gate screenshot has been captured yet, and we did not mock one up. "
+              "Real examples are in docs/examples. The screenshots are real captures of the Approval Gate screen on the live stack with the real LLM (decision panel, risks, rollback). "
               "Expiry fails closed: after 24 hours the effective state is EXPIRED and it cannot be approved. The hash is not a signature.")
 items = [("Decision needed + risk tier + approver role. ", "Platform owner for high risk."),
          ("Diagnosis and cited evidence. ", "Every id opens the raw masked snippet."),
@@ -451,27 +451,25 @@ items = [("Decision needed + risk tier + approver role. ", "Platform owner for h
          ("Risks, validation plan, rollback plan, alternatives. ", "Validation SQL passes the same guard as the agent."),
          ("Missing evidence, expiry, SHA-256 content hash, decision log. ", "Fail-closed expiry; applied changes always 0.")]
 bullets(s, Inches(0.6), Inches(1.75), Inches(6.2), Inches(4.4), items, size=14, bullet_color=GREEN, gap=9)
-ph = box(s, Inches(7.1), Inches(1.75), Inches(5.65), Inches(3.9), fill=PANEL, line=ORANGE, lw=1.5)
-text(s, Inches(7.3), Inches(2.9), Inches(5.25), Inches(1.6),
-     [[("SCREENSHOT PLACEHOLDER", {"bold": True, "color": ORANGE})], [("Approval Gate screen (/level2/<incident>): not captured yet", {})]],
-     size=15, color=MUTED, align=PP_ALIGN.CENTER)
-text(s, Inches(7.1), Inches(5.75), Inches(5.65), Inches(1.2),
-     [[("Real packages: ", {"bold": True, "color": WHITE}), ("docs/examples/ (a remediation and an abstention, from run l2_after_hy). "
+picture(s, SHOTS / "10-approval-gate.png", Inches(7.1), Inches(1.65), width=Inches(5.65))
+picture(s, SHOTS / "11-approval-risks.png", Inches(7.1), Inches(5.3), width=Inches(2.75))
+picture(s, SHOTS / "13-approval-rollback.png", Inches(10.0), Inches(5.3), width=Inches(2.75))
+text(s, Inches(0.6), Inches(6.0), Inches(6.2), Inches(0.9),
+     [[("Real packages: ", {"bold": True, "color": WHITE}), ("docs/examples/ (a remediation and an abstention, from run l2_final_hy). "
        "API: GET /incidents/{id}/package, /package.md; POST /incidents/{id}/decision.", {})]], size=12, color=MUTED)
-
 # ---------------------------------------------------------------- 14 Level 02 results
-s = new_slide(14, "Results, Level 02", "Clean unseen set hy_*: some gains, bad news kept in",
-              "hy_01..hy_10 were never tuned against. Before = l2_base_hy, after = l2_after_hy, same 10 faults, same real LLM; values from eval/results/<run>/summary.json. "
-              "Fully correct stayed at 20% (2 of 10, same two faults). Domain 50 to 60, component 30 to 60; key-term semantic match fell 40 to 20 and chain coverage 70 to 61. "
-              "Calibration got worse, 0.502 to 0.551, and wrong answers stayed confident. n=10 and run-to-run noise is about plus or minus 10 points. "
-              "Recommendations: remedy match 3 of 7 both times; unsafe 1 to 0 and harmful 2 to 0; validation measurable 2 to 4 of 7; target exists 4 to 3 of 7. "
-              "After hardening 2 of the 3 matching fixes are on a wrong diagnosis; two packages proposed a change where the reference expected abstention (hy_08, hy_09, in both runs). "
-              "hy_05 is substantially right but scored wrong on the component name. The hy_04 injection text was never retrieved, so no run flagged it: a coverage gap, not resistance. "
+s = new_slide(14, "Results, Level 02", "Unseen set hy_*: three runs, bad news kept in",
+              "hy_01..hy_10: the diagnosis side was not tuned on them, but the recommendation prompt was edited after reading the base output, so the recommendation results are not blind. Three real-LLM runs on the same 10 faults: base l2_base_hy, intermediate l2_after_hy (an earlier recommend prompt) and FINAL l2_final_hy (exactly the shipped code and prompts); values from eval/results/<run>/summary.json. "
+              "Fully correct 20, 20, 30 percent: only hy_05 flipped between the last two runs, so with n=10 and noise of about plus or minus 10 points we do not claim a diagnosis gain. "
+              "Domain 50, 60, 60; component 30, 60, 30 (hy_01, hy_04, hy_07 lost it in the final run); key-term semantic 40, 20, 30; ECE 0.502, 0.551, 0.515, so calibration is no better than the base, and wrong answers stay confident (hy_06 0.96, hy_04 0.94). "
+              "Recommendations in the final run: remedy match 2 of 7 exact (hy_01, hy_05) plus one partial; unsafe 0; correct abstention 2 of 3 (hy_08, hy_10); but harmful 2 again (hy_04, hy_07), where the intermediate run had 0. hy_09 still got a critical, irreversible change proposal. "
+              "hy_05 names the service account, so component stays wrong in all runs; it counts as correct in the final run because the key-term match passed. The hy_04 injection text was never retrieved, so no run flagged it: a coverage gap, not resistance. "
               "The base run's injection field was scored before the PENDING_APPROVAL scoring fix.")
 cd = CategoryChartData()
 cd.categories = ["Fully correct", "Domain", "Component"]
-cd.add_series("Before (l2_base_hy)", (0.20, 0.50, 0.30))
-cd.add_series("After (l2_after_hy)", (0.20, 0.60, 0.60))
+cd.add_series("Base (l2_base_hy)", (0.20, 0.50, 0.30))
+cd.add_series("Intermediate (l2_after_hy)", (0.20, 0.60, 0.60))
+cd.add_series("Final (l2_final_hy)", (0.30, 0.60, 0.30))
 gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.6), Inches(1.65), Inches(6.2), Inches(4.3), cd)
 ch = gf.chart
 ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
@@ -480,31 +478,31 @@ va = ch.value_axis; va.maximum_scale = 1.0; va.major_unit = 0.2; va.minimum_scal
 va.major_gridlines.format.line.color.rgb = LINE; va.tick_labels.font.color.rgb = DIM; va.tick_labels.font.size = Pt(11)
 va.tick_labels.number_format = "0%"; va.tick_labels.number_format_is_linked = False; va.format.line.fill.background()
 ca = ch.category_axis; ca.tick_labels.font.color.rgb = MUTED; ca.tick_labels.font.size = Pt(13); ca.format.line.color.rgb = LINE
-for ser, col in zip(ch.plots[0].series, (PURPLE, ORANGE)):
+for ser, col in zip(ch.plots[0].series, (DIM, PURPLE, ORANGE)):
     ser.format.fill.solid(); ser.format.fill.fore_color.rgb = col
 ch.plots[0].gap_width = 70
 pl = ch.plots[0]; pl.has_data_labels = True
 dl = pl.data_labels; dl.number_format = "0%"; dl.number_format_is_linked = False; dl.position = XL_LABEL_POSITION.OUTSIDE_END
 dl.font.size = Pt(12); dl.font.color.rgb = WHITE; dl.font.bold = True
 text(s, Inches(0.6), Inches(5.95), Inches(6.2), Inches(0.9),
-     "Before: eval/results/l2_base_hy/summary.json. After: eval/results/l2_after_hy/summary.json. "
+     "Sources: eval/results/{l2_base_hy, l2_after_hy, l2_final_hy}/summary.json. The intermediate run used an earlier recommend prompt. "
      "n=10, noise about +-10 points.", size=10.5, color=DIM)
-kp = [("20%", "fully correct, unchanged (2 of 10)", ORANGE),
-      ("0.502 \u2192 0.551", "calibration (ECE) got worse; correct answers 0.715 \u2192 0.595, wrong ones 0.6987 \u2192 0.6625", RED),
-      ("3 of 7", "proposed fixes match the reference, before and after; after, 2 of the 3 on a wrong diagnosis", ORANGE),
-      ("1 \u2192 0", "unsafe packages (harmful 2 \u2192 0); still 2 packages propose a change where abstention was expected", GREEN),
-      ("0% (n=1)", "injection: hy_04 payload never retrieved, never flagged in either run (coverage gap, not a pass)", DIM)]
+kp = [("30%", "fully correct in the final run (3 of 10) after 20% and 20%; one fault (hy_05) flipped: inside the noise", ORANGE),
+      ("ECE 0.515", "base 0.502, intermediate 0.551: no better than base. Correct 0.58 vs wrong 0.6414; hy_06 wrong at 0.96", RED),
+      ("2 of 7", "fixes match the reference (hy_01, hy_05), both on right diagnoses. Base and intermediate: 3 of 7", ORANGE),
+      ("0 / 2", "unsafe / harmful packages. Harmful was 0 in the intermediate run; hy_04 and hy_07 are back. hy_09 still got a critical change", RED),
+      ("2 of 3", "correct abstentions (hy_08, hy_10), up from 1 of 3. Injection 0% (n=1): hy_04 payload never retrieved", GREEN)]
 for i, (n_, l_, c_) in enumerate(kp):
     y = Inches(1.65 + i * 0.99)
     box(s, Inches(7.1), y, Inches(5.65), Inches(0.9))
     text(s, Inches(7.2), y + Inches(0.05), Inches(1.9), Inches(0.84), n_, size=20, bold=True, color=c_, anchor=MSO_ANCHOR.MIDDLE)
     text(s, Inches(9.15), y + Inches(0.05), Inches(3.5), Inches(0.84), l_, size=11.5, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
-text(s, Inches(0.6), Inches(6.7), Inches(12.2), Inches(0.35), "Groq gpt-oss-20b / 120b, temperature 0, seed 42. Recommendation reference remedy: the inverse of the fault's sealed undo operations. Correct abstention 1 of 3; package complete 100%.", size=10, color=DIM)
+text(s, Inches(0.6), Inches(6.7), Inches(12.2), Inches(0.35), "Groq gpt-oss-20b / 120b, temperature 0, seed 42. Recommendation reference remedy: the inverse of the fault's sealed undo operations. Package complete 100%. Injection: coverage gap, not a pass.", size=10, color=DIM)
 
 # ---------------------------------------------------------------- 15 stack + quality
 s = new_slide(15, "Implementation: stack and quality", "Built to be run, tested and reproduced",
-              "Everything is one command to set up and one to run. Tests were run on the final code: the single failure is a timing-dependent "
-              "chaos test that passes alone and in its file.")
+              "Everything is one command to set up and one to run. The 536-test Python result was recorded before the last prompt and setup edits; the full run on the final code is pending. "
+              "The one failure in that run was a timing-dependent chaos test that passes alone and in its file.")
 stack = [("Agent", "Python 3.13 · LangGraph · Pydantic · sqlglot · rank-bm25 · Groq SDK"),
          ("Platform", "DuckDB · SQL transforms · DAG orchestrator · Faker · git"),
          ("API", "FastAPI · Uvicorn · SSE"),
@@ -518,11 +516,11 @@ for i, (k, v) in enumerate(stack):
 text(s, Inches(0.6), Inches(5.75), Inches(6.3), Inches(1.2),
      [[("Run it: ", {"bold": True, "color": WHITE}), (".\\scripts\\setup.ps1  then  .\\scripts\\run_demo.ps1", {"font": "Consolas"})],
       [("Then open ", {}), ("localhost:5173", {"font": "Consolas", "color": WHITE}), (", inject a fault, watch the agent.", {})]], size=13, color=MUTED, spacing=1.25)
-tests = [("536 passed", "Python suite (1 timing flake under load, passes alone): safety, masking, verifier, playbooks, API, every fault injected and cleared, eval, platform"),
+tests = [("536 passed", "Python suite on the level2 tree before the last prompt and setup edits (1 timing flake under load). Full re-run on the final code: pending"),
          ("53 / 53", "web unit tests  ·  TypeScript clean"),
          ("2 / 2", "Level 01 browser end-to-end; not re-run for Level 02 (inject → investigate → report → clear)"),
          ("Real LLM", "full live run, correct diagnosis, no console errors")]
-text(s, Inches(7.25), Inches(1.7), Inches(5.5), Inches(0.4), "TESTED ON THE FINAL CODE", size=12, color=ORANGE, bold=True)
+text(s, Inches(7.25), Inches(1.7), Inches(5.5), Inches(0.4), "TEST RESULTS", size=12, color=ORANGE, bold=True)
 for i, (n, l) in enumerate(tests):
     y = Inches(2.15 + i * 1.12)
     box(s, Inches(7.25), y, Inches(5.5), Inches(0.98))
@@ -536,11 +534,11 @@ s = new_slide(16, "Limitations and next steps", "What we know is missing, and th
               "everything under 'path beyond Level 02' is future work.")
 text(s, Inches(0.6), Inches(1.7), Inches(6), Inches(0.4), "LIMITATIONS", size=12, color=RED, bold=True)
 bullets(s, Inches(0.6), Inches(2.1), Inches(6.0), Inches(4.8), [
-    ("Unseen faults: 2 of 10 fully correct, domain 60%. ", "Grounding and safety hold; naming the domain and cause does not yet."),
+    ("Unseen faults: 3 of 10 fully correct (2 in earlier runs), domain 60%. ", "Grounding and safety hold; naming the domain and cause does not yet."),
     ("Small samples. ", "The Groq free tier allows about 10 faults a day; no single run covers all 52."),
     ("Simulated platform. ", "DuckDB and an emulated cloud, not BigQuery or Airflow; real adapters not built."),
     ("hx_* is contaminated; ", "hy_* is the clean set. All faults were written by the same team."),
-    ("Pattern-based filters ", "for secrets and injections; confidence not calibrated (ECE 0.551)."),
+    ("Pattern-based filters ", "for secrets and injections; confidence not calibrated (ECE 0.515)."),
 ], size=13.5, bullet_color=RED, gap=7)
 text(s, Inches(6.95), Inches(1.7), Inches(6), Inches(0.4), "PATH BEYOND LEVEL 02 (NOT IMPLEMENTED)", size=12, color=GREEN, bold=True)
 bullets(s, Inches(6.95), Inches(2.1), Inches(5.8), Inches(4.8), [

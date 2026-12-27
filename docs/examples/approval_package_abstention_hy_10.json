@@ -2,8 +2,8 @@
   "schema_version": "2.0",
   "package_id": "pkg_eval_hy_10_1",
   "incident_id": "eval_hy_10",
-  "created_at": "2026-12-25T15:40:52Z",
-  "expires_at": "2026-12-26T15:40:52Z",
+  "created_at": "2026-12-26T09:24:22Z",
+  "expires_at": "2026-12-27T09:24:22Z",
   "state": "PENDING_APPROVAL",
   "agent_stopped_at": "human_approval_gate",
   "applied_changes": 0,
@@ -11,83 +11,69 @@
   "diagnosis_summary": {
     "verdict": "insufficient_evidence",
     "domain": "other",
-    "severity": "low",
+    "severity": "medium",
     "root_cause": {
-      "summary": "Insufficient evidence for a confirmed root cause. Best candidate: Row count rise in raw.shipments was caused by a higher shipment volume due to the holiday gifting week forecast (OPS‑HOL ticket).",
+      "summary": "Insufficient evidence for a confirmed root cause. Best candidate: A planned holiday gifting week forecast increased shipment volume, causing raw.shipments row count to rise to 601 rows",
       "component": "raw.shipments",
       "confidence": 0.3,
-      "breakdown_summary": "independent_sources=1.0, directness=0.5, no_unresolved_contradictions=1.0, alternatives_ruled_out=0.5, timeline_fit=0.6, cause_timing=1.0, domain_agreement=0.5, llm_self_assessment=0.82, trigger_mechanism_provenance=0.2, telemetry_coverage=1.0, gating_factor=1.0, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
+      "breakdown_summary": "independent_sources=1.0, directness=0.5, no_unresolved_contradictions=1.0, alternatives_ruled_out=0.583, timeline_fit=0.5, cause_timing=0.0, domain_agreement=0.5, llm_self_assessment=0.85, trigger_mechanism_provenance=0.2, telemetry_coverage=1.0, gating_factor=1.0, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
     },
     "causal_chain": [
       {
         "step": 1,
-        "statement": "Trigger: business forecast ticket OPS‑HOL announced a +35‑45% shipment volume increase for the holiday gifting week.",
+        "statement": "Trigger: OPS-HOL ticket forecasted +35-45% shipments for holiday gifting week",
         "evidence_ids": [
           "ev_013"
         ]
       },
       {
         "step": 2,
-        "statement": "Mechanism: the source batch delivered more rows, raising raw.shipments count from ~381 to 601 within the monitoring window.",
+        "statement": "Mechanism: higher volume of source records ingested into raw.shipments, reflected in elevated row count metric",
         "evidence_ids": [
           "ev_002",
+          "ev_017",
+          "ev_020",
           "ev_003"
         ]
       },
       {
         "step": 3,
-        "statement": "Symptom: monitoring alert flagged a row‑count anomaly for raw.shipments.",
+        "statement": "Symptom: row count anomaly alert raised for raw.shipments",
         "evidence_ids": [
-          "ev_001"
-        ]
-      },
-      {
-        "step": 4,
-        "statement": "Alert: row_count monitor generated alr_0001 at 2026‑12‑25T18:37:47Z.",
-        "evidence_ids": [
-          "ev_001"
+          "ev_002"
         ]
       }
     ],
     "timeline": [
       {
-        "ts": "2026-12-25",
-        "event": "OPS‑HOL ticket published forecasting higher shipment volume",
+        "ts": "2026-12-26",
+        "event": "OPS-HOL ticket created forecasting higher shipments",
         "evidence_ids": [
           "ev_013"
         ]
       },
       {
-        "ts": "2026-12-25T18:07:47Z",
-        "event": "Start of monitoring window; raw.shipments row count begins rising",
+        "ts": "2026-12-26T12:07:26Z",
+        "event": "Row count anomaly alert triggered",
         "evidence_ids": [
           "ev_002"
-        ]
-      },
-      {
-        "ts": "2026-12-25T18:37:47Z",
-        "event": "Row‑count alert alr_0001 triggered",
-        "evidence_ids": [
-          "ev_001"
         ]
       }
     ],
     "affected_components": [
-      "raw.shipments",
-      "staging.shipments",
-      "marts.delivery_sla",
-      "marts.revenue_daily"
+      "raw.shipments"
     ],
     "missing_evidence": [
-      "Direct source‑system metrics showing the actual shipment volume for the window would confirm the volume surge",
+      "Source ingestion logs or batch row count showing the exact increase in incoming records",
       "false-alarm check not run or inconclusive: benign note",
       "false-alarm claim contradicted: ev_002: metric abnormal vs baseline and not seasonal",
       "direct evidence of the mechanism (error text, diff or audit event stating the cause)",
       "timestamps proving the cause precedes the effect",
       "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause (and it has no timestamp)",
       "mechanism link not evidenced: no retrieved error text, failed task, denied event or offending rows connect the trigger to the symptom",
-      "most plausible hypotheses (unproven): The row count increase is due to the holiday gifting week volume forecast (+35-45%) announced in ticket OPS-HO | Duplicate recipient records in the source batch caused an inflated row count. | A schema change added a nullable column, breaking strict INSERT and causing more rows to be loaded.",
-      "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5', 'h6']",
+      "most plausible hypotheses (unproven): The row count increase is due to the planned holiday gifting week volume forecast, as documented in ticket OPS | A misconfigured alert threshold triggered a false positive. | An upstream dependency failure caused incomplete ingestion and a sudden row count jump.",
+      "checks to rule out alternative hypotheses ['h4', 'h5', 'h6', 'h7']",
+      "investigation budget was exhausted before all checks completed",
       "playbook key evidence not confirmed: data-level evidence (query result) showing the anomaly",
       "playbook key evidence not confirmed: onset aligned with a batch/load run",
       "playbook key evidence not confirmed: no code or config change in the window"
@@ -101,10 +87,7 @@
     "risks": [],
     "impact": {
       "affected_components": [
-        "raw.shipments",
-        "staging.shipments",
-        "marts.delivery_sla",
-        "marts.revenue_daily"
+        "raw.shipments"
       ],
       "upstream": [
         "ingest_shipments"
@@ -152,24 +135,26 @@
     "abstained": true,
     "missing_evidence": [
       "diagnosis verdict is insufficient_evidence",
-      "Direct source‑system metrics showing the actual shipment volume for the window would confirm the volume surge",
+      "Source ingestion logs or batch row count showing the exact increase in incoming records",
       "false-alarm check not run or inconclusive: benign note",
       "false-alarm claim contradicted: ev_002: metric abnormal vs baseline and not seasonal",
       "direct evidence of the mechanism (error text, diff or audit event stating the cause)",
       "timestamps proving the cause precedes the effect",
       "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause (and it has no timestamp)",
       "mechanism link not evidenced: no retrieved error text, failed task, denied event or offending rows connect the trigger to the symptom",
-      "most plausible hypotheses (unproven): The row count increase is due to the holiday gifting week volume forecast (+35-45%) announced in ticket OPS-HO | Duplicate recipient records in the source batch caused an inflated row count. | A schema change added a nullable column, breaking strict INSERT and causing more rows to be loaded.",
-      "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5', 'h6']",
+      "most plausible hypotheses (unproven): The row count increase is due to the planned holiday gifting week volume forecast, as documented in ticket OPS | A misconfigured alert threshold triggered a false positive. | An upstream dependency failure caused incomplete ingestion and a sudden row count jump.",
+      "checks to rule out alternative hypotheses ['h4', 'h5', 'h6', 'h7']",
+      "investigation budget was exhausted before all checks completed",
       "playbook key evidence not confirmed: data-level evidence (query result) showing the anomaly",
       "playbook key evidence not confirmed: onset aligned with a batch/load run",
       "playbook key evidence not confirmed: no code or config change in the window"
     ],
     "evidence_ids": [
-      "ev_001",
       "ev_002",
       "ev_003",
-      "ev_013"
+      "ev_013",
+      "ev_017",
+      "ev_020"
     ],
     "verifier_notes": [
       "risk tier computed: low (non-remediation recommendation)"
@@ -177,7 +162,7 @@
     "rejected_claims": [],
     "generated_by": {
       "model": "deterministic",
-      "prompt_sha256": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8"
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
     }
   },
   "evidence_index": [
@@ -185,7 +170,7 @@
       "id": "ev_013",
       "tool": "search_tickets",
       "source": "tickets/tickets.jsonl",
-      "retrieved_at": "2026-12-25T15:40:29.235Z",
+      "retrieved_at": "2026-12-26T09:21:56.964Z",
       "summary": "2 tickets: Planned maintenance window; OPS-HOL: holiday gifting week volume forecast",
       "raw_ref": "evidence/ev_013.json"
     },
@@ -193,25 +178,65 @@
       "id": "ev_002",
       "tool": "compare_baseline",
       "source": "metrics/metrics.jsonl",
-      "retrieved_at": "2026-12-25T15:40:27.826Z",
+      "retrieved_at": "2026-12-26T09:21:55.963Z",
       "summary": "table_row_count: window peak 601 vs baseline mean 328.5 (sd 20.6), z=13.26; abnormal; similar to 24h earlier: False",
       "raw_ref": "evidence/ev_002.json"
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:22:16.908Z",
+      "summary": "table_row_count: n=8 min=299.0 max=601.0 mean=367.625 last=601.0",
+      "raw_ref": "evidence/ev_017.json"
+    },
+    {
+      "id": "ev_020",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:23:22.836Z",
+      "summary": "table_row_count: n=8 min=299.0 max=601.0 mean=367.625 last=601.0",
+      "raw_ref": "evidence/ev_020.json"
     },
     {
       "id": "ev_003",
       "tool": "get_pipeline_runs",
       "source": "state/orchestrator.db",
-      "retrieved_at": "2026-12-25T15:40:27.863Z",
+      "retrieved_at": "2026-12-26T09:21:56.014Z",
       "summary": "task_runs states {'success': 90}; non-success: none",
       "raw_ref": "evidence/ev_003.json"
     },
     {
-      "id": "ev_001",
-      "tool": "get_alert_context",
-      "source": "alerts/alerts.jsonl",
-      "retrieved_at": "2026-12-25T15:40:27.800Z",
-      "summary": "alert alr_0001: check=row_count labels={'table': 'raw.shipments'}; 0 related alerts",
-      "raw_ref": "evidence/ev_001.json"
+      "id": "ev_005",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:21:56.064Z",
+      "summary": "1 log lines matched (levels {'WARN': 1}); 11:07:41 WARN source_gen/None: Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+      "raw_ref": "evidence/ev_005.json"
+    },
+    {
+      "id": "ev_015",
+      "tool": "run_sql_select",
+      "source": "duckdb:raw.shipments",
+      "retrieved_at": "2026-12-26T09:22:00.095Z",
+      "summary": "0 rows, columns ['shipment_id', 'cnt']; []",
+      "raw_ref": "evidence/ev_015.json"
+    },
+    {
+      "id": "ev_019",
+      "tool": "schema_diff",
+      "source": "duckdb:information_schema+git:repos/code",
+      "retrieved_at": "2026-12-26T09:23:01.634Z",
+      "summary": "raw.shipments: all columns referenced by 0 SQL file(s) exist in the real tables they read.",
+      "raw_ref": "evidence/ev_019.json"
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-26T09:21:56.696Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_011.json"
     },
     {
       "id": "diagnosis.affected_components",
@@ -224,5 +249,5 @@
   ],
   "decisions": [],
   "supersedes": null,
-  "content_sha256": "3718c2296fd455ff460adabb3a02cf8677978703cb729254915cf19f87ffeac7"
+  "content_sha256": "090bf0c752b796a0bd8778810fb08dea3d98769ed500b42c46be0db77683f97b"
 }

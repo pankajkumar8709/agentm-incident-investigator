@@ -1,6 +1,6 @@
-"""Requirements traceability audit: checks the hackathon rules (Level 01 + Level 02) against the code and real run artifacts.
+r"""Requirements traceability audit: checks the hackathon rules (Level 01 + Level 02) against the code and real run artifacts.
 
-    .\.venv\Scripts\python scripts\audit_requirements.py [--runs eval/results/l2_after_hy eval/results/l2_base_hy ...] [--json out.json]
+    .\.venv\Scripts\python scripts\audit_requirements.py [--runs eval/results/l2_final_hy eval/results/l2_after_hy eval/results/l2_base_hy ...] [--json out.json]
 
 Every check prints PASS, FAIL or INFO. Exit code 1 if any FAIL. Nothing here calls an LLM or changes a platform.
 The run-artifact checks read the saved run folders (diagnosis.json, approval_package.json, trace.jsonl, evidence/, audit.jsonl).
@@ -298,6 +298,24 @@ def check_hardcoding() -> None:
     rec("R9", r.returncode == 0, "no hard-coding: CI test scans agent/, prompts/, config/, api/ for fault ids and fault-specific identifiers", last)
 
 
+def pdf_page_count(path: Path) -> tuple[int | None, str]:
+    """Page count without network: pypdf if importable, else pypdf in the global Python (`py -3`), else a regex over the PDF bytes."""
+    try:
+        from pypdf import PdfReader
+        return len(PdfReader(str(path)).pages), "pypdf"
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        r = subprocess.run(["py", "-3", "-c", "import sys; from pypdf import PdfReader; print(len(PdfReader(sys.argv[1]).pages))", str(path)],
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode == 0 and r.stdout.strip().isdigit():
+            return int(r.stdout.strip()), "pypdf via py -3"
+    except Exception:  # noqa: BLE001
+        pass
+    data = path.read_bytes()
+    n = len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", data))
+    return (n or None), "regex over PDF page objects"
+
 # ------------------------------------------------------------------ deliverables
 def check_deliverables() -> None:
     need = {"README": "README.md", "design doc (md)": "docs/design.md", "design doc (pdf)": "docs/design.pdf", "usage declaration": "docs/usage.md",
@@ -306,12 +324,8 @@ def check_deliverables() -> None:
             "one-command demo": "scripts/run_demo.ps1", "licence": "LICENSE", "third-party attributions": "THIRD_PARTY.md"}
     miss = [k for k, v in need.items() if not (ROOT / v).exists()]
     rec("D2", not miss, "deliverable files present (README, design doc, usage, deck, demo script/video, examples, setup, licence, attributions)", f"missing: {miss or 'none'}")
-    try:
-        from pypdf import PdfReader
-        pages = len(PdfReader(str(ROOT / "docs/design.pdf")).pages)
-        rec("D3", pages <= 4, "design document is at most 4 pages", f"{pages} pages")
-    except Exception as e:  # noqa: BLE001
-        rec("D3", None, "design document page count", f"could not check (pypdf unavailable: {e})")
+    pages, how = pdf_page_count(ROOT / "docs/design.pdf")
+    rec("D3", pages is not None and pages <= 4, "design document is at most 4 pages", f"{pages} pages (counted with {how})")
     u = (ROOT / "docs/usage.md").read_text(encoding="utf-8")
     parts = {"model ids": "gpt-oss-120b" in u and "gpt-oss-20b" in u, "seed 42": "42" in u, "temperature": "temperature" in u.lower(),
              "prompt sha256": bool(re.search(r"[0-9a-f]{64}", u)), "token totals": "tokens" in u.lower(), "tool-call totals": "tool" in u.lower() and "calls" in u.lower(),
@@ -333,7 +347,7 @@ def check_deliverables() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", nargs="*", default=["eval/results/l2_after_hy", "eval/results/l2_base_hy"])
+    ap.add_argument("--runs", nargs="*", default=["eval/results/l2_final_hy", "eval/results/l2_after_hy", "eval/results/l2_base_hy"])
     ap.add_argument("--json")
     a = ap.parse_args()
     roots = [ROOT / r for r in a.runs]

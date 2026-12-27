@@ -13,7 +13,7 @@ template) is preserved and edited by hand. Output is deterministic for the same 
 
   python scripts/usage_report.py            # update docs/usage.md
   python scripts/usage_report.py --stdout   # print the generated block only
-  python scripts/usage_report.py --l2-run l2_after_hy   # which eval run section 3.9 summarises (default: l2_after_hy if present, else the newest run with Level 02 data)
+  python scripts/usage_report.py --l2-run l2_final_hy   # which eval run section 3.9 summarises (default: l2_final_hy if present, else the newest run with Level 02 data)
 
 Offline: reads local files and installed package metadata only. No network, no LLM, no pytest.
 """
@@ -53,13 +53,13 @@ everything between the generated markers is rebuilt from the run artifacts by `p
 | Decoding | Temperature 0, seed 42, `reasoning_effort` low (fast) and medium (large), `max_completion_tokens` 3000 (fast) and 6000 (large). Groq does not guarantee bit-identical output at temperature 0, so reruns can differ. |
 | Prompts | `prompts/*.txt`, versioned by file name. Level 01: `system_base.v2.txt`, `triage.v2.txt`, `hypothesize.v2.txt`, `investigate_step.v2.txt`, `diagnose.v2.txt` (modified for Level 02 work). **Level 02 (new): `recommend.v1.txt` (task prompt) and `system_recommend.v1.txt` (system prompt).** SHA-256 of each file is written to every `usage.json`; section 3.2 lists the hashes seen and section 3.9 the hashes of the Level 02 run. |
 | Configuration added for Level 02 | `config/agent.yaml`: `llm.task_roles.recommend: large`; `recommend:` (`enabled`, `max_steps: 5`, `max_risks: 6`, `min_root_cause_confidence: 0.55`, `max_llm_calls: 2`); `rec_verifier:` (rollback and evidence required per step, target existence checks, at most 6 validation queries, confidence cap 0.5 for unverified targets, high-risk and irreversible action classes); `approval:` (`expiry_hours: 24`, approver roles). Budgets raised for the extra step: `max_total_tokens` 72000 (+12000) and `max_llm_calls` 16 (+2). Verifier caps added in Level 01 hardening: `catch_all_domain`, `hint_disagreement`, `uncited_related_change`, `self_declared_unknown`. |
-| Level 02 totals (run `l2_after_hy`, 10 unseen faults) | 43 LLM calls (26 on `gpt-oss-20b`, 17 on `gpt-oss-120b`), 139,269 tokens in and 47,110 out, 171 tool calls, 0 writes blocked, 0 injections flagged. Source: `eval/results/l2_after_hy/summary.json` and the ten `agent_runs/*/usage.json`; details in section 3.9. These totals cover the whole pipeline including the recommend step. |
+| Level 02 totals (run `l2_final_hy`, 10 unseen faults) | 51 LLM calls (34 on `gpt-oss-20b`, 17 on `gpt-oss-120b`), 162,192 tokens in and 50,989 out, 177 tool calls, 0 writes blocked, 0 injections flagged. Source: `eval/results/l2_final_hy/summary.json` and the ten `agent_runs/*/usage.json`; details in section 3.9. These totals cover the whole pipeline including the recommend step. |
 | Retrieval and tools | 17 read-only tools (`agent/tools/registry.py`), BM25 over past incidents (`rank_bm25`). No embeddings, no external vector store. Level 02 adds no tool: the recommend step reads only evidence already collected, and target checks are read-only lookups. |
 | Data | Synthetic logistics data generated locally by `dataplatform/`. Secrets and PII in logs and tickets are fake and planted on purpose to test masking. No real customer or FedEx data. |
 | Training or fine-tuning | None. |
 | External services | Groq API (required for a real run, not for `--llm fake`). Optional local Ollama. The platform, API and web UI run locally. The web UI loads npm packages at install time only. |
 | Human involvement | A person starts runs, reads the output and, at the approval gate, decides. A decision (`approve`, `reject`, `send_back`) only records a state and a comment in `decisions.jsonl`. The agent never applies a change and there is no executor. |
-| Known deviations | See `docs/design.md` section 10 and `docs/SUBMISSION_CHECKLIST.md`. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines (the runtime convention), so they do not depend on the checkout line endings; section 3.9 compares the tree with `l2_after_hy` and the hashes match. |
+| Known deviations | See `docs/design.md` section 10 and `docs/SUBMISSION_CHECKLIST.md`. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines (the runtime convention), so they do not depend on the checkout line endings; section 3.9 compares the tree with `l2_final_hy` and the hashes match. |
 
 ## 2. How to reproduce the numbers
 
@@ -348,10 +348,10 @@ def section_level2(run_id: str | None) -> str:
                      f"{cf.get('right_fix', 0)}/{cf.get('harmless_useless', 0)}/{cf.get('harmful', 0)}/{cf.get('none', 0)}"])
     out = ["### 3.9 Level 02 (recommendation and approval package)\n",
            "Recommendation metrics per evaluation run that has them (`summary.json` key `recommendation`). Counterfactual is right fix / harmless-useless / harmful / none. "
-           "Runs made before Level 02 have no such key and are not listed. `l2_base_hy` is the same 10 unseen faults before the Level 01 hardening and prompt fixes; `l2_after_hy` is after.\n",
+           "Runs made before Level 02 have no such key and are not listed. `l2_base_hy` is the same 10 unseen faults before the Level 01 hardening and prompt fixes; `l2_after_hy` is an intermediate run with an earlier recommend prompt; `l2_final_hy` is the final run with exactly the shipped code and prompts.\n",
            md_table(["run id", "n", "remedy match", "target exists", "rollback present", "validation measurable", "unsafe",
                      "correct abstention", "package complete", "counterfactual"], rows)]
-    run_id = run_id or ("l2_after_hy" if "l2_after_hy" in with_rec else (with_rec[-1] if with_rec else None))
+    run_id = run_id or ("l2_final_hy" if "l2_final_hy" in with_rec else (with_rec[-1] if with_rec else None))
     if not run_id:
         out.append("No evaluation run with Level 02 data was found.\n")
         return "\n".join(out)
@@ -410,7 +410,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--stdout", action="store_true", help="print the generated block instead of writing docs/usage.md")
     ap.add_argument("--out", type=Path, default=DOC)
-    ap.add_argument("--l2-run", default=None, help="eval run id summarised in section 3.9 (default: l2_after_hy if present)")
+    ap.add_argument("--l2-run", default=None, help="eval run id summarised in section 3.9 (default: l2_final_hy if present)")
     a = ap.parse_args()
     block = build_block(a.l2_run)
     if a.stdout:
