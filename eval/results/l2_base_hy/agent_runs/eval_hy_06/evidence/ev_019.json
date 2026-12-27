@@ -1,0 +1,18 @@
+{
+ "id": "ev_019",
+ "tool": "get_lineage",
+ "args": {
+  "node": "orchestrator/ingest_shipments"
+ },
+ "retrieved_at": "2026-12-25T13:44:47.319Z",
+ "ok": true,
+ "summary": "orchestrator/ingest_shipments: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "orchestrator/ingest_shipments",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

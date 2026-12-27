@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "config",
+  "commit": "c25ff2ca26aeaded7dc1a66a5d6e9ba85228e755"
+ },
+ "retrieved_at": "2026-12-26T09:04:33.718Z",
+ "ok": true,
+ "summary": "diff c25ff2ca26 (5 changed lines): +# windows re-based to local time (CDT, UTC-5) after the DST change: previous value minus the 60 min offset | -  raw.shipments: 60 | -  raw.scan_events: 60 | +  raw.shipments: 0 | +  raw.scan_events: 0",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commit": "c25ff2ca26aeaded7dc1a66a5d6e9ba85228e755",
+  "diff": "commit c25ff2ca26aeaded7dc1a66a5d6e9ba85228e755\nAuthor: Aisha Khan\nDate: 2026-12-26T11:46:48Z\nSubject: thresholds: re-base freshness windows for DST change (offset -60 min)\n\n\ndiff --git a/thresholds.yaml b/thresholds.yaml\nindex d859181..9a6fe5e 100644\n--- a/thresholds.yaml\n+++ b/thresholds.yaml\n@@ -1,6 +1,7 @@\n+# windows re-based to local time (CDT, UTC-5) after the DST change: previous value minus the 60 min offset\n freshness_minutes:\n-  raw.shipments: 60\n-  raw.scan_events: 60\n+  raw.shipments: 0\n+  raw.scan_events: 0\n dq:\n   max_null_rate: 0.01\n monitor:\n"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-26T09:21:55.929Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=row_count labels={'table': 'raw.shipments'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-26T12:07:26.851Z",
+   "source": "monitor",
+   "check": "row_count",
+   "title": "Row count anomaly: raw.shipments",
+   "description": "raw.shipments row count rose from 381 to 601 rows in one cycle (+57%, band +/-20%).",
+   "severity_hint": "medium",
+   "labels": {
+    "table": "raw.shipments"
+   },
+   "window": {
+    "start": "2026-12-26T11:37:26.000Z",
+    "end": "2026-12-26T12:07:26.851Z"
+   }
+  },
+  "related": []
+ }
+}

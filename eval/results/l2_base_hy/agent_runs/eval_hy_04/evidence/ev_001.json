@@ -1,0 +1,40 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-25T13:37:52.411Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=row_count labels={'table': 'marts.revenue_daily'}; 1 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-25T16:44:28.973Z",
+   "source": "monitor",
+   "check": "row_count",
+   "title": "Row count drop: marts.revenue_daily",
+   "description": "marts.revenue_daily fell from 4 to 1 rows (75% drop, threshold 20%).",
+   "severity_hint": "high",
+   "labels": {
+    "table": "marts.revenue_daily"
+   },
+   "window": {
+    "start": "2026-12-25T16:14:28.973Z",
+    "end": "2026-12-25T16:44:28.973Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-25T16:44:28.973Z",
+    "check": "task_failure",
+    "title": "Task failed: dq_tests",
+    "severity_hint": "high",
+    "labels": {
+     "task": "dq_tests",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

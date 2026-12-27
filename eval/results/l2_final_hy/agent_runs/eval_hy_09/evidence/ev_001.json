@@ -1,0 +1,41 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-26T09:18:55.908Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=dq_null_rate labels={'table': 'staging.scan_events', 'column': 'scan_source'}; 1 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-26T12:08:31.942Z",
+   "source": "monitor",
+   "check": "dq_null_rate",
+   "title": "High null rate: staging.scan_events.scan_source",
+   "description": "Null rate of staging.scan_events.scan_source is 4.2% (threshold 1.0%).",
+   "severity_hint": "medium",
+   "labels": {
+    "table": "staging.scan_events",
+    "column": "scan_source"
+   },
+   "window": {
+    "start": "2026-12-26T11:38:31.942Z",
+    "end": "2026-12-26T12:08:31.942Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-26T12:08:31.942Z",
+    "check": "task_failure",
+    "title": "Task failed: dq_tests",
+    "severity_hint": "high",
+    "labels": {
+     "task": "dq_tests",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

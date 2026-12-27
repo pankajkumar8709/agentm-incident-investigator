@@ -1,0 +1,41 @@
+{
+ "id": "ev_016",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT service_level, COUNT(*) FROM raw.shipments GROUP BY service_level HAVING COUNT(*)>0 LIMIT 10",
+  "max_rows": 10
+ },
+ "retrieved_at": "2026-12-25T15:28:24.708Z",
+ "ok": true,
+ "summary": "4 rows, columns ['service_level', 'count_star()']; [[\"STANDARD_OVERNIGHT\", 94], [\"EXPRESS_SAVER\", 96], [\"GROUND\", 129]]",
+ "source": "duckdb:raw.shipments",
+ "data": {
+  "columns": [
+   "service_level",
+   "count_star()"
+  ],
+  "rows": [
+   [
+    "STANDARD_OVERNIGHT",
+    94
+   ],
+   [
+    "EXPRESS_SAVER",
+    96
+   ],
+   [
+    "GROUND",
+    129
+   ],
+   [
+    "PRIORITY_OVERNIGHT",
+    62
+   ]
+  ],
+  "row_count": 4,
+  "truncated": false,
+  "tables": [
+   "raw.shipments"
+  ]
+ }
+}

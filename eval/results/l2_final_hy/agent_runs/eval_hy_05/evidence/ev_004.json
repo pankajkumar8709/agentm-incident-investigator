@@ -1,0 +1,56 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "marts\\.revenue_daily|dq_tests|mart_revenue_daily"
+ },
+ "retrieved_at": "2026-12-26T09:09:42.788Z",
+ "ok": true,
+ "summary": "2 log lines matched (levels {'WARN': 2}); 12:35:51 WARN orchestrator/mart_revenue_daily: [2026-12-26T12:35:51.650Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.\u2026; 12:45:15 WARN orchestrator/dq_tests: [2026-12-26T12:45:15.703Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-26T12:35:51.678Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-26T12:35:51.650Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:45:15.738Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-26T12:45:15.703Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_revenue_daily']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 2,
+  "by_level": {
+   "WARN": 2
+  },
+  "first_ts": "2026-12-26T12:35:51.678Z",
+  "last_ts": "2026-12-26T12:45:15.738Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ev_005",
+ "tool": "git_log",
+ "args": {
+  "repo": "code",
+  "since": "2026-12-12T12:08:09.624Z",
+  "limit": 15
+ },
+ "retrieved_at": "2026-12-26T09:07:13.858Z",
+ "ok": true,
+ "summary": "1 commits in code: 9296f395 2026-12-26T11:47:07 stg_shipments: canonicalise service_level labels (strip non-alphabeti\u2026 [models/staging/stg_shipments.sql]",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commits": [
+   {
+    "sha": "9296f39531c1d996539a6382e365da3c1d98d89a",
+    "author": "Priya Raman",
+    "date": "2026-12-26T11:47:07Z",
+    "subject": "stg_shipments: canonicalise service_level labels (strip non-alphabetic characters)",
+    "body": "",
+    "files": [
+     "M\tmodels/staging/stg_shipments.sql"
+    ]
+   }
+  ]
+ }
+}

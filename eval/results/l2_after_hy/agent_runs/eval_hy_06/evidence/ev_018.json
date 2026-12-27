@@ -1,0 +1,18 @@
+{
+ "id": "ev_018",
+ "tool": "get_lineage",
+ "args": {
+  "node": "ingest_shipments task (warehouse lock)"
+ },
+ "retrieved_at": "2026-12-25T15:35:10.944Z",
+ "ok": true,
+ "summary": "ingest_shipments task (warehouse lock): upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "ingest_shipments task (warehouse lock)",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

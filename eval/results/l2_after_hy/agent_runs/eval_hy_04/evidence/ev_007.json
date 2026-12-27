@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "0313fb15b6dc79468b29ead02a325db1fb6edf9d"
+ },
+ "retrieved_at": "2026-12-25T15:28:13.876Z",
+ "ok": true,
+ "summary": "diff 0313fb15b6 (2 changed lines): -    service_level, | +    upper(regexp_replace(service_level, '[^A-Za-z]', '', 'g')) AS service_level,",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "0313fb15b6dc79468b29ead02a325db1fb6edf9d",
+  "diff": "commit 0313fb15b6dc79468b29ead02a325db1fb6edf9d\nAuthor: Priya Raman\nDate: 2026-12-25T18:19:03Z\nSubject: stg_shipments: canonicalise service_level labels (strip non-alphabetic characters)\n\n\ndiff --git a/models/staging/stg_shipments.sql b/models/staging/stg_shipments.sql\nindex eb78e1d..92604b4 100644\n--- a/models/staging/stg_shipments.sql\n+++ b/models/staging/stg_shipments.sql\n@@ -2,7 +2,7 @@\n SELECT\n     shipment_id,\n     customer_id,\n-    service_level,\n+    upper(regexp_replace(service_level, '[^A-Za-z]', '', 'g')) AS service_level,\n     origin_hub,\n     dest_hub,\n     weight_kg,\n"
+ }
+}

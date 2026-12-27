@@ -1,0 +1,170 @@
+{
+ "id": "ev_015",
+ "tool": "query_logs",
+ "args": {
+  "component": "ingest",
+  "level": "INFO",
+  "contains": "raw.rates",
+  "task_id": null,
+  "since": "2026-12-26T00:00:00Z",
+  "limit": 100
+ },
+ "retrieved_at": "2026-12-26T09:06:47.267Z",
+ "ok": true,
+ "summary": "9 log lines matched (levels {'INFO': 9}); 09:38:02 INFO ingest/ingest_rates: Loaded 32 rate rows from partner API (4 requests); 09:55:59 INFO ingest/ingest_rates: Loaded 32 rate rows from partner API (4 requests); 10:14:12 INFO ingest/ingest_rates: Loaded 32 rate rows from partner API (4 requests); 10:32:22 INFO ingest/ingest_rates: Loaded 32 rate rows from partner API (4 requests)",
+ "source": "logs/ingest.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-26T09:38:02.094Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0000",
+    "task_id": "ingest_rates",
+    "message": "Loaded 32 rate rows from partner API (4 requests)",
+    "attrs": {
+     "rows": 32,
+     "table": "raw.rates",
+     "requests": 4,
+     "errors": 0,
+     "429": 0
+    }
+   },
+   {
+    "ts": "2026-12-26T09:55:59.765Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0001",
+    "task_id": "ingest_rates",
+    "message": "Loaded 32 rate rows from partner API (4 requests)",
+    "attrs": {
+     "rows": 32,
+     "table": "raw.rates",
+     "requests": 4,
+     "errors": 0,
+     "429": 0
+    }
+   },
+   {
+    "ts": "2026-12-26T10:14:12.958Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0002",
+    "task_id": "ingest_rates",
+    "message": "Loaded 32 rate rows from partner API (4 requests)",
+    "attrs": {
+     "rows": 32,
+     "table": "raw.rates",
+     "requests": 4,
+     "errors": 0,
+     "429": 0
+    }
+   },
+   {
+    "ts": "2026-12-26T10:32:22.899Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0003",
+    "task_id": "ingest_rates",
+    "message": "Loaded 32 rate rows from partner API (4 requests)",
+    "attrs": {
+     "rows": 32,
+     "table": "raw.rates",
+     "requests": 4,
+     "errors": 0,
+     "429": 0
+    }
+   },
+   {
+    "ts": "2026-12-26T10:50:29.940Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0004",
+    "task_id": "ingest_rates",
+    "message": "Loaded 32 rate rows from partner API (4 requests)",
+    "attrs": {
+     "rows": 32,
+     "table": "raw.rates",
+     "requests": 4,
+     "errors": 0,
+     "429": 0
+    }
+   },
+   {
+    "ts": "2026-12-26T11:08:27.877Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0005",
+    "task_id": "ingest_rates",
+    "message": "Loaded 32 rate rows from partner API (4 requests)",
+    "attrs": {
+     "rows": 32,
+     "table": "raw.rates",
+     "requests": 4,
+     "errors": 0,
+     "429": 0
+    }
+   },
+   {
+    "ts": "2026-12-26T11:26:28.792Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0006",
+    "task_id": "ingest_rates",
+    "message": "Loaded 32 rate rows from partner API (4 requests)",
+    "attrs": {
+     "rows": 32,
+     "table": "raw.rates",
+     "requests": 4,
+     "errors": 0,
+     "429": 0
+    }
+   },
+   {
+    "ts": "2026-12-26T11:44:30.348Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0007",
+    "task_id": "ingest_rates",
+    "message": "Loaded 32 rate rows from partner API (4 requests)",
+    "attrs": {
+     "rows": 32,
+     "table": "raw.rates",
+     "requests": 4,
+     "errors": 0,
+     "429": 0
+    }
+   },
+   {
+    "ts": "2026-12-26T12:04:01.301Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "Loaded 15 rate rows from partner API (3 requests)",
+    "attrs": {
+     "rows": 15,
+     "table": "raw.rates",
+     "requests": 3,
+     "errors": 0,
+     "429": 0
+    }
+   }
+  ],
+  "matched": 9,
+  "by_level": {
+   "INFO": 9
+  },
+  "first_ts": "2026-12-26T09:38:02.094Z",
+  "last_ts": "2026-12-26T12:04:01.301Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

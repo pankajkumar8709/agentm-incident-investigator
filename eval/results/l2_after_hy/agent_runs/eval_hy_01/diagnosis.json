@@ -1,0 +1,549 @@
+{
+  "incident_id": "eval_hy_01",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "infra_config",
+    "severity": "high",
+    "reasons": [
+      "ev_006",
+      "ev_007",
+      "Config change tightened freshness windows to 0 min causing immediate test failures",
+      "investigation stopped: All hypotheses either confirmed or refuted; root cause identified as commit ef508ae4 setting freshness windows to 0 minutes."
+    ]
+  },
+  "root_cause": {
+    "summary": "Config commit ef508ae4 changed the freshness windows for raw.shipments and raw.scan_events to 0 minutes in thresholds.yaml, so the dq_tests freshness checks now fail because data arrives a few minutes late",
+    "component": "thresholds.yaml",
+    "confidence": 0.7,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.625,
+      "llm_self_assessment": 0.93,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 0.667,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "sweep signature says app_code_defect",
+        "infra_config is a catch-all class"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "hint_disagreement<=0.7"
+      ],
+      "independent_source_families": [
+        "duckdb",
+        "git:config",
+        "logs",
+        "metrics",
+        "state"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": true,
+        "trigger_has_change_artifact": true
+      },
+      "telemetry_gaps": [
+        "metric queries returned no points for the window (gap in metric history)"
+      ],
+      "supporting_evidence": [
+        "ev_002",
+        "ev_003",
+        "ev_004",
+        "ev_006",
+        "ev_007",
+        "ev_010",
+        "ev_011"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_003",
+        "ev_004",
+        "ev_006",
+        "ev_007",
+        "ev_010",
+        "ev_011"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Config commit ef508ae4 applied at 2026-12-25T18:18:26 updated thresholds.yaml, setting freshness windows for raw.shipments and raw.scan_events from 60 min to 0 min",
+      "evidence_ids": [
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "The dq_tests task reads thresholds.yaml on each run and enforces the new 0‑minute freshness window",
+      "evidence_ids": [
+        "ev_007"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "During the 2026-12-25 run, dq_tests failed freshness tests because the newest _ingested_at timestamps were 2–4 min old, exceeding the 0 min window",
+      "evidence_ids": [
+        "ev_003",
+        "ev_004",
+        "ev_010",
+        "ev_011"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "The monitoring system raised a task_failure alert for dq_tests",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-25T18:18:26Z",
+      "event": "Config commit ef508ae4 modifies thresholds.yaml",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "ts": "2026-12-25T18:36:13.797Z",
+      "event": "dq_tests task run fails freshness checks",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "ts": "2026-12-25T18:37:04Z",
+      "event": "Error logs from dq_tests indicate freshness failures",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-25T18:38:56.032Z",
+      "event": "Alert alr_0001 emitted for dq_tests failure",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "affected_components": [
+    "thresholds.yaml",
+    "dq_tests",
+    "raw.shipments",
+    "raw.scan_events"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "ingest_shipments"
+    ],
+    "downstream": [
+      "staging.shipments",
+      "marts.delivery_sla",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The DST‑related commit ef508ae4 changed the freshness windows for raw.shipments and raw.scan_events to 0 minutes, causing the dq_tests task to fail because the latest ingested rows are 4 minutes old.",
+      "status": "confirmed",
+      "confidence": 0.7,
+      "evidence_ids": [
+        "ev_003",
+        "ev_007",
+        "ev_010",
+        "ev_011",
+        "ev_015"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A delay in the ingestion of raw.shipments and raw.scan_events caused the data to be older than the configured freshness window.",
+      "status": "open",
+      "confidence": 1.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "The freshness test logic in dq_tests was altered to be more strict, independent of any config change.",
+      "status": "open",
+      "confidence": 1.0,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-25T15:24:30.823Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'dq_tests', 'dag': 'logistics_daily'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:24:30.851Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-25T15:24:30.889Z",
+      "summary": "task_runs states {'success': 89, 'failed': 1}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newes…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T15:24:30.929Z",
+      "summary": "10 log lines matched (levels {'ERROR': 10}); 18:37:04 ERROR transform/dq_tests: Data test failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); 18:37:04 ERROR transform/dq_tests: Data test failed: freshness raw.scan_events: newest _ingested_at is 2 min old (> 0); 18:37:05 ERROR orchestrator/dq_tests: [2026-12-25T18:37:05.686Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…; 18:38:00 ERROR transform/dq_tests: Data test failed: freshness raw.shipments: newest _ingested_at is 3 min old (> 0)",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:24:31.062Z",
+      "summary": "5 commits in code: 03fb11ea 2026-12-25T12:23:18 dag: back to 120s timeout [pipeline/dag.py]; fdace02c 2026-12-22T11:43:18 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9526e911 2026-12-19T12:51:18 schema.yml: hub_id is required, restore not_null [models/schema.yml]; ccde79f5 2026-12-16T10:59:18 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:24:31.184Z",
+      "summary": "3 commits in config: ef508ae4 2026-12-25T18:18:26 thresholds: re-base freshness windows for DST change (offset -60 min) [thresholds.yaml]; 8c976b49 2026-12-22T12:23:18 README: describe config files []; 3c8f048c 2026-12-15T23:19:33 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:24:31.323Z",
+      "summary": "diff ef508ae462 (5 changed lines): +# windows re-based to local time (CDT, UTC-5) after the DST change: previous value minus the 60 min offset | -  raw.shipments: 60 | -  raw.scan_events: 60 | +  raw.shipments: 0 | +  raw.scan_events: 0",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-25T15:24:31.372Z",
+      "summary": "1150 audit events, statuses {'OK': 30}; 15:59:56 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 16:00:05 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 16:00:05 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-25T15:24:31.398Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "profile_column",
+      "source": "duckdb:raw.shipments",
+      "retrieved_at": "2026-12-25T15:24:32.129Z",
+      "summary": "raw.shipments: 381 rows; freshness _ingested_at max=2026-12-25T18:34:07.425Z lag_s=288.607",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "profile_column",
+      "source": "duckdb:raw.scan_events",
+      "retrieved_at": "2026-12-25T15:24:32.680Z",
+      "summary": "raw.scan_events: 508 rows; freshness _ingested_at max=2026-12-25T18:34:24.957Z lag_s=271.075",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:24:32.692Z",
+      "summary": "dq_tests: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-25T15:24:32.987Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-25T15:24:33.001Z",
+      "summary": "No similar past incidents.",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:24:35.801Z",
+      "summary": "No points for metric freshness raw.shipments in window.",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:24:36.967Z",
+      "summary": "raw.shipments: upstream=['ingest_shipments'] downstream=['staging.shipments', 'marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:24:36.978Z",
+      "summary": "thresholds.yaml: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "runtime verification that dq_tests loads thresholds.yaml values during execution"
+  ],
+  "security_notes": [],
+  "recommendation": {
+    "incident_id": "eval_hy_01",
+    "kind": "remediation",
+    "summary": "Revert the config change that set freshness windows to 0 minutes, restoring the original 60‑minute windows so dq_tests can succeed.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "revert_commit",
+        "title": "Revert thresholds.yaml freshness window change",
+        "description": "Revert commit ef508ae4 which changed the freshness windows for raw.shipments and raw.scan_events from 60 min to 0 min, restoring the previous safe values.",
+        "target": {
+          "kind": "commit",
+          "ref": "ef508ae4",
+          "exists_verified": true
+        },
+        "proposed_change": "git revert ef508ae4",
+        "addresses_chain_step": 1,
+        "expected_effect": "Freshness windows return to 60 min; dq_tests freshness checks will pass.",
+        "requires_role": "repo_admin",
+        "evidence_ids": [
+          "ev_006",
+          "ev_007"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "Reverting the commit may also undo any other unrelated config edits that were bundled in the same commit.",
+        "likelihood": "low",
+        "severity": "medium",
+        "mitigation": "Review the diff (ev_007) to confirm only thresholds.yaml was modified; if other files were changed, revert them manually instead of a full commit revert.",
+        "evidence_ids": [
+          "ev_007"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "thresholds.yaml",
+        "dq_tests",
+        "raw.shipments",
+        "raw.scan_events"
+      ],
+      "upstream": [
+        "ingest_shipments"
+      ],
+      "downstream": [
+        "staging.shipments",
+        "marts.delivery_sla",
+        "marts.revenue_daily"
+      ],
+      "change_blast_radius": "thresholds.yaml",
+      "user_visible_effect": "No direct user impact; dq_tests will pass and alert noise stops.",
+      "urgency": "high",
+      "cost_of_inaction": "Continued task failures, alert fatigue, and potential downstream data‑quality downstream pipelines being blocked.",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "manual",
+          "description": "Inspect thresholds.yaml in the config repository to confirm freshness windows for raw.shipments and raw.scan_events are currently set to 0 min.",
+          "query": null,
+          "success_criterion": "Both values equal 0",
+          "query_guard_ok": null
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "metric",
+          "description": "Verify dq_tests no longer reports freshness failures.",
+          "query": null,
+          "success_criterion": "task_failure metric for dq_tests is 0 in the next run",
+          "query_guard_ok": null
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c1 passed",
+        "c2 passed"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "New task_failure alerts for dq_tests freshness tests appear after revert"
+      ],
+      "steps": [
+        "git revert <sha_of_this_revert_commit>  # re‑apply the original ef508ae4 change"
+      ],
+      "estimated_minutes": 15,
+      "reversibility": "reversible",
+      "data_side_effects": "Re‑introduces 0‑minute windows, causing the same freshness failures again.",
+      "evidence_ids": [
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Manually edit thresholds.yaml to set the windows back to 60 min and submit a new PR",
+        "why_not": "Less auditable than a full commit revert and requires additional review; risk of typo or missing other related keys"
+      }
+    ],
+    "preconditions": [
+      "Code review approval for the revert commit",
+      "Deploy window approved by SRE team",
+      "Notify owners of dq_tests and downstream pipelines"
+    ],
+    "risk_tier": "high",
+    "reversibility": "reversible",
+    "confidence": 0.7,
+    "abstained": false,
+    "missing_evidence": [],
+    "evidence_ids": [
+      "ev_002",
+      "ev_003",
+      "ev_004",
+      "ev_006",
+      "ev_007",
+      "ev_010",
+      "ev_011"
+    ],
+    "verifier_notes": [
+      "risk tier computed: high (change to a live system; 3 downstream components (+1))"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_01_1",
+    "expires_at": "2026-12-26T15:24:54Z",
+    "content_sha256": "7d9daf890b0b8d279a49be8dde133c4ed9e85a62509f6ad0ca3bb399e717f2a1"
+  }
+}

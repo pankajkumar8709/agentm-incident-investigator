@@ -1,0 +1,35 @@
+{
+ "id": "ev_013",
+ "tool": "search_tickets",
+ "args": {
+  "query": "maintenance change planned raw.rates"
+ },
+ "retrieved_at": "2026-12-25T13:36:57.204Z",
+ "ok": true,
+ "summary": "2 tickets: Planned maintenance window; Request: raise partner API rate limit",
+ "source": "tickets/tickets.jsonl",
+ "data": {
+  "tickets": [
+   {
+    "score": 4.969,
+    "overlap": 2,
+    "ticket_id": "TCK-1009",
+    "ts": "2026-12-13T04:54:43.142Z",
+    "author": "Sam Patel",
+    "title": "Planned maintenance window",
+    "body": "Source scanner network maintenance Sunday 02:00-04:00 UTC. Expect late scan batches.",
+    "status": "closed"
+   },
+   {
+    "score": 1.853,
+    "overlap": 1,
+    "ticket_id": "TCK-1002",
+    "ts": "2026-11-29T11:54:43.142Z",
+    "author": "Marcus Webb",
+    "title": "Request: raise partner API rate limit",
+    "body": "We are close to the partner limit during backfills. Please check contract. Partner contact: [MASKED:EMAIL].",
+    "status": "open"
+   }
+  ]
+ }
+}

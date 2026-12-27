@@ -21,7 +21,7 @@ docs/design.html
 
 # demo media: only the final voiced video is published
 docs/video/*
-!docs/video/agentm_demo_voiceover.mp4
+!docs/video/agentm_level2_demo.mp4
 *.m4a
 *.wav
 *.mp3
@@ -38,3 +38,6 @@ eval/results/*/
 !eval/results/improve2s/
 !eval/results/improve4/
 !eval/results/improve5_hx_b/
+!eval/results/l2_base_hy/
+!eval/results/l2_after_hy/
+!eval/results/l2_final_hy/

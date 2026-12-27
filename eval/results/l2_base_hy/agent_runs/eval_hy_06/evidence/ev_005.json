@@ -1,0 +1,316 @@
+{
+ "id": "ev_005",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30
+ },
+ "retrieved_at": "2026-12-25T13:43:43.040Z",
+ "ok": true,
+ "summary": "22 log lines matched (levels {'ERROR': 13, 'WARN': 9}); 15:45:31 WARN source_gen/None: Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]; 17:02:58 ERROR orchestrator/ingest_shipments: [2026-12-25T17:02:58.751Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026; 17:22:00 ERROR orchestrator/ingest_shipments: [2026-12-25T17:22:00.819Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026; 17:40:56 ERROR orchestrator/ingest_shipments: [2026-12-25T17:40:56.711Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-25T15:45:31.378Z",
+    "level": "WARN",
+    "component": "source_gen",
+    "run_id": "run_0005",
+    "task_id": null,
+    "message": "Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+    "attrs": {}
+   },
+   {
+    "ts": "2026-12-25T17:02:58.781Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-25T17:02:58.751Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 1,
+     "traceback": "call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_shipments.py\", line 20, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T17:22:00.847Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-25T17:22:00.819Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 2,
+     "traceback": "call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_shipments.py\", line 20, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T17:40:56.751Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-25T17:40:56.711Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 3,
+     "traceback": "call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_shipments.py\", line 20, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T17:40:56.861Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_shipments",
+    "message": "[2026-12-25T17:40:56.840Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_shipments",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:00:08.646Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-25T18:00:08.604Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 1,
+     "traceback": "ent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 19, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:19:07.857Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-25T18:19:07.828Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 2,
+     "traceback": "ent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 19, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:38:20.446Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-25T18:38:20.413Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 3,
+     "traceback": "ent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 19, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:38:20.659Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-25T18:38:20.630Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:57:41.098Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-25T18:57:41.070Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 1,
+     "traceback": "ent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 57, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:17:53.185Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-25T19:17:53.149Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 2,
+     "traceback": "ent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 57, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:01.861Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-25T19:38:01.786Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: warehouse is locked by another process",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 3,
+     "traceback": "ent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 57, in run\n    with ctx.wh.session(PRINCIPAL) as s:\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\warehouse.py\", line 88, in session\n    raise RuntimeError(\"warehouse is locked by another process\")\nRuntimeError: warehouse is locked by another process\n",
+     "tb_summary": "RuntimeError: warehouse is locked by another process\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:02.081Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-25T19:38:02.019Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_rates",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:03.206Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-25T19:38:03.185Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_scan_events, upstream=['ingest_scans']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:03.798Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_shipments",
+    "message": "[2026-12-25T19:38:03.778Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_shipments, upstream=['ingest_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:04.656Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-25T19:38:04.637Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_delivery_sla, upstream=['stg_scan_events', 'stg_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:05.524Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_hub_throughput",
+    "message": "[2026-12-25T19:38:05.501Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_hub_throughput, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:06.330Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-25T19:38:06.297Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates', 'stg_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:07.272Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_hub_status",
+    "message": "[2026-12-25T19:38:07.236Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_hub_status, upstream=['ingest_shipments', 'stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:08.268Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T19:38:08.237Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_delivery_sla', 'mart_hub_throughput', 'mart_revenue_daily']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:38:10.331Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": null,
+    "message": "[2026-12-25T19:38:10.296Z] {taskinstance.py:1946} ERROR - DagRun Finished: dag_id=logistics_daily, run_id=run_0008, state=failed",
+    "attrs": {
+     "dag_id": "logistics_daily"
+    }
+   },
+   {
+    "ts": "2026-12-25T19:58:01.567Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": null,
+    "message": "monitor could not query warehouse: RuntimeError",
+    "attrs": {}
+   }
+  ],
+  "matched": 22,
+  "by_level": {
+   "ERROR": 13,
+   "WARN": 9
+  },
+  "first_ts": "2026-12-25T15:45:31.378Z",
+  "last_ts": "2026-12-25T19:58:01.567Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

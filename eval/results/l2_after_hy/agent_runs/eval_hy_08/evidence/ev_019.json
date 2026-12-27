@@ -1,0 +1,22 @@
+{
+ "id": "ev_019",
+ "tool": "get_metrics",
+ "args": {
+  "name": "api_error_rate",
+  "label_contains": "partnerapi",
+  "since": "2026-12-24T00:00:00Z"
+ },
+ "retrieved_at": "2026-12-25T15:38:13.247Z",
+ "ok": true,
+ "summary": "No points for metric api_error_rate partnerapi in window.",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "api_error_rate",
+  "stats": {
+   "n": 0
+  },
+  "points": [],
+  "first_ts": null,
+  "last_ts": null
+ }
+}

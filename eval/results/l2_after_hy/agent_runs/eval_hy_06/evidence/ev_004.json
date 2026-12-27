@@ -1,0 +1,80 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "staging\\.shipments|dq_tests|stg_hub_status|mart_revenue_daily|mart_hub_throughput"
+ },
+ "retrieved_at": "2026-12-25T15:34:53.217Z",
+ "ok": true,
+ "summary": "4 log lines matched (levels {'WARN': 4}); 22:01:34 WARN orchestrator/mart_hub_throughput: [2026-12-25T22:01:34.699Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.\u2026; 22:01:35 WARN orchestrator/mart_revenue_daily: [2026-12-25T22:01:35.774Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.\u2026; 22:01:36 WARN orchestrator/stg_hub_status: [2026-12-25T22:01:36.627Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.\u2026; 22:01:37 WARN orchestrator/dq_tests: [2026-12-25T22:01:37.607Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-25T22:01:34.723Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_hub_throughput",
+    "message": "[2026-12-25T22:01:34.699Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_hub_throughput, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T22:01:35.821Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-25T22:01:35.774Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates', 'stg_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T22:01:36.658Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_hub_status",
+    "message": "[2026-12-25T22:01:36.627Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_hub_status, upstream=['ingest_shipments', 'stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T22:01:37.643Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T22:01:37.607Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_delivery_sla', 'mart_hub_throughput', 'mart_revenue_daily']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 4,
+  "by_level": {
+   "WARN": 4
+  },
+  "first_ts": "2026-12-25T22:01:34.723Z",
+  "last_ts": "2026-12-25T22:01:37.643Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

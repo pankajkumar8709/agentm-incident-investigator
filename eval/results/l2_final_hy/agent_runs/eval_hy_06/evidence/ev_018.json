@@ -1,0 +1,18 @@
+{
+ "id": "ev_018",
+ "tool": "get_lineage",
+ "args": {
+  "node": "ingest_shipments task"
+ },
+ "retrieved_at": "2026-12-26T09:14:58.675Z",
+ "ok": true,
+ "summary": "ingest_shipments task: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "ingest_shipments task",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

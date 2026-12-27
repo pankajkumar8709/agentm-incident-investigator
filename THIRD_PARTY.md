@@ -37,6 +37,7 @@ AgentM's own code is MIT licensed (see `LICENSE`). It depends on the open-source
 | recharts | charts | MIT |
 | tailwindcss, postcss, autoprefixer | styling | MIT |
 | vite, @vitejs/plugin-react, typescript, eslint, vitest, jsdom | build and test tooling | MIT, MIT, Apache-2.0, MIT, MIT, MIT |
+| @playwright/test (Playwright) | browser end-to-end tests and screenshots (`web/e2e/`); not used by the agent or API | Apache-2.0 |
 
 ## Models and services
 

@@ -1,0 +1,78 @@
+{
+ "id": "ev_010",
+ "tool": "profile_column",
+ "args": {
+  "table": "raw.shipments",
+  "test": "freshness"
+ },
+ "retrieved_at": "2026-12-25T15:24:32.124Z",
+ "ok": true,
+ "summary": "raw.shipments: 381 rows; freshness _ingested_at max=2026-12-25T18:34:07.425Z lag_s=288.607",
+ "source": "duckdb:raw.shipments",
+ "data": {
+  "table": "raw.shipments",
+  "column": null,
+  "dtype": null,
+  "definition": {
+   "tests": [
+    {
+     "kind": "freshness",
+     "column": "_ingested_at",
+     "spec": null,
+     "source": "models/schema.yml"
+    }
+   ],
+   "sql_tests": [],
+   "files": [
+    "models/schema.yml"
+   ]
+  },
+  "batch_column": "_batch_id",
+  "ts_column": "_ingested_at",
+  "rows": 381,
+  "freshness": {
+   "column": "_ingested_at",
+   "max": "2026-12-25T18:34:07.425Z",
+   "min": "2026-12-25T15:59:58.823Z",
+   "lag_s_at_alert": 288.607
+  },
+  "batches": [
+   {
+    "batch": "shipments_run_0000",
+    "rows": 288,
+    "first_ts": "2026-12-25T15:59:58.823Z",
+    "last_ts": "2026-12-25T15:59:58.823Z"
+   },
+   {
+    "batch": "shipments_run_0003",
+    "rows": 14,
+    "first_ts": "2026-12-25T16:58:54.982Z",
+    "last_ts": "2026-12-25T16:58:54.982Z"
+   },
+   {
+    "batch": "shipments_run_0008",
+    "rows": 12,
+    "first_ts": "2026-12-25T18:34:07.425Z",
+    "last_ts": "2026-12-25T18:34:07.425Z"
+   },
+   {
+    "batch": "shipments_run_0004",
+    "rows": 12,
+    "first_ts": "2026-12-25T17:17:45.601Z",
+    "last_ts": "2026-12-25T17:17:45.601Z"
+   },
+   {
+    "batch": "shipments_run_0005",
+    "rows": 12,
+    "first_ts": "2026-12-25T17:36:35.343Z",
+    "last_ts": "2026-12-25T17:36:35.343Z"
+   },
+   {
+    "batch": "shipments_run_0007",
+    "rows": 11,
+    "first_ts": "2026-12-25T18:14:21.576Z",
+    "last_ts": "2026-12-25T18:14:21.576Z"
+   }
+  ]
+ }
+}

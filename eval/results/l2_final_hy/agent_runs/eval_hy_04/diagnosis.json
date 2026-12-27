@@ -1,0 +1,571 @@
+{
+  "incident_id": "eval_hy_04",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_quality",
+    "severity": "high",
+    "reasons": [
+      "ev_011",
+      "ev_003",
+      "ev_012",
+      "row count drop in marts.revenue_daily",
+      "252 rows with invalid service_level values causing downstream impact",
+      "investigation stopped: Direct evidence confirms upstream data quality issue as root cause"
+    ]
+  },
+  "root_cause": {
+    "summary": "Invalid service_level values were introduced into staging.shipments.service_level before the 9296f395 commit, violating the accepted_values data quality rule and propagating to downstream marts, causing a row‑count drop.",
+    "component": "staging.shipments.service_level",
+    "confidence": 0.94,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 1.0,
+      "llm_self_assessment": 0.78,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "duckdb",
+        "logs",
+        "metrics",
+        "state"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": false,
+        "trigger_has_change_artifact": true
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_002",
+        "ev_003",
+        "ev_004",
+        "ev_011",
+        "ev_012"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_003",
+        "ev_004",
+        "ev_011"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Bad source data introduced invalid service_level values into staging.shipments.service_level (first seen 2026-12-26T09:34:57).",
+      "evidence_ids": [
+        "ev_011"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Data quality mechanism flagged the accepted_values violation (252 offending rows).",
+      "evidence_ids": [
+        "ev_003",
+        "ev_004"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "The dq test failure caused downstream row‑count reduction in marts.revenue_daily.",
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_012"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert alr_0001 fired on the row‑count drop.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-26T09:34:57Z",
+      "event": "Invalid service_level values first appear in staging.shipments.service_level",
+      "evidence_ids": [
+        "ev_011"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:05:28.008Z",
+      "event": "Pipeline run reports dq test failure on accepted_values",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:06:21Z",
+      "event": "Error logs record DataTestFailure exception",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:08:09.624Z",
+      "event": "Row‑count drop alert for marts.revenue_daily triggered",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "staging.shipments.service_level",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "raw.rates",
+      "staging.shipments",
+      "ingest_rates",
+      "raw.shipments",
+      "ingest_shipments"
+    ],
+    "downstream": []
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Bad upstream data introduced invalid service_level values into staging.shipments before the 9296f395 commit, causing downstream marts.revenue_daily to drop rows.",
+      "status": "confirmed",
+      "confidence": 0.94,
+      "evidence_ids": [
+        "ev_003",
+        "ev_011",
+        "ev_012"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The 9296f395 commit altered service_level canonicalisation, but the offending values predate the commit, so the commit is not the cause.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "A configuration change to thresholds.yaml increased sensitivity, but the data quality failure predates the change, so thresholds are not the root cause.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.45,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-26T09:07:13.639Z",
+      "summary": "alert alr_0001: check=row_count labels={'table': 'marts.revenue_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:07:13.672Z",
+      "summary": "table_row_count: window peak 1 vs baseline mean 4 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:07:13.711Z",
+      "summary": "task_runs states {'success': 89, 'failed': 1}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipme…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:07:13.756Z",
+      "summary": "7 log lines matched (levels {'ERROR': 7}); 12:06:21 ERROR transform/dq_tests: Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expec…; 12:06:22 ERROR orchestrator/dq_tests: [2026-12-26T12:06:22.683Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…; 12:07:12 ERROR transform/dq_tests: Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expec…; 12:07:13 ERROR orchestrator/dq_tests: [2026-12-26T12:07:13.186Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:07:13.862Z",
+      "summary": "1 commits in code: 9296f395 2026-12-26T11:47:07 stg_shipments: canonicalise service_level labels (strip non-alphabeti… [models/staging/stg_shipments.sql]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:07:13.974Z",
+      "summary": "2 commits in config: 63fa90c0 2026-12-23T06:03:34 README: describe config files []; 1d25ce03 2026-12-16T16:59:49 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:07:14.091Z",
+      "summary": "diff 9296f39531 (2 changed lines): -    service_level, | +    upper(regexp_replace(service_level, '[^A-Za-z]', '', 'g')) AS service_level,",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:07:14.198Z",
+      "summary": "diff 1d25ce03c1 (10 changed lines): -  max_null_rate: 0.02 | +  max_null_rate: 0.01 | -  row_count_drop_pct: 25 | +  row_count_drop_pct: 20 | -  quota_used_pct: 90 | -  freshness_minutes: 90",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:07:14.249Z",
+      "summary": "1156 audit events, statuses {'OK': 30}; 09:34:54 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-26T09:07:14.283Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "profile_column",
+      "source": "duckdb:staging.shipments",
+      "retrieved_at": "2026-12-26T09:07:15.662Z",
+      "summary": "staging.shipments.service_level: 381 rows; null_rate=0.0 distinct=4 min=EXPRESSSAVER max=STANDARDOVERNIGHT; accepted_values: 252 offending rows (values 'EXPRESSSAVER'x96, 'STANDARDOVERNIGHT'x94, 'PRIORITYOVERNIGHT'x62) outside accepted set ['PRIORITY_OVERNIGHT', 'STANDARD_OVERNIGHT', 'EXPRESS_SAVER', 'GROUND']; offending rows span 2026-12-26 09:34:57..2026-12-26 12:02:48 by _ingested_at; not present upstream in raw.shipments",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:07:15.673Z",
+      "summary": "marts.revenue_daily: upstream=['raw.rates', 'staging.shipments', 'ingest_rates', 'raw.shipments', 'ingest_shipments'] downstream=[]",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:07:15.680Z",
+      "summary": "dq_tests: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-26T09:07:15.938Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-26T09:07:15.955Z",
+      "summary": "4 similar past incidents: Revenue mart returns zero rows; Delivery SLA row count doubled; Timezone shift in daily aggregates",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:07:26.733Z",
+      "summary": "staging.shipments.service_level: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "raw.shipments source batch content at 2026-12-26 to confirm upstream values",
+    "ingestion pipeline logs showing transformation steps that produced the invalid service_level values",
+    "earlier commit history for the staging.shipments model to identify when the canonicalisation logic was introduced"
+  ],
+  "security_notes": [],
+  "recommendation": {
+    "incident_id": "eval_hy_04",
+    "kind": "remediation",
+    "summary": "Correct the invalid `service_level` values that were introduced into `staging.shipments.service_level`, so the accepted‑values data‑quality test passes and the downstream `marts.revenue_daily` row‑count returns to normal.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "backfill_data",
+        "title": "Fix invalid service_level values in staging.shipments",
+        "description": "Map the three malformed service_level strings to the canonical values defined by the accepted‑values rule and update the rows in place.",
+        "target": {
+          "kind": "table",
+          "ref": "staging.shipments.service_level",
+          "exists_verified": true
+        },
+        "proposed_change": "UPDATE staging.shipments.service_level SET service_level = CASE WHEN service_level = 'EXPRESSSAVER' THEN 'EXPRESS_SAVER' WHEN service_level = 'STANDARDOVERNIGHT' THEN 'STANDARD_OVERNIGHT' WHEN service_level = 'PRIORITYOVERNIGHT' THEN 'PRIORITY_OVERNIGHT' END WHERE service_level IN ('EXPRESSSAVER','STANDARDOVERNIGHT','PRIORITYOVERNIGHT');",
+        "addresses_chain_step": 1,
+        "expected_effect": "All 252 offending rows are corrected; the accepted_values data‑quality test will succeed.",
+        "requires_role": "data_engineer",
+        "evidence_ids": [
+          "ev_011",
+          "ev_003",
+          "ev_004"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "Mapping may be applied to rows that are already correct, corrupting valid data.",
+        "likelihood": "medium",
+        "severity": "high",
+        "mitigation": "Run the UPDATE on a copy first and compare row counts; verify a sample of corrected rows manually before applying to production.",
+        "evidence_ids": [
+          "ev_011"
+        ]
+      },
+      {
+        "id": "r2",
+        "description": "The UPDATE locks the staging table, potentially delaying downstream jobs.",
+        "likelihood": "low",
+        "severity": "medium",
+        "mitigation": "Schedule the change during the low‑traffic window identified in ticket 2026-12-14 and monitor lock metrics.",
+        "evidence_ids": [
+          "ev_014"
+        ]
+      },
+      {
+        "id": "r3",
+        "description": "Downstream marts may still show reduced rows until the next pipeline run.",
+        "likelihood": "medium",
+        "severity": "medium",
+        "mitigation": "Trigger an immediate re‑run of the revenue_daily pipeline after the fix (or wait for the next scheduled run).",
+        "evidence_ids": [
+          "ev_001",
+          "ev_012"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "staging.shipments.service_level",
+        "marts.revenue_daily"
+      ],
+      "upstream": [
+        "raw.rates",
+        "staging.shipments",
+        "ingest_rates",
+        "raw.shipments",
+        "ingest_shipments"
+      ],
+      "downstream": [],
+      "change_blast_radius": "staging.shipments.service_level (381 rows)",
+      "user_visible_effect": "Revenue‑daily mart row count returns to expected level (≥4 rows) and reporting accuracy is restored.",
+      "urgency": "high",
+      "cost_of_inaction": "Continued under‑reporting of revenue metrics and potential SLA breaches for downstream consumers.",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_003",
+        "ev_004",
+        "ev_011"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "sql",
+          "description": "Verify that invalid values are present before the fix.",
+          "query": "SELECT COUNT(*) AS cnt FROM staging.shipments.service_level WHERE service_level IN ('EXPRESSSAVER','STANDARDOVERNIGHT','PRIORITYOVERNIGHT');",
+          "success_criterion": "cnt > 0",
+          "query_guard_ok": true
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "sql",
+          "description": "Confirm no invalid values remain after the fix.",
+          "query": "SELECT COUNT(*) AS cnt FROM staging.shipments.service_level WHERE service_level IN ('EXPRESSSAVER','STANDARDOVERNIGHT','PRIORITYOVERNIGHT');",
+          "success_criterion": "cnt = 0",
+          "query_guard_ok": true
+        },
+        {
+          "id": "c3",
+          "phase": "post",
+          "kind": "sql",
+          "description": "Ensure the revenue_daily row count has recovered to baseline (≥4 rows).",
+          "query": "SELECT COUNT(*) AS cnt FROM marts.revenue_daily;",
+          "success_criterion": "cnt >= 4",
+          "query_guard_ok": true
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c2",
+        "c3"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "Post‑check c2 or c3 fails",
+        "Alert alr_0001 fires again"
+      ],
+      "steps": [
+        "If a backup table `staging.shipments.service_level_backup` was created before the UPDATE, run `INSERT OR REPLACE INTO staging.shipments.service_level SELECT * FROM staging.shipments.service_level_backup;` Otherwise, restore from the most recent snapshot of the table.",
+        "Re‑run the revenue_daily pipeline to propagate the restored data."
+      ],
+      "estimated_minutes": 30,
+      "reversibility": "irreversible",
+      "data_side_effects": "Restores the original 252 rows to their pre‑fix state, potentially re‑introducing the data‑quality violation until the root cause is addressed.",
+      "evidence_ids": [
+        "ev_011"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Revert commit 9296f395 that canonicalises service_level labels",
+        "why_not": "The offending rows pre‑date this commit; reverting would not remove the bad data and could break other transformations."
+      },
+      {
+        "description": "Add the malformed values to the accepted_values list",
+        "why_not": "Masks the symptom without fixing the upstream data quality issue and would allow future bad data to slip through."
+      }
+    ],
+    "preconditions": [
+      "Obtain approval from the data‑ownership team",
+      "Create a full backup of `staging.shipments.service_level` (e.g., `CREATE TABLE staging.shipments.service_level_backup AS SELECT * FROM staging.shipments.service_level;`)",
+      "Schedule the change during the maintenance window noted in ticket 2026-12-14",
+      "Notify downstream owners of `marts.revenue_daily`"
+    ],
+    "risk_tier": "high",
+    "reversibility": "irreversible",
+    "confidence": 0.94,
+    "abstained": false,
+    "missing_evidence": [],
+    "evidence_ids": [
+      "ev_001",
+      "ev_002",
+      "ev_003",
+      "ev_004",
+      "ev_011",
+      "ev_012",
+      "ev_014"
+    ],
+    "verifier_notes": [
+      "risk tier computed: high (high-risk action class: backfill_data)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_04_1",
+    "expires_at": "2026-12-27T09:08:32Z",
+    "content_sha256": "a793477513c543155c462cdd5496eca23fef654bacb9b6829bf88fb16525cdfe"
+  }
+}

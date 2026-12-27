@@ -1,0 +1,98 @@
+{
+ "id": "ev_012",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "task_failure ingest_rates"
+ },
+ "retrieved_at": "2026-12-25T13:46:25.281Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Wrong partner base URL in connections; Partner API very slow; Partner rate payload field renamed",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 2.618,
+    "overlap": 1,
+    "incident_id": "pi_022",
+    "title": "Wrong partner base URL in connections",
+    "failure_class": "infra_config",
+    "severity": "high",
+    "opened_at": "2026-09-26T03:54:43.142Z",
+    "resolved_at": "2026-09-26T07:54:43.142Z",
+    "symptoms": [
+     "Connection refused",
+     "ingest_rates failed"
+    ],
+    "root_cause": "Connections file pointed to staging endpoint after merge.",
+    "resolution": "Corrected URL; added environment validation.",
+    "affected_components": [
+     "ingest_rates",
+     "config"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 1.871,
+    "overlap": 1,
+    "incident_id": "pi_025",
+    "title": "Partner API very slow",
+    "failure_class": "api_dependency",
+    "severity": "medium",
+    "opened_at": "2026-10-11T06:54:43.142Z",
+    "resolved_at": "2026-10-11T10:54:43.142Z",
+    "symptoms": [
+     "ingest_rates duration 10x baseline",
+     "timeouts"
+    ],
+    "root_cause": "Partner backend degradation causing 5+ second latency.",
+    "resolution": "Increased timeout temporarily, opened ticket with partner.",
+    "affected_components": [
+     "partner_api"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 1.769,
+    "overlap": 1,
+    "incident_id": "pi_002",
+    "title": "Partner rate payload field renamed",
+    "failure_class": "schema_contract",
+    "severity": "medium",
+    "opened_at": "2026-06-17T23:54:43.142Z",
+    "resolved_at": "2026-06-18T06:54:43.142Z",
+    "symptoms": [
+     "ingest_rates failed",
+     "schema mismatch: expected field rate_per_kg"
+    ],
+    "root_cause": "Partner API v1.4 renamed rate_per_kg to price_per_kg.",
+    "resolution": "Mapped both field names, pinned API version header.",
+    "affected_components": [
+     "raw.rates",
+     "partner_api"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 1.755,
+    "overlap": 1,
+    "incident_id": "pi_018",
+    "title": "Partner API 401 after token rotation",
+    "failure_class": "auth_permissions",
+    "severity": "high",
+    "opened_at": "2026-09-06T07:54:43.142Z",
+    "resolved_at": "2026-09-06T08:54:43.142Z",
+    "symptoms": [
+     "Partner API error 401",
+     "UNAUTHENTICATED"
+    ],
+    "root_cause": "Partner rotated bearer token; config repo still had the old token.",
+    "resolution": "Updated token via secret manager; added expiry alert.",
+    "affected_components": [
+     "partner_api",
+     "ingest_rates"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "ev_014",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "task_failure mart_delivery_sla"
+ },
+ "retrieved_at": "2026-12-25T15:25:10.149Z",
+ "ok": true,
+ "summary": "1 similar past incidents: Mart build failing after model refactor",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 3.082,
+    "overlap": 1,
+    "incident_id": "pi_005",
+    "title": "Mart build failing after model refactor",
+    "failure_class": "sql_transformation",
+    "severity": "high",
+    "opened_at": "2026-07-03T04:43:38.564Z",
+    "resolved_at": "2026-07-03T11:43:38.564Z",
+    "symptoms": [
+     "mart_delivery_sla failed",
+     "Binder Error: Referenced column not found"
+    ],
+    "root_cause": "A refactor commit dropped a column still used downstream.",
+    "resolution": "Reverted commit, added column-level lineage check to review checklist.",
+    "affected_components": [
+     "marts.delivery_sla"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

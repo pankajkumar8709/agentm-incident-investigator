@@ -1,0 +1,18 @@
+{
+ "id": "ev_018",
+ "tool": "get_lineage",
+ "args": {
+  "node": "composer worker disk"
+ },
+ "retrieved_at": "2026-12-26T09:16:25.473Z",
+ "ok": true,
+ "summary": "composer worker disk: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "composer worker disk",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

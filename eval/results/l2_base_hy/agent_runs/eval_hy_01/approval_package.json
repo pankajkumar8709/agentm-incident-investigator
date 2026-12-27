@@ -1,0 +1,319 @@
+{
+  "schema_version": "2.0",
+  "package_id": "pkg_eval_hy_01_1",
+  "incident_id": "eval_hy_01",
+  "created_at": "2026-12-25T13:35:26Z",
+  "expires_at": "2026-12-26T13:35:26Z",
+  "state": "PENDING_APPROVAL",
+  "agent_stopped_at": "human_approval_gate",
+  "applied_changes": 0,
+  "required_approver_role": "platform owner",
+  "diagnosis_summary": {
+    "verdict": "real_incident",
+    "domain": "infra_config",
+    "severity": "high",
+    "root_cause": {
+      "summary": "A config change in thresholds.yaml re‑based the freshness windows for raw.shipments and raw.scan_events to 0 minutes, making any ingestion lag trigger a failure in the dq_tests freshness checks",
+      "component": "thresholds.yaml",
+      "confidence": 0.75,
+      "breakdown_summary": "independent_sources=1.0, directness=1.0, no_unresolved_contradictions=1.0, alternatives_ruled_out=0.4, timeline_fit=1.0, cause_timing=1.0, domain_agreement=0.625, llm_self_assessment=0.92, trigger_mechanism_provenance=1.0, telemetry_coverage=1.0, gating_factor=1.0, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
+    },
+    "causal_chain": [
+      {
+        "step": 1,
+        "statement": "Trigger: config commit e5863fd6 re‑based freshness windows to 0 for raw.shipments and raw.scan_events",
+        "evidence_ids": [
+          "ev_006",
+          "ev_007",
+          "ev_015"
+        ]
+      },
+      {
+        "step": 2,
+        "statement": "Mechanism: dq_tests reads the updated thresholds.yaml and applies a 0‑minute freshness window, so any non‑zero lag is considered a violation",
+        "evidence_ids": [
+          "ev_010",
+          "ev_011",
+          "ev_004"
+        ]
+      },
+      {
+        "step": 3,
+        "statement": "Symptom: dq_tests task fails with DataTestFailure reporting freshness lag >0 for both tables",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-25T16:25:33Z",
+        "event": "Config commit e5863fd6 applied to thresholds.yaml",
+        "evidence_ids": [
+          "ev_006"
+        ]
+      },
+      {
+        "ts": "2026-12-25T16:43:56Z",
+        "event": "dq_tests logs error: freshness raw.shipments and raw.scan_events exceed 0‑minute window",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      }
+    ],
+    "affected_components": [
+      "dq_tests",
+      "raw.shipments",
+      "raw.scan_events",
+      "thresholds.yaml"
+    ],
+    "missing_evidence": [
+      "Verification that dq_tests loads thresholds.yaml at runtime (e.g., code path or config loading log)"
+    ]
+  },
+  "recommendation": {
+    "incident_id": "eval_hy_01",
+    "kind": "remediation",
+    "summary": "Revert the erroneous thresholds.yaml commit that set freshness windows to 0 minutes, then validate that dq_tests passes its freshness checks.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "revert_commit",
+        "title": "Revert thresholds.yaml config change",
+        "description": "Revert commit e5863fd6 which re‑based the freshness windows for raw.shipments and raw.scan_events to 0, restoring the previous non‑zero values.",
+        "target": {
+          "kind": "commit",
+          "ref": "e5863fd6",
+          "exists_verified": true
+        },
+        "proposed_change": "git revert e5863fd6 --no-edit",
+        "addresses_chain_step": 1,
+        "expected_effect": "Freshness windows return to their prior values, allowing normal ingestion lag to be accepted by dq_tests.",
+        "requires_role": "config_owner",
+        "evidence_ids": [
+          "ev_006",
+          "ev_007",
+          "ev_015"
+        ]
+      },
+      {
+        "n": 2,
+        "action_class": "other",
+        "title": "Run dq_tests to validate the fix",
+        "description": "Manually trigger a run of the dq_tests task after the revert to confirm that freshness checks no longer fail.",
+        "target": {
+          "kind": "other",
+          "ref": "dq_tests",
+          "exists_verified": true
+        },
+        "proposed_change": "[NOT EXECUTABLE: flagged by verifier] airflow tasks test dq_tests [$](date -u +%Y-%m-%dT%H:%M:%S)",
+        "addresses_chain_step": 3,
+        "expected_effect": "dq_tests completes successfully with no freshness violations.",
+        "requires_role": "data_engineer",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "Reverting the commit may also revert other unrelated config changes that were bundled in the same commit.",
+        "likelihood": "low",
+        "severity": "medium",
+        "mitigation": "Review the diff (ev_007) before reverting to confirm only thresholds.yaml is affected; if other changes exist, cherry‑pick only the freshness window lines.",
+        "evidence_ids": [
+          "ev_007"
+        ]
+      },
+      {
+        "id": "r2",
+        "description": "dq_tests may cache thresholds.yaml; the reverted values might not be picked up until the task process restarts.",
+        "likelihood": "medium",
+        "severity": "low",
+        "mitigation": "If the post‑run still shows failures, restart the dq_tests worker or clear its config cache before re‑running the task.",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "dq_tests",
+        "raw.shipments",
+        "raw.scan_events",
+        "thresholds.yaml"
+      ],
+      "upstream": [
+        "ingest_shipments"
+      ],
+      "downstream": [
+        "staging.shipments",
+        "marts.delivery_sla",
+        "marts.revenue_daily"
+      ],
+      "change_blast_radius": "Only thresholds.yaml (used by dq_tests) is modified; downstream pipelines are unaffected directly.",
+      "user_visible_effect": "dq_tests passes, eliminating freshness alerts and allowing downstream dependent jobs to run normally.",
+      "urgency": "high",
+      "cost_of_inaction": "Continued freshness failures block downstream data quality checks and may cause SLA breaches for downstream reports.",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_004",
+        "ev_006",
+        "ev_007",
+        "ev_015"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "manual",
+          "description": "Confirm thresholds.yaml currently contains 0‑minute windows for raw.shipments and raw.scan_events (lines '+ raw.shipments: 0' and '+ raw.scan_events: 0').",
+          "query": null,
+          "success_criterion": "Both lines present in the file at HEAD of config repo",
+          "query_guard_ok": null
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "metric",
+          "description": "dq_tests task run status should be SUCCESS and no freshness failures reported.",
+          "query": null,
+          "success_criterion": "Task status = success AND no freshness error logs in the last run",
+          "query_guard_ok": null
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c1 passed",
+        "c2 passed"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "dq_tests continues to report freshness failures for raw.shipments or raw.scan_events after 30 minutes post‑revert"
+      ],
+      "steps": [
+        "git revert <revert_commit_sha>  # re‑apply the original thresholds.yaml values",
+        "airflow tasks test dq_tests $(date -u +%Y-%m-%dT%H:%M:%S)"
+      ],
+      "estimated_minutes": 15,
+      "reversibility": "reversible",
+      "data_side_effects": "None (config revert only)",
+      "evidence_ids": [
+        "ev_006",
+        "ev_007"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Edit thresholds.yaml manually to set the correct freshness windows instead of reverting the whole commit.",
+        "why_not": "Manual edit risks missing other lines changed in the commit and diverges from version‑control history; revert preserves the exact prior state."
+      }
+    ],
+    "preconditions": [
+      "Obtain approval from the config owner team",
+      "Ensure no other config deployments are in progress",
+      "Notify the data platform operations team",
+      "Schedule the revert during a low‑traffic maintenance window"
+    ],
+    "risk_tier": "critical",
+    "reversibility": "reversible",
+    "confidence": 0.75,
+    "abstained": false,
+    "missing_evidence": [
+      "Verification that dq_tests loads thresholds.yaml at runtime (e.g., code path or config loading log)"
+    ],
+    "evidence_ids": [
+      "ev_004",
+      "ev_006",
+      "ev_007",
+      "ev_010",
+      "ev_011",
+      "ev_015"
+    ],
+    "verifier_notes": [
+      "step 2 proposed_change flagged (contains shell metacharacter chain); shown as text only, not executable",
+      "risk tier computed: critical (change to a live system; 3 downstream components (+1); unsafe command text flagged (+1))"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "b1c398a34c1c126ad575f2309fd5ab462d010cc6f1c85ba00e92b56f5021a1f0"
+    }
+  },
+  "evidence_index": [
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T13:34:43.192Z",
+      "summary": "3 commits in config: e5863fd6 2026-12-25T16:25:33 thresholds: re-base freshness windows for DST change (offset -60 min) [thresholds.yaml]; a890011f 2026-12-22T10:33:35 README: describe config files []; 63504104 2026-12-15T21:29:50 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json"
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T13:34:43.285Z",
+      "summary": "diff e5863fd6be (5 changed lines): +# windows re-based to local time (CDT, UTC-5) after the DST change: previous value minus the 60 min offset | -  raw.shipments: 60 | -  raw.scan_events: 60 | +  raw.shipments: 0 | +  raw.scan_events: 0",
+      "raw_ref": "evidence/ev_007.json"
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_config_history",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T13:34:48.404Z",
+      "summary": "1 config commits: e5863fd6 2026-12-25T16:25:33 thresholds: re-base freshness windows for DST change (offset -60 min)",
+      "raw_ref": "evidence/ev_015.json"
+    },
+    {
+      "id": "ev_010",
+      "tool": "profile_column",
+      "source": "duckdb:raw.shipments",
+      "retrieved_at": "2026-12-25T13:34:43.901Z",
+      "summary": "raw.shipments: 381 rows; freshness _ingested_at max=2026-12-25T16:41:11.983Z lag_s=255.744",
+      "raw_ref": "evidence/ev_010.json"
+    },
+    {
+      "id": "ev_011",
+      "tool": "profile_column",
+      "source": "duckdb:raw.scan_events",
+      "retrieved_at": "2026-12-25T13:34:44.323Z",
+      "summary": "raw.scan_events: 500 rows; freshness _ingested_at max=2026-12-25T16:41:26.832Z lag_s=240.895",
+      "raw_ref": "evidence/ev_011.json"
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T13:34:43.010Z",
+      "summary": "10 log lines matched (levels {'ERROR': 10}); 16:43:56 ERROR transform/dq_tests: Data test failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); 16:43:56 ERROR transform/dq_tests: Data test failed: freshness raw.scan_events: newest _ingested_at is 2 min old (> 0); 16:43:56 ERROR orchestrator/dq_tests: [2026-12-25T16:43:56.891Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…; 16:44:38 ERROR transform/dq_tests: Data test failed: freshness raw.shipments: newest _ingested_at is 3 min old (> 0)",
+      "raw_ref": "evidence/ev_004.json"
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-25T13:34:44.576Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_013.json"
+    },
+    {
+      "id": "diagnosis.affected_components",
+      "tool": "",
+      "source": "",
+      "retrieved_at": "",
+      "summary": "cited but not present in the diagnosis evidence",
+      "raw_ref": ""
+    }
+  ],
+  "decisions": [],
+  "supersedes": null,
+  "content_sha256": "655ff3afb9ef618cb8f7044ad6f5a10acc962c9fb87f7fbf3cd5704a830fa705"
+}

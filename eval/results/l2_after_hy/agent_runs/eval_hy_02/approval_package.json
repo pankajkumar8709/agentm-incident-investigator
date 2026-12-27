@@ -1,0 +1,226 @@
+{
+  "schema_version": "2.0",
+  "package_id": "pkg_eval_hy_02_1",
+  "incident_id": "eval_hy_02",
+  "created_at": "2026-12-25T15:25:41Z",
+  "expires_at": "2026-12-26T15:25:41Z",
+  "state": "PENDING_APPROVAL",
+  "agent_stopped_at": "human_approval_gate",
+  "applied_changes": 0,
+  "required_approver_role": "on-call engineer",
+  "diagnosis_summary": {
+    "verdict": "real_incident",
+    "domain": "sql_transformation",
+    "severity": "high",
+    "root_cause": {
+      "summary": "Commit ccb846f2 renamed the staging model stg_scan_events to stg_scan_events_v2 without updating downstream references, causing downstream models to reference a non‑existent model",
+      "component": "models/staging/stg_scan_events.sql (renamed to stg_scan_events_v2.sql)",
+      "confidence": 0.49,
+      "breakdown_summary": "independent_sources=1.0, directness=1.0, no_unresolved_contradictions=1.0, alternatives_ruled_out=0.5, timeline_fit=1.0, cause_timing=1.0, domain_agreement=0.0, llm_self_assessment=0.93, trigger_mechanism_provenance=0.4, telemetry_coverage=1.0, gating_factor=1.0, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
+    },
+    "causal_chain": [
+      {
+        "step": 1,
+        "statement": "Trigger: commit ccb846f2 (2026-12-25T18:18:21) renamed stg_scan_events to stg_scan_events_v2",
+        "evidence_ids": [
+          "ev_005",
+          "ev_007"
+        ]
+      },
+      {
+        "step": 2,
+        "statement": "Mechanism: the rename broke the model contract; downstream models still reference the old name, producing a TransformError (app_code_defect)",
+        "evidence_ids": [
+          "ev_003"
+        ]
+      },
+      {
+        "step": 3,
+        "statement": "Symptom: TransformError \"Model '... depends on unknown model 'stg_scan_events'\" caused task failures for mart_delivery_sla, stg_hub_status, mart_hub_throughput",
+        "evidence_ids": [
+          "ev_003",
+          "ev_004"
+        ]
+      },
+      {
+        "step": 4,
+        "statement": "Alert: task_failure alert alr_0001 raised for mart_delivery_sla",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-25T18:18:21Z",
+        "event": "Commit ccb846f2 renamed stg_scan_events to stg_scan_events_v2",
+        "evidence_ids": [
+          "ev_005"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:35:22Z",
+        "event": "Task instance logs show TransformError for mart_delivery_sla",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:35:33Z",
+        "event": "Pipeline run reports failures for stg_hub_status and mart_hub_throughput due to unknown model",
+        "evidence_ids": [
+          "ev_003"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:36:30.413Z",
+        "event": "Alert alr_0001 fired (task_failure)",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "affected_components": [
+      "models/staging/stg_scan_events.sql",
+      "models/staging/stg_scan_events_v2.sql",
+      "models/marts/mart_delivery_sla.sql",
+      "models/staging/stg_hub_status.sql",
+      "models/marts/mart_hub_throughput.sql"
+    ],
+    "missing_evidence": [
+      "Verification that downstream model files still contain references to the old model name (e.g., git grep for 'stg_scan_events' in downstream SQL files)",
+      "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause",
+      "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5']"
+    ]
+  },
+  "recommendation": {
+    "incident_id": "eval_hy_02",
+    "kind": "investigate_further",
+    "summary": "Evidence does not support a remediation yet (root-cause confidence 0.49 is below the recommendation threshold 0.55). Gather the missing evidence below with read-only checks first.",
+    "steps": [],
+    "risks": [],
+    "impact": {
+      "affected_components": [
+        "models/staging/stg_scan_events.sql",
+        "models/staging/stg_scan_events_v2.sql",
+        "models/marts/mart_delivery_sla.sql",
+        "models/staging/stg_hub_status.sql",
+        "models/marts/mart_hub_throughput.sql"
+      ],
+      "upstream": [],
+      "downstream": [],
+      "change_blast_radius": "",
+      "user_visible_effect": "",
+      "urgency": "medium",
+      "cost_of_inaction": "",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components"
+      ]
+    },
+    "validation": {
+      "pre_checks": [],
+      "post_checks": [],
+      "observation_window_minutes": 30,
+      "success_criteria": []
+    },
+    "rollback": {
+      "trigger_conditions": [],
+      "steps": [],
+      "estimated_minutes": null,
+      "reversibility": "reversible",
+      "data_side_effects": "",
+      "evidence_ids": []
+    },
+    "alternatives": [
+      {
+        "description": "Propose a fix from the leading hypothesis",
+        "why_not": "The hypothesis is not confirmed by retrieved artifacts; a guessed fix could mask the true cause."
+      }
+    ],
+    "preconditions": [
+      "Run the read-only checks listed under missing_evidence and re-run the investigation."
+    ],
+    "risk_tier": "low",
+    "reversibility": "reversible",
+    "confidence": 0.49,
+    "abstained": true,
+    "missing_evidence": [
+      "root-cause confidence 0.49 is below the recommendation threshold 0.55",
+      "Verification that downstream model files still contain references to the old model name (e.g., git grep for 'stg_scan_events' in downstream SQL files)",
+      "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause",
+      "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5']",
+      "diff of the changed model",
+      "output metric shift beginning at the first run after the commit",
+      "inputs unchanged (rules out data shift)"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_003",
+      "ev_004",
+      "ev_005",
+      "ev_007"
+    ],
+    "verifier_notes": [
+      "risk tier computed: low (non-remediation recommendation)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "deterministic",
+      "prompt_sha256": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8"
+    }
+  },
+  "evidence_index": [
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:25:09.465Z",
+      "summary": "6 commits in code: ccb846f2 2026-12-25T18:18:21 staging: version scan events model (stg_scan_events -> stg_scan_event… [00\tmodels/staging/stg_scan_events.sql\tmodels/staging/stg_scan_events_v2.sql]; 03fb11ea 2026-12-25T12:23:18 dag: back to 120s timeout [pipeline/dag.py]; fdace02c 2026-12-22T11:43:18 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9526e911 2026-12-19T12:51:18 schema.yml: hub_id is required, restore not_null [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json"
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:25:09.663Z",
+      "summary": "diff ccb846f2b2 (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json"
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-25T15:25:09.279Z",
+      "summary": "task_runs states {'success': 86, 'failed': 3, 'upstream_failed': 1}; non-success: dq_tests=upstream_failed (upstream failed: mart_delivery_sla, mart_hub_throughput); stg_hub_status=failed (TransformError: Model 'stg_hub_status' depends on unknown model 'stg_scan_event…); mart_hub_throughput=failed (TransformError: Model 'mart_hub_throughput' depends on unknown model 'stg_scan_…); mart_delivery_sla=failed (TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_ev…)",
+      "raw_ref": "evidence/ev_003.json"
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T15:25:09.359Z",
+      "summary": "13 log lines matched (levels {'ERROR': 12, 'WARN': 1}); 18:35:22 ERROR orchestrator/mart_delivery_sla: [2026-12-25T18:35:22.678Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra…; 18:35:28 ERROR orchestrator/mart_delivery_sla: [2026-12-25T18:35:28.003Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra…; 18:35:32 ERROR orchestrator/mart_delivery_sla: [2026-12-25T18:35:32.555Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra…; 18:35:32 ERROR orchestrator/mart_delivery_sla: [2026-12-25T18:35:32.686Z] {taskinstance.py:1946} ERROR - Marking task as FAILED",
+      "raw_ref": "evidence/ev_004.json"
+    },
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-25T15:25:09.211Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'mart_delivery_sla', 'dag': 'logistics_daily'}; 2 related alerts",
+      "raw_ref": "evidence/ev_001.json"
+    },
+    {
+      "id": "diagnosis.affected_components",
+      "tool": "",
+      "source": "",
+      "retrieved_at": "",
+      "summary": "cited but not present in the diagnosis evidence",
+      "raw_ref": ""
+    }
+  ],
+  "decisions": [],
+  "supersedes": null,
+  "content_sha256": "9d90d8294357bb694af3b28c86a9416bde242ad949d26523bb7a0fe55f4671c4"
+}

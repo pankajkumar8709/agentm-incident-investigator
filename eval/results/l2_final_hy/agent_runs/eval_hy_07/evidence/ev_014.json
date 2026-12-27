@@ -1,0 +1,56 @@
+{
+ "id": "ev_014",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "task_failure ingest_scans"
+ },
+ "retrieved_at": "2026-12-26T09:15:48.680Z",
+ "ok": true,
+ "summary": "2 similar past incidents: Ingestion crash on empty batch; scan_events load failing after upstream column rename",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 3.91,
+    "overlap": 1,
+    "incident_id": "pi_035",
+    "title": "Ingestion crash on empty batch",
+    "failure_class": "app_code_defect",
+    "severity": "medium",
+    "opened_at": "2026-12-01T04:18:47.512Z",
+    "resolved_at": "2026-12-01T11:18:47.512Z",
+    "symptoms": [
+     "IndexError in ingest_scans",
+     "empty file"
+    ],
+    "root_cause": "Code assumed at least one row per batch.",
+    "resolution": "Handled empty batch; added unit test.",
+    "affected_components": [
+     "ingest_scans"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.579,
+    "overlap": 1,
+    "incident_id": "pi_001",
+    "title": "scan_events load failing after upstream column rename",
+    "failure_class": "schema_contract",
+    "severity": "high",
+    "opened_at": "2026-06-14T02:18:47.512Z",
+    "resolved_at": "2026-06-14T06:18:47.512Z",
+    "symptoms": [
+     "ingest_scans failed",
+     "Binder Error: Referenced column \"event_ts\" not found"
+    ],
+    "root_cause": "Upstream scanner firmware release renamed event_ts to scan_ts without notice.",
+    "resolution": "Added column alias in ingestion, agreed schema change notification with source team.",
+    "affected_components": [
+     "raw.scan_events",
+     "ingest_scans"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

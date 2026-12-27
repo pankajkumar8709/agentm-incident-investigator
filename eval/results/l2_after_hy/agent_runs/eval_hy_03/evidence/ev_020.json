@@ -1,0 +1,18 @@
+{
+ "id": "ev_020",
+ "tool": "get_lineage",
+ "args": {
+  "node": "partner_api.yaml (page_size)"
+ },
+ "retrieved_at": "2026-12-25T15:27:40.491Z",
+ "ok": true,
+ "summary": "partner_api.yaml (page_size): upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "partner_api.yaml (page_size)",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

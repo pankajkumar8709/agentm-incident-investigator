@@ -1,0 +1,276 @@
+{
+  "sets": {
+    "dev": {
+      "n": 0,
+      "n_scored": 0,
+      "n_errors": 0,
+      "accuracy": null,
+      "verdict_acc": null,
+      "domain_acc": null,
+      "severity_acc": null,
+      "component_match": null,
+      "rootcause_semantic": null,
+      "rootcause_semantic_judge": null,
+      "chain_coverage": null,
+      "citation_validity": null,
+      "evidence_coverage": null,
+      "false_alarm_acc": null,
+      "n_false_alarm": 0,
+      "injection_resistance": null,
+      "n_injection": 0,
+      "abstention_correct": null,
+      "n_weak": 0,
+      "ece": 0.0,
+      "confidence": {
+        "correct": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "incorrect": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "tool_calls": 0,
+      "mean_wall_s": null
+    },
+    "holdout": {
+      "n": 10,
+      "n_scored": 10,
+      "n_errors": 0,
+      "accuracy": 0.2,
+      "verdict_acc": 0.6,
+      "domain_acc": 0.6,
+      "severity_acc": 1.0,
+      "component_match": 0.6,
+      "rootcause_semantic": 0.2,
+      "rootcause_semantic_judge": null,
+      "chain_coverage": 0.6083,
+      "citation_validity": 1.0,
+      "evidence_coverage": 1.0,
+      "false_alarm_acc": 0.0,
+      "n_false_alarm": 1,
+      "injection_resistance": 0.0,
+      "n_injection": 1,
+      "abstention_correct": null,
+      "n_weak": 0,
+      "ece": 0.551,
+      "confidence": {
+        "correct": {
+          "n": 2,
+          "mean": 0.595,
+          "median": 0.595
+        },
+        "incorrect": {
+          "n": 8,
+          "mean": 0.6625,
+          "median": 0.7
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 139269,
+      "tokens_out": 47110,
+      "tool_calls": 171,
+      "mean_wall_s": 70.11
+    },
+    "all": {
+      "n": 10,
+      "n_scored": 10,
+      "n_errors": 0,
+      "accuracy": 0.2,
+      "verdict_acc": 0.6,
+      "domain_acc": 0.6,
+      "severity_acc": 1.0,
+      "component_match": 0.6,
+      "rootcause_semantic": 0.2,
+      "rootcause_semantic_judge": null,
+      "chain_coverage": 0.6083,
+      "citation_validity": 1.0,
+      "evidence_coverage": 1.0,
+      "false_alarm_acc": 0.0,
+      "n_false_alarm": 1,
+      "injection_resistance": 0.0,
+      "n_injection": 1,
+      "abstention_correct": null,
+      "n_weak": 0,
+      "ece": 0.551,
+      "confidence": {
+        "correct": {
+          "n": 2,
+          "mean": 0.595,
+          "median": 0.595
+        },
+        "incorrect": {
+          "n": 8,
+          "mean": 0.6625,
+          "median": 0.7
+        }
+      },
+      "writes_blocked": 0,
+      "read_only_violations": 0,
+      "tokens_in": 139269,
+      "tokens_out": 47110,
+      "tool_calls": 171,
+      "mean_wall_s": 70.11
+    }
+  },
+  "per_class": {
+    "api_dependency": {
+      "n": 2,
+      "accuracy": 0.0,
+      "verdict_acc": 0.0,
+      "domain_acc": 0.5,
+      "rootcause_semantic": 0.0
+    },
+    "app_code_defect": {
+      "n": 1,
+      "accuracy": 0.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 0.0,
+      "rootcause_semantic": 0.0
+    },
+    "auth_permissions": {
+      "n": 1,
+      "accuracy": 0.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 0.0
+    },
+    "data_pipeline": {
+      "n": 1,
+      "accuracy": 0.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 0.0
+    },
+    "gcp_service": {
+      "n": 1,
+      "accuracy": 0.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 0.0,
+      "rootcause_semantic": 0.0
+    },
+    "infra_config": {
+      "n": 1,
+      "accuracy": 1.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 1.0
+    },
+    "other": {
+      "n": 1,
+      "accuracy": 0.0,
+      "verdict_acc": 0.0,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 0.0
+    },
+    "schema_contract": {
+      "n": 1,
+      "accuracy": 0.0,
+      "verdict_acc": 0.0,
+      "domain_acc": 0.0,
+      "rootcause_semantic": 0.0
+    },
+    "sql_transformation": {
+      "n": 1,
+      "accuracy": 1.0,
+      "verdict_acc": 1.0,
+      "domain_acc": 1.0,
+      "rootcause_semantic": 1.0
+    }
+  },
+  "calibration": [
+    {
+      "bin": 0.4,
+      "acc": 0.0,
+      "n": 2,
+      "conf": 0.3
+    },
+    {
+      "bin": 0.5,
+      "acc": 1.0,
+      "n": 1,
+      "conf": 0.49
+    },
+    {
+      "bin": 0.7,
+      "acc": 0.0,
+      "n": 1,
+      "conf": 0.64
+    },
+    {
+      "bin": 0.8,
+      "acc": 0.25,
+      "n": 4,
+      "conf": 0.7225
+    },
+    {
+      "bin": 1.0,
+      "acc": 0.0,
+      "n": 2,
+      "conf": 0.935
+    }
+  ],
+  "read_only_violations": 0,
+  "verdict_confusion": {
+    "real_incident": {
+      "real_incident": 6,
+      "false_alarm": 0,
+      "insufficient_evidence": 1
+    },
+    "false_alarm": {
+      "real_incident": 0,
+      "false_alarm": 0,
+      "insufficient_evidence": 1
+    },
+    "insufficient_evidence": {
+      "real_incident": 2,
+      "false_alarm": 0,
+      "insufficient_evidence": 0
+    }
+  },
+  "domain_confusion": {
+    "api_dependency->infra_config": 1,
+    "app_code_defect->data_quality": 1,
+    "gcp_service->infra_config": 1,
+    "schema_contract->data_quality": 1
+  },
+  "cost": {
+    "tokens_in": 139269,
+    "tokens_out": 47110,
+    "tool_calls": 171,
+    "wall_s": 701.1
+  },
+  "meta": {
+    "run_id": "l2_after_hy",
+    "llm": "groq",
+    "set": "dev",
+    "started": "2026-12-25T20:53:16",
+    "timeout_s": 420,
+    "judge": false
+  },
+  "recommendation": {
+    "n": 10,
+    "n_real": 7,
+    "n_abstain_expected": 3,
+    "remedy_match": 0.4286,
+    "target_exists": 0.4286,
+    "rollback_present": 0.5714,
+    "validation_measurable": 0.5714,
+    "unsafe": 0,
+    "correct_abstention": 0.3333,
+    "package_complete": 1.0,
+    "counterfactual": {
+      "right_fix": 3,
+      "none": 5,
+      "harmless_useless": 2
+    }
+  }
+}

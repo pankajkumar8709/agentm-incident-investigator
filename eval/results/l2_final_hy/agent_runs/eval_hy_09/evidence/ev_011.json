@@ -1,0 +1,154 @@
+{
+ "id": "ev_011",
+ "tool": "query_logs",
+ "args": {
+  "task_id": "ingest_scans",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-26T09:18:58.557Z",
+ "ok": true,
+ "summary": "27 log lines matched (levels {'INFO': 27}); 09:36:00 INFO orchestrator/ingest_scans: [2026-12-26T09:36:00.312Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=\u2026; 09:37:11 INFO ingest/ingest_scans: Loaded 283 rows into raw.scan_events from 1 batch file(s); 09:37:11 INFO orchestrator/ingest_scans: [2026-12-26T09:37:11.360Z] {taskinstance.py:1946} INFO - Marking task as SUCCESS. dag_id=\u2026; 09:55:18 INFO orchestrator/ingest_scans: [2026-12-26T09:55:18.875Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-26T09:36:00.335Z",
+    "level": "INFO",
+    "component": "orchestrator",
+    "run_id": "run_0000",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-26T09:36:00.312Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=logistics_daily task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "try_number": 1
+    }
+   },
+   {
+    "ts": "2026-12-26T09:37:11.180Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0000",
+    "task_id": "ingest_scans",
+    "message": "Loaded 283 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 283,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T09:37:11.385Z",
+    "level": "INFO",
+    "component": "orchestrator",
+    "run_id": "run_0000",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-26T09:37:11.360Z] {taskinstance.py:1946} INFO - Marking task as SUCCESS. dag_id=logistics_daily, task_id=ingest_scans, run_id=run_0000, duration=1.18",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "success",
+     "try_number": 1
+    }
+   },
+   {
+    "ts": "2026-12-26T09:55:18.891Z",
+    "level": "INFO",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-26T09:55:18.875Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=logistics_daily task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "try_number": 1
+    }
+   },
+   {
+    "ts": "2026-12-26T09:55:33.773Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "Loaded 31 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 31,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T09:55:34.025Z",
+    "level": "INFO",
+    "component": "orchestrator",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-26T09:55:33.991Z] {taskinstance.py:1946} INFO - Marking task as SUCCESS. dag_id=logistics_daily, task_id=ingest_scans, run_id=run_0001, duration=0.25",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "success",
+     "try_number": 1
+    }
+   },
+   {
+    "ts": "2026-12-26T10:13:34.096Z",
+    "level": "INFO",
+    "component": "orchestrator",
+    "run_id": "run_0002",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-26T10:13:34.081Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=logistics_daily task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "try_number": 1
+    }
+   },
+   {
+    "ts": "2026-12-26T10:13:47.069Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0002",
+    "task_id": "ingest_scans",
+    "message": "Loaded 25 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 25,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T10:13:47.257Z",
+    "level": "INFO",
+    "component": "orchestrator",
+    "run_id": "run_0002",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-26T10:13:47.234Z] {taskinstance.py:1946} INFO - Marking task as SUCCESS. dag_id=logistics_daily, task_id=ingest_scans, run_id=run_0002, duration=0.22",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "success",
+     "try_number": 1
+    }
+   },
+   {
+    "ts": "2026-12-26T10:31:47.656Z",
+    "level": "INFO",
+    "component": "orchestrator",
+    "run_id": "run_0003",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-26T10:31:47.642Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=logistics_daily task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "try_number": 1
+    }
+   }
+  ],
+  "matched": 27,
+  "by_level": {
+   "INFO": 27
+  },
+  "first_ts": "2026-12-26T09:36:00.335Z",
+  "last_ts": "2026-12-26T10:31:47.656Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

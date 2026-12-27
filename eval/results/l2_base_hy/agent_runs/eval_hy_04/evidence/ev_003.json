@@ -1,0 +1,685 @@
+{
+ "id": "ev_003",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "limit": 60
+ },
+ "retrieved_at": "2026-12-25T13:37:52.466Z",
+ "ok": true,
+ "summary": "task_runs states {'success': 89, 'failed': 1}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipme\u2026)",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [
+   {
+    "run_id": "run_0003",
+    "task_id": "ingest_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:08:56.917Z",
+    "ended_at": "2026-12-25T15:09:07.191Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "ingest_scans",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:09:07.570Z",
+    "ended_at": "2026-12-25T15:09:21.455Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "ingest_rates",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:09:21.763Z",
+    "ended_at": "2026-12-25T15:09:47.987Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "stg_scan_events",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:09:48.336Z",
+    "ended_at": "2026-12-25T15:09:57.664Z",
+    "error": null,
+    "upstream": "ingest_scans"
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "stg_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:09:58.057Z",
+    "ended_at": "2026-12-25T15:10:07.541Z",
+    "error": null,
+    "upstream": "ingest_shipments"
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "mart_delivery_sla",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:10:07.969Z",
+    "ended_at": "2026-12-25T15:10:18.073Z",
+    "error": null,
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "mart_hub_throughput",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:10:19.117Z",
+    "ended_at": "2026-12-25T15:10:28.816Z",
+    "error": null,
+    "upstream": "stg_scan_events"
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "mart_revenue_daily",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:10:29.437Z",
+    "ended_at": "2026-12-25T15:10:37.825Z",
+    "error": null,
+    "upstream": "ingest_rates,stg_shipments"
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "stg_hub_status",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:10:38.489Z",
+    "ended_at": "2026-12-25T15:10:46.475Z",
+    "error": null,
+    "upstream": "ingest_shipments,stg_scan_events"
+   },
+   {
+    "run_id": "run_0003",
+    "task_id": "dq_tests",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:10:46.828Z",
+    "ended_at": "2026-12-25T15:11:37.065Z",
+    "error": null,
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "ingest_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:27:21.101Z",
+    "ended_at": "2026-12-25T15:27:33.155Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "ingest_scans",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:27:33.742Z",
+    "ended_at": "2026-12-25T15:27:47.832Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "ingest_rates",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:27:48.248Z",
+    "ended_at": "2026-12-25T15:28:15.808Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "stg_scan_events",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:28:16.233Z",
+    "ended_at": "2026-12-25T15:28:26.040Z",
+    "error": null,
+    "upstream": "ingest_scans"
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "stg_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:28:26.629Z",
+    "ended_at": "2026-12-25T15:28:36.763Z",
+    "error": null,
+    "upstream": "ingest_shipments"
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "mart_delivery_sla",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:28:37.377Z",
+    "ended_at": "2026-12-25T15:28:45.654Z",
+    "error": null,
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "mart_hub_throughput",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:28:46.162Z",
+    "ended_at": "2026-12-25T15:28:53.155Z",
+    "error": null,
+    "upstream": "stg_scan_events"
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "mart_revenue_daily",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:28:53.576Z",
+    "ended_at": "2026-12-25T15:29:00.456Z",
+    "error": null,
+    "upstream": "ingest_rates,stg_shipments"
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "stg_hub_status",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:29:00.777Z",
+    "ended_at": "2026-12-25T15:29:07.231Z",
+    "error": null,
+    "upstream": "ingest_shipments,stg_scan_events"
+   },
+   {
+    "run_id": "run_0004",
+    "task_id": "dq_tests",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:29:07.536Z",
+    "ended_at": "2026-12-25T15:29:49.617Z",
+    "error": null,
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "ingest_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:45:32.355Z",
+    "ended_at": "2026-12-25T15:45:43.424Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "ingest_scans",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:45:43.923Z",
+    "ended_at": "2026-12-25T15:45:58.823Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "ingest_rates",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:45:59.205Z",
+    "ended_at": "2026-12-25T15:46:25.264Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "stg_scan_events",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:46:25.629Z",
+    "ended_at": "2026-12-25T15:46:34.176Z",
+    "error": null,
+    "upstream": "ingest_scans"
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "stg_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:46:34.627Z",
+    "ended_at": "2026-12-25T15:46:43.816Z",
+    "error": null,
+    "upstream": "ingest_shipments"
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "mart_delivery_sla",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:46:44.338Z",
+    "ended_at": "2026-12-25T15:46:52.556Z",
+    "error": null,
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "mart_hub_throughput",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:46:53.158Z",
+    "ended_at": "2026-12-25T15:47:01.969Z",
+    "error": null,
+    "upstream": "stg_scan_events"
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "mart_revenue_daily",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:47:02.451Z",
+    "ended_at": "2026-12-25T15:47:11.691Z",
+    "error": null,
+    "upstream": "ingest_rates,stg_shipments"
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "stg_hub_status",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:47:12.157Z",
+    "ended_at": "2026-12-25T15:47:20.429Z",
+    "error": null,
+    "upstream": "ingest_shipments,stg_scan_events"
+   },
+   {
+    "run_id": "run_0005",
+    "task_id": "dq_tests",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T15:47:20.860Z",
+    "ended_at": "2026-12-25T15:48:08.711Z",
+    "error": null,
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "ingest_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:03:52.313Z",
+    "ended_at": "2026-12-25T16:04:03.539Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "ingest_scans",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:04:03.949Z",
+    "ended_at": "2026-12-25T16:04:19.835Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "ingest_rates",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:04:20.189Z",
+    "ended_at": "2026-12-25T16:04:47.256Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "stg_scan_events",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:04:47.896Z",
+    "ended_at": "2026-12-25T16:04:57.486Z",
+    "error": null,
+    "upstream": "ingest_scans"
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "stg_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:04:58.244Z",
+    "ended_at": "2026-12-25T16:05:08.429Z",
+    "error": null,
+    "upstream": "ingest_shipments"
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "mart_delivery_sla",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:05:09.243Z",
+    "ended_at": "2026-12-25T16:05:16.777Z",
+    "error": null,
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "mart_hub_throughput",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:05:17.328Z",
+    "ended_at": "2026-12-25T16:05:24.343Z",
+    "error": null,
+    "upstream": "stg_scan_events"
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "mart_revenue_daily",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:05:24.756Z",
+    "ended_at": "2026-12-25T16:05:33.593Z",
+    "error": null,
+    "upstream": "ingest_rates,stg_shipments"
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "stg_hub_status",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:05:34.112Z",
+    "ended_at": "2026-12-25T16:05:43.588Z",
+    "error": null,
+    "upstream": "ingest_shipments,stg_scan_events"
+   },
+   {
+    "run_id": "run_0006",
+    "task_id": "dq_tests",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:05:44.330Z",
+    "ended_at": "2026-12-25T16:06:32.113Z",
+    "error": null,
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "ingest_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:22:20.521Z",
+    "ended_at": "2026-12-25T16:22:28.268Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "ingest_scans",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:22:28.678Z",
+    "ended_at": "2026-12-25T16:22:46.938Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "ingest_rates",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:22:47.542Z",
+    "ended_at": "2026-12-25T16:23:13.286Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "stg_scan_events",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:23:13.678Z",
+    "ended_at": "2026-12-25T16:23:21.241Z",
+    "error": null,
+    "upstream": "ingest_scans"
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "stg_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:23:21.707Z",
+    "ended_at": "2026-12-25T16:23:30.422Z",
+    "error": null,
+    "upstream": "ingest_shipments"
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "mart_delivery_sla",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:23:30.927Z",
+    "ended_at": "2026-12-25T16:23:38.801Z",
+    "error": null,
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "mart_hub_throughput",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:23:39.292Z",
+    "ended_at": "2026-12-25T16:23:48.001Z",
+    "error": null,
+    "upstream": "stg_scan_events"
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "mart_revenue_daily",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:23:48.531Z",
+    "ended_at": "2026-12-25T16:23:56.688Z",
+    "error": null,
+    "upstream": "ingest_rates,stg_shipments"
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "stg_hub_status",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:23:57.078Z",
+    "ended_at": "2026-12-25T16:24:04.941Z",
+    "error": null,
+    "upstream": "ingest_shipments,stg_scan_events"
+   },
+   {
+    "run_id": "run_0007",
+    "task_id": "dq_tests",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:24:05.536Z",
+    "ended_at": "2026-12-25T16:24:50.544Z",
+    "error": null,
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "ingest_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:41:19.807Z",
+    "ended_at": "2026-12-25T16:41:33.550Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:41:33.894Z",
+    "ended_at": "2026-12-25T16:41:45.887Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:41:46.267Z",
+    "ended_at": "2026-12-25T16:42:10.602Z",
+    "error": null,
+    "upstream": ""
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:42:10.995Z",
+    "ended_at": "2026-12-25T16:42:17.359Z",
+    "error": null,
+    "upstream": "ingest_scans"
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "stg_shipments",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:42:17.755Z",
+    "ended_at": "2026-12-25T16:42:25.481Z",
+    "error": null,
+    "upstream": "ingest_shipments"
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "mart_delivery_sla",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:42:25.791Z",
+    "ended_at": "2026-12-25T16:42:32.384Z",
+    "error": null,
+    "upstream": "stg_scan_events,stg_shipments"
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "mart_hub_throughput",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:42:32.679Z",
+    "ended_at": "2026-12-25T16:42:38.185Z",
+    "error": null,
+    "upstream": "stg_scan_events"
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:42:38.503Z",
+    "ended_at": "2026-12-25T16:42:44.693Z",
+    "error": null,
+    "upstream": "ingest_rates,stg_shipments"
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "stg_hub_status",
+    "state": "success",
+    "try_number": 1,
+    "started_at": "2026-12-25T16:42:45.092Z",
+    "ended_at": "2026-12-25T16:42:51.318Z",
+    "error": null,
+    "upstream": "ingest_shipments,stg_scan_events"
+   },
+   {
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-25T16:42:51.662Z",
+    "ended_at": "2026-12-25T16:44:26.651Z",
+    "error": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set",
+    "upstream": "mart_delivery_sla,mart_hub_throughput,mart_revenue_daily"
+   }
+  ],
+  "dag_runs": [
+   {
+    "run_id": "run_0008",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:41:15.347Z",
+    "ended_at": "2026-12-25T16:44:27.145Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0007",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:22:19.824Z",
+    "ended_at": "2026-12-25T16:24:50.892Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0006",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:03:51.657Z",
+    "ended_at": "2026-12-25T16:06:33.765Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0005",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T15:45:31.606Z",
+    "ended_at": "2026-12-25T15:48:09.305Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0004",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T15:27:20.198Z",
+    "ended_at": "2026-12-25T15:29:50.116Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0003",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T15:08:56.216Z",
+    "ended_at": "2026-12-25T15:11:38.762Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0002",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T14:50:41.164Z",
+    "ended_at": "2026-12-25T14:53:14.292Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T14:32:23.453Z",
+    "ended_at": "2026-12-25T14:34:56.760Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T14:10:59.903Z",
+    "ended_at": "2026-12-25T14:17:00.419Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {
+   "success": 89,
+   "failed": 1
+  }
+ }
+}

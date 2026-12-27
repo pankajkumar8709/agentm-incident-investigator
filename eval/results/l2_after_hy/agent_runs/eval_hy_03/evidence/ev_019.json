@@ -1,0 +1,28 @@
+{
+ "id": "ev_019",
+ "tool": "get_config_history",
+ "args": {
+  "path": "partner_api.yaml",
+  "since": "2026-12-01",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-25T15:27:15.986Z",
+ "ok": true,
+ "summary": "1 config commits: 80de9acb 2026-12-25T18:19:05 partner_api: sandbox page size reduced to 5 (partner API v1.6 limits)",
+ "source": "git:repos/config",
+ "data": {
+  "commits": [
+   {
+    "sha": "80de9acbeed95ab35d4470a4ca6c33abc0344da5",
+    "author": "Diego Alvarez",
+    "date": "2026-12-25T18:19:05Z",
+    "subject": "partner_api: sandbox page size reduced to 5 (partner API v1.6 limits)",
+    "body": "",
+    "files": [
+     "M\tpartner_api.yaml"
+    ],
+    "diff": "commit 80de9acbeed95ab35d4470a4ca6c33abc0344da5\nAuthor: Diego Alvarez\nDate: 2026-12-25T18:19:05Z\nSubject: partner_api: sandbox page size reduced to 5 (partner API v1.6 limits)\n\n\ndiff --git a/partner_api.yaml b/partner_api.yaml\nindex f66f8e2..14e2f4e 100644\n--- a/partner_api.yaml\n+++ b/partner_api.yaml\n@@ -2,6 +2,6 @@ mode: normal            # normal | rate_limited | server_error | slow | auth_fai\n latency_ms: 30\n rate_limit_per_min: 120\n error_rate: 0.0\n-page_size: 10\n+page_size: 5\n accepted_tokens:\n   - [MASKED:HIGH_ENTROPY]\n"
+   }
+  ]
+ }
+}

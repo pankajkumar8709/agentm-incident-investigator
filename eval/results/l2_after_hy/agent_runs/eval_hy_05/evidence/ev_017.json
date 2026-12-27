@@ -1,0 +1,18 @@
+{
+ "id": "ev_017",
+ "tool": "get_lineage",
+ "args": {
+  "node": "sa-ingest@fedex-sim.iam"
+ },
+ "retrieved_at": "2026-12-25T15:29:53.367Z",
+ "ok": true,
+ "summary": "sa-ingest@fedex-sim.iam: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "sa-ingest@fedex-sim.iam",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

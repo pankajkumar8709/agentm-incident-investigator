@@ -1,0 +1,28 @@
+{
+ "id": "ev_017",
+ "tool": "get_config_history",
+ "args": {
+  "path": "thresholds.yaml",
+  "since": "2026-12-01",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-25T13:44:01.275Z",
+ "ok": true,
+ "summary": "1 config commits: 63504104 2026-12-15T21:29:50 Alerting: final thresholds after SRE review",
+ "source": "git:repos/config",
+ "data": {
+  "commits": [
+   {
+    "sha": "6350410405ad3aa635dffb37916e8f01800bc150",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-15T21:29:50Z",
+    "subject": "Alerting: final thresholds after SRE review",
+    "body": "",
+    "files": [
+     "M\tthresholds.yaml"
+    ],
+    "diff": "commit 6350410405ad3aa635dffb37916e8f01800bc150\nAuthor: Lena Hoffmann\nDate: 2026-12-15T21:29:50Z\nSubject: Alerting: final thresholds after SRE review\n\n\ndiff --git a/thresholds.yaml b/thresholds.yaml\nindex 578c2d0..d859181 100644\n--- a/thresholds.yaml\n+++ b/thresholds.yaml\n@@ -2,12 +2,12 @@ freshness_minutes:\n   raw.shipments: 60\n   raw.scan_events: 60\n dq:\n-  max_null_rate: 0.02\n+  max_null_rate: 0.01\n monitor:\n-  row_count_drop_pct: 25\n+  row_count_drop_pct: 20\n   task_failure_consecutive: 1\n   api_error_rate: 0.25\n-  quota_used_pct: 90\n-  freshness_minutes: 90\n-  dq_null_rate: 0.02\n+  quota_used_pct: 85\n+  freshness_minutes: 60\n+  dq_null_rate: 0.01\n   noise_probability: 0.04\n"
+   }
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "marts\\.revenue_daily|dq_tests"
+ },
+ "retrieved_at": "2026-12-25T15:28:12.799Z",
+ "ok": true,
+ "summary": "7 log lines matched (levels {'ERROR': 7}); 18:40:19 ERROR transform/dq_tests: Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expec\u2026; 18:40:21 ERROR orchestrator/dq_tests: [2026-12-25T18:40:21.180Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026; 18:41:32 ERROR transform/dq_tests: Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expec\u2026; 18:41:33 ERROR orchestrator/dq_tests: [2026-12-25T18:41:33.749Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-25T18:40:19.694Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expected set",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:40:21.218Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T18:40:21.180Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 1,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:41:32.918Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expected set",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:41:33.790Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T18:41:33.749Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 2,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:42:44.285Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expected set",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:42:45.148Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T18:42:45.104Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 3,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipments.service_level: 252 rows outside expected set\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:42:45.360Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T18:42:45.318Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=dq_tests",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   }
+  ],
+  "matched": 7,
+  "by_level": {
+   "ERROR": 7
+  },
+  "first_ts": "2026-12-25T18:40:19.694Z",
+  "last_ts": "2026-12-25T18:42:45.360Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

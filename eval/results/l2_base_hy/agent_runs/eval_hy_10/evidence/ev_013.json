@@ -1,0 +1,35 @@
+{
+ "id": "ev_013",
+ "tool": "search_tickets",
+ "args": {
+  "query": "maintenance change planned raw.shipments"
+ },
+ "retrieved_at": "2026-12-25T13:49:27.114Z",
+ "ok": true,
+ "summary": "2 tickets: Planned maintenance window; OPS-HOL: holiday gifting week volume forecast",
+ "source": "tickets/tickets.jsonl",
+ "data": {
+  "tickets": [
+   {
+    "score": 5.283,
+    "overlap": 2,
+    "ticket_id": "TCK-1009",
+    "ts": "2026-12-13T04:54:43.142Z",
+    "author": "Sam Patel",
+    "title": "Planned maintenance window",
+    "body": "Source scanner network maintenance Sunday 02:00-04:00 UTC. Expect late scan batches.",
+    "status": "closed"
+   },
+   {
+    "score": 4.118,
+    "overlap": 2,
+    "ticket_id": "TCK-1013",
+    "ts": "2026-12-25T16:25:31.676Z",
+    "author": "Marcus Webb",
+    "title": "OPS-HOL: holiday gifting week volume forecast",
+    "body": "Gifting week starts today. Forecast +35-45% shipments versus a normal week (last year's week: see KB pi_901). Row-count and volume alerts on raw.shipments will cross their bands; capacity is sized, no action needed.",
+    "status": "open"
+   }
+  ]
+ }
+}

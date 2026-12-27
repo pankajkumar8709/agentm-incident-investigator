@@ -1,0 +1,50 @@
+{
+ "id": "ev_016",
+ "tool": "get_config_history",
+ "args": {
+  "path": "partner_api.yaml",
+  "since": "2023-01-01",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-25T13:37:02.675Z",
+ "ok": true,
+ "summary": "3 config commits: 93a0d18d 2026-12-25T16:25:46 partner_api: sandbox page size reduced to 5 (partner API v1.6 limits); 9ff74759 2026-11-13T02:51:05 Raise partner API rate limit to 120 rpm (new contract); 6067f670 2026-10-11T08:12:20 Add partner API simulation settings",
+ "source": "git:repos/config",
+ "data": {
+  "commits": [
+   {
+    "sha": "93a0d18d11a2db1591814a59a4291e7a96345c43",
+    "author": "Diego Alvarez",
+    "date": "2026-12-25T16:25:46Z",
+    "subject": "partner_api: sandbox page size reduced to 5 (partner API v1.6 limits)",
+    "body": "",
+    "files": [
+     "M\tpartner_api.yaml"
+    ],
+    "diff": "commit 93a0d18d11a2db1591814a59a4291e7a96345c43\nAuthor: Diego Alvarez\nDate: 2026-12-25T16:25:46Z\nSubject: partner_api: sandbox page size reduced to 5 (partner API v1.6 limits)\n\n\ndiff --git a/partner_api.yaml b/partner_api.yaml\nindex f66f8e2..14e2f4e 100644\n--- a/partner_api.yaml\n+++ b/partner_api.yaml\n@@ -2,6 +2,6 @@ mode: normal            # normal | rate_limited | server_error | slow | auth_fai\n latency_ms: 30\n rate_limit_per_min: 120\n error_rate: 0.0\n-page_size: 10\n+page_size: 5\n accepted_tokens:\n   - [MASKED:HIGH_ENTROPY]\n"
+   },
+   {
+    "sha": "9ff747591ada52042d492d9c85dca2f172ebfc19",
+    "author": "Marcus Webb",
+    "date": "2026-11-13T02:51:05Z",
+    "subject": "Raise partner API rate limit to 120 rpm (new contract)",
+    "body": "",
+    "files": [
+     "M\tpartner_api.yaml"
+    ],
+    "diff": "commit 9ff747591ada52042d492d9c85dca2f172ebfc19\nAuthor: Marcus Webb\nDate: 2026-11-13T02:51:05Z\nSubject: Raise partner API rate limit to 120 rpm (new contract)\n\n\ndiff --git a/partner_api.yaml b/partner_api.yaml\nindex 7684f56..f66f8e2 100644\n--- a/partner_api.yaml\n+++ b/partner_api.yaml\n@@ -1,6 +1,6 @@\n mode: normal            # normal | rate_limited | server_error | slow | auth_failure | schema_drift | flaky\n latency_ms: 30\n-rate_limit_per_min: 60\n+rate_limit_per_min: 120\n error_rate: 0.0\n page_size: 10\n accepted_tokens:\n"
+   },
+   {
+    "sha": "6067f6706f12d42a5e0eb7fdd6dd06e8893aa6d4",
+    "author": "Diego Alvarez",
+    "date": "2026-10-11T08:12:20Z",
+    "subject": "Add partner API simulation settings",
+    "body": "",
+    "files": [
+     "A\tpartner_api.yaml"
+    ],
+    "diff": "commit 6067f6706f12d42a5e0eb7fdd6dd06e8893aa6d4\nAuthor: Diego Alvarez\nDate: 2026-10-11T08:12:20Z\nSubject: Add partner API simulation settings\n\n\ndiff --git a/partner_api.yaml b/partner_api.yaml\nnew file mode 100644\nindex 0000000..7684f56\n--- /dev/null\n+++ b/partner_api.yaml\n@@ -0,0 +1,7 @@\n+mode: normal            # normal | rate_limited | server_error | slow | auth_failure | schema_drift | flaky\n+latency_ms: 30\n+rate_limit_per_min: 60\n+error_rate: 0.0\n+page_size: 10\n+accepted_tokens:\n+  - [MASKED:HIGH_ENTROPY]\n"
+   }
+  ]
+ }
+}

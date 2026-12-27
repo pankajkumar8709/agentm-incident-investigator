@@ -57,9 +57,9 @@ everything between the generated markers is rebuilt from the run artifacts by `p
 | Retrieval and tools | 17 read-only tools (`agent/tools/registry.py`), BM25 over past incidents (`rank_bm25`). No embeddings, no external vector store. Level 02 adds no tool: the recommend step reads only evidence already collected, and target checks are read-only lookups. |
 | Data | Synthetic logistics data generated locally by `dataplatform/`. Secrets and PII in logs and tickets are fake and planted on purpose to test masking. No real customer or FedEx data. |
 | Training or fine-tuning | None. |
-| External services | Groq API (required for a real run, not for `--llm fake`). Optional local Ollama. The platform, API and web UI run locally. The web UI loads npm packages at install time only. |
+| External services | Groq API (required for a real run, not for `--llm fake`). Optional local Ollama. The platform, API and web UI run locally. The web UI loads npm packages at install time only. The demo video uses no external service and is not part of the agent. |
 | Human involvement | A person starts runs, reads the output and, at the approval gate, decides. A decision (`approve`, `reject`, `send_back`) only records a state and a comment in `decisions.jsonl`. The agent never applies a change and there is no executor. |
-| Known deviations | See `docs/design.md` section 10 and `docs/SUBMISSION_CHECKLIST.md`. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines (the runtime convention), so they do not depend on the checkout line endings; section 3.9 compares the tree with `l2_final_hy` and the hashes match. |
+| Known deviations | See `docs/design.md` section 10 for the known limitations. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines (the runtime convention), so they do not depend on the checkout line endings; section 3.9 compares the tree with `l2_final_hy` and the hashes match. |
 
 ## 2. How to reproduce the numbers
 

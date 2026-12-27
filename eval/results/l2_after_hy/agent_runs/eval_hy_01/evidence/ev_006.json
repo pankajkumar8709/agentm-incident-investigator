@@ -1,0 +1,46 @@
+{
+ "id": "ev_006",
+ "tool": "git_log",
+ "args": {
+  "repo": "config",
+  "since": "2026-12-11T18:38:56.032Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-25T15:24:31.181Z",
+ "ok": true,
+ "summary": "3 commits in config: ef508ae4 2026-12-25T18:18:26 thresholds: re-base freshness windows for DST change (offset -60 min) [thresholds.yaml]; 8c976b49 2026-12-22T12:23:18 README: describe config files []; 3c8f048c 2026-12-15T23:19:33 Alerting: final thresholds after SRE review [thresholds.yaml]",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commits": [
+   {
+    "sha": "ef508ae4626e0d34d49ea56b2d81a7c2d2fef55a",
+    "author": "Aisha Khan",
+    "date": "2026-12-25T18:18:26Z",
+    "subject": "thresholds: re-base freshness windows for DST change (offset -60 min)",
+    "body": "",
+    "files": [
+     "M\tthresholds.yaml"
+    ]
+   },
+   {
+    "sha": "8c976b49d78486974bb2a7a5337842548721854a",
+    "author": "Aisha Khan",
+    "date": "2026-12-22T12:23:18Z",
+    "subject": "README: describe config files",
+    "body": "",
+    "files": []
+   },
+   {
+    "sha": "3c8f048c0d5ad0c5ab59b0a16ba9e4feca382959",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-15T23:19:33Z",
+    "subject": "Alerting: final thresholds after SRE review",
+    "body": "",
+    "files": [
+     "M\tthresholds.yaml"
+    ]
+   }
+  ]
+ }
+}

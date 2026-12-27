@@ -1,0 +1,310 @@
+{
+  "schema_version": "2.0",
+  "package_id": "pkg_eval_hy_05_1",
+  "incident_id": "eval_hy_05",
+  "created_at": "2026-12-26T09:10:23Z",
+  "expires_at": "2026-12-27T09:10:23Z",
+  "state": "PENDING_APPROVAL",
+  "agent_stopped_at": "human_approval_gate",
+  "applied_changes": 0,
+  "required_approver_role": "platform owner",
+  "diagnosis_summary": {
+    "verdict": "real_incident",
+    "domain": "auth_permissions",
+    "severity": "high",
+    "root_cause": {
+      "summary": "The bigquery.tables.updateData permission was removed from the service account sa-ingest@fedex-sim.iam during a least‑privilege review, preventing the ingest_rates task from writing to BigQuery and causing downstream freshness alerts.",
+      "component": "sa-ingest@fedex-sim.iam",
+      "confidence": 0.55,
+      "breakdown_summary": "independent_sources=1.0, directness=1.0, no_unresolved_contradictions=1.0, alternatives_ruled_out=0.375, timeline_fit=1.0, cause_timing=1.0, domain_agreement=1.0, llm_self_assessment=0.9, trigger_mechanism_provenance=0.4, telemetry_coverage=1.0, gating_factor=1.0, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
+    },
+    "causal_chain": [
+      {
+        "step": 1,
+        "statement": "Permission bigquery.tables.updateData was revoked from sa-ingest@fedex-sim.iam (ticket SEC-604)",
+        "evidence_ids": [
+          "ev_012"
+        ]
+      },
+      {
+        "step": 2,
+        "statement": "Subsequent BigQuery calls by the service account returned PERMISSION_DENIED",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      },
+      {
+        "step": 3,
+        "statement": "The ingest_rates task was marked UPSTREAM_FAILED due to the permission error",
+        "evidence_ids": [
+          "ev_003",
+          "ev_004"
+        ]
+      },
+      {
+        "step": 4,
+        "statement": "Freshness monitor raised an alert that marts.revenue_daily had not refreshed for 60 minutes",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-26T12:26:33Z",
+        "event": "IAM PERMISSION_DENIED event for sa-ingest@fedex-sim.iam (bigquery.tables.updateData)",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      },
+      {
+        "ts": "2026-12-26T12:35:51.617Z",
+        "event": "ingest_rates pipeline run started; later marked upstream_failed",
+        "evidence_ids": [
+          "ev_003"
+        ]
+      },
+      {
+        "ts": "2026-12-26T12:35:51.650Z",
+        "event": "Orchestrator WARN log marking task as UPSTREAM_FAILED",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "ts": "2026-12-26T12:45:15.703Z",
+        "event": "DQ tests WARN log marking upstream_failed",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "ts": "2026-12-26T12:45:25.574Z",
+        "event": "Freshness alert alr_0001 for marts.revenue_daily triggered",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "affected_components": [
+      "sa-ingest@fedex-sim.iam",
+      "ingest_rates",
+      "marts.revenue_daily"
+    ],
+    "missing_evidence": [
+      "Exact IAM audit log entry showing the revocation timestamp for bigquery.tables.updateData",
+      "Log entry confirming ingest_rates task attempted a BigQuery write that failed with PERMISSION_DENIED",
+      "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause (and it has no timestamp)",
+      "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5']"
+    ]
+  },
+  "recommendation": {
+    "incident_id": "eval_hy_05",
+    "kind": "remediation",
+    "summary": "Restore the missing bigquery.tables.updateData permission that was removed from the role used by sa‑ingest@fedex-sim.iam during the least‑privilege review, allowing ingest_rates to write to BigQuery and clearing the freshness alert.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "restore_permission",
+        "title": "Add bigquery.tables.updateData back to the role",
+        "description": "The least‑privilege review (SEC‑604) removed the bulk‑overwrite permission from the role that the ingest service account uses. Restoring the permission will re‑enable BigQuery writes for the ingest_rates pipeline.",
+        "target": {
+          "kind": "role",
+          "ref": "roles/bigquery.dataEditor",
+          "exists_verified": true
+        },
+        "proposed_change": "gcloud iam roles update roles/bigquery.dataEditor --add-permissions=bigquery.tables.updateData",
+        "addresses_chain_step": 1,
+        "expected_effect": "Service account regains the ability to call bigquery.tables.updateData; ingest_rates task can complete successfully; freshness alert clears.",
+        "requires_role": "IAM Admin",
+        "evidence_ids": [
+          "ev_012",
+          "ev_008"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "The role may be used by other principals; adding the permission could grant broader access than intended.",
+        "likelihood": "low",
+        "severity": "medium",
+        "mitigation": "Confirm the role’s membership list; if many principals use it, consider creating a narrow custom role for the service account instead of modifying a shared role.",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      },
+      {
+        "id": "r2",
+        "description": "IAM policy changes can take several minutes to propagate, potentially causing a brief period of continued failures.",
+        "likelihood": "medium",
+        "severity": "low",
+        "mitigation": "Schedule the change during a low‑traffic window and monitor for propagation delays.",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "sa-ingest@fedex-sim.iam",
+        "ingest_rates",
+        "marts.revenue_daily"
+      ],
+      "upstream": [
+        "raw.rates",
+        "staging.shipments",
+        "ingest_rates",
+        "raw.shipments",
+        "ingest_shipments"
+      ],
+      "downstream": [],
+      "change_blast_radius": "All members of roles/bigquery.dataEditor will receive the added permission",
+      "user_visible_effect": "ingest_rates pipeline resumes, marts.revenue_daily refreshes, freshness alert resolves",
+      "urgency": "high",
+      "cost_of_inaction": "Continued data staleness, downstream reporting gaps, possible SLA breaches",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_008",
+        "ev_012"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "manual",
+          "description": "Verify the permission is currently missing from the role",
+          "query": null,
+          "success_criterion": "result set is empty",
+          "query_guard_ok": false
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "log",
+          "description": "Confirm no new PERMISSION_DENIED events for the service account after the change",
+          "query": null,
+          "success_criterion": "no log entries with severity=ERROR and message containing 'PERMISSION_DENIED' for sa-ingest@fedex-sim.iam",
+          "query_guard_ok": null
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c1 passed",
+        "c2 passed"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "New PERMISSION_DENIED events appear for sa-ingest@fedex-sim.iam after the change",
+        "Unexpected access granted to other principals"
+      ],
+      "steps": [
+        "gcloud iam roles update roles/bigquery.dataEditor --remove-permissions=bigquery.tables.updateData"
+      ],
+      "estimated_minutes": 15,
+      "reversibility": "reversible",
+      "data_side_effects": "Permission removal re‑applies previous denial for all role members",
+      "evidence_ids": [
+        "ev_012"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Create a dedicated custom role containing only bigquery.tables.updateData and assign it to the service account",
+        "why_not": "Would require additional role management and does not immediately restore the broken pipeline; higher operational overhead"
+      }
+    ],
+    "preconditions": [
+      "IAM Admin approval obtained",
+      "Change window approved by SRE team",
+      "Notify security owner of the role modification"
+    ],
+    "risk_tier": "critical",
+    "reversibility": "reversible",
+    "confidence": 0.55,
+    "abstained": false,
+    "missing_evidence": [
+      "Exact IAM audit log entry showing the revocation timestamp for bigquery.tables.updateData",
+      "Log entry confirming ingest_rates task attempted a BigQuery write that failed with PERMISSION_DENIED"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_003",
+      "ev_004",
+      "ev_008",
+      "ev_012"
+    ],
+    "verifier_notes": [
+      "risk tier computed: critical (high-risk action class: restore_permission; root-cause confidence 0.55 (+1))"
+    ],
+    "rejected_claims": [
+      {
+        "claim": "validation query c1: SELECT permission FROM UNNEST((SELECT permissions FROM `gcp_iam.role_definitions` WHERE role_id='roles/bigquery.dataEditor')) WHERE permission='bigquery.tables.",
+        "reason": "rejected by SQL guard: sql: unparseable SQL rejected (ParseError)"
+      }
+    ],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
+    }
+  },
+  "evidence_index": [
+    {
+      "id": "ev_012",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-26T09:09:43.719Z",
+      "summary": "2 tickets: Planned maintenance window; SEC-604: least-privilege review of BigQuery roles",
+      "raw_ref": "evidence/ev_012.json"
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:09:43.250Z",
+      "summary": "995 audit events, statuses {'OK': 27, 'PERMISSION_DENIED': 3} | PERMISSION GAP: sa-ingest@fedex-sim.iam lacks bigquery.tables.updateData: current roles ['roles/bigquery.dataEditor', 'roles/bigquery.jobUser', 'roles/storage.objectViewer', 'roles/partnerapi.rateReader'] do not grant it (granted by no listed role); last OK at 09:37:58; 12:26:33 sa-ingest@fedex-sim.iam bigquery.tables.updateData PERMISSION_DENIED; 12:28:25 sa-ingest@fedex-sim.iam bigquery.tables.updateData PERMISSION_DENIED; 12:28:50 sa-ingest@fedex-sim.iam bigquery.tables.updateData PERMISSION_DENIED",
+      "raw_ref": "evidence/ev_008.json"
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:09:42.766Z",
+      "summary": "task_runs states {'success': 87, 'failed': 1, 'upstream_failed': 2}; non-success: dq_tests=upstream_failed (upstream failed: mart_revenue_daily); mart_revenue_daily=upstream_failed (upstream failed: ingest_rates); ingest_rates=failed (CloudError: PERMISSION_DENIED: Permission 'bigquery.tables.updateData' denied o…)",
+      "raw_ref": "evidence/ev_003.json"
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:09:42.794Z",
+      "summary": "2 log lines matched (levels {'WARN': 2}); 12:35:51 WARN orchestrator/mart_revenue_daily: [2026-12-26T12:35:51.650Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 12:45:15 WARN orchestrator/dq_tests: [2026-12-26T12:45:15.703Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…",
+      "raw_ref": "evidence/ev_004.json"
+    },
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-26T09:09:42.687Z",
+      "summary": "alert alr_0001: check=freshness labels={'table': 'marts.revenue_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json"
+    },
+    {
+      "id": "diagnosis.affected_components",
+      "tool": "",
+      "source": "",
+      "retrieved_at": "",
+      "summary": "cited but not present in the diagnosis evidence",
+      "raw_ref": ""
+    }
+  ],
+  "decisions": [],
+  "supersedes": null,
+  "content_sha256": "8063a75baeac4c4ef9aca1fcbbaa8b3f06af0086e21fa18aa16494aec474079b"
+}

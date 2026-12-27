@@ -1,0 +1,142 @@
+{
+ "id": "ev_015",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT * FROM raw.scan_events WHERE scan_source IS NULL LIMIT 10",
+  "max_rows": 10
+ },
+ "retrieved_at": "2026-12-25T13:47:56.192Z",
+ "ok": true,
+ "summary": "10 rows, columns ['event_id', 'shipment_id', 'hub_id', 'event_type', 'event_ts', 'scan_source', 'exception_code', '_ingested_at', '_batch_id']; [[\"FX100125-00\", \"FX100125\", \"EWR\", \"PICKED_UP\", \"2026-12-25T15:29:10.849Z\", null, null, \"2026-12-25T15:45:45.510Z\", \"scans_run_0005\"], [\"FX100320-00\", \"FX100320\", \"DXB\", \"PICKED_UP\", \"2026-12-25T15:29:45.054Z\", null, null, \"2026-12-25T15:\u2026",
+ "source": "duckdb:raw.scan_events",
+ "data": {
+  "columns": [
+   "event_id",
+   "shipment_id",
+   "hub_id",
+   "event_type",
+   "event_ts",
+   "scan_source",
+   "exception_code",
+   "_ingested_at",
+   "_batch_id"
+  ],
+  "rows": [
+   [
+    "FX100125-00",
+    "FX100125",
+    "EWR",
+    "PICKED_UP",
+    "2026-12-25T15:29:10.849Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100320-00",
+    "FX100320",
+    "DXB",
+    "PICKED_UP",
+    "2026-12-25T15:29:45.054Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100181-04",
+    "FX100181",
+    "MEM",
+    "OUT_FOR_DELIVERY",
+    "2026-12-25T15:29:57.877Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100312-00",
+    "FX100312",
+    "DXB",
+    "PICKED_UP",
+    "2026-12-25T15:34:25.326Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100037-02",
+    "FX100037",
+    "MEM",
+    "DEPARTED_HUB",
+    "2026-12-25T15:37:49.017Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100300-00",
+    "FX100300",
+    "DXB",
+    "PICKED_UP",
+    "2026-12-25T15:42:16.067Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100227-02",
+    "FX100227",
+    "EWR",
+    "DEPARTED_HUB",
+    "2026-12-25T15:44:01.700Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100254-01",
+    "FX100254",
+    "MEM",
+    "ARRIVED_HUB",
+    "2026-12-25T15:44:15.230Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100282-00",
+    "FX100282",
+    "EWR",
+    "PICKED_UP",
+    "2026-12-25T15:45:21.631Z",
+    null,
+    null,
+    "2026-12-25T15:45:45.510Z",
+    "scans_run_0005"
+   ],
+   [
+    "FX100174-02",
+    "FX100174",
+    "DXB",
+    "DEPARTED_HUB",
+    "2026-12-25T15:49:30.536Z",
+    null,
+    null,
+    "2026-12-25T16:04:05.350Z",
+    "scans_run_0006"
+   ]
+  ],
+  "row_count": 10,
+  "truncated": false,
+  "tables": [
+   "raw.scan_events"
+  ]
+ }
+}

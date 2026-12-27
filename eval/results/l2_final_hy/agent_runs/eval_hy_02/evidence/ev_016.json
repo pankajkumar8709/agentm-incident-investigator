@@ -1,0 +1,18 @@
+{
+ "id": "ev_016",
+ "tool": "get_lineage",
+ "args": {
+  "node": "models/staging/stg_scan_events.sql"
+ },
+ "retrieved_at": "2026-12-26T09:06:24.616Z",
+ "ok": true,
+ "summary": "models/staging/stg_scan_events.sql: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "models/staging/stg_scan_events.sql",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 10
+ }
+}

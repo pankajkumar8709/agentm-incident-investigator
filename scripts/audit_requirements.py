@@ -320,7 +320,7 @@ def pdf_page_count(path: Path) -> tuple[int | None, str]:
 def check_deliverables() -> None:
     need = {"README": "README.md", "design doc (md)": "docs/design.md", "design doc (pdf)": "docs/design.pdf", "usage declaration": "docs/usage.md",
             "presentation (pptx)": "docs/AgentM_presentation.pptx", "presentation (pdf)": "docs/AgentM_presentation.pdf", "demo script": "docs/demo_script.md",
-            "demo video": "docs/video/agentm_demo_voiceover.mp4", "example packages": "docs/examples/README.md", "one-command setup": "scripts/setup.ps1",
+            "demo video (Level 01 + 02)": "docs/video/agentm_level2_demo.mp4", "example packages": "docs/examples/README.md", "one-command setup": "scripts/setup.ps1",
             "one-command demo": "scripts/run_demo.ps1", "licence": "LICENSE", "third-party attributions": "THIRD_PARTY.md"}
     miss = [k for k, v in need.items() if not (ROOT / v).exists()]
     rec("D2", not miss, "deliverable files present (README, design doc, usage, deck, demo script/video, examples, setup, licence, attributions)", f"missing: {miss or 'none'}")

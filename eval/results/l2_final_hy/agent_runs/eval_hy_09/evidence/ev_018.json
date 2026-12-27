@@ -1,0 +1,68 @@
+{
+ "id": "ev_018",
+ "tool": "describe_schema",
+ "args": {
+  "table": "staging.scan_events"
+ },
+ "retrieved_at": "2026-12-26T09:19:30.590Z",
+ "ok": true,
+ "summary": "staging.scan_events(event_id, shipment_id, hub_id, event_type, event_ts, scan_source, exception_code, _ingested_at) rows=498",
+ "source": "duckdb:information_schema",
+ "data": {
+  "tables": {
+   "staging.scan_events": [
+    {
+     "column": "event_id",
+     "type": "VARCHAR",
+     "nullable": "YES",
+     "pos": 1
+    },
+    {
+     "column": "shipment_id",
+     "type": "VARCHAR",
+     "nullable": "YES",
+     "pos": 2
+    },
+    {
+     "column": "hub_id",
+     "type": "VARCHAR",
+     "nullable": "YES",
+     "pos": 3
+    },
+    {
+     "column": "event_type",
+     "type": "VARCHAR",
+     "nullable": "YES",
+     "pos": 4
+    },
+    {
+     "column": "event_ts",
+     "type": "TIMESTAMP",
+     "nullable": "YES",
+     "pos": 5
+    },
+    {
+     "column": "scan_source",
+     "type": "VARCHAR",
+     "nullable": "YES",
+     "pos": 6
+    },
+    {
+     "column": "exception_code",
+     "type": "VARCHAR",
+     "nullable": "YES",
+     "pos": 7
+    },
+    {
+     "column": "_ingested_at",
+     "type": "VARCHAR",
+     "nullable": "YES",
+     "pos": 8
+    }
+   ]
+  },
+  "row_counts": {
+   "staging.scan_events": 498
+  }
+ }
+}

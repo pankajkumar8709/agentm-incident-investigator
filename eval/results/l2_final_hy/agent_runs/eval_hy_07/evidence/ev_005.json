@@ -1,0 +1,78 @@
+{
+ "id": "ev_005",
+ "tool": "git_log",
+ "args": {
+  "repo": "code",
+  "since": "2026-12-12T12:04:02.556Z",
+  "limit": 15
+ },
+ "retrieved_at": "2026-12-26T09:15:47.763Z",
+ "ok": true,
+ "summary": "6 commits in code: 36fc9d8d 2026-12-17T11:46:43 ingestion: fail fast when the worker ephemeral disk is full [ingestion/common.py]; 7c40cd59 2026-12-26T06:03:34 dag: back to 120s timeout [pipeline/dag.py]; d3cdfda6 2026-12-23T05:23:34 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; a324d29a 2026-12-20T06:31:34 schema.yml: hub_id is required, restore not_null [models/schema.yml]",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commits": [
+   {
+    "sha": "36fc9d8d57a0d398786d6f0d288a346a794d6281",
+    "author": "Marcus Webb",
+    "date": "2026-12-17T11:46:43Z",
+    "subject": "ingestion: fail fast when the worker ephemeral disk is full",
+    "body": "",
+    "files": [
+     "M\tingestion/common.py"
+    ]
+   },
+   {
+    "sha": "7c40cd59c5bda37838fbb316ca2a033771df834f",
+    "author": "Priya Raman",
+    "date": "2026-12-26T06:03:34Z",
+    "subject": "dag: back to 120s timeout",
+    "body": "",
+    "files": [
+     "M\tpipeline/dag.py"
+    ]
+   },
+   {
+    "sha": "d3cdfda6d2711f2ddaa139fa7556c0e1e4d774d5",
+    "author": "Priya Raman",
+    "date": "2026-12-23T05:23:34Z",
+    "subject": "dag: bump task timeout while debugging slow runs",
+    "body": "",
+    "files": [
+     "M\tpipeline/dag.py"
+    ]
+   },
+   {
+    "sha": "a324d29a5598e282598d1508021a6d8203db7b50",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-20T06:31:34Z",
+    "subject": "schema.yml: hub_id is required, restore not_null",
+    "body": "",
+    "files": [
+     "M\tmodels/schema.yml"
+    ]
+   },
+   {
+    "sha": "6d199155841b87580be4878f8cb7d66843225f60",
+    "author": "Lena Hoffmann",
+    "date": "2026-12-17T04:39:34Z",
+    "subject": "schema.yml: relax hub_id not_null on scan events",
+    "body": "",
+    "files": [
+     "M\tmodels/schema.yml"
+    ]
+   },
+   {
+    "sha": "2d8c20dbd4ce9d203b227541a4e0bebd5f408143",
+    "author": "Diego Alvarez",
+    "date": "2026-12-14T02:47:34Z",
+    "subject": "ingest_shipments: remove noqa, lint is clean",
+    "body": "",
+    "files": [
+     "M\tingestion/ingest_shipments.py"
+    ]
+   }
+  ]
+ }
+}

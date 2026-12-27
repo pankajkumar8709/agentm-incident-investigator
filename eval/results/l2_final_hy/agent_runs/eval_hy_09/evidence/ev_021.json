@@ -1,0 +1,27 @@
+{
+ "id": "ev_021",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT count(*) AS n_null FROM raw.scan_events WHERE scan_source IS NULL",
+  "max_rows": 10
+ },
+ "retrieved_at": "2026-12-26T09:20:25.406Z",
+ "ok": true,
+ "summary": "1 rows, columns ['n_null']; [[21]]",
+ "source": "duckdb:raw.scan_events",
+ "data": {
+  "columns": [
+   "n_null"
+  ],
+  "rows": [
+   [
+    21
+   ]
+  ],
+  "row_count": 1,
+  "truncated": false,
+  "tables": [
+   "raw.scan_events"
+  ]
+ }
+}

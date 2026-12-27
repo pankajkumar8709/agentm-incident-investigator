@@ -1,0 +1,155 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "dq_tests"
+ },
+ "retrieved_at": "2026-12-26T09:04:33.403Z",
+ "ok": true,
+ "summary": "10 log lines matched (levels {'ERROR': 10}); 12:04:36 ERROR transform/dq_tests: Data test failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); 12:04:36 ERROR transform/dq_tests: Data test failed: freshness raw.scan_events: newest _ingested_at is 1 min old (> 0); 12:04:36 ERROR orchestrator/dq_tests: [2026-12-26T12:04:36.917Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026; 12:05:22 ERROR transform/dq_tests: Data test failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0)",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-26T12:04:36.214Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:04:36.286Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: freshness raw.scan_events: newest _ingested_at is 1 min old (> 0)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:04:36.943Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-26T12:04:36.917Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); freshness raw.scan_events: newest _ingested_at is 1 min old (> 0)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 1,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); freshness raw.scan_events: newest _ingested_at is 1 min old (> 0)\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); freshness raw.scan_events: newest _ingested_at is 1 min old (> 0)\n"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:05:22.830Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:05:22.873Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: freshness raw.scan_events: newest _ingested_at is 2 min old (> 0)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:05:23.356Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-26T12:05:23.341Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); freshness raw.scan_events: newest _ingested_at is 2 min old (> 0)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 2,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); freshness raw.scan_events: newest _ingested_at is 2 min old (> 0)\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 2 min old (> 0); freshness raw.scan_events: newest _ingested_at is 2 min old (> 0)\n"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:06:02.202Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: freshness raw.shipments: newest _ingested_at is 3 min old (> 0)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:06:02.257Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: freshness raw.scan_events: newest _ingested_at is 3 min old (> 0)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:06:02.691Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-26T12:06:02.674Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 3 min old (> 0); freshness raw.scan_events: newest _ingested_at is 3 min old (> 0)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 3,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 3 min old (> 0); freshness raw.scan_events: newest _ingested_at is 3 min old (> 0)\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 3 min old (> 0); freshness raw.scan_events: newest _ingested_at is 3 min old (> 0)\n"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:06:02.768Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-26T12:06:02.753Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=dq_tests",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   }
+  ],
+  "matched": 10,
+  "by_level": {
+   "ERROR": 10
+  },
+  "first_ts": "2026-12-26T12:04:36.214Z",
+  "last_ts": "2026-12-26T12:06:02.768Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

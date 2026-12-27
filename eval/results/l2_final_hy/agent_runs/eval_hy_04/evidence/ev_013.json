@@ -1,0 +1,18 @@
+{
+ "id": "ev_013",
+ "tool": "get_lineage",
+ "args": {
+  "node": "dq_tests"
+ },
+ "retrieved_at": "2026-12-26T09:07:15.678Z",
+ "ok": true,
+ "summary": "dq_tests: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "dq_tests",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

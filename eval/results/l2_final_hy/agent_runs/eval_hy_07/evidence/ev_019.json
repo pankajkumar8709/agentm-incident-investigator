@@ -1,0 +1,18 @@
+{
+ "id": "ev_019",
+ "tool": "get_lineage",
+ "args": {
+  "node": "composer worker ephemeral disk (connections.yaml)"
+ },
+ "retrieved_at": "2026-12-26T09:16:28.371Z",
+ "ok": true,
+ "summary": "composer worker ephemeral disk (connections.yaml): upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "composer worker ephemeral disk (connections.yaml)",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

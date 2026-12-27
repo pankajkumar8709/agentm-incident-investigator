@@ -1,0 +1,112 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-26T09:14:11.584Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=freshness labels={'table': 'staging.shipments'}; 8 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-26T15:15:37.718Z",
+   "source": "monitor",
+   "check": "freshness",
+   "title": "Stale data: staging.shipments",
+   "description": "staging.shipments has not been refreshed for 211 minutes (threshold 60).",
+   "severity_hint": "high",
+   "labels": {
+    "table": "staging.shipments"
+   },
+   "window": {
+    "start": "2026-12-26T14:45:37.718Z",
+    "end": "2026-12-26T15:15:37.718Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-26T15:15:37.718Z",
+    "check": "freshness",
+    "title": "Stale data: staging.scan_events",
+    "severity_hint": "high",
+    "labels": {
+     "table": "staging.scan_events"
+    }
+   },
+   {
+    "alert_id": "alr_0003",
+    "ts": "2026-12-26T15:15:37.718Z",
+    "check": "freshness",
+    "title": "Stale data: staging.hub_status",
+    "severity_hint": "high",
+    "labels": {
+     "table": "staging.hub_status"
+    }
+   },
+   {
+    "alert_id": "alr_0004",
+    "ts": "2026-12-26T15:15:37.718Z",
+    "check": "freshness",
+    "title": "Stale data: marts.delivery_sla",
+    "severity_hint": "high",
+    "labels": {
+     "table": "marts.delivery_sla"
+    }
+   },
+   {
+    "alert_id": "alr_0005",
+    "ts": "2026-12-26T15:15:37.718Z",
+    "check": "freshness",
+    "title": "Stale data: marts.hub_throughput",
+    "severity_hint": "high",
+    "labels": {
+     "table": "marts.hub_throughput"
+    }
+   },
+   {
+    "alert_id": "alr_0006",
+    "ts": "2026-12-26T15:15:37.718Z",
+    "check": "freshness",
+    "title": "Stale data: marts.revenue_daily",
+    "severity_hint": "high",
+    "labels": {
+     "table": "marts.revenue_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0007",
+    "ts": "2026-12-26T15:15:37.718Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_rates",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_rates",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0008",
+    "ts": "2026-12-26T15:15:37.718Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_scans",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_scans",
+     "dag": "logistics_daily"
+    }
+   },
+   {
+    "alert_id": "alr_0009",
+    "ts": "2026-12-26T15:15:37.718Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_shipments",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_shipments",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

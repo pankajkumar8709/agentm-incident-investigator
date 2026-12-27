@@ -1,0 +1,493 @@
+{
+  "incident_id": "eval_hy_06",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_pipeline",
+    "severity": "high",
+    "reasons": [
+      "ev_003",
+      "ev_004",
+      "ev_011",
+      "ev_013",
+      "staging.shipments is upstream of downstream marts (delivery_sla, revenue_daily) so its staleness impacts key business reports",
+      "investigation stopped: h1 confirmed by multiple direct sources; others unsupported or refuted"
+    ]
+  },
+  "root_cause": {
+    "summary": "The ingest_shipments task failed with a RuntimeError because the warehouse was locked by another process, preventing the staging.shipments table from being refreshed.",
+    "component": "ingest_shipments task",
+    "confidence": 0.96,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.667,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 1.0,
+      "llm_self_assessment": 0.87,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [],
+      "independent_source_families": [
+        "logs",
+        "state",
+        "tickets"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": false,
+        "trigger_has_change_artifact": false
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_003",
+        "ev_004",
+        "ev_011",
+        "ev_013",
+        "ev_015",
+        "ev_016"
+      ],
+      "scoring_evidence": [
+        "ev_003",
+        "ev_004",
+        "ev_013",
+        "ev_015",
+        "ev_016"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Trigger: Warehouse lock caused a RuntimeError in ingest_shipments",
+      "evidence_ids": [
+        "ev_016"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism: The task crashed, marking ingest_shipments as failed and upstream_failed for downstream tasks",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom: staging.shipments was not refreshed, leading to upstream_failed status for dependent marts",
+      "evidence_ids": [
+        "ev_003",
+        "ev_004"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert: Freshness monitor fired a stale-data alert for staging.shipments",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-26T12:03:32.021Z",
+      "event": "ingest_shipments task failed with RuntimeError (warehouse locked)",
+      "evidence_ids": [
+        "ev_016"
+      ]
+    },
+    {
+      "ts": "2026-12-26T15:15:32.645Z",
+      "event": "Pipeline run reported upstream_failed for ingest_shipments and downstream marts",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "ts": "2026-12-26T15:15:37.718Z",
+      "event": "Freshness alert fired for staging.shipments (stale 211 minutes)",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "staging.shipments",
+    "ingest_shipments",
+    "marts.delivery_sla",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "raw.shipments",
+      "ingest_shipments"
+    ],
+    "downstream": [
+      "marts.delivery_sla",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The source batch for staging.shipments was not ingested because a scheduled maintenance window on the source scanner prevented new batches from arriving, causing upstream ingestion and scan tasks to fail and the table to become stale.",
+      "status": "confirmed",
+      "confidence": 0.96,
+      "evidence_ids": [
+        "ev_003",
+        "ev_004",
+        "ev_011",
+        "ev_013",
+        "ev_015"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A recent increase in the DAG timeout caused the ingest_shipments task to time out and fail, leading to downstream failures and stale data.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_015",
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A change to the alert thresholds made the freshness check too sensitive, triggering a stale alert even though data was up to date.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "A schema change removed a required column, causing ingestion to drop rows and the table to appear stale.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-26T09:14:11.590Z",
+      "summary": "alert alr_0001: check=freshness labels={'table': 'staging.shipments'}; 8 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:14:11.619Z",
+      "summary": "freshness_seconds: insufficient data (window n=0, baseline n=7); cannot judge abnormality.",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:14:11.666Z",
+      "summary": "task_runs states {'success': 80, 'failed': 3, 'upstream_failed': 7}; non-success: dq_tests=upstream_failed (upstream failed: mart_delivery_sla, mart_hub_throughput, mart_revenue_daily); stg_hub_status=upstream_failed (upstream failed: ingest_shipments, stg_scan_events); mart_revenue_daily=upstream_failed (upstream failed: ingest_rates, stg_shipments); mart_hub_throughput=upstream_failed (upstream failed: stg_scan_events)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:14:11.711Z",
+      "summary": "4 log lines matched (levels {'WARN': 4}); 15:15:29 WARN orchestrator/mart_hub_throughput: [2026-12-26T15:15:29.066Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 15:15:30 WARN orchestrator/mart_revenue_daily: [2026-12-26T15:15:30.318Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 15:15:31 WARN orchestrator/stg_hub_status: [2026-12-26T15:15:31.469Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 15:15:32 WARN orchestrator/dq_tests: [2026-12-26T15:15:32.709Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:14:11.902Z",
+      "summary": "5 commits in code: 7c40cd59 2026-12-26T06:03:34 dag: back to 120s timeout [pipeline/dag.py]; d3cdfda6 2026-12-23T05:23:34 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; a324d29a 2026-12-20T06:31:34 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 6d199155 2026-12-17T04:39:34 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:14:12.035Z",
+      "summary": "2 commits in config: 63fa90c0 2026-12-23T06:03:34 README: describe config files []; 1d25ce03 2026-12-16T16:59:49 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:14:12.198Z",
+      "summary": "diff 2d8c20dbd4 (2 changed lines): -from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records  # noqa | +from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:14:12.336Z",
+      "summary": "diff 1d25ce03c1 (10 changed lines): -  max_null_rate: 0.02 | +  max_null_rate: 0.01 | -  row_count_drop_pct: 25 | +  row_count_drop_pct: 20 | -  quota_used_pct: 90 | -  freshness_minutes: 90",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:14:12.377Z",
+      "summary": "943 audit events, statuses {'OK': 30}; 09:34:54 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-26T09:14:12.402Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:14:12.419Z",
+      "summary": "staging.shipments: upstream=['raw.shipments', 'ingest_shipments'] downstream=['marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:14:12.430Z",
+      "summary": "dq_tests: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-26T09:14:12.802Z",
+      "summary": "2 tickets: Planned maintenance window; Null rate alert noisy",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-26T09:14:12.818Z",
+      "summary": "4 similar past incidents: Null customer_id spike; Freshness threshold too tight; Late source batches caused freshness alert",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "query_logs",
+      "source": "logs/ingest.jsonl",
+      "retrieved_at": "2026-12-26T09:14:15.638Z",
+      "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:14:16.646Z",
+      "summary": "task_runs states {'failed': 1}; non-success: ingest_shipments=failed (RuntimeError: warehouse is locked by another process)",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:14:28.704Z",
+      "summary": "task_runs states {}; non-success: none",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_018",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:14:58.678Z",
+      "summary": "ingest_shipments task: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_018.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Logs identifying which process held the warehouse lock at 2026-12-26T12:03:32Z would confirm the root cause definitively."
+  ],
+  "security_notes": [],
+  "recommendation": {
+    "incident_id": "eval_hy_06",
+    "kind": "investigate_further",
+    "summary": "Warehouse lock prevented ingest_shipments from refreshing staging.shipments, causing downstream freshness alert. The lock holder process has not been identified, so the exact remediation cannot be scripted yet.",
+    "steps": [],
+    "risks": [],
+    "impact": {
+      "affected_components": [
+        "staging.shipments",
+        "ingest_shipments",
+        "marts.delivery_sla",
+        "marts.revenue_daily"
+      ],
+      "upstream": [
+        "raw.shipments",
+        "ingest_shipments"
+      ],
+      "downstream": [
+        "marts.delivery_sla",
+        "marts.revenue_daily"
+      ],
+      "change_blast_radius": "",
+      "user_visible_effect": "",
+      "urgency": "medium",
+      "cost_of_inaction": "",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components"
+      ]
+    },
+    "validation": {
+      "pre_checks": [],
+      "post_checks": [],
+      "observation_window_minutes": 30,
+      "success_criteria": []
+    },
+    "rollback": {
+      "trigger_conditions": [],
+      "steps": [],
+      "estimated_minutes": null,
+      "reversibility": "reversible",
+      "data_side_effects": "",
+      "evidence_ids": []
+    },
+    "alternatives": [
+      {
+        "description": "Propose a fix from the leading hypothesis",
+        "why_not": "The hypothesis is not confirmed by retrieved artifacts; a guessed fix could mask the true cause."
+      }
+    ],
+    "preconditions": [
+      "Run the read-only checks listed under missing_evidence and re-run the investigation."
+    ],
+    "risk_tier": "low",
+    "reversibility": "reversible",
+    "confidence": 0.96,
+    "abstained": true,
+    "missing_evidence": [
+      "Identify the specific process or session that held the warehouse lock at 2026-12-26T12:03:32Z to confirm the lock source",
+      "the model found the evidence insufficient for a fix",
+      "Logs identifying which process held the warehouse lock at 2026-12-26T12:03:32Z would confirm the root cause definitively.",
+      "earliest failed task run with error text",
+      "timeline showing the first failure precedes the alert"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_003",
+      "ev_004",
+      "ev_016"
+    ],
+    "verifier_notes": [
+      "risk tier computed: low (non-remediation recommendation)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_06_1",
+    "expires_at": "2026-12-27T09:15:33Z",
+    "content_sha256": "f5a40d909c65edc88e9284a042fe982f5cc90c9d6d0a2c85ed2c72f5a63e247c"
+  }
+}

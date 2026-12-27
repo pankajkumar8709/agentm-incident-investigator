@@ -1,0 +1,157 @@
+{
+ "id": "ev_012",
+ "tool": "profile_column",
+ "args": {
+  "table": "staging.shipments",
+  "column": "service_level",
+  "test": "accepted_values"
+ },
+ "retrieved_at": "2026-12-25T13:37:54.113Z",
+ "ok": true,
+ "summary": "staging.shipments.service_level: 381 rows; null_rate=0.0 distinct=4 min=EXPRESSSAVER max=STANDARDOVERNIGHT; accepted_values: 252 offending rows (values 'EXPRESSSAVER'x96, 'STANDARDOVERNIGHT'x94, 'PRIORITYOVERNIGHT'x62) outside accepted set ['PRIORITY_OVERNIGHT', 'STANDARD_OVERNIGHT', 'EXPRESS_SAVER', 'GROUND']; offending rows span 2026-12-25 14:11:22..2026-12-25 16:41:22 by _ingested_at; not present upstream in raw.shipments",
+ "source": "duckdb:staging.shipments",
+ "data": {
+  "table": "staging.shipments",
+  "column": "service_level",
+  "dtype": "VARCHAR",
+  "definition": {
+   "tests": [
+    {
+     "kind": "accepted_values",
+     "column": "service_level",
+     "source": "models/schema.yml",
+     "values": [
+      "PRIORITY_OVERNIGHT",
+      "STANDARD_OVERNIGHT",
+      "EXPRESS_SAVER",
+      "GROUND"
+     ]
+    }
+   ],
+   "sql_tests": [],
+   "files": [
+    "models/schema.yml"
+   ]
+  },
+  "batch_column": null,
+  "ts_column": "_ingested_at",
+  "rows": 381,
+  "stats": {
+   "rows": 381,
+   "nulls": 0,
+   "null_rate": 0.0,
+   "distinct": 4,
+   "min": "EXPRESSSAVER",
+   "max": "STANDARDOVERNIGHT"
+  },
+  "top_values": [
+   [
+    "GROUND",
+    129
+   ],
+   [
+    "EXPRESSSAVER",
+    96
+   ],
+   [
+    "STANDARDOVERNIGHT",
+    94
+   ],
+   [
+    "PRIORITYOVERNIGHT",
+    62
+   ]
+  ],
+  "offending": [
+   {
+    "test": "accepted_values",
+    "count": 252,
+    "rate": 0.6614,
+    "accepted": [
+     "PRIORITY_OVERNIGHT",
+     "STANDARD_OVERNIGHT",
+     "EXPRESS_SAVER",
+     "GROUND"
+    ],
+    "values": [
+     [
+      "EXPRESSSAVER",
+      96
+     ],
+     [
+      "STANDARDOVERNIGHT",
+      94
+     ],
+     [
+      "PRIORITYOVERNIGHT",
+      62
+     ]
+    ],
+    "samples": [
+     {
+      "shipment_id": "FX100000",
+      "service_level": "EXPRESSSAVER",
+      "_ingested_at": "2026-12-25T14:11:22.615Z"
+     },
+     {
+      "shipment_id": "FX100002",
+      "service_level": "STANDARDOVERNIGHT",
+      "_ingested_at": "2026-12-25T14:11:22.615Z"
+     },
+     {
+      "shipment_id": "FX100003",
+      "service_level": "PRIORITYOVERNIGHT",
+      "_ingested_at": "2026-12-25T14:11:22.615Z"
+     },
+     {
+      "shipment_id": "FX100004",
+      "service_level": "PRIORITYOVERNIGHT",
+      "_ingested_at": "2026-12-25T14:11:22.615Z"
+     },
+     {
+      "shipment_id": "FX100006",
+      "service_level": "PRIORITYOVERNIGHT",
+      "_ingested_at": "2026-12-25T14:11:22.615Z"
+     }
+    ],
+    "ts_column": "_ingested_at",
+    "first_bad_ts": "2026-12-25 14:11:22.615",
+    "last_bad_ts": "2026-12-25 16:41:22.511",
+    "before_first_bad": {
+     "rows": 0,
+     "bad": 0,
+     "last_ts": null
+    },
+    "last_good_ts": null,
+    "since_first_bad": {
+     "rows": 381,
+     "bad": 252,
+     "bad_rate": 0.6614
+    },
+    "window_compare": {
+     "alert_window": {
+      "rows": 23,
+      "bad": 17
+     },
+     "previous_window": {
+      "rows": 23,
+      "bad": 15
+     }
+    },
+    "batches": [],
+    "upstream": [
+     {
+      "table": "raw.shipments",
+      "has_column": true,
+      "offending_rows": 0,
+      "batch_column": "_batch_id",
+      "ts_column": "_ingested_at",
+      "produced_by": [
+       "ingest_shipments"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

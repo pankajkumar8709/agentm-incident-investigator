@@ -1,0 +1,483 @@
+{
+  "incident_id": "eval_hy_02",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "sql_transformation",
+    "severity": "high",
+    "reasons": [
+      "ev_003",
+      "ev_005",
+      "ev_007",
+      "Downstream models failed, causing high‑severity DAG failure and business impact",
+      "investigation stopped: Root cause confirmed by commit and error logs"
+    ]
+  },
+  "root_cause": {
+    "summary": "Commit 68ac9e13 renamed the staging model file stg_scan_events.sql to stg_scan_events_v2.sql, so downstream models that still reference the original name (stg_scan_events) could not resolve the dependency and crashed.",
+    "component": "models/staging/stg_scan_events.sql",
+    "confidence": 0.49,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.0,
+      "llm_self_assessment": 0.95,
+      "trigger_mechanism_provenance": 0.4,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "triage says app_code_defect",
+        "sweep signature says app_code_defect",
+        "domain was changed by reconciliation"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "trigger_unproven<=0.55",
+        "ambiguous_domain_pair-0.06"
+      ],
+      "independent_source_families": [
+        "git:code",
+        "logs",
+        "state"
+      ],
+      "provenance": {
+        "trigger_level": 0,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": true,
+        "trigger_has_change_artifact": false
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_003",
+        "ev_004",
+        "ev_005",
+        "ev_007"
+      ],
+      "scoring_evidence": [
+        "ev_003",
+        "ev_004",
+        "ev_005",
+        "ev_007"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Trigger: code commit 68ac9e13 (2026-12-26T11:46:46) renamed stg_scan_events model to stg_scan_events_v2.",
+      "evidence_ids": [
+        "ev_005",
+        "ev_007"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Mechanism: app_code_defect – downstream models (mart_delivery_sla, stg_hub_status, mart_hub_throughput) still reference the old model name, leading to TransformError \"unknown model 'stg_scan_events'\".",
+      "evidence_ids": [
+        "ev_003",
+        "ev_004"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Symptom: task failures for mart_delivery_sla (and upstream models) during the logistics_daily DAG run.",
+      "evidence_ids": [
+        "ev_001",
+        "ev_003"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Alert: alr_0001 – task_failure alert for mart_delivery_sla.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-26T11:46:46Z",
+      "event": "Commit 68ac9e13 renamed stg_scan_events model",
+      "evidence_ids": [
+        "ev_005",
+        "ev_007"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:03:42Z",
+      "event": "Orchestrator logs show TransformError for mart_delivery_sla",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:04:12Z",
+      "event": "Pipeline run errors for stg_hub_status and mart_hub_throughput (unknown model)",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:04:41Z",
+      "event": "Alert alr_0001 fired (task_failure)",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "mart_delivery_sla",
+    "stg_hub_status",
+    "mart_hub_throughput"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": []
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Commit 68ac9e13 renamed model stg_scan_events to stg_scan_events_v2, breaking downstream models that still reference the old name.",
+      "status": "confirmed",
+      "confidence": 0.49,
+      "evidence_ids": [
+        "ev_003",
+        "ev_005",
+        "ev_007"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "Missing source batch caused downstream models to fail due to lack of data.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "A partner API outage caused downstream models to fail.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "An IAM permission was revoked, preventing access to the staging model.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "A schema contract change dropped a column used by downstream models.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "A recent commit changed a transformation query (join/filter/aggregation/syntax) so its output is wrong or it fails.",
+      "status": "open",
+      "confidence": 0.4,
+      "evidence_ids": []
+    },
+    {
+      "id": "h7",
+      "statement": "A join key or filter now duplicates or drops rows, changing row counts and aggregates.",
+      "status": "open",
+      "confidence": 0.25,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-26T09:06:18.324Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'mart_delivery_sla', 'dag': 'logistics_daily'}; 2 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:06:18.349Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:06:18.393Z",
+      "summary": "task_runs states {'success': 86, 'failed': 3, 'upstream_failed': 1}; non-success: dq_tests=upstream_failed (upstream failed: mart_delivery_sla, mart_hub_throughput); stg_hub_status=failed (TransformError: Model 'stg_hub_status' depends on unknown model 'stg_scan_event…); mart_hub_throughput=failed (TransformError: Model 'mart_hub_throughput' depends on unknown model 'stg_scan_…); mart_delivery_sla=failed (TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_ev…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:06:18.462Z",
+      "summary": "13 log lines matched (levels {'ERROR': 12, 'WARN': 1}); 12:03:42 ERROR orchestrator/mart_delivery_sla: [2026-12-26T12:03:42.534Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra…; 12:03:46 ERROR orchestrator/mart_delivery_sla: [2026-12-26T12:03:46.660Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra…; 12:03:50 ERROR orchestrator/mart_delivery_sla: [2026-12-26T12:03:50.767Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra…; 12:03:50 ERROR orchestrator/mart_delivery_sla: [2026-12-26T12:03:50.914Z] {taskinstance.py:1946} ERROR - Marking task as FAILED",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:06:18.630Z",
+      "summary": "6 commits in code: 68ac9e13 2026-12-26T11:46:46 staging: version scan events model (stg_scan_events -> stg_scan_event… [00\tmodels/staging/stg_scan_events.sql\tmodels/staging/stg_scan_events_v2.sql]; 7c40cd59 2026-12-26T06:03:34 dag: back to 120s timeout [pipeline/dag.py]; d3cdfda6 2026-12-23T05:23:34 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; a324d29a 2026-12-20T06:31:34 schema.yml: hub_id is required, restore not_null [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:06:18.749Z",
+      "summary": "2 commits in config: 63fa90c0 2026-12-23T06:03:34 README: describe config files []; 1d25ce03 2026-12-16T16:59:49 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:06:18.876Z",
+      "summary": "diff 68ac9e130e (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:06:18.977Z",
+      "summary": "diff 63fa90c0e7 (0 changed lines): ",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:06:19.021Z",
+      "summary": "985 audit events, statuses {'OK': 30}; 09:34:54 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-26T09:06:19.043Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:06:19.057Z",
+      "summary": "mart_delivery_sla: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:06:19.066Z",
+      "summary": "stg_hub_status: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-26T09:06:19.534Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-26T09:06:19.552Z",
+      "summary": "1 similar past incidents: Mart build failing after model refactor",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:06:22.308Z",
+      "summary": "stg_scan_events: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:06:24.618Z",
+      "summary": "models/staging/stg_scan_events.sql: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Diffs of downstream model files (mart_delivery_sla.sql, stg_hub_status.sql, mart_hub_throughput.sql) to explicitly show they still import 'stg_scan_events'",
+    "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause",
+    "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5', 'h6', 'h7']"
+  ],
+  "security_notes": [],
+  "recommendation": {
+    "incident_id": "eval_hy_02",
+    "kind": "investigate_further",
+    "summary": "Evidence does not support a remediation yet (root-cause confidence 0.49 is below the recommendation threshold 0.55). Gather the missing evidence below with read-only checks first.",
+    "steps": [],
+    "risks": [],
+    "impact": {
+      "affected_components": [
+        "mart_delivery_sla",
+        "stg_hub_status",
+        "mart_hub_throughput"
+      ],
+      "upstream": [],
+      "downstream": [],
+      "change_blast_radius": "",
+      "user_visible_effect": "",
+      "urgency": "medium",
+      "cost_of_inaction": "",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components"
+      ]
+    },
+    "validation": {
+      "pre_checks": [],
+      "post_checks": [],
+      "observation_window_minutes": 30,
+      "success_criteria": []
+    },
+    "rollback": {
+      "trigger_conditions": [],
+      "steps": [],
+      "estimated_minutes": null,
+      "reversibility": "reversible",
+      "data_side_effects": "",
+      "evidence_ids": []
+    },
+    "alternatives": [
+      {
+        "description": "Propose a fix from the leading hypothesis",
+        "why_not": "The hypothesis is not confirmed by retrieved artifacts; a guessed fix could mask the true cause."
+      }
+    ],
+    "preconditions": [
+      "Run the read-only checks listed under missing_evidence and re-run the investigation."
+    ],
+    "risk_tier": "low",
+    "reversibility": "reversible",
+    "confidence": 0.49,
+    "abstained": true,
+    "missing_evidence": [
+      "root-cause confidence 0.49 is below the recommendation threshold 0.55",
+      "Diffs of downstream model files (mart_delivery_sla.sql, stg_hub_status.sql, mart_hub_throughput.sql) to explicitly show they still import 'stg_scan_events'",
+      "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause",
+      "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5', 'h6', 'h7']",
+      "diff of the changed model",
+      "output metric shift beginning at the first run after the commit",
+      "inputs unchanged (rules out data shift)"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_003",
+      "ev_004",
+      "ev_005",
+      "ev_007"
+    ],
+    "verifier_notes": [
+      "risk tier computed: low (non-remediation recommendation)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "deterministic",
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_02_1",
+    "expires_at": "2026-12-27T09:06:24Z",
+    "content_sha256": "71fef2e7e240e8ba3bfdf4edccfc2f84be7fc87648d86e6bc280faed2a229590"
+  }
+}

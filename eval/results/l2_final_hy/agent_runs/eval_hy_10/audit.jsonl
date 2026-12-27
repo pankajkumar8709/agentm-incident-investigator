@@ -1,0 +1,40 @@
+{"ts": "2026-12-26T09:21:55Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-26T09:21:55Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.004}
+{"ts": "2026-12-26T09:21:55Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "table_row_count", "label_contains": "raw.shipments"}, "args_hash": "dc710e03cf13", "ref": "ev_002"}
+{"ts": "2026-12-26T09:21:55Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.022}
+{"ts": "2026-12-26T09:21:55Z", "event": "tool_call", "tool": "get_pipeline_runs", "args": {"limit": 60}, "args_hash": "750d82da0f86", "ref": "ev_003"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "get_pipeline_runs", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.007}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "WARN", "limit": 30, "contains": "raw\\.shipments"}, "args_hash": "cbfb7ce07c22", "ref": "ev_004"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.019}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "WARN", "limit": 30}, "args_hash": "a8266e6702cb", "ref": "ev_005"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.011}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "code", "since": "2026-12-12T12:07:26.851Z", "limit": 15}, "args_hash": "1cb02809b64a", "ref": "ev_006"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.138}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "config", "since": "2026-12-12T12:07:26.851Z", "limit": 10}, "args_hash": "a6e232dcd95c", "ref": "ev_007"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.113}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "git_diff", "args": {"repo": "code", "commit": "2d8c20dbd4ce9d203b227541a4e0bebd5f408143"}, "args_hash": "25ceb58bee09", "ref": "ev_008"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "git_diff", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.113}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "git_diff", "args": {"repo": "config", "commit": "63fa90c0e79c74853d8c0b5cd150cd70453588bd"}, "args_hash": "d6355d1d808c", "ref": "ev_009"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "git_diff", "ok": true, "ref": "ev_009", "flagged": false, "blocked": false, "duration_s": 0.11}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "get_iam_events", "args": {"since": "2026-12-25T11:37:26.000Z", "limit": 30}, "args_hash": "deac0a2edecb", "ref": "ev_010"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "get_iam_events", "ok": true, "ref": "ev_010", "flagged": false, "blocked": false, "duration_s": 0.018}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "get_service_status", "args": {"since": "2026-12-25T11:37:26.000Z"}, "args_hash": "a8d0e2795d70", "ref": "ev_011"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "get_service_status", "ok": true, "ref": "ev_011", "flagged": false, "blocked": false, "duration_s": 0.003}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "raw.shipments"}, "args_hash": "35b38de8f975", "ref": "ev_012"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_012", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "maintenance change planned raw.shipments"}, "args_hash": "22634d775eb9", "ref": "ev_013"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_013", "flagged": false, "blocked": false, "duration_s": 0.241}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "row_count raw.shipments"}, "args_hash": "873428bd9814", "ref": "ev_014"}
+{"ts": "2026-12-26T09:21:56Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_014", "flagged": false, "blocked": false, "duration_s": 0.008}
+{"ts": "2026-12-26T09:21:59Z", "event": "tool_call", "tool": "run_sql_select", "args": {"sql": "SELECT shipment_id, COUNT(*) AS cnt FROM raw.shipments GROUP BY shipment_id HAVING cnt > 1 LIMIT 10", "max_rows": 10}, "args_hash": "c14dde50655f", "ref": "ev_015"}
+{"ts": "2026-12-26T09:22:00Z", "event": "tool_result", "tool": "run_sql_select", "ok": true, "ref": "ev_015", "flagged": false, "blocked": false, "duration_s": 0.336}
+{"ts": "2026-12-26T09:22:01Z", "event": "tool_call", "tool": "query_logs", "args": {"component": "ingest", "level": "ERROR", "contains": "raw.shipments", "since": "2026-12-25T00:00:00Z", "limit": 100}, "args_hash": "9c4fe053479f", "ref": "ev_016"}
+{"ts": "2026-12-26T09:22:01Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_016", "flagged": false, "blocked": false, "duration_s": 0.004}
+{"ts": "2026-12-26T09:22:16Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "table_row_count", "label_contains": "raw.shipments"}, "args_hash": "18a1ac731501", "ref": "ev_017"}
+{"ts": "2026-12-26T09:22:16Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_017", "flagged": false, "blocked": false, "duration_s": 0.007}
+{"ts": "2026-12-26T09:22:39Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "dq_null_rate", "label_contains": "raw.shipments"}, "args_hash": "eeffeb9d8a3a", "ref": "ev_018"}
+{"ts": "2026-12-26T09:22:39Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_018", "flagged": false, "blocked": false, "duration_s": 0.007}
+{"ts": "2026-12-26T09:23:01Z", "event": "tool_call", "tool": "schema_diff", "args": {"table": "raw.shipments", "file": "schema.yaml"}, "args_hash": "a4d1a16c3273", "ref": "ev_019"}
+{"ts": "2026-12-26T09:23:01Z", "event": "tool_result", "tool": "schema_diff", "ok": true, "ref": "ev_019", "flagged": false, "blocked": false, "duration_s": 0.156}
+{"ts": "2026-12-26T09:23:22Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "table_row_count", "label_contains": "raw.shipments", "since": "2026-12-20T00:00:00Z"}, "args_hash": "9995a88281d1", "ref": "ev_020"}
+{"ts": "2026-12-26T09:23:22Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_020", "flagged": false, "blocked": false, "duration_s": 0.007}

@@ -1,0 +1,97 @@
+{
+ "id": "ev_016",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "state": "failed",
+  "task_id": "ingest_shipments",
+  "since": "2026-12-26T00:00:00Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-26T09:14:16.641Z",
+ "ok": true,
+ "summary": "task_runs states {'failed': 1}; non-success: ingest_shipments=failed (RuntimeError: warehouse is locked by another process)",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [
+   {
+    "run_id": "run_0008",
+    "task_id": "ingest_shipments",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-26T12:03:32.021Z",
+    "ended_at": "2026-12-26T13:04:23.459Z",
+    "error": "RuntimeError: warehouse is locked by another process",
+    "upstream": ""
+   }
+  ],
+  "dag_runs": [
+   {
+    "run_id": "run_0008",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T12:03:29.974Z",
+    "ended_at": "2026-12-26T15:15:33.666Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0007",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T11:43:38.378Z",
+    "ended_at": "2026-12-26T11:45:59.427Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0006",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T11:25:34.861Z",
+    "ended_at": "2026-12-26T11:27:57.906Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0005",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T11:07:41.915Z",
+    "ended_at": "2026-12-26T11:09:56.588Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0004",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T10:49:42.512Z",
+    "ended_at": "2026-12-26T10:52:02.783Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0003",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T10:31:35.957Z",
+    "ended_at": "2026-12-26T10:34:01.815Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0002",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T10:13:21.862Z",
+    "ended_at": "2026-12-26T10:15:52.825Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T09:55:07.605Z",
+    "ended_at": "2026-12-26T09:57:40.480Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-26T09:34:43.708Z",
+    "ended_at": "2026-12-26T09:39:42.857Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {
+   "failed": 1
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "ev_020",
+ "tool": "get_lineage",
+ "args": {
+  "node": "partnerapi (external service)"
+ },
+ "retrieved_at": "2026-12-25T15:38:31.798Z",
+ "ok": true,
+ "summary": "partnerapi (external service): upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "partnerapi (external service)",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

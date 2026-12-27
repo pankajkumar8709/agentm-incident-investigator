@@ -1,0 +1,17 @@
+{
+ "id": "ev_017",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "7c40cd59c5bda37838fbb316ca2a033771df834f",
+  "base": "previous",
+  "path": ""
+ },
+ "retrieved_at": "2026-12-26T09:17:52.511Z",
+ "ok": false,
+ "summary": "git error: fatal: ambiguous argument 'previous': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'",
+ "source": "git:repos/code",
+ "data": {
+  "error": "fatal: ambiguous argument 'previous': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'"
+ }
+}

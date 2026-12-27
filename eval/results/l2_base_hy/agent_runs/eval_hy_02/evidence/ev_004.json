@@ -1,0 +1,102 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "mart_delivery_sla"
+ },
+ "retrieved_at": "2026-12-25T13:35:46.763Z",
+ "ok": true,
+ "summary": "5 log lines matched (levels {'ERROR': 4, 'WARN': 1}); 16:44:14 ERROR orchestrator/mart_delivery_sla: [2026-12-25T16:44:14.814Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra\u2026; 16:44:23 ERROR orchestrator/mart_delivery_sla: [2026-12-25T16:44:23.102Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra\u2026; 16:44:31 ERROR orchestrator/mart_delivery_sla: [2026-12-25T16:44:31.031Z] {taskinstance.py:1946} ERROR - Task failed with exception: Tra\u2026; 16:44:31 ERROR orchestrator/mart_delivery_sla: [2026-12-25T16:44:31.242Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. ",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-25T16:44:14.860Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-25T16:44:14.814Z] {taskinstance.py:1946} ERROR - Task failed with exception: TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "TransformError",
+     "try_number": 1,
+     "traceback": "ine 106, in _execute\n    return transform.run_model(self.env, self.tel, s, task_id, run_id)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 85, in run_model\n    sql = m.render(models)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 39, in render\n    return SRC.sub(lambda m: f\"{m.group(1)}.{m.group(2)}\", REF.sub(ref, self.raw_sql))\n                                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 37, in ref\n    raise TransformError(f\"Model '{self.name}' depends on unknown model '{m.group(1)}' ({self.sql_file})\")\ndataplatform.transform.TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)\n",
+     "tb_summary": "dataplatform.transform.TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:44:23.152Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-25T16:44:23.102Z] {taskinstance.py:1946} ERROR - Task failed with exception: TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "TransformError",
+     "try_number": 2,
+     "traceback": "ine 106, in _execute\n    return transform.run_model(self.env, self.tel, s, task_id, run_id)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 85, in run_model\n    sql = m.render(models)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 39, in render\n    return SRC.sub(lambda m: f\"{m.group(1)}.{m.group(2)}\", REF.sub(ref, self.raw_sql))\n                                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 37, in ref\n    raise TransformError(f\"Model '{self.name}' depends on unknown model '{m.group(1)}' ({self.sql_file})\")\ndataplatform.transform.TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)\n",
+     "tb_summary": "dataplatform.transform.TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:44:31.076Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-25T16:44:31.031Z] {taskinstance.py:1946} ERROR - Task failed with exception: TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "TransformError",
+     "try_number": 3,
+     "traceback": "ine 106, in _execute\n    return transform.run_model(self.env, self.tel, s, task_id, run_id)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 85, in run_model\n    sql = m.render(models)\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 39, in render\n    return SRC.sub(lambda m: f\"{m.group(1)}.{m.group(2)}\", REF.sub(ref, self.raw_sql))\n                                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\transform.py\", line 37, in ref\n    raise TransformError(f\"Model '{self.name}' depends on unknown model '{m.group(1)}' ({self.sql_file})\")\ndataplatform.transform.TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)\n",
+     "tb_summary": "dataplatform.transform.TransformError: Model 'mart_delivery_sla' depends on unknown model 'stg_scan_events' (models/marts/mart_delivery_sla.sql)\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:44:31.288Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_delivery_sla",
+    "message": "[2026-12-25T16:44:31.242Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=mart_delivery_sla",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:45:21.822Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T16:45:21.787Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_delivery_sla', 'mart_hub_throughput']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 5,
+  "by_level": {
+   "ERROR": 4,
+   "WARN": 1
+  },
+  "first_ts": "2026-12-25T16:44:14.860Z",
+  "last_ts": "2026-12-25T16:45:21.822Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

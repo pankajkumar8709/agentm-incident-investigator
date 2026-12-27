@@ -1,0 +1,142 @@
+{
+ "id": "ev_017",
+ "tool": "query_logs",
+ "args": {
+  "component": "ingest",
+  "level": "INFO",
+  "contains": "ingest_scans",
+  "since": "2026-12-25T00:00:00Z",
+  "limit": 50
+ },
+ "retrieved_at": "2026-12-26T09:19:06.221Z",
+ "ok": true,
+ "summary": "9 log lines matched (levels {'INFO': 9}); 09:37:11 INFO ingest/ingest_scans: Loaded 283 rows into raw.scan_events from 1 batch file(s); 09:55:33 INFO ingest/ingest_scans: Loaded 31 rows into raw.scan_events from 1 batch file(s); 10:13:47 INFO ingest/ingest_scans: Loaded 25 rows into raw.scan_events from 1 batch file(s); 10:32:00 INFO ingest/ingest_scans: Loaded 21 rows into raw.scan_events from 1 batch file(s)",
+ "source": "logs/ingest.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-26T09:37:11.180Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0000",
+    "task_id": "ingest_scans",
+    "message": "Loaded 283 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 283,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T09:55:33.773Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0001",
+    "task_id": "ingest_scans",
+    "message": "Loaded 31 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 31,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T10:13:47.069Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0002",
+    "task_id": "ingest_scans",
+    "message": "Loaded 25 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 25,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T10:32:00.057Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0003",
+    "task_id": "ingest_scans",
+    "message": "Loaded 21 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 21,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T10:50:08.227Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0004",
+    "task_id": "ingest_scans",
+    "message": "Loaded 20 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 20,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T11:08:05.662Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0005",
+    "task_id": "ingest_scans",
+    "message": "Loaded 21 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 21,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T11:26:03.621Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0006",
+    "task_id": "ingest_scans",
+    "message": "Loaded 34 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 34,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T11:44:07.987Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0007",
+    "task_id": "ingest_scans",
+    "message": "Loaded 39 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 39,
+     "table": "raw.scan_events"
+    }
+   },
+   {
+    "ts": "2026-12-26T12:03:38.029Z",
+    "level": "INFO",
+    "component": "ingest",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "Loaded 24 rows into raw.scan_events from 1 batch file(s)",
+    "attrs": {
+     "rows": 24,
+     "table": "raw.scan_events"
+    }
+   }
+  ],
+  "matched": 9,
+  "by_level": {
+   "INFO": 9
+  },
+  "first_ts": "2026-12-26T09:37:11.180Z",
+  "last_ts": "2026-12-26T12:03:38.029Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

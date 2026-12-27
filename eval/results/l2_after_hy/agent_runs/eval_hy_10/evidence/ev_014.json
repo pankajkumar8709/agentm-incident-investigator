@@ -1,0 +1,96 @@
+{
+ "id": "ev_014",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "row_count raw.shipments"
+ },
+ "retrieved_at": "2026-12-25T15:40:29.249Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Holiday gifting week volume alert on raw.shipments; New nullable column broke strict INSERT; Ingestion skipped batch files",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 6.415,
+    "overlap": 3,
+    "incident_id": "pi_901",
+    "title": "Holiday gifting week volume alert on raw.shipments",
+    "failure_class": "other",
+    "severity": "low",
+    "opened_at": "2025-12-25T18:18:25.000Z",
+    "resolved_at": "2025-12-25T20:18:25.000Z",
+    "symptoms": [
+     "row_count anomaly on raw.shipments, +41% in one day",
+     "all tasks successful"
+    ],
+    "root_cause": "Expected holiday gifting-week surge (+38-45% shipments for 5 days); data valid, pipeline healthy.",
+    "resolution": "Closed as false alarm. Baseline for gifting week: 1.4x normal daily volume. Band widened for the week, then restored.",
+    "affected_components": [
+     "raw.shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.461,
+    "overlap": 2,
+    "incident_id": "pi_003",
+    "title": "New nullable column broke strict INSERT",
+    "failure_class": "schema_contract",
+    "severity": "medium",
+    "opened_at": "2026-06-22T18:43:38.564Z",
+    "resolved_at": "2026-06-22T19:43:38.564Z",
+    "symptoms": [
+     "INSERT has more target columns than expressions"
+    ],
+    "root_cause": "A column was added to raw.shipments by a manual ALTER; loader still listed old columns.",
+    "resolution": "Aligned loader column list with table DDL and added schema diff check to CI.",
+    "affected_components": [
+     "raw.shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.673,
+    "overlap": 2,
+    "incident_id": "pi_033",
+    "title": "Ingestion skipped batch files",
+    "failure_class": "data_pipeline",
+    "severity": "medium",
+    "opened_at": "2026-11-20T00:43:38.564Z",
+    "resolved_at": "2026-11-20T01:43:38.564Z",
+    "symptoms": [
+     "row count lower than source",
+     "offsets file stale"
+    ],
+    "root_cause": "Offsets state file restored from old snapshot.",
+    "resolution": "Reset offsets and reloaded affected batches.",
+    "affected_components": [
+     "raw.shipments",
+     "ingest_shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.533,
+    "overlap": 2,
+    "incident_id": "pi_015",
+    "title": "Ingestion SA lost insert permission",
+    "failure_class": "auth_permissions",
+    "severity": "high",
+    "opened_at": "2026-08-22T06:43:38.564Z",
+    "resolved_at": "2026-08-22T07:43:38.564Z",
+    "symptoms": [
+     "PERMISSION_DENIED bigquery.tables.insert",
+     "ingest tasks failing"
+    ],
+    "root_cause": "IAM cleanup removed roles/bigquery.dataEditor from sa-ingest.",
+    "resolution": "Restored role binding; added IAM change review for service accounts.",
+    "affected_components": [
+     "sa-ingest",
+     "raw.shipments"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

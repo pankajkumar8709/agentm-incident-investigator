@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "config",
+  "commit": "5f77021475e5f25f5ff1c53b59de996123a0fdeb"
+ },
+ "retrieved_at": "2026-12-25T13:45:12.139Z",
+ "ok": true,
+ "summary": "diff 5f77021475 (2 changed lines): +  composer_worker: | +    ephemeral_disk_mb: 0.116",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commit": "5f77021475e5f25f5ff1c53b59de996123a0fdeb",
+  "diff": "commit 5f77021475e5f25f5ff1c53b59de996123a0fdeb\nAuthor: Aisha Khan\nDate: 2026-12-25T16:25:56Z\nSubject: connections: size Composer worker ephemeral disk for the sandbox environment\n\n\ndiff --git a/connections.yaml b/connections.yaml\nindex b2db0ce..933e677 100644\n--- a/connections.yaml\n+++ b/connections.yaml\n@@ -2,6 +2,8 @@ connections:\n   partner_rates:\n     token: [MASKED:SECRET_VALUE]\n     timeout_s: 5\n+  composer_worker:\n+    ephemeral_disk_mb: 0.116\n   warehouse:\n     project: fedex-sim-logistics\n     location: US\n"
+ }
+}

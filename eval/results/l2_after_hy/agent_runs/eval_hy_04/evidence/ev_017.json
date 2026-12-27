@@ -1,0 +1,18 @@
+{
+ "id": "ev_017",
+ "tool": "get_lineage",
+ "args": {
+  "node": "staging.shipments.service_level"
+ },
+ "retrieved_at": "2026-12-25T15:28:25.981Z",
+ "ok": true,
+ "summary": "staging.shipments.service_level: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "staging.shipments.service_level",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

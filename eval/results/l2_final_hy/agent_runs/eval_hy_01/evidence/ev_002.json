@@ -1,0 +1,45 @@
+{
+ "id": "ev_002",
+ "tool": "compare_baseline",
+ "args": {
+  "metric": "task_failure",
+  "label_contains": "dq_tests"
+ },
+ "retrieved_at": "2026-12-26T09:04:33.331Z",
+ "ok": true,
+ "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "metric": "task_failure",
+  "window": [
+   "2026-12-26T11:36:05.535Z",
+   "2026-12-26T12:06:05.535Z"
+  ],
+  "window_stats": {
+   "n": 2,
+   "min": 0.0,
+   "max": 1.0,
+   "mean": 0.5,
+   "std": 0.5,
+   "last": 1.0,
+   "first": 0.0
+  },
+  "baseline_stats": {
+   "n": 7,
+   "min": 0.0,
+   "max": 0.0,
+   "mean": 0.0,
+   "std": 0.0,
+   "last": 0.0,
+   "first": 0.0
+  },
+  "same_window_24h_earlier": {
+   "n": 0
+  },
+  "z_score": null,
+  "relative_change": null,
+  "abnormal_vs_baseline": true,
+  "similar_to_24h_earlier": false,
+  "assessment": "abnormal"
+ }
+}

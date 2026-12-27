@@ -1,0 +1,18 @@
+{
+ "id": "ev_012",
+ "tool": "get_lineage",
+ "args": {
+  "node": "stg_hub_status"
+ },
+ "retrieved_at": "2026-12-26T09:06:19.063Z",
+ "ok": true,
+ "summary": "stg_hub_status: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "stg_hub_status",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 10
+ }
+}

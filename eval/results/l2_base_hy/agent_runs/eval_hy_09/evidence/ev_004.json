@@ -1,0 +1,110 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "staging\\.scan_events"
+ },
+ "retrieved_at": "2026-12-25T13:47:50.852Z",
+ "ok": true,
+ "summary": "6 log lines matched (levels {'ERROR': 6}); 16:43:52 ERROR transform/dq_tests: Data test failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/50\u2026; 16:43:52 ERROR orchestrator/dq_tests: [2026-12-25T16:43:52.882Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026; 16:44:27 ERROR transform/dq_tests: Data test failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/50\u2026; 16:44:27 ERROR orchestrator/dq_tests: [2026-12-25T16:44:27.776Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-25T16:43:52.025Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:43:52.901Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T16:43:52.882Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 1,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:44:27.141Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:44:27.794Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T16:44:27.776Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 2,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:44:54.363Z",
+    "level": "ERROR",
+    "component": "transform",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "Data test failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)",
+    "attrs": {
+     "error_type": "DataTestFailure"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:44:54.968Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T16:44:54.952Z] {taskinstance.py:1946} ERROR - Task failed with exception: RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "RuntimeError",
+     "try_number": 3,
+     "traceback": "Traceback (most recent call last):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 103, in _execute\n    raise RuntimeError(f\"DataTestFailure: {len(fails)} test(s) failed: \" + \"; \".join(fails[:3]))\nRuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)\n",
+     "tb_summary": "RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.scan_source: null rate 0.056 > 0.01 (28/500)\n"
+    }
+   }
+  ],
+  "matched": 6,
+  "by_level": {
+   "ERROR": 6
+  },
+  "first_ts": "2026-12-25T16:43:52.025Z",
+  "last_ts": "2026-12-25T16:44:54.968Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

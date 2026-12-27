@@ -1,0 +1,148 @@
+{
+  "incident_id": "eval_hy_04",
+  "alert_id": "alr_0001",
+  "provider": "groq",
+  "models": {
+    "fast": "openai/gpt-oss-20b",
+    "large": "openai/gpt-oss-120b"
+  },
+  "models_used": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b"
+  ],
+  "model_fallbacks": [],
+  "models_exhausted": {},
+  "llm_degraded": "",
+  "run_deadline_s": 300,
+  "local_llm": {
+    "enabled": true,
+    "used_calls": 0,
+    "reachable": null,
+    "error": ""
+  },
+  "sweep": {
+    "entities": [
+      "marts.revenue_daily",
+      "dq_tests"
+    ],
+    "failing": [
+      "dq_tests"
+    ],
+    "diffs": [
+      "0313fb15b6dc79468b29ead02a325db1fb6edf9d",
+      "3c8f048c0d5ad0c5ab59b0a16ba9e4feca382959"
+    ],
+    "failing_not_shown": 0,
+    "hints": [
+      "[ev_011] staging.shipments.service_level: 252 rows violate accepted_values (offending values 'EXPRESSSAVER' x96, 'STANDARDOVERNIGHT' x94, 'PRIORITYOVERNIGHT' x62), first seen 2026-12-25 15:59:58. They are NOT present upstream in raw.shipments, so the values are introduced by the transformation. The offending rows were first seen at 2026-12-25 15:59:58, BEFORE the related code commit 0313fb15 (2026-12-25T18:19:03): that commit cannot have introduced them; the values entered earlier through the source/ingestion path (offending rows predate the commit: data_quality origin)."
+    ],
+    "dq": [
+      {
+        "table": "staging.shipments",
+        "column": "service_level",
+        "test": "accepted_values",
+        "ev": "ev_011"
+      }
+    ]
+  },
+  "task_roles": {
+    "triage": "fast",
+    "hypothesize": "fast",
+    "investigate_step": "fast",
+    "diagnose": "large",
+    "recommend": "large"
+  },
+  "model_fingerprints": [
+    "fp_39014ac199",
+    "fp_9ac03328a7",
+    "fp_bb6a356524",
+    "fp_c5a89987dc"
+  ],
+  "seed": 42,
+  "temperature": 0,
+  "reasoning_effort": {
+    "fast": "low",
+    "large": "medium"
+  },
+  "prompt_file_sha256": {
+    "diagnose.v2.txt": "e0966db84a0d6a05c9cb4a6a873d552b2b65faec2e6a0e176622ac6e4bd54890",
+    "hypothesize.v2.txt": "99b5850981e783b5dc3042ad7d34006b50662136a06a617c8a37a18afc1204d9",
+    "investigate_step.v2.txt": "94b7483d817429f747a49518690135306a967f8c7eddaaab62dd1bd6e38ecb2b",
+    "recommend.v1.txt": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8",
+    "system_base.v2.txt": "06310c0c1e7754b5e2d005d2cd0958cd82db4823eb86ad9fcc904181de1bcfc4",
+    "system_recommend.v1.txt": "5afacc911dce1ddbe2e6f9d1880c384fe9159a95e77143ed55aba5f8651c237f",
+    "triage.v2.txt": "e9aa3ccabb8d493e55f4fef47b29b8d04a3f27eeb57bfa81db4ff05af5687f09"
+  },
+  "config_digest": "55bc3284844b74d2",
+  "budgets": {
+    "max_steps": 6,
+    "max_tool_calls": 32,
+    "max_total_tokens": 72000,
+    "max_llm_calls": 16,
+    "false_alarm_max_steps": 1,
+    "diminishing_returns_steps": 2,
+    "max_verify_retries": 1
+  },
+  "tokens": {
+    "by_model": {
+      "openai/gpt-oss-20b": {
+        "in": 6090,
+        "out": 1599,
+        "calls": 2,
+        "cached_calls": 0
+      },
+      "openai/gpt-oss-120b": {
+        "in": 8746,
+        "out": 5114,
+        "calls": 2,
+        "cached_calls": 0
+      }
+    },
+    "total_in": 14836,
+    "total_out": 6713,
+    "total": 21549
+  },
+  "llm_calls": 4,
+  "llm_cache_hits": 0,
+  "llm_retries": 2,
+  "tool_calls": {
+    "total": 18,
+    "by_tool": {
+      "compare_baseline": 1,
+      "get_alert_context": 1,
+      "get_iam_events": 1,
+      "get_lineage": 4,
+      "get_pipeline_runs": 1,
+      "get_service_status": 1,
+      "git_diff": 2,
+      "git_log": 2,
+      "profile_column": 1,
+      "query_logs": 1,
+      "run_sql_select": 1,
+      "search_past_incidents": 1,
+      "search_tickets": 1
+    }
+  },
+  "steps": 1,
+  "writes_blocked": 0,
+  "secrets_masked": {},
+  "injections_flagged": 0,
+  "warehouse_snapshot_used": false,
+  "wall_time_s": 68.06,
+  "external_services": [
+    "Groq API (api.groq.com) for LLM inference"
+  ],
+  "runtime": {
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "groq": "1.7.0",
+      "langgraph": "1.3.5",
+      "pydantic": "2.14.4",
+      "sqlglot": "30.41.0",
+      "duckdb": "2.0.1",
+      "rank_bm25": "0.2.2",
+      "tenacity": "9.2.1"
+    }
+  }
+}

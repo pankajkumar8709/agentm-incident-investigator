@@ -1,0 +1,706 @@
+{
+  "incident_id": "eval_hy_09",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_quality",
+    "severity": "medium",
+    "reasons": [
+      "ev_001",
+      "ev_002",
+      "ev_003",
+      "ev_004",
+      "null rate 4.2% exceeds threshold 1.0%",
+      "potential downstream impact on marts",
+      "investigation stopped: budget exhausted (step budget)"
+    ]
+  },
+  "root_cause": {
+    "summary": "Raw source table raw.scan_events began emitting null values for scan_source, which were ingested unchanged into staging.scan_events causing a null‑rate breach.",
+    "component": "raw.scan_events",
+    "confidence": 0.75,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.417,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 1.0,
+      "llm_self_assessment": 0.9,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "open_alternatives<=0.75"
+      ],
+      "independent_source_families": [
+        "duckdb",
+        "logs",
+        "metrics",
+        "state"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": false,
+        "trigger_has_change_artifact": true
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_002",
+        "ev_003",
+        "ev_004",
+        "ev_010",
+        "ev_012",
+        "ev_017",
+        "ev_019",
+        "ev_021"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_003",
+        "ev_004",
+        "ev_010",
+        "ev_017",
+        "ev_019",
+        "ev_021"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Source batches scans_run_0006 and scans_run_0007 of raw.scan_events contain null scan_source values (21 rows total).",
+      "evidence_ids": [
+        "ev_010",
+        "ev_021"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Ingestion pipeline ingest_scans loads raw.scan_events into staging.scan_events, propagating the null values downstream.",
+      "evidence_ids": [
+        "ev_010",
+        "ev_012"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Data quality test not_null on staging.scan_events.scan_source fails (null rate 0.042 > 0.01).",
+      "evidence_ids": [
+        "ev_003",
+        "ev_004"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "DQ null‑rate alert alr_0001 is raised for staging.scan_events.scan_source.",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-26T11:25:47Z",
+      "event": "Null values first observed in raw.scan_events batch scans_run_0006",
+      "evidence_ids": [
+        "ev_010"
+      ]
+    },
+    {
+      "ts": "2026-12-26T11:43:51Z",
+      "event": "Additional null values observed in raw.scan_events batch scans_run_0007",
+      "evidence_ids": [
+        "ev_010"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:05:21.325Z",
+      "event": "Data test failure recorded for not_null on staging.scan_events.scan_source",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:06:23Z",
+      "event": "Error log entry for dq test failure",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:08:31.942Z",
+      "event": "Alert alr_0001 emitted (high null rate)",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "raw.scan_events",
+    "staging.scan_events",
+    "ingest_scans"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "raw.scan_events",
+      "ingest_scans"
+    ],
+    "downstream": [
+      "marts.delivery_sla",
+      "marts.hub_throughput",
+      "staging.hub_status",
+      "staging.scan_events"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Upstream source raw.scan_events is emitting null scan_source values due to a change in the source data format or upstream producer.",
+      "status": "confirmed",
+      "confidence": 0.75,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_003",
+        "ev_004",
+        "ev_010",
+        "ev_016",
+        "ev_017",
+        "ev_019",
+        "ev_020",
+        "ev_021"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The alert threshold for null rate was recently lowered in thresholds.yaml, causing a previously acceptable null rate to trigger an alert.",
+      "status": "open",
+      "confidence": 0.2,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "A recent code commit introduced a defect in the ingestion pipeline that incorrectly sets scan_source to null.",
+      "status": "open",
+      "confidence": 0.1,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "The schema contract for staging.scan_events.scan_source was altered (e.g., column type changed to allow nulls) without updating downstream consumers.",
+      "status": "open",
+      "confidence": 0.1,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "The alert is a false alarm due to a temporary spike in nulls that will resolve itself without intervention.",
+      "status": "open",
+      "confidence": 0.1,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "A role/permission previously held by a service account was removed, so its operations are denied.",
+      "status": "open",
+      "confidence": 0.1,
+      "evidence_ids": []
+    },
+    {
+      "id": "h7",
+      "statement": "A credential/token expired or was rotated and the client still uses the old one.",
+      "status": "open",
+      "confidence": 0.1,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-26T09:18:55.912Z",
+      "summary": "alert alr_0001: check=dq_null_rate labels={'table': 'staging.scan_events', 'column': 'scan_source'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:18:55.942Z",
+      "summary": "dq_null_rate: window peak 0.04217 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:18:55.983Z",
+      "summary": "task_runs states {'success': 89, 'failed': 1}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: not_null staging.scan_events.s…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:18:56.019Z",
+      "summary": "7 log lines matched (levels {'ERROR': 7}); 12:06:23 ERROR transform/dq_tests: Data test failed: not_null staging.scan_events.scan_source: null rate 0.042 > 0.01 (21/49…; 12:06:24 ERROR orchestrator/dq_tests: [2026-12-26T12:06:24.185Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…; 12:07:22 ERROR transform/dq_tests: Data test failed: not_null staging.scan_events.scan_source: null rate 0.042 > 0.01 (21/49…; 12:07:23 ERROR orchestrator/dq_tests: [2026-12-26T12:07:23.756Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:18:56.133Z",
+      "summary": "0 commits in code: ",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:18:56.250Z",
+      "summary": "2 commits in config: 63fa90c0 2026-12-23T06:03:34 README: describe config files []; 1d25ce03 2026-12-16T16:59:49 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:18:56.389Z",
+      "summary": "diff 1d25ce03c1 (10 changed lines): -  max_null_rate: 0.02 | +  max_null_rate: 0.01 | -  row_count_drop_pct: 25 | +  row_count_drop_pct: 20 | -  quota_used_pct: 90 | -  freshness_minutes: 90",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:18:56.436Z",
+      "summary": "1156 audit events, statuses {'OK': 30}; 09:34:54 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-26T09:18:56.460Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "profile_column",
+      "source": "duckdb:staging.scan_events",
+      "retrieved_at": "2026-12-26T09:18:58.520Z",
+      "summary": "staging.scan_events.scan_source: 498 rows; null_rate=0.0422 distinct=3 min=HANDHELD max=VEHICLE; not_null: 21 offending rows (values Nonex21); offending rows span 2026-12-26 11:25:47..2026-12-26 11:43:51 by _ingested_at; same values upstream in raw.scan_events: 21 rows batch scans_run_0007 (11/39), scans_run_0006 (10/34); row_count 498 vs min 1",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:18:58.567Z",
+      "summary": "27 log lines matched (levels {'INFO': 27}); 09:36:00 INFO orchestrator/ingest_scans: [2026-12-26T09:36:00.312Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=…; 09:37:11 INFO ingest/ingest_scans: Loaded 283 rows into raw.scan_events from 1 batch file(s); 09:37:11 INFO orchestrator/ingest_scans: [2026-12-26T09:37:11.360Z] {taskinstance.py:1946} INFO - Marking task as SUCCESS. dag_id=…; 09:55:18 INFO orchestrator/ingest_scans: [2026-12-26T09:55:18.875Z] {taskinstance.py:1946} INFO - Starting attempt 1 of 3. dag_id=…",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:18:58.584Z",
+      "summary": "staging.scan_events: upstream=['raw.scan_events', 'ingest_scans'] downstream=['marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:18:58.597Z",
+      "summary": "dq_tests: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-26T09:18:58.880Z",
+      "summary": "2 tickets: Planned maintenance window; Null rate alert noisy",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-26T09:18:58.908Z",
+      "summary": "4 similar past incidents: Timestamp parsing bug in staging; Duplicate scan events; Invalid event_type values",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:19:01.895Z",
+      "summary": "task_runs states {}; non-success: none",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "query_logs",
+      "source": "logs/ingest.jsonl",
+      "retrieved_at": "2026-12-26T09:19:06.229Z",
+      "summary": "9 log lines matched (levels {'INFO': 9}); 09:37:11 INFO ingest/ingest_scans: Loaded 283 rows into raw.scan_events from 1 batch file(s); 09:55:33 INFO ingest/ingest_scans: Loaded 31 rows into raw.scan_events from 1 batch file(s); 10:13:47 INFO ingest/ingest_scans: Loaded 25 rows into raw.scan_events from 1 batch file(s); 10:32:00 INFO ingest/ingest_scans: Loaded 21 rows into raw.scan_events from 1 batch file(s)",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_018",
+      "tool": "describe_schema",
+      "source": "duckdb:information_schema",
+      "retrieved_at": "2026-12-26T09:19:30.595Z",
+      "summary": "staging.scan_events(event_id, shipment_id, hub_id, event_type, event_ts, scan_source, exception_code, _ingested_at) rows=498",
+      "raw_ref": "evidence/ev_018.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_019",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:19:51.328Z",
+      "summary": "dq_null_rate: n=58 min=0.0 max=0.[MASKED:CARD_NUMBER] mean=0.0022 last=0.[MASKED:CARD_NUMBER]",
+      "raw_ref": "evidence/ev_019.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_020",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:20:02.978Z",
+      "summary": "task_runs states {}; non-success: none",
+      "raw_ref": "evidence/ev_020.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_021",
+      "tool": "run_sql_select",
+      "source": "duckdb:raw.scan_events",
+      "retrieved_at": "2026-12-26T09:20:25.409Z",
+      "summary": "1 rows, columns ['n_null']; [[21]]",
+      "raw_ref": "evidence/ev_021.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_022",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:20:43.863Z",
+      "summary": "staging.scan_events.scan_source: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_022.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_023",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:20:47.141Z",
+      "summary": "raw.scan_events: upstream=['ingest_scans'] downstream=['staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_023.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Change logs or audit records from the upstream source system that produced raw.scan_events batches to explain why null scan_source values began appearing"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "3 sensitive values masked (CARD_NUMBERx2, HIGH_ENTROPYx1)"
+    }
+  ],
+  "recommendation": {
+    "incident_id": "eval_hy_09",
+    "kind": "remediation",
+    "summary": "Replace null values in staging.scan_events.scan_source with a placeholder and re‑run the data‑quality test to clear the null‑rate alert.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "backfill_data",
+        "title": "Replace null scan_source values in staging.scan_events",
+        "description": "Update rows where scan_source is NULL to a known placeholder so the NOT NULL test passes.",
+        "target": {
+          "kind": "table",
+          "ref": "staging.scan_events",
+          "exists_verified": true
+        },
+        "proposed_change": "UPDATE staging.scan_events SET scan_source = 'UNKNOWN' WHERE scan_source IS NULL;",
+        "addresses_chain_step": 3,
+        "expected_effect": "null_rate for scan_source becomes 0, DQ test passes",
+        "requires_role": "data_engineer",
+        "evidence_ids": [
+          "ev_010",
+          "ev_003",
+          "ev_004"
+        ]
+      },
+      {
+        "n": 2,
+        "action_class": "rerun_pipeline",
+        "title": "Re‑run data‑quality tests for staging.scan_events",
+        "description": "Execute the DQ test suite so the corrected data is validated and the alert cleared.",
+        "target": {
+          "kind": "pipeline",
+          "ref": "dq_tests",
+          "exists_verified": true
+        },
+        "proposed_change": "dbt test --models staging.scan_events",
+        "addresses_chain_step": 3,
+        "expected_effect": "DQ test not_null on scan_source reports success",
+        "requires_role": "data_engineer",
+        "evidence_ids": [
+          "ev_003"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "Placeholder value 'UNKNOWN' may be semantically incorrect for downstream consumers",
+        "likelihood": "medium",
+        "severity": "medium",
+        "mitigation": "Confirm with business owners that 'UNKNOWN' is acceptable; limit update to rows ingested in the affected batches only",
+        "evidence_ids": [
+          "ev_010"
+        ]
+      },
+      {
+        "id": "r2",
+        "description": "Update may lock the table briefly, affecting concurrent queries",
+        "likelihood": "low",
+        "severity": "low",
+        "mitigation": "Run during low‑traffic window and monitor query latency",
+        "evidence_ids": [
+          "ev_018"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "raw.scan_events",
+        "staging.scan_events",
+        "ingest_scans"
+      ],
+      "upstream": [
+        "raw.scan_events",
+        "ingest_scans"
+      ],
+      "downstream": [
+        "marts.delivery_sla",
+        "marts.hub_throughput",
+        "staging.hub_status",
+        "staging.scan_events"
+      ],
+      "change_blast_radius": "staging.scan_events (21 rows)",
+      "user_visible_effect": "none (internal data correction)",
+      "urgency": "medium",
+      "cost_of_inaction": "Continued alert noise, potential downstream metric distortion",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_003",
+        "ev_004",
+        "ev_010"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "sql",
+          "description": "Count null scan_source values before fix",
+          "query": "SELECT COUNT(*) FROM staging.scan_events WHERE scan_source IS NULL",
+          "success_criterion": "result = 21",
+          "query_guard_ok": true
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "sql",
+          "description": "Verify null rate after fix is below threshold",
+          "query": "SELECT (COUNT(*) FILTER (WHERE scan_source IS NULL))::FLOAT/COUNT(*) FROM staging.scan_events",
+          "success_criterion": "result < 0.01",
+          "query_guard_ok": true
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c1 passed",
+        "c2 passed"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "Downstream data quality failures appear after update",
+        "Business reports incorrect scan_source values"
+      ],
+      "steps": [
+        "Restore staging.scan_events from backup taken before the UPDATE (e.g., using point‑in‑time restore)"
+      ],
+      "estimated_minutes": 30,
+      "reversibility": "irreversible",
+      "data_side_effects": "Reverts the placeholder values to original NULLs",
+      "evidence_ids": [
+        "ev_010"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Fix upstream source (raw.scan_events) to stop emitting NULLs",
+        "why_not": "Requires investigation of upstream system and change logs which are currently missing"
+      }
+    ],
+    "preconditions": [
+      "Obtain approval from Data Quality Owner",
+      "Ensure a recent backup of staging.scan_events exists",
+      "Schedule change during low‑traffic window"
+    ],
+    "risk_tier": "critical",
+    "reversibility": "irreversible",
+    "confidence": 0.75,
+    "abstained": false,
+    "missing_evidence": [],
+    "evidence_ids": [
+      "ev_001",
+      "ev_003",
+      "ev_004",
+      "ev_010",
+      "ev_012",
+      "ev_018",
+      "ev_021"
+    ],
+    "verifier_notes": [
+      "risk tier computed: critical (high-risk action class: backfill_data; 4 downstream components (+1))"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_09_1",
+    "expires_at": "2026-12-27T09:21:37Z",
+    "content_sha256": "787d4b397bd1bc5d409c6015546253d3db552619313b3f6a51d386cf453d6dba"
+  }
+}

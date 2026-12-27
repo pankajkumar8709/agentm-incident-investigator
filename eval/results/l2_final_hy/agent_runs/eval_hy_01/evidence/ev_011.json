@@ -1,0 +1,78 @@
+{
+ "id": "ev_011",
+ "tool": "profile_column",
+ "args": {
+  "table": "raw.scan_events",
+  "test": "freshness"
+ },
+ "retrieved_at": "2026-12-26T09:04:34.952Z",
+ "ok": true,
+ "summary": "raw.scan_events: 495 rows; freshness _ingested_at max=2026-12-26T12:02:28.652Z lag_s=216.883",
+ "source": "duckdb:raw.scan_events",
+ "data": {
+  "table": "raw.scan_events",
+  "column": null,
+  "dtype": null,
+  "definition": {
+   "tests": [
+    {
+     "kind": "freshness",
+     "column": "_ingested_at",
+     "spec": null,
+     "source": "models/schema.yml"
+    }
+   ],
+   "sql_tests": [],
+   "files": [
+    "models/schema.yml"
+   ]
+  },
+  "batch_column": "_batch_id",
+  "ts_column": "_ingested_at",
+  "rows": 495,
+  "freshness": {
+   "column": "_ingested_at",
+   "max": "2026-12-26T12:02:28.652Z",
+   "min": "2026-12-26T09:36:02.025Z",
+   "lag_s_at_alert": 216.883
+  },
+  "batches": [
+   {
+    "batch": "scans_run_0000",
+    "rows": 283,
+    "first_ts": "2026-12-26T09:36:02.025Z",
+    "last_ts": "2026-12-26T09:36:02.025Z"
+   },
+   {
+    "batch": "scans_run_0007",
+    "rows": 39,
+    "first_ts": "2026-12-26T11:43:51.322Z",
+    "last_ts": "2026-12-26T11:43:51.322Z"
+   },
+   {
+    "batch": "scans_run_0006",
+    "rows": 34,
+    "first_ts": "2026-12-26T11:25:47.469Z",
+    "last_ts": "2026-12-26T11:25:47.469Z"
+   },
+   {
+    "batch": "scans_run_0001",
+    "rows": 31,
+    "first_ts": "2026-12-26T09:55:20.001Z",
+    "last_ts": "2026-12-26T09:55:20.001Z"
+   },
+   {
+    "batch": "scans_run_0002",
+    "rows": 25,
+    "first_ts": "2026-12-26T10:13:35.549Z",
+    "last_ts": "2026-12-26T10:13:35.549Z"
+   },
+   {
+    "batch": "scans_run_0008",
+    "rows": 21,
+    "first_ts": "2026-12-26T12:02:28.652Z",
+    "last_ts": "2026-12-26T12:02:28.652Z"
+   }
+  ]
+ }
+}

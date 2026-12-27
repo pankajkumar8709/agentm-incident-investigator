@@ -1,0 +1,29 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "raw\\.shipments"
+ },
+ "retrieved_at": "2026-12-25T15:40:27.886Z",
+ "ok": true,
+ "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [],
+  "matched": 0,
+  "by_level": {},
+  "first_ts": null,
+  "last_ts": null,
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

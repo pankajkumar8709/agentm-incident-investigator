@@ -1,0 +1,85 @@
+{
+ "id": "ev_015",
+ "tool": "get_iam_events",
+ "args": {
+  "principal": "sa-ingest@fedex-sim.iam",
+  "method": "bigquery.tables.updateData",
+  "status": "PERMISSION_DENIED",
+  "resource": "warehouse/raw.rates",
+  "since": "2026-12-24T00:00:00Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-25T15:29:51.928Z",
+ "ok": true,
+ "summary": "3 audit events, statuses {'PERMISSION_DENIED': 3} | PERMISSION GAP: sa-ingest@fedex-sim.iam lacks bigquery.tables.updateData: current roles ['roles/bigquery.dataEditor', 'roles/bigquery.jobUser', 'roles/storage.objectViewer', 'roles/partnerapi.rateReader'] do not grant it (granted by no listed role); 18:35:27 sa-ingest@fedex-sim.iam bigquery.tables.updateData PERMISSION_DENIED; 18:36:05 sa-ingest@fedex-sim.iam bigquery.tables.updateData PERMISSION_DENIED; 18:36:40 sa-ingest@fedex-sim.iam bigquery.tables.updateData PERMISSION_DENIED",
+ "source": "cloud/audit.jsonl+iam.json",
+ "data": {
+  "events": [
+   {
+    "ts": "2026-12-25T18:35:27.935Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.updateData",
+    "resource": "warehouse/raw.rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-25T18:36:05.445Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.updateData",
+    "resource": "warehouse/raw.rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist)."
+   },
+   {
+    "ts": "2026-12-25T18:36:40.056Z",
+    "principal": "sa-ingest@fedex-sim.iam",
+    "method": "bigquery.tables.updateData",
+    "resource": "warehouse/raw.rates",
+    "status": "PERMISSION_DENIED",
+    "detail": "Permission 'bigquery.tables.updateData' denied on resource 'warehouse/raw.rates' (or it may not exist)."
+   }
+  ],
+  "matched": 3,
+  "status_counts": {
+   "PERMISSION_DENIED": 3
+  },
+  "iam_state": {
+   "service_accounts": {
+    "sa-ingest@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataEditor",
+      "roles/bigquery.jobUser",
+      "roles/storage.objectViewer",
+      "roles/partnerapi.rateReader"
+     ],
+     "disabled": false
+    },
+    "sa-transform@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataEditor",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    },
+    "sa-orchestrator@fedex-sim.iam": {
+     "roles": [
+      "roles/composer.worker",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    },
+    "sa-monitor@fedex-sim.iam": {
+     "roles": [
+      "roles/bigquery.dataViewer",
+      "roles/bigquery.jobUser"
+     ],
+     "disabled": false
+    }
+   }
+  },
+  "permission_gaps": [
+   "sa-ingest@fedex-sim.iam lacks bigquery.tables.updateData: current roles ['roles/bigquery.dataEditor', 'roles/bigquery.jobUser', 'roles/storage.objectViewer', 'roles/partnerapi.rateReader'] do not grant it (granted by no listed role)"
+  ]
+ }
+}

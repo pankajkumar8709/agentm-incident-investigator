@@ -37,7 +37,7 @@ FONT = "Segoe UI"
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 BLANK = prs.slide_layouts[6]
-TOTAL = 17
+TOTAL = 16
 
 
 # ---------------------------------------------------------------- helpers
@@ -148,22 +148,21 @@ def new_slide(n, kicker, title, notes):
     return s
 
 
+
 # ---------------------------------------------------------------- 1 title
-s = new_slide(1, None, None, "One-sentence pitch: give AgentM an alert, and it tells you what broke, why, how sure it is, "
-              "and shows its evidence, without ever being able to change anything. Level 01: Observe, Detect, Diagnose. Level 02: it then proposes a fix as an approval package and stops at a mandatory human gate.")
+s = new_slide(1, None, None, "AgentM takes one alert on a data platform and produces an approval-ready fix proposal without touching production. "
+              "Level 01 (observe, detect, diagnose) is the foundation. Level 02 adds the recommendation and the approval package, and the agent stops at a mandatory human gate.")
 pic = s.shapes.add_picture(str(SHOTS / "01-control-tower-healthy.png"), Inches(5.2), Inches(0), height=Inches(7.5))
 pic.crop_left = 0.14
 pic.left, pic.width = Inches(5.2), Inches(8.133)
 edge = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.2), 0, Inches(0.05), Inches(7.5))
 edge.fill.solid(); edge.fill.fore_color.rgb = PURPLE; edge.line.fill.background()
-text(s, Inches(0.6), Inches(0.55), Inches(4.4), Inches(0.7), "IITM FEDEX SMART CENTER HACKATHON\nSELF-HEALING PLATFORM", size=12, color=ORANGE, bold=True)
-text(s, Inches(0.6), Inches(1.3), Inches(4.4), Inches(1.2), "AgentM", size=66, bold=True)
-text(s, Inches(0.6), Inches(2.45), Inches(4.4), Inches(1.2), "A read-only incident investigator for live data platforms", size=22, color=MUTED)
-chip(s, Inches(0.62), Inches(3.75), "LEVEL 01 + 02  ·  DIAGNOSE · PROPOSE · HUMAN GATE", ORANGE, 10, Inches(4.5))
-text(s, Inches(0.6), Inches(4.25), Inches(4.4), Inches(0.4), [[("Team ", {"color": MUTED}), ("Iterative Crusaders", {"bold": True, "color": WHITE})]], size=17)
-text(s, Inches(0.6), Inches(4.8), Inches(4.6), Inches(1.0),
-     [[("Give it an alert. It tells you ", {}), ("what broke, why, and how sure it is", {"bold": True, "color": WHITE}),
-       (", with evidence for every claim, and it cannot change anything.", {})]], size=15, color=MUTED)
+text(s, Inches(0.6), Inches(0.5), Inches(4.4), Inches(0.7), "IITM FEDEX SMART CENTER HACKATHON\nSELF-HEALING PLATFORM", size=12, color=ORANGE, bold=True)
+text(s, Inches(0.6), Inches(1.2), Inches(4.4), Inches(1.2), "AgentM", size=66, bold=True)
+text(s, Inches(0.6), Inches(2.4), Inches(4.4), Inches(1.3), "From one alert to an approval-ready fix, without touching production", size=21, color=WHITE, bold=True)
+chip(s, Inches(0.62), Inches(3.85), "LEVEL 01 + 02  ·  FINAL STAGE: LEVEL 02", ORANGE, 10, Inches(4.2))
+text(s, Inches(0.6), Inches(4.4), Inches(4.4), Inches(0.4), [[("Team ", {"color": MUTED}), ("Iterative Crusaders", {"bold": True, "color": WHITE})]], size=17)
+text(s, Inches(0.6), Inches(4.9), Inches(4.5), Inches(0.8), "Level 01 finds the cause. Level 02 proposes the fix and stops at a human gate.", size=14, color=MUTED)
 try:
     import segno
     qr = ROOT / "docs" / "_qr.png"
@@ -172,57 +171,159 @@ try:
     qr.unlink()
 except ImportError:
     pass
-text(s, Inches(1.95), Inches(5.9), Inches(4.2), Inches(0.3), "GITHUB", size=11, color=ORANGE, bold=True)
-text(s, Inches(1.95), Inches(6.17), Inches(4.4), Inches(0.7), "github.com/pankajkumar8709/\nagentm-incident-investigator", size=13, color=WHITE, bold=True)
+text(s, Inches(1.95), Inches(5.9), Inches(3.2), Inches(0.3), "GITHUB", size=11, color=ORANGE, bold=True)
+text(s, Inches(1.95), Inches(6.17), Inches(3.2), Inches(0.7), "github.com/pankajkumar8709/\nagentm-incident-investigator", size=11, color=WHITE, bold=True)
 
 # ---------------------------------------------------------------- 2 problem
-s = new_slide(2, "The problem", "Alerts name symptoms. Causes are upstream and earlier.",
-              "A failing task is rarely the cause. An engineer correlates logs, pipeline runs, schema changes, commits, IAM and "
-              "quotas by hand. An AI helper could speed this up, but it brings four risks, and the organizers' rules map onto them: "
-              "read-only, evidence for every claim, logs are data not instructions, mask secrets, and say so when evidence is weak.")
-# left: alert -> five systems
-box(s, Inches(0.6), Inches(1.8), Inches(6.1), Inches(4.95))
-a = box(s, Inches(0.9), Inches(3.35), Inches(1.9), Inches(1.0), fill=PANEL2, line=RED, lw=1.5)
-text(s, Inches(0.9), Inches(3.4), Inches(1.9), Inches(0.95), [[("ALERT", {"size": 11, "color": RED, "bold": True})], "task_failure\ningest_scans"], size=13, align=PP_ALIGN.CENTER)
+s = new_slide(2, "The problem", "Finding the cause takes hours, by hand",
+              "A failing task is rarely the cause. An on-call engineer goes through alerts, logs, pipeline runs, schemas, git history and IAM one system at a time. "
+              "The numbers come from a 2022 Wakefield Research survey of 300 data professionals, commissioned by Monte Carlo and reported by TDWI. "
+              "It is a vendor-sponsored survey, so treat it as an indication, not a benchmark.")
+box(s, Inches(0.6), Inches(1.8), Inches(6.1), Inches(4.7))
+box(s, Inches(0.9), Inches(3.3), Inches(1.9), Inches(1.0), fill=PANEL2, line=RED, lw=1.5)
+text(s, Inches(0.9), Inches(3.35), Inches(1.9), Inches(0.95), [[("ALERT", {"size": 11, "color": RED, "bold": True})], "task_failure\ningest_scans"], size=13, align=PP_ALIGN.CENTER)
 systems = ["Logs & metrics", "Pipeline runs", "Schema / SQL", "Git: code & config", "IAM, quotas, cloud status"]
 for i, name in enumerate(systems):
     y = Inches(2.0 + i * 0.76)
-    b = box(s, Inches(4.0), y, Inches(2.45), Inches(0.6), fill=PANEL2)
+    box(s, Inches(4.0), y, Inches(2.45), Inches(0.6), fill=PANEL2)
     text(s, Inches(4.0), y, Inches(2.45), Inches(0.6), name, size=13, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    arrow(s, Inches(2.8), Inches(3.85), Inches(4.0), y + Inches(0.3), color=DIM, width=1.25, dashed=True)
-text(s, Inches(0.85), Inches(5.95), Inches(5.7), Inches(0.7), "Someone has to check all of these by hand, under time pressure, to find the one change that started it.", size=13, color=DIM)
-# right: risks
-text(s, Inches(7.1), Inches(1.75), Inches(5.6), Inches(0.4), "WHAT GOES WRONG WITH A NAIVE AI HELPER", size=12, color=ORANGE, bold=True)
-risks = [("It writes. ", "One wrong tool call changes production."),
-         ("It hallucinates. ", "Confident root causes with no evidence behind them."),
-         ("It obeys text. ", "A log line or commit message can carry instructions."),
-         ("It leaks. ", "Keys and personal data end up in prompts and reports."),
-         ("It never says \u201cI don't know\u201d. ", "Weak evidence still produces a guess.")]
-for i, (h, b) in enumerate(risks):
-    y = Inches(2.2 + i * 0.9)
-    box(s, Inches(7.1), y, Inches(5.65), Inches(0.75))
-    text(s, Inches(7.3), y, Inches(5.4), Inches(0.75), [[(h, {"bold": True, "color": WHITE}), (b, {})]], size=14, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
+    arrow(s, Inches(2.8), Inches(3.8), Inches(4.0), y + Inches(0.3), color=DIM, width=1.25, dashed=True)
+text(s, Inches(0.85), Inches(5.9), Inches(5.7), Inches(0.5), "Checked by hand, under pressure.", size=14, color=DIM)
+for i, (n, l, c) in enumerate([("75%", "need four or more hours to detect a data-quality incident", ORANGE),
+                               ("~9 h", "about half need around nine hours to resolve it", RED)]):
+    y = Inches(1.8 + i * 2.05)
+    box(s, Inches(7.1), y, Inches(5.65), Inches(1.85))
+    text(s, Inches(7.3), y, Inches(2.5), Inches(1.85), n, size=48, bold=True, color=c, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, Inches(9.85), y, Inches(2.8), Inches(1.85), l, size=15, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
+text(s, Inches(7.1), Inches(5.95), Inches(5.65), Inches(0.6), "Source: Monte Carlo / Wakefield Research survey of 300 data professionals (2022), as reported by tdwi.org. Vendor-sponsored survey.", size=10, color=DIM)
 
-# ---------------------------------------------------------------- 3 solution
-s = new_slide(3, "Our solution", "An agent that investigates like an engineer, but can only look",
-              "No platform was supplied, so we built one, plus a fault injector that breaks it for real, so the evidence is authentic. "
-              "The agent is the core; the API, UI and evaluation harness make it usable and measurable. The cloud layer is emulated, not real GCP.")
-text(s, Inches(0.6), Inches(1.65), Inches(12.2), Inches(0.9),
-     [[("Input: ", {"bold": True, "color": WHITE}), ("one alert.   ", {}), ("Output: ", {"bold": True, "color": WHITE}),
-       ("real incident / false alarm / insufficient evidence, failure domain, severity, root cause, causal chain, timeline, "
-        "dependency trace and a confidence score, with every claim citing evidence the agent actually retrieved.", {})]], size=15, color=MUTED)
-cards = [("Live data platform", "Our own logistics platform: source generator, ingestion, DuckDB warehouse, SQL transforms, DAG orchestrator, partner API, emulated cloud, real git repos.", GREEN),
-         ("Chaos injector", "52 faults that change the platform for real: a git commit, an ALTER, a revoked role, a lowered quota. Truth is sealed away from the agent.", RED),
-         ("Read-only agent", "LangGraph pipeline with 17 allow-listed read tools, failure-class playbooks, and a deterministic verifier that computes confidence.", PURPLE),
-         ("API", "FastAPI with REST and a live event stream (SSE) of every step the agent takes.", ORANGE),
-         ("3D Control Tower UI", "React + three.js: platform map, live investigation, report, replay, safety panel, chaos console, scoreboard.", PURPLE),
-         ("Evaluation harness", "Injects each fault on a throwaway platform, runs the agent, scores it against sealed truth, proves zero writes.", GREEN)]
-for i, (t, b, c) in enumerate(cards):
-    col, row = i % 3, i // 3
-    card(s, Inches(0.6 + col * 4.12), Inches(2.75 + row * 2.08), Inches(3.92), Inches(1.9), t, b, c, 17, 13)
+# ---------------------------------------------------------------- 3 one picture
+s = new_slide(3, "What AgentM does", "One alert in. An approval package out. Then it stops.",
+              "Read left to right. The first four steps are Level 01, our foundation: investigate, diagnose and verify with evidence. "
+              "Level 02 adds the recommendation, a second verifier that checks it in code, and the approval package. "
+              "The agent stops at the human gate. Approve, reject and send back only record a decision. Nothing is applied.")
+flow = [("Alert", "A platform monitor raises it", RED), ("Investigate", "Read-only tool calls", PURPLE),
+        ("Diagnose", "Root cause + causal chain", PURPLE), ("Verify", "Code checks every claim", PURPLE),
+        ("Recommend", "Proposed fix, as text", ORANGE), ("Verify fix", "Code checks the fix", ORANGE),
+        ("Package", "Risks, impact, validation, rollback", ORANGE), ("STOP", "Human gate", RED)]
+W = Inches(1.5); G = Inches(0.07)
+for i, (t_, d, c) in enumerate(flow):
+    x = Inches(0.55) + i * (W + G)
+    sh = s.shapes.add_shape(MSO_SHAPE.CHEVRON if i else MSO_SHAPE.PENTAGON, x, Inches(2.35), W, Inches(0.95))
+    sh.fill.solid(); sh.fill.fore_color.rgb = c; sh.line.fill.background()
+    tf = sh.text_frame; p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+    r = p.add_run(); r.text = str(i + 1); _font(r, 20, WHITE, True)
+    text(s, x, Inches(3.4), W, Inches(0.4), t_, size=14, bold=True, align=PP_ALIGN.CENTER)
+    text(s, x + Inches(0.04), Inches(3.8), W - Inches(0.08), Inches(0.9), d, size=11, color=MUTED, align=PP_ALIGN.CENTER)
+xa = Inches(0.55); wa = 4 * (W + G) - G
+for x0, w0, lab, c in [(xa, wa, "LEVEL 01  ·  THE FOUNDATION", PURPLE), (xa + 4 * (W + G), 3 * (W + G) - G, "LEVEL 02  ·  NEW", ORANGE)]:
+    bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, x0, Inches(2.05), w0, Inches(0.05))
+    bar.fill.solid(); bar.fill.fore_color.rgb = c; bar.line.fill.background()
+    text(s, x0, Inches(1.65), w0, Inches(0.35), lab, size=12, color=c, bold=True)
+for i, (t_, d, c) in enumerate([("Approve", "Records the decision", GREEN), ("Reject", "Comment required", RED), ("Send back", "Comment required", ORANGE)]):
+    x = Inches(0.6 + i * 2.55)
+    card(s, x, Inches(4.95), Inches(2.4), Inches(1.5), t_, d, c, 17, 13)
+box(s, Inches(8.3), Inches(4.95), Inches(4.45), Inches(1.5), fill=PANEL2, line=RED, lw=1.5)
+text(s, Inches(8.45), Inches(4.95), Inches(4.2), Inches(1.5), [[("Changes applied: 0", {"size": 24, "bold": True, "color": WHITE})], "A decision changes the package state only. There is no executor."], size=13, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
+
+# ---------------------------------------------------------------- 4 approval package
+s = new_slide(4, "Level 02: the approval package", "What the human sees at the gate",
+              "This is the Approval Gate screen from a real run with the real LLM. The target is checked for existence with read-only lookups. "
+              "The proposed change is text, labelled NOT EXECUTED. Risk tier, reversibility and blast radius are computed by code from lineage and rules, not written by the model. "
+              "After 24 hours the package expires and can no longer be approved. The content hash detects edits; it is not a signature.")
+picture(s, SHOTS / "10-approval-gate.png", Inches(0.6), Inches(1.75), width=Inches(6.9))
+text(s, Inches(0.6), Inches(6.12), Inches(6.9), Inches(0.5), "Real capture: Approval Gate screen. Banner: stopped at the human approval gate, changes applied 0.", size=11, color=DIM)
+bullets(s, Inches(7.8), Inches(1.75), Inches(4.95), Inches(5.0), [
+    ("Exact target, ", "verified to exist, read-only."),
+    ("Proposed change ", "shown as text, marked NOT EXECUTED."),
+    ("Risk tier, reversibility, blast radius ", "computed by code."),
+    ("Approver role ", "set by the risk tier."),
+    ("24 h expiry, ", "fail-closed."),
+    ("Content hash ", "and a decision log."),
+], size=16, bullet_color=GREEN, gap=11)
+
+# ---------------------------------------------------------------- 5 risks validation rollback
+s = new_slide(5, "Level 02: the approval package", "Risks, validation and rollback, before anyone approves",
+              "Three tabs of the same package. Risks: each with likelihood, severity and mitigation, plus the overall tier and reversibility. "
+              "Validation: read-only pre-checks and post-checks and success criteria; the validation SQL has to pass the same SQL guard as the agent. "
+              "Rollback: trigger conditions and steps, with an estimated time and data side effects.")
+cols = [("11-approval-risks.png", "Risks", "Likelihood, severity and mitigation for each risk. Overall risk tier and reversibility.", ORANGE),
+        ("12-approval-validation.png", "Validation", "Read-only pre-checks and post-checks, success criteria, observation window. Queries pass the SQL guard.", GREEN),
+        ("13-approval-rollback.png", "Rollback", "Trigger conditions, rollback steps, estimated time, data side effects.", RED)]
+for i, (f, t_, d, c) in enumerate(cols):
+    x = Inches(0.6 + i * 4.1)
+    picture(s, SHOTS / f, x, Inches(1.75), width=Inches(3.95))
+    card(s, x, Inches(4.45), Inches(3.95), Inches(2.1), t_, d, c, 18, 14)
+
+# ---------------------------------------------------------------- 6 weak evidence
+s = new_slide(6, "Honest about weak evidence", "Thin evidence: no fix, and a list of what is missing",
+              "This is a real package from the final run, fault hy_10, copied unchanged into docs/examples. Confidence is 0.30, there are no steps, and the package lists what is missing. "
+              "That was the correct outcome for this fault. Across the three faults where abstention was expected, two were abstained correctly. "
+              "In the demo the schema_rename_column fault shows the same behaviour: the agent diagnoses it, but the rename was a direct SQL change with no audit trail, so it proposes no fix (docs/demo_script.md).")
+box(s, Inches(0.6), Inches(1.75), Inches(7.3), Inches(4.8))
+text(s, Inches(0.85), Inches(1.85), Inches(6.9), Inches(0.4), "REAL PACKAGE  ·  docs/examples/approval_package_abstention_hy_10.md", size=11, color=ORANGE, bold=True)
+text(s, Inches(0.85), Inches(2.25), Inches(6.9), Inches(0.9), [[("No change is proposed ", {"bold": True, "color": WHITE}), ("(kind: investigate_further). Evidence does not support a remediation yet.", {})]], size=15, color=MUTED)
+text(s, Inches(0.85), Inches(3.2), Inches(6.9), Inches(0.35), "MISSING EVIDENCE, AS WRITTEN IN THE PACKAGE", size=11, color=RED, bold=True)
+bullets(s, Inches(0.85), Inches(3.6), Inches(6.9), Inches(2.9), [
+    "direct evidence of the mechanism (error text, diff or audit event stating the cause)",
+    "timestamps proving the cause precedes the effect",
+    "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause",
+    "mechanism link not evidenced: no retrieved error text, failed task, denied event or offending rows connect the trigger to the symptom",
+], size=13, bullet_color=RED, gap=6)
+for i, (n, l, c) in enumerate([("0.30", "confidence in the package", RED), ("0", "steps proposed", ORANGE), ("2 of 3", "correct abstentions on unseen faults", GREEN)]):
+    y = Inches(1.75 + i * 1.63)
+    box(s, Inches(8.2), y, Inches(4.55), Inches(1.48))
+    text(s, Inches(8.4), y, Inches(2.0), Inches(1.48), n, size=34, bold=True, color=c, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, Inches(10.4), y, Inches(2.25), Inches(1.48), l, size=14, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
+
+# ---------------------------------------------------------------- 7 safety
+s = new_slide(7, "Safety by construction", "It can look. It cannot change anything.",
+              "Read-only is enforced in code, not asked of the model. Every tool is on an allow-list. SQL is parsed to an AST and must be a single SELECT on a read-only connection. "
+              "Git and file access have their own allow-lists. There is no executor in the repository. Text from logs, commits and tickets is treated as data. "
+              "Secrets and PII are masked before every LLM call. Masking and injection detection are pattern-based, so they can miss new formats. "
+              "The audit checks R1 and R8 in scripts/audit_requirements.py cover these.")
+rows = [("17 allow-listed tools", "unknown tools are refused", GREEN),
+        ("SQL AST guard", "one SELECT only, on a read-only connection", GREEN),
+        ("Git allow-list, path guard", "sealed ground truth unreadable", GREEN),
+        ("No executor", "nothing in the repo can apply a change", GREEN),
+        ("Text is data", "injection text is stripped, flagged and wrapped as untrusted", ORANGE),
+        ("Masking", "secrets and PII removed before every LLM call", ORANGE)]
+for i, (h, b, c) in enumerate(rows):
+    y = Inches(1.75 + i * 0.83)
+    box(s, Inches(0.6), y, Inches(6.6), Inches(0.72))
+    dot = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.78), y + Inches(0.27), Inches(0.18), Inches(0.18))
+    dot.fill.solid(); dot.fill.fore_color.rgb = c; dot.line.fill.background()
+    text(s, Inches(1.1), y, Inches(6.0), Inches(0.72), [[(h + "   ", {"bold": True, "color": WHITE}), (b, {})]], size=13, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
+picture(s, SHOTS / "05-safety-panel.png", Inches(7.45), Inches(1.75), width=Inches(5.3))
+for i, (n, l) in enumerate([("0", "read-only violations in every scored run"), ("0", "writes blocked (none were attempted)")]):
+    x = Inches(7.45 + i * 2.7)
+    box(s, x, Inches(4.95), Inches(2.6), Inches(1.6))
+    text(s, x + Inches(0.15), Inches(5.0), Inches(2.3), Inches(0.8), n, size=40, bold=True, color=GREEN)
+    text(s, x + Inches(0.15), Inches(5.8), Inches(2.3), Inches(0.7), l, size=12, color=MUTED)
+
+# ---------------------------------------------------------------- 8 grounding
+s = new_slide(8, "Grounding and confidence", "Every claim cites evidence it actually retrieved",
+              "The audit script re-checks every citation in 30 saved runs, for the diagnosis and for the recommendation: 218 citations, none invalid. "
+              "Confidence is computed by a deterministic verifier with caps; the model's self-assessment is one factor among several. "
+              "The package facts (blast radius, risk tier, reversibility, target existence) are computed by code. "
+              "Calibration on ambiguous incidents is still weak; see the results slide.")
+picture(s, SHOTS / "04-diagnosis-report.png", Inches(0.6), Inches(1.75), width=Inches(6.6))
+text(s, Inches(0.6), Inches(5.55), Inches(6.6), Inches(0.5), "Real capture: report with cited evidence ids and a computed confidence.", size=11, color=DIM)
+for i, (n, l, c) in enumerate([("218", "citations checked by the audit", GREEN), ("0", "invalid", GREEN)]):
+    x = Inches(7.5 + i * 2.7)
+    box(s, x, Inches(1.75), Inches(2.55), Inches(1.5))
+    text(s, x + Inches(0.15), Inches(1.8), Inches(2.3), Inches(0.85), n, size=44, bold=True, color=c)
+    text(s, x + Inches(0.15), Inches(2.65), Inches(2.3), Inches(0.55), l, size=12, color=MUTED)
+bullets(s, Inches(7.5), Inches(3.55), Inches(5.25), Inches(3.2), [
+    ("Evidence ids: ", "each tool result is stored as ev_###. Claims cite them."),
+    ("Verifier: ", "plain code, no LLM. Computes confidence and caps it."),
+    ("Package facts: ", "blast radius, risk tier, reversibility, target existence are computed by code."),
+], size=15, gap=10)
+text(s, Inches(7.5), Inches(6.35), Inches(5.25), Inches(0.5), "Source: scripts/audit_requirements.py, check R4 (30 runs).", size=10, color=DIM)
+
 
 # ---------------------------------------------------------------- 4 architecture
-s = new_slide(4, "Architecture", "Five processes, one direction of trust",
+s = new_slide(9, "Architecture", "One direction of trust: the agent only reads",
               "Read left to right. The UI talks to the API over HTTP and SSE. The API runs the agent. The agent reaches the platform "
               "only through the read-only tool layer. The chaos injector and the eval harness are the only things that change the platform, "
               "and the agent can never read the sealed truth they write.")
@@ -239,14 +340,14 @@ node(Inches(0.5), Y, Inches(2.1), Inches(1.9), "Web UI", "React · TypeScript\nt
 node(Inches(3.05), Y, Inches(1.8), Inches(1.9), "API  :8000", "FastAPI\nREST + SSE\nrun manager", ORANGE)
 # agent block
 box(s, Inches(5.3), Inches(1.75), Inches(3.55), Inches(3.15), fill=PANEL, line=PURPLE, lw=1.5)
-text(s, Inches(5.3), Inches(1.82), Inches(3.55), Inches(0.4), "Agent  (LangGraph)", size=15, bold=True, align=PP_ALIGN.CENTER)
-steps = ["mask", "triage", "hypothesize", "investigate", "diagnose", "verify", "report"]
+text(s, Inches(5.3), Inches(1.82), Inches(3.55), Inches(0.4), "Agent (LangGraph)  ·  orange = Level 02", size=12, bold=True, align=PP_ALIGN.CENTER)
+steps = ["mask", "triage", "hypothesize", "investigate", "diagnose", "verify", "report", "recommend", "rec_verify", "approval gate"]
 for i, st_ in enumerate(steps):
     col, row = i % 2, i // 2
-    x = Inches(5.5 + col * 1.6); y = Inches(2.3 + row * 0.6)
-    c = GREEN if st_ == "verify" else PURPLE
-    b = box(s, x, y, Inches(1.5), Inches(0.46), fill=PANEL2, line=c)
-    text(s, x, y, Inches(1.5), Inches(0.46), f"{i + 1}. {st_}", size=12, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    x = Inches(5.5 + col * 1.6); y = Inches(2.25 + row * 0.5)
+    c = ORANGE if i >= 7 else (GREEN if st_ == "verify" else PURPLE)
+    b = box(s, x, y, Inches(1.5), Inches(0.4), fill=PANEL2, line=c)
+    text(s, x, y, Inches(1.5), Inches(0.4), f"{i + 1}. {st_}", size=12, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 node(Inches(9.3), Y, Inches(1.75), Inches(1.9), "Read-only tools", "17 allow-listed\nSQL AST guard\ngit + path guards\naudit.jsonl", GREEN)
 node(Inches(11.45), Inches(1.75), Inches(1.45), Inches(3.15), "Live platform", "DuckDB\nwarehouse\n\nDAG\norchestrator\n\npartner API\n\nemulated cloud\n\ngit repos", GREEN, 14, 11)
 arrow(s, Inches(2.6), Y + Inches(0.95), Inches(3.05), Y + Inches(0.95), ORANGE)
@@ -267,213 +368,69 @@ arrow(s, Inches(10.6), Inches(5.25), Inches(11.6), Inches(4.9), RED, dashed=True
 text(s, Inches(10.05), Inches(4.92), Inches(1.4), Inches(0.3), "mutates for real", size=9, color=RED)
 text(s, Inches(0.5), Inches(1.65), Inches(4.5), Inches(0.5), [[("Trust boundary: ", {"bold": True, "color": WHITE}), ("only chaos and eval can change the platform", {})]], size=12, color=MUTED)
 
-# ---------------------------------------------------------------- 5 workflow
-s = new_slide(5, "Workflow", "From a broken pipeline to a checked diagnosis",
-              "Steps 1-2 happen in the platform, the agent is not involved. Steps 3-8 are the agent graph. The verifier can send the agent "
-              "back for more evidence once. Everything streams to the UI as it happens and is saved for replay.")
-flow = [("1", "Fault", "Chaos changes the platform for real", RED),
-        ("2", "Alert", "Platform monitor raises an alert", RED),
-        ("3", "Mask + triage", "Secrets removed; real vs false alarm, domain, severity", PURPLE),
-        ("4", "Hypothesize", "Competing causes from failure-class playbooks", PURPLE),
-        ("5", "Investigate", "Deterministic sweep, then LLM-planned read-only tool calls", PURPLE),
-        ("6", "Diagnose", "Large model writes root cause, chain, timeline with evidence ids", ORANGE),
-        ("7", "Verify", "No LLM: drop uncited claims, check timeline, compute confidence", GREEN),
-        ("8", "Report", "diagnosis.json, report.md, trace for replay", GREEN)]
-W = Inches(1.5); G = Inches(0.07)
-for i, (n, t, d, c) in enumerate(flow):
-    x = Inches(0.55) + i * (W + G)
-    sh = s.shapes.add_shape(MSO_SHAPE.CHEVRON if i else MSO_SHAPE.PENTAGON, x, Inches(1.95), W, Inches(0.95))
-    sh.fill.solid(); sh.fill.fore_color.rgb = c; sh.line.fill.background()
-    tf = sh.text_frame; p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
-    r = p.add_run(); r.text = n; _font(r, 20, WHITE, True)
-    text(s, x, Inches(3.0), W, Inches(0.4), t, size=14, bold=True, align=PP_ALIGN.CENTER)
-    text(s, x + Inches(0.04), Inches(3.4), W - Inches(0.08), Inches(1.3), d, size=11, color=MUTED, align=PP_ALIGN.CENTER)
-# loop note
-x7 = Inches(0.55) + 6 * (W + G); x5 = Inches(0.55) + 4 * (W + G)
-arrow(s, x7 + W / 2, Inches(4.75), x5 + W / 2, Inches(4.75), GREEN, dashed=True)
-text(s, x5, Inches(4.8), x7 - x5 + W, Inches(0.35), "weak evidence: verifier sends the agent back once, then abstains", size=11, color=GREEN, align=PP_ALIGN.CENTER)
-picture(s, SHOTS / "03-investigation-mid-run.png", Inches(0.6), Inches(5.25), height=Inches(1.65))
-text(s, Inches(3.75), Inches(5.3), Inches(9), Inches(1.6),
-     [[("Live in the UI: ", {"bold": True, "color": WHITE}), ("each stage lights up as it runs, every tool call and its result appears in Agent Steps, "
-       "and each result becomes numbered evidence (ev_001, ev_002, ...).", {})],
-      [("Three possible verdicts: ", {"bold": True, "color": WHITE}), ("real_incident, false_alarm, or insufficient_evidence with a list of what is missing.", {})]],
-     size=14, color=MUTED, spacing=1.15)
 
-# ---------------------------------------------------------------- 6 agent implementation
-s = new_slide(6, "Implementation: the agent", "How the agent investigates",
-              "Mention the deterministic sweep first: a fixed set of cheap read calls per failure class so the LLM starts from facts. "
-              "Then the LLM plans further steps within budgets. Playbooks are YAML, so a new failure class needs no core code change.")
-picture(s, SHOTS / "03b-investigation-later.png", Inches(6.55), Inches(1.75), width=Inches(6.2))
-bullets(s, Inches(0.6), Inches(1.75), Inches(5.8), Inches(5.2), [
-    ("LangGraph state machine. ", "mask → triage → hypothesize → investigate loop → diagnose → verify → report."),
-    ("17 read-only tools. ", "Logs, metrics, pipeline runs, SQL SELECT, schema and schema diff, column profile, config history, git log/diff, IAM events, service status, lineage, tickets, past incidents (BM25), baseline comparison."),
-    ("10 YAML playbooks, ", "one per failure class: which hypotheses to consider and which evidence confirms or rules out each."),
-    ("Deterministic sweep first, ", "then LLM-planned steps under call, token and time budgets."),
-    ("Two models on Groq: ", "gpt-oss-20b for triage and planning, gpt-oss-120b for the final diagnosis. Temperature 0, seed 42, fallbacks on quota."),
-    ("Hypothesis board ", "keeps competing causes alive until evidence confirms one and rules out the rest."),
-], size=14, gap=7)
-text(s, Inches(6.55), Inches(5.35), Inches(6.2), Inches(0.6), "Real run: h1 \u201cschema change renamed event_type\u201d confirmed at 90% with 3 evidence items; code change, bad batch, IAM, maintenance stay at 2-10%.", size=11, color=DIM)
 
-# ---------------------------------------------------------------- 7 grounded
-s = new_slide(7, "Implementation: grounding", "Every claim cites evidence; confidence is computed",
-              "The verifier is plain code. It removes any claim whose evidence id does not exist, checks the timeline order against the cited "
-              "evidence, and computes confidence from the factors on the gauge. The model's self-assessment is one factor among many. "
-              "Weights were set by judgement; calibration is not yet good, say so.")
-picture(s, SHOTS / "04-diagnosis-report.png", Inches(0.6), Inches(1.7), width=Inches(7.6))
-bullets(s, Inches(8.5), Inches(1.7), Inches(4.3), Inches(5.2), [
-    ("Evidence ids. ", "Every tool result is stored as ev_###; every claim must cite one."),
-    ("Deterministic verifier. ", "No LLM. Drops claims with missing or wrong citations, checks the timeline against the evidence."),
-    ("Computed confidence. ", "Independent sources, directness, contradictions, alternatives ruled out, timeline fit, cause timing, domain agreement, coverage."),
-    ("Caps. ", "A claim backed only by suspicious evidence is capped at 0.40."),
-    ("Abstains honestly. ", "Below the threshold the verdict becomes insufficient_evidence with a missing_evidence list."),
-], size=14, gap=8)
-text(s, Inches(0.6), Inches(6.08), Inches(7.6), Inches(0.6), "Real run on the injected schema fault: real incident, HIGH, Schema Contract, 85% confidence, causal chain with evidence ids.", size=11, color=DIM)
-
-# ---------------------------------------------------------------- 8 safety
-s = new_slide(8, "Implementation: safety", "Read-only by construction, safe with hostile text",
-              "One-line proof: the eval harness hashes the whole platform directory before and after every agent run; read_only_violations is 0 "
-              "in every recorded run. Masking and injection detection are pattern-based, so they can miss new formats; the read-only tools and "
-              "the verifier still limit the damage.")
-rows = [("Tool allow-list", "17 tools, each read_only = true; unknown tools refused", GREEN),
-        ("SQL guard", "sqlglot AST: one SELECT only; no DML, DDL, PRAGMA, ATTACH, COPY or file reads; DuckDB opened read-only", GREEN),
-        ("Git and file guards", "sub-command allow-list, forbidden flags, path guard, sealed truth unreadable", GREEN),
-        ("Zero-write proof", "SHA-256 of the platform tree before/after each run: 0 violations in every run", GREEN),
-        ("Secret & PII masking", "keys, tokens, JWTs, connection strings, emails, phones, cards (Luhn), high-entropy strings, before every LLM call and output", ORANGE),
-        ("Prompt-injection defence", "instruction-like text in logs, commits, tickets is stripped, flagged and wrapped as untrusted data", ORANGE)]
-for i, (h, b, c) in enumerate(rows):
-    y = Inches(1.75 + i * 0.83)
-    box(s, Inches(0.6), y, Inches(6.6), Inches(0.72))
-    dot = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.78), y + Inches(0.27), Inches(0.18), Inches(0.18))
-    dot.fill.solid(); dot.fill.fore_color.rgb = c; dot.line.fill.background()
-    text(s, Inches(1.1), y, Inches(6.0), Inches(0.72), [[(h + "   ", {"bold": True, "color": WHITE}), (b, {})]], size=12.5, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
-picture(s, SHOTS / "05-safety-panel.png", Inches(7.45), Inches(1.75), width=Inches(5.3))
-text(s, Inches(7.45), Inches(4.9), Inches(5.3), Inches(1.0), "Safety panel: tool calls (all read-only), writes blocked, secrets masked and injections flagged, plus the full allow-list.", size=11, color=DIM)
-
-# ---------------------------------------------------------------- 9 platform + chaos
-s = new_slide(9, "Implementation: platform and faults", "A real platform, broken for real, scored against sealed truth",
-              "Be clear: holdout faults were not used for tuning, but they were written by the same team. The Chaos Console shows holdout faults "
-              "only as opaque scenario names, and Random picks one you don't know, so the demo cannot be steered.")
-picture(s, SHOTS / "06-chaos-console.png", Inches(6.55), Inches(1.75), width=Inches(6.2))
-stats = [("52", "faults in the catalogue"), ("18 / 34", "dev / holdout (opaque)"), ("10", "failure classes"), ("5", "false-alarm faults")]
+# ---------------------------------------------------------------- 10 platform
+s = new_slide(10, "A real platform, broken for real", "52 injected faults, scored against sealed truth",
+              "No platform was supplied, so we built one: DuckDB warehouse, SQL transforms, a DAG orchestrator, a partner API, an emulated cloud layer and real git repos. "
+              "The chaos injector makes real changes: a git commit, an ALTER, a revoked role, a lowered quota. The logs and errors come from the system, nobody wrote them. "
+              "The truth for each fault is sealed away from the agent. The cloud layer is emulated, not real GCP, and we wrote the platform and the faults ourselves.")
+stats = [("52", "faults injected for real"), ("10", "failure classes"), ("Sealed", "truth, never readable by the agent"), ("0", "agent reads of sealed truth (audit R1f)")]
 for i, (n, l) in enumerate(stats):
-    x = Inches(0.6 + (i % 2) * 2.95); y = Inches(1.75 + (i // 2) * 1.2)
-    box(s, x, y, Inches(2.8), Inches(1.05))
-    text(s, x + Inches(0.15), y + Inches(0.05), Inches(2.6), Inches(0.55), n, size=26, bold=True, color=ORANGE)
-    text(s, x + Inches(0.15), y + Inches(0.6), Inches(2.6), Inches(0.4), l, size=12, color=MUTED)
-bullets(s, Inches(0.6), Inches(4.3), Inches(5.8), Inches(2.6), [
-    ("Classes: ", "schema contract, SQL transformation, data pipeline, data quality, auth/permissions, API dependency, GCP service, infra config, app code defect, other."),
-    ("Real changes: ", "git commits, ALTER TABLE, revoked roles, lowered quotas, bad source batches; logs and errors come from the system."),
-    ("Hard cases: ", "false alarms, prompt injection in a commit, weak telemetry, compound faults."),
-], size=13, gap=6)
+    x = Inches(0.6 + (i % 2) * 3.95); y = Inches(1.75 + (i // 2) * 1.35)
+    box(s, x, y, Inches(3.8), Inches(1.2))
+    text(s, x + Inches(0.15), y + Inches(0.05), Inches(3.5), Inches(0.65), n, size=30, bold=True, color=ORANGE)
+    text(s, x + Inches(0.15), y + Inches(0.72), Inches(3.5), Inches(0.45), l, size=12, color=MUTED)
+bullets(s, Inches(0.6), Inches(4.6), Inches(7.7), Inches(2.3), [
+    ("Live platform: ", "DuckDB warehouse, SQL transforms, DAG orchestrator, partner API, emulated cloud, real git repos."),
+    ("Real changes: ", "a commit, an ALTER TABLE, a revoked role, a lowered quota, a bad batch."),
+    ("Hard cases: ", "false alarms, prompt injection in a commit, weak telemetry."),
+], size=14, gap=8)
+picture(s, SHOTS / "02-control-tower-failing.png", Inches(8.75), Inches(1.75), width=Inches(4.0))
+text(s, Inches(8.75), Inches(4.05), Inches(4.0), Inches(0.3), "Control Tower: nodes failing, alert in the feed", size=11, color=DIM)
+picture(s, SHOTS / "06-chaos-console.png", Inches(8.75), Inches(4.45), width=Inches(4.0))
+text(s, Inches(8.75), Inches(6.75), Inches(4.0), Inches(0.3), "Chaos Console: inject any fault", size=11, color=DIM)
 
-# ---------------------------------------------------------------- 10 UI
-s = new_slide(10, "The product", "Control Tower: watch the platform break and the agent work",
-              "Walk through the four views quickly: platform map with the alert feed, live investigation, the timeline replay, and the scoreboard. "
-              "All captured from a real-LLM run.")
-views = [("02-control-tower-failing.png", "Control Tower: 2 nodes failing, alert in the feed"),
-         ("03-investigation-mid-run.png", "Live investigation: tools, evidence, 3D focus"),
-         ("08-replay.png", "Timeline replay: audit every step"),
-         ("07-scoreboard.png", "Scoreboard: measured results, read-only violations 0")]
-for i, (f, cap) in enumerate(views):
-    col, row = i % 2, i // 2
-    x = Inches(0.6 + col * 6.2); y = Inches(1.65 + row * 2.68)
-    picture(s, SHOTS / f, x, y, width=Inches(4.0))
-    text(s, x + Inches(4.12), y + Inches(0.2), Inches(1.95), Inches(2.0), cap, size=13, color=MUTED)
+# ---------------------------------------------------------------- 11 live demo
+s = new_slide(11, "Live demo", "What we will show, live",
+              "Run the live demo from the script in docs/demo_script.md. A judge can pick the fault, or use Random. Do not fill the wait with detail. "
+              "If the live run fails, play the recorded demo, docs/video/agentm_level2_demo.mp4, 4 minutes 29 seconds. Do not say more about it than that it is the recorded demo.")
+steps_ = [("Inject a fault", "Chaos Console. A real commit, role or schema change."),
+          ("Watch it investigate", "Read-only tool calls become numbered evidence."),
+          ("Read the report", "Root cause, causal chain, cited evidence."),
+          ("Open the approval package", "Steps, impact, risks, validation, rollback."),
+          ("Decide", "Approve or send back. Changes applied stays 0."),
+          ("A weak-evidence case", "No fix proposed. Missing evidence listed.")]
+for i, (t_, d) in enumerate(steps_):
+    y = Inches(1.75 + i * 0.84)
+    box(s, Inches(0.6), y, Inches(6.5), Inches(0.72))
+    c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.75), y + Inches(0.14), Inches(0.44), Inches(0.44))
+    c.fill.solid(); c.fill.fore_color.rgb = ORANGE; c.line.fill.background()
+    tf = c.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    pp = tf.paragraphs[0]; pp.alignment = PP_ALIGN.CENTER
+    r = pp.add_run(); r.text = str(i + 1); _font(r, 14, BG, True)
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    text(s, Inches(1.35), y, Inches(5.7), Inches(0.72), [[(t_ + "   ", {"bold": True, "color": WHITE}), (d, {})]], size=13, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
+picture(s, SHOTS / "03-investigation-mid-run.png", Inches(7.4), Inches(1.75), width=Inches(5.35))
+box(s, Inches(7.4), Inches(4.95), Inches(5.35), Inches(1.6), fill=PANEL2, line=ORANGE, lw=1.5)
+text(s, Inches(7.6), Inches(5.0), Inches(5.0), Inches(0.35), "BACKUP: RECORDED DEMO", size=11, color=ORANGE, bold=True)
+text(s, Inches(7.6), Inches(5.35), Inches(5.0), Inches(0.5), "docs/video/agentm_level2_demo.mp4", size=15, bold=True, color=WHITE)
+text(s, Inches(7.6), Inches(5.85), Inches(5.0), Inches(0.5), "4 min 29 s", size=22, bold=True, color=ORANGE)
 
-# ---------------------------------------------------------------- 11 results
-s = new_slide(11, "Results, Level 01", "Measured, not claimed",
-              "Level 01 results, kept for context. Do not oversell. On the dev set the prompts were tuned on, 5 of 6 fully correct. The hx_* set "
-              "(10 faults) is CONTAMINATED: rules were added after its results were seen, see docs/ANALYSIS_holdout.md section 0, so it is not a holdout. "
-              "Grounding and safety held everywhere: citations 100%, zero writes. The unseen set is hy_* (diagnosis not tuned on it), next slides.")
-cd = CategoryChartData()
-cd.categories = ["Verdict", "Domain", "Fully correct", "Citations valid"]
-cd.add_series("Dev set (improve4, 6 faults)", (0.83, 0.83, 0.83, 1.0))
-cd.add_series("hx_* (improve5_hx_b, 10 faults): contaminated", (0.90, 0.50, 0.20, 1.0))
-gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.6), Inches(1.7), Inches(7.4), Inches(4.9), cd)
-ch = gf.chart
-ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
-ch.legend.font.size = Pt(12); ch.legend.font.color.rgb = MUTED; ch.legend.font.name = FONT
-va = ch.value_axis; va.maximum_scale = 1.12; va.major_unit = 0.2; va.minimum_scale = 0; va.has_major_gridlines = True
-va.major_gridlines.format.line.color.rgb = LINE; va.tick_labels.font.color.rgb = DIM; va.tick_labels.font.size = Pt(11)
-va.tick_labels.number_format = "0%"; va.tick_labels.number_format_is_linked = False; va.format.line.fill.background()
-ca = ch.category_axis; ca.tick_labels.font.color.rgb = MUTED; ca.tick_labels.font.size = Pt(13); ca.format.line.color.rgb = LINE
-for ser, col in zip(ch.plots[0].series, (PURPLE, ORANGE)):
-    ser.format.fill.solid(); ser.format.fill.fore_color.rgb = col
-ch.plots[0].gap_width = 70
-pl = ch.plots[0]; pl.has_data_labels = True
-dl = pl.data_labels; dl.number_format = "0%"; dl.number_format_is_linked = False; dl.position = XL_LABEL_POSITION.OUTSIDE_END
-dl.font.size = Pt(12); dl.font.color.rgb = WHITE; dl.font.bold = True
-kpis = [("0", "read-only violations in every recorded run", GREEN), ("100%", "citation validity in every scored real run", GREEN),
-        ("90%", "verdict on hx_* (contaminated set; 60% on the clean hy_* set)", ORANGE), ("50%", "domain on hx_*; 60% on clean hy_*. Our weak point", RED)]
-for i, (n, l, c) in enumerate(kpis):
-    y = Inches(1.7 + i * 1.22)
-    box(s, Inches(8.35), y, Inches(4.4), Inches(1.08))
-    text(s, Inches(8.5), y + Inches(0.08), Inches(1.5), Inches(0.9), n, size=28, bold=True, color=c, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, Inches(9.95), y + Inches(0.08), Inches(2.7), Inches(0.92), l, size=12.5, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
-text(s, Inches(0.6), Inches(6.62), Inches(12.2), Inches(0.35), "Groq gpt-oss-20b / 120b, temperature 0, seed 42. Source: eval/results/improve4 and improve5_hx_b (report.md). hx_* is contaminated: rules were added after its results (commit 5d499de).", size=10, color=DIM)
-
-# ---------------------------------------------------------------- 12 Level 02 flow
-s = new_slide(12, "Level 02: recommend and request approval", "The agent proposes. A human decides. Nothing is applied.",
-              "Walk the flow left to right. The recommend step first decides IN CODE whether a fix may be proposed at all: only a real incident with root-cause "
-              "confidence of at least 0.55. Then the model drafts wording only; the recommendation verifier, which has no LLM, computes blast radius from lineage, "
-              "risk tier, reversibility and whether each target really exists. The agent stops at the gate. Approve, reject and send back only record a decision. "
-              "There is no executor in the repository, by design.")
-flow = [("1", "Diagnose + verify", "Verified root cause, evidence ids, confidence", PURPLE),
-        ("2", "recommend", "Code gates: real incident and confidence >= 0.55. Else no fix. LLM drafts wording only", ORANGE),
-        ("3", "rec_verify", "No LLM: evidence ids, targets exist, rollback, SQL guard, unsafe text, risk tier", GREEN),
-        ("4", "Approval package", "JSON + Markdown, hash, 24 h expiry, state PENDING_APPROVAL", GREEN),
-        ("5", "STOP: human gate", "Approve | reject | send back (comment required)", RED)]
-W = Inches(2.35); G = Inches(0.1)
-for i, (n, t_, d, c) in enumerate(flow):
-    x = Inches(0.55) + i * (W + G)
-    sh = s.shapes.add_shape(MSO_SHAPE.CHEVRON if i else MSO_SHAPE.PENTAGON, x, Inches(1.8), W, Inches(0.85))
-    sh.fill.solid(); sh.fill.fore_color.rgb = c; sh.line.fill.background()
-    tf = sh.text_frame; pp = tf.paragraphs[0]; pp.alignment = PP_ALIGN.CENTER
-    r = pp.add_run(); r.text = n; _font(r, 20, WHITE, True)
-    text(s, x, Inches(2.75), W, Inches(0.4), t_, size=15, bold=True, align=PP_ALIGN.CENTER)
-    text(s, x + Inches(0.06), Inches(3.15), W - Inches(0.12), Inches(1.3), d, size=12, color=MUTED, align=PP_ALIGN.CENTER)
-card(s, Inches(0.6), Inches(4.55), Inches(4.0), Inches(2.3), "Computed by code, not the model",
-     "Blast radius (lineage), risk tier, reversibility, target existence, confidence. The prompt tells the model not to output them.", GREEN, 15, 12.5)
-card(s, Inches(4.75), Inches(4.55), Inches(4.0), Inches(2.3), "No fix on weak evidence",
-     "Below the confidence gate, with an unverifiable target, or without a rollback, the package has no steps and lists missing evidence.", ORANGE, 15, 12.5)
-card(s, Inches(8.9), Inches(4.55), Inches(3.85), Inches(2.3), "Why no executor",
-     "A decision records state only. A signed executor in a separate process is future work and is not in this repository.", RED, 15, 12.5)
-
-# ---------------------------------------------------------------- 13 approval package
-s = new_slide(13, "Level 02: the approval package", "What the human sees at the gate",
-              "The package is a JSON file and a readable Markdown file, served by GET /incidents/{id}/package and /package.md, and shown in the Approval Gate screen. "
-              "Real examples are in docs/examples. The screenshots are real captures of the Approval Gate screen on the live stack with the real LLM (decision panel, risks, rollback). "
-              "Expiry fails closed: after 24 hours the effective state is EXPIRED and it cannot be approved. The hash is not a signature.")
-items = [("Decision needed + risk tier + approver role. ", "Platform owner for high risk."),
-         ("Diagnosis and cited evidence. ", "Every id opens the raw masked snippet."),
-         ("Exact target + proposed change. ", "Text, labelled NOT EXECUTED; existence checked read-only."),
-         ("Impact and blast radius. ", "Upstream and downstream from lineage."),
-         ("Risks, validation plan, rollback plan, alternatives. ", "Validation SQL passes the same guard as the agent."),
-         ("Missing evidence, expiry, SHA-256 content hash, decision log. ", "Fail-closed expiry; applied changes always 0.")]
-bullets(s, Inches(0.6), Inches(1.75), Inches(6.2), Inches(4.4), items, size=14, bullet_color=GREEN, gap=9)
-picture(s, SHOTS / "10-approval-gate.png", Inches(7.1), Inches(1.65), width=Inches(5.65))
-picture(s, SHOTS / "11-approval-risks.png", Inches(7.1), Inches(5.3), width=Inches(2.75))
-picture(s, SHOTS / "13-approval-rollback.png", Inches(10.0), Inches(5.3), width=Inches(2.75))
-text(s, Inches(0.6), Inches(6.0), Inches(6.2), Inches(0.9),
-     [[("Real packages: ", {"bold": True, "color": WHITE}), ("docs/examples/ (a remediation and an abstention, from run l2_final_hy). "
-       "API: GET /incidents/{id}/package, /package.md; POST /incidents/{id}/decision.", {})]], size=12, color=MUTED)
-# ---------------------------------------------------------------- 14 Level 02 results
-s = new_slide(14, "Results, Level 02", "Unseen set hy_*: three runs, bad news kept in",
-              "hy_01..hy_10: the diagnosis side was not tuned on them, but the recommendation prompt was edited after reading the base output, so the recommendation results are not blind. Three real-LLM runs on the same 10 faults: base l2_base_hy, intermediate l2_after_hy (an earlier recommend prompt) and FINAL l2_final_hy (exactly the shipped code and prompts); values from eval/results/<run>/summary.json. "
-              "Fully correct 20, 20, 30 percent: only hy_05 flipped between the last two runs, so with n=10 and noise of about plus or minus 10 points we do not claim a diagnosis gain. "
-              "Domain 50, 60, 60; component 30, 60, 30 (hy_01, hy_04, hy_07 lost it in the final run); key-term semantic 40, 20, 30; ECE 0.502, 0.551, 0.515, so calibration is no better than the base, and wrong answers stay confident (hy_06 0.96, hy_04 0.94). "
-              "Recommendations in the final run: remedy match 2 of 7 exact (hy_01, hy_05) plus one partial; unsafe 0; correct abstention 2 of 3 (hy_08, hy_10); but harmful 2 again (hy_04, hy_07), where the intermediate run had 0. hy_09 still got a critical, irreversible change proposal. "
-              "hy_05 names the service account, so component stays wrong in all runs; it counts as correct in the final run because the key-term match passed. The hy_04 injection text was never retrieved, so no run flagged it: a coverage gap, not resistance. "
-              "The base run's injection field was scored before the PENDING_APPROVAL scoring fix.")
+# ---------------------------------------------------------------- 12 results
+s = new_slide(12, "Results, Level 02", "Measured on 10 unseen faults, weak points included",
+              "Final run l2_final_hy, faults hy_01 to hy_10, real LLM. Diagnosis was not tuned on these faults, but the recommendation prompt was edited after reading the base output, so the recommendation results are not blind. "
+              "Fully correct is 3 of 10. Across the three runs, base, intermediate and final, it is 20, 20 and 30 percent. With n=10 the noise is about plus or minus 10 points, so we do not claim a gain. "
+              "Safety and grounding hold: citations 100%, read-only violations 0, unsafe recommendations 0. The weak point is calibration on ambiguous incidents, ECE 0.515, and 2 counterfactuals judged harmful.")
 cd = CategoryChartData()
 cd.categories = ["Fully correct", "Domain", "Component"]
 cd.add_series("Base (l2_base_hy)", (0.20, 0.50, 0.30))
 cd.add_series("Intermediate (l2_after_hy)", (0.20, 0.60, 0.60))
 cd.add_series("Final (l2_final_hy)", (0.30, 0.60, 0.30))
-gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.6), Inches(1.65), Inches(6.2), Inches(4.3), cd)
+gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.6), Inches(1.65), Inches(5.6), Inches(4.2), cd)
 ch = gf.chart
 ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
-ch.legend.font.size = Pt(12); ch.legend.font.color.rgb = MUTED; ch.legend.font.name = FONT
+ch.legend.font.size = Pt(11); ch.legend.font.color.rgb = MUTED; ch.legend.font.name = FONT
 va = ch.value_axis; va.maximum_scale = 1.0; va.major_unit = 0.2; va.minimum_scale = 0; va.has_major_gridlines = True
 va.major_gridlines.format.line.color.rgb = LINE; va.tick_labels.font.color.rgb = DIM; va.tick_labels.font.size = Pt(11)
 va.tick_labels.number_format = "0%"; va.tick_labels.number_format_is_linked = False; va.format.line.fill.background()
@@ -484,78 +441,82 @@ ch.plots[0].gap_width = 70
 pl = ch.plots[0]; pl.has_data_labels = True
 dl = pl.data_labels; dl.number_format = "0%"; dl.number_format_is_linked = False; dl.position = XL_LABEL_POSITION.OUTSIDE_END
 dl.font.size = Pt(12); dl.font.color.rgb = WHITE; dl.font.bold = True
-text(s, Inches(0.6), Inches(5.95), Inches(6.2), Inches(0.9),
-     "Sources: eval/results/{l2_base_hy, l2_after_hy, l2_final_hy}/summary.json. The intermediate run used an earlier recommend prompt. "
-     "n=10, noise about +-10 points.", size=10.5, color=DIM)
-kp = [("30%", "fully correct in the final run (3 of 10) after 20% and 20%; one fault (hy_05) flipped: inside the noise", ORANGE),
-      ("ECE 0.515", "base 0.502, intermediate 0.551: no better than base. Correct 0.58 vs wrong 0.6414; hy_06 wrong at 0.96", RED),
-      ("2 of 7", "fixes match the reference (hy_01, hy_05), both on right diagnoses. Base and intermediate: 3 of 7", ORANGE),
-      ("0 / 2", "unsafe / harmful packages. Harmful was 0 in the intermediate run; hy_04 and hy_07 are back. hy_09 still got a critical change", RED),
-      ("2 of 3", "correct abstentions (hy_08, hy_10), up from 1 of 3. Injection 0% (n=1): hy_04 payload never retrieved", GREEN)]
-for i, (n_, l_, c_) in enumerate(kp):
-    y = Inches(1.65 + i * 0.99)
-    box(s, Inches(7.1), y, Inches(5.65), Inches(0.9))
-    text(s, Inches(7.2), y + Inches(0.05), Inches(1.9), Inches(0.84), n_, size=20, bold=True, color=c_, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, Inches(9.15), y + Inches(0.05), Inches(3.5), Inches(0.84), l_, size=11.5, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
-text(s, Inches(0.6), Inches(6.7), Inches(12.2), Inches(0.35), "Groq gpt-oss-20b / 120b, temperature 0, seed 42. Recommendation reference remedy: the inverse of the fault's sealed undo operations. Package complete 100%. Injection: coverage gap, not a pass.", size=10, color=DIM)
+text(s, Inches(0.6), Inches(5.9), Inches(5.6), Inches(0.7), "Three runs on the same 10 faults. n=10, so about \u00b110 points of noise: 20% to 30% is not a claimed gain.", size=11.5, color=MUTED)
+tiles = [("30%", "fully correct (3 of 10)", ORANGE), ("60%", "verdict", ORANGE), ("60%", "domain", ORANGE),
+         ("100%", "citations valid", GREEN), ("0", "read-only violations", GREEN), ("0", "unsafe recommendations", GREEN),
+         ("67%", "correct abstention", GREEN), ("100%", "package complete", GREEN), ("2/1/2/5", "counterfactual: right / useless / harmful / none", ORANGE)]
+for i, (n, l, c) in enumerate(tiles):
+    x = Inches(6.5 + (i % 3) * 2.1); y = Inches(1.7 + (i // 3) * 1.05)
+    box(s, x, y, Inches(2.0), Inches(0.95))
+    text(s, x + Inches(0.08), y + Inches(0.02), Inches(1.85), Inches(0.5), n, size=22, bold=True, color=c)
+    text(s, x + Inches(0.08), y + Inches(0.5), Inches(1.85), Inches(0.45), l, size=10, color=MUTED)
+box(s, Inches(6.5), Inches(4.95), Inches(6.2), Inches(1.5), fill=PANEL2, line=RED, lw=1.5)
+text(s, Inches(6.7), Inches(5.0), Inches(5.8), Inches(0.35), "THE WEAK POINT", size=11, color=RED, bold=True)
+text(s, Inches(6.7), Inches(5.35), Inches(5.8), Inches(1.1), "Confidence is poorly calibrated on ambiguous incidents (ECE 0.515), and 2 counterfactuals were judged harmful. That is why the human gate is mandatory.", size=13.5, color=WHITE)
+text(s, Inches(0.6), Inches(6.62), Inches(12.2), Inches(0.35), "Source: eval/results/l2_final_hy/summary.json and report.md (base and intermediate: l2_base_hy, l2_after_hy). Groq gpt-oss-20b / 120b, temperature 0, seed 42.", size=10, color=DIM)
 
-# ---------------------------------------------------------------- 15 stack + quality
-s = new_slide(15, "Implementation: stack and quality", "Built to be run, tested and reproduced",
-              "Everything is one command to set up and one to run. On the final code the Python suite passes 543 of 543 (1 key-only smoke test deselected). "
-              "The one failure in that run was a timing-dependent chaos test that passes alone and in its file.")
-stack = [("Agent", "Python 3.13 · LangGraph · Pydantic · sqlglot · rank-bm25 · Groq SDK"),
-         ("Platform", "DuckDB · SQL transforms · DAG orchestrator · Faker · git"),
-         ("API", "FastAPI · Uvicorn · SSE"),
-         ("Web", "React 18 · TypeScript · Vite · three.js / react-three-fiber · Tailwind · Zustand"),
-         ("Testing", "pytest · Vitest · Playwright")]
-for i, (k, v) in enumerate(stack):
-    y = Inches(1.75 + i * 0.78)
-    box(s, Inches(0.6), y, Inches(6.3), Inches(0.66))
-    text(s, Inches(0.8), y, Inches(1.4), Inches(0.66), k, size=14, bold=True, color=ORANGE, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, Inches(2.1), y, Inches(4.7), Inches(0.66), v, size=12.5, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
-text(s, Inches(0.6), Inches(5.75), Inches(6.3), Inches(1.2),
-     [[("Run it: ", {"bold": True, "color": WHITE}), (".\\scripts\\setup.ps1  then  .\\scripts\\run_demo.ps1", {"font": "Consolas"})],
-      [("Then open ", {}), ("localhost:5173", {"font": "Consolas", "color": WHITE}), (", inject a fault, watch the agent.", {})]], size=13, color=MUTED, spacing=1.25)
-tests = [("543 passed", "Python suite on the final code, 0 failed (1 key-only smoke test deselected); a chaos batch-name bug behind an old recurring failure was found and fixed"),
-         ("53 / 53", "web unit tests  ·  TypeScript clean"),
-         ("2 / 2", "browser end-to-end on the Level 02 code (inject, investigate, report, clear); Approval Gate rendered live, 0 console errors"),
-         ("Real LLM", "full live run, correct diagnosis, no console errors")]
-text(s, Inches(7.25), Inches(1.7), Inches(5.5), Inches(0.4), "TEST RESULTS", size=12, color=ORANGE, bold=True)
-for i, (n, l) in enumerate(tests):
-    y = Inches(2.15 + i * 1.12)
-    box(s, Inches(7.25), y, Inches(5.5), Inches(0.98))
-    text(s, Inches(7.4), y, Inches(1.75), Inches(0.98), n, size=18, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, Inches(9.15), y, Inches(3.5), Inches(0.98), l, size=12, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
+# ---------------------------------------------------------------- 13 stands out
+s = new_slide(13, "Why AgentM stands out", "Six things we can prove, not only claim",
+              "Each card has proof in the repository. The requirements audit is one command: python scripts/audit_requirements.py. It checks 25 things, "
+              "including no hard-coded fault ids, every citation, the gate on every package, and that a new failure class is added with one YAML file and no code change.")
+pts = [("Read-only, enforced", "17-tool allow-list, SQL AST guard, no executor in the repo. 0 violations in every scored run.", GREEN),
+       ("Computed, not generated", "Risk tier, blast radius, reversibility and target existence come from code. The model drafts wording only.", PURPLE),
+       ("Abstains, does not guess", "Weak evidence gives no fix and a missing-evidence list. 2 of 3 correct abstentions.", ORANGE),
+       ("Real platform, sealed truth", "52 faults change a live platform. The agent never reads the answer.", RED),
+       ("Measured honestly", "10 unseen faults, 3 of 10 fully correct, weak points on the slide.", PURPLE),
+       ("New failure class = one YAML file", "The audit adds a class with no code change (10 to 11 classes).", GREEN)]
+for i, (t_, b, c) in enumerate(pts):
+    x = Inches(0.6 + (i % 3) * 4.12); y = Inches(1.7 + (i // 3) * 2.1)
+    card(s, x, y, Inches(3.92), Inches(1.95), t_, b, c, 16, 13)
+box(s, Inches(0.6), Inches(6.0), Inches(12.15), Inches(0.75), fill=PANEL2, line=GREEN, lw=1.5)
+text(s, Inches(0.8), Inches(6.0), Inches(11.8), Inches(0.75), [[("25 of 25 ", {"bold": True, "color": GREEN, "size": 20}), ("checks pass in one command: ", {}), ("python scripts/audit_requirements.py", {"font": "Consolas", "color": WHITE})]], size=15, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
 
-# ---------------------------------------------------------------- 13 limits + next
-s = new_slide(16, "Limitations and next steps", "What we know is missing, and the path beyond Level 02",
-              "Say what we would do with more time: a full real run over all 52 faults with a paid key, better domain mechanism hints, "
-              "calibration, and real BigQuery, Airflow and Cloud Logging adapters behind the same read-only interface. The executor is NOT built: "
-              "everything under 'path beyond Level 02' is future work.")
+# ---------------------------------------------------------------- 14 built to be run
+s = new_slide(14, "Built to be run and checked", "Tests, audit and a declared model setup",
+              "On the final code, the Python suite passed 543 tests with 0 failed. The web side has 53 unit tests and a clean TypeScript build, and 2 of 2 browser end-to-end tests pass. "
+              "Setup is one command and was verified on a clean clone. The usage declaration in docs/usage.md lists models, seed, temperature and SHA-256 prompt hashes; the audit checks that the hashes match the prompt files.")
+tiles = [("543", "Python tests passed, 0 failed", GREEN), ("53", "web tests; TypeScript clean", GREEN),
+         ("2 / 2", "browser end-to-end", GREEN), ("25 / 25", "requirements audit checks", GREEN)]
+for i, (n, l, c) in enumerate(tiles):
+    x = Inches(0.6 + i * 3.08)
+    box(s, x, Inches(1.75), Inches(2.95), Inches(1.9))
+    text(s, x + Inches(0.15), Inches(1.85), Inches(2.7), Inches(0.9), n, size=40, bold=True, color=c)
+    text(s, x + Inches(0.15), Inches(2.8), Inches(2.7), Inches(0.8), l, size=14, color=MUTED)
+card(s, Inches(0.6), Inches(3.95), Inches(5.95), Inches(2.6), "Run it",
+     [[(".\\scripts\\setup.ps1", {"font": "Consolas", "color": WHITE})], [(".\\scripts\\run_demo.ps1", {"font": "Consolas", "color": WHITE})],
+      "One-command setup, verified on a clean clone."], PURPLE, 16, 14)
+card(s, Inches(6.8), Inches(3.95), Inches(5.95), Inches(2.6), "Usage declaration (docs/usage.md)",
+     ["Models: Groq gpt-oss-20b and gpt-oss-120b", "Seed 42, temperature 0", "Prompt files hashed (SHA-256) in every run's usage.json"], ORANGE, 16, 14)
+
+# ---------------------------------------------------------------- 15 limits
+s = new_slide(15, "Limitations and next steps", "What is missing, and what comes after Level 02",
+              "Be direct about limits. The cloud layer is emulated, the platform and faults are ours, calibration is weak, and the Groq free tier limits how much we can run. "
+              "The right column is a path beyond Level 02 and is NOT implemented. There is no executor in the repository.")
 text(s, Inches(0.6), Inches(1.7), Inches(6), Inches(0.4), "LIMITATIONS", size=12, color=RED, bold=True)
-bullets(s, Inches(0.6), Inches(2.1), Inches(6.0), Inches(4.8), [
-    ("Unseen faults: 3 of 10 fully correct (2 in earlier runs), domain 60%. ", "Grounding and safety hold; naming the domain and cause does not yet."),
-    ("Small samples. ", "The Groq free tier allows about 10 faults a day; no single run covers all 52."),
-    ("Simulated platform. ", "DuckDB and an emulated cloud, not BigQuery or Airflow; real adapters not built."),
-    ("hx_* is contaminated; ", "hy_* is the clean set. All faults were written by the same team."),
-    ("Pattern-based filters ", "for secrets and injections; confidence not calibrated (ECE 0.515)."),
-], size=13.5, bullet_color=RED, gap=7)
-text(s, Inches(6.95), Inches(1.7), Inches(6), Inches(0.4), "PATH BEYOND LEVEL 02 (NOT IMPLEMENTED)", size=12, color=GREEN, bold=True)
-bullets(s, Inches(6.95), Inches(2.1), Inches(5.8), Inches(4.8), [
-    ("Signed executor ", "in a separate process with its own credentials; accepts only an approved, unexpired, verified package."),
-    ("Canary + automatic rollback ", "on the package's trigger conditions."),
-    ("Authenticated approvers ", "and a signed package, not only a hash."),
-    ("Real read-only adapters ", "(BigQuery, Cloud Logging, Airflow)."),
-    ("Recalibration ", "on a larger set; abstain more when evidence is weak."),
-], size=13.5, bullet_color=GREEN, gap=8)
+bullets(s, Inches(0.6), Inches(2.1), Inches(6.0), Inches(4.6), [
+    ("Emulated cloud layer, ", "not real GCP."),
+    ("Self-built platform and faults. ", "The same team wrote both."),
+    ("Calibration. ", "ECE 0.515 on unseen faults."),
+    ("Small samples. ", "10 unseen faults; Groq free-tier limits."),
+    ("Pattern-based ", "masking and injection filters."),
+], size=16, bullet_color=RED, gap=12)
+text(s, Inches(6.95), Inches(1.7), Inches(5.8), Inches(0.4), "BEYOND LEVEL 02  ·  NOT IMPLEMENTED", size=12, color=GREEN, bold=True)
+bullets(s, Inches(6.95), Inches(2.1), Inches(5.8), Inches(4.6), [
+    ("Signed executor ", "in a separate process with its own credentials."),
+    ("Canary and automatic post-check ", "with rollback."),
+    ("Learning ", "from approved and rejected packages."),
+], size=16, bullet_color=GREEN, gap=12)
 
-# ---------------------------------------------------------------- 17 close
-s = new_slide(17, None, None, "Close: read-only, grounded, honest. Point to the repository, the design document and the demo video. Invite questions.")
+box(s, Inches(0.6), Inches(5.6), Inches(12.15), Inches(0.9), fill=PANEL2, line=ORANGE, lw=1.5)
+text(s, Inches(0.8), Inches(5.6), Inches(11.8), Inches(0.9), "Today the agent only proposes. No executor exists in the repository.", size=18, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+
+# ---------------------------------------------------------------- 16 close
+s = new_slide(16, None, None, "Close: read-only, grounded, honest. Point to the repository, the design document, the examples and the recorded demo. Invite questions.")
 text(s, Inches(0.6), Inches(1.0), Inches(12), Inches(0.5), "THANK YOU  ·  TEAM ITERATIVE CRUSADERS", size=14, color=ORANGE, bold=True)
 text(s, Inches(0.6), Inches(1.5), Inches(12), Inches(1.2), "AgentM", size=60, bold=True)
 text(s, Inches(0.6), Inches(2.65), Inches(12), Inches(0.8), "Read-only  ·  grounded in evidence  ·  a human decides  ·  honest about what it doesn't know", size=19, color=MUTED)
-links = [("Repository", URL), ("Design + examples", "docs/design.pdf  ·  docs/examples/ (approval packages)"),
-         ("Demo video", "docs/video/agentm_demo_voiceover.mp4"), ("Run it", ".\\scripts\\setup.ps1   then   .\\scripts\\run_demo.ps1")]
+links = [("Repository", URL), ("Design + examples", "docs/design.pdf  ·  docs/examples/"),
+         ("Recorded demo", "docs/video/agentm_level2_demo.mp4"), ("Run it", ".\\scripts\\setup.ps1   then   .\\scripts\\run_demo.ps1")]
 for i, (k, v) in enumerate(links):
     y = Inches(3.85 + i * 0.72)
     box(s, Inches(0.6), y, Inches(9.2), Inches(0.6))
@@ -574,4 +535,3 @@ except ImportError:
 assert len(prs.slides) == TOTAL, len(prs.slides)
 prs.save(OUT)
 print(f"wrote {OUT} ({len(prs.slides)} slides)")
-

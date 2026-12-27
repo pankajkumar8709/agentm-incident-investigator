@@ -1,0 +1,150 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "ingest_scans|dq_tests|stg_hub_status|mart_revenue_daily|mart_hub_throughput"
+ },
+ "retrieved_at": "2026-12-25T15:35:58.458Z",
+ "ok": true,
+ "summary": "9 log lines matched (levels {'ERROR': 4, 'WARN': 5}); 18:34:30 ERROR orchestrator/ingest_scans: [2026-12-25T18:34:30.588Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing\u2026; 18:34:31 ERROR orchestrator/ingest_scans: [2026-12-25T18:34:31.570Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing\u2026; 18:34:33 ERROR orchestrator/ingest_scans: [2026-12-25T18:34:33.003Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing\u2026; 18:34:33 ERROR orchestrator/ingest_scans: [2026-12-25T18:34:33.132Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-25T18:34:30.608Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-25T18:34:30.588Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 1,
+     "traceback": "y\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 9, in run\n    files = pending_batches(ctx, \"scans\")\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\common.py\", line 33, in pending_batches\n    check_spool(ctx)\n    ~~~~~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\common.py\", line 27, in check_spool\n    raise IngestError(f\"OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) \"\n                      f\"{used:.2f} MB used of {cap} MB\")\ningestion.common.IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB\n",
+     "tb_summary": "ingestion.common.IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:34:31.593Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-25T18:34:31.570Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 2,
+     "traceback": "y\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 9, in run\n    files = pending_batches(ctx, \"scans\")\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\common.py\", line 33, in pending_batches\n    check_spool(ctx)\n    ~~~~~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\common.py\", line 27, in check_spool\n    raise IngestError(f\"OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) \"\n                      f\"{used:.2f} MB used of {cap} MB\")\ningestion.common.IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB\n",
+     "tb_summary": "ingestion.common.IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:34:33.041Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-25T18:34:33.003Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 3,
+     "traceback": "y\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\ingest_scans.py\", line 9, in run\n    files = pending_batches(ctx, \"scans\")\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\common.py\", line 33, in pending_batches\n    check_spool(ctx)\n    ~~~~~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_mgsikxzg\\platform_data\\repos\\code\\ingestion\\common.py\", line 27, in check_spool\n    raise IngestError(f\"OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) \"\n                      f\"{used:.2f} MB used of {cap} MB\")\ningestion.common.IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB\n",
+     "tb_summary": "ingestion.common.IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:34:33.162Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_scans",
+    "message": "[2026-12-25T18:34:33.132Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=logistics_daily, task_id=ingest_scans",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:35:01.089Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_scan_events",
+    "message": "[2026-12-25T18:35:01.058Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_scan_events, upstream=['ingest_scans']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:35:03.267Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_hub_throughput",
+    "message": "[2026-12-25T18:35:03.239Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_hub_throughput, upstream=['stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:35:03.989Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-25T18:35:03.964Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['stg_shipments']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:35:04.629Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "stg_hub_status",
+    "message": "[2026-12-25T18:35:04.603Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=stg_hub_status, upstream=['ingest_shipments', 'stg_scan_events']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   },
+   {
+    "ts": "2026-12-25T18:35:05.248Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "dq_tests",
+    "message": "[2026-12-25T18:35:05.223Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=dq_tests, upstream=['mart_delivery_sla', 'mart_hub_throughput', 'mart_revenue_daily']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 9,
+  "by_level": {
+   "ERROR": 4,
+   "WARN": 5
+  },
+  "first_ts": "2026-12-25T18:34:30.608Z",
+  "last_ts": "2026-12-25T18:35:05.248Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

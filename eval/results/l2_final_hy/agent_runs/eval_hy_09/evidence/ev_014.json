@@ -1,0 +1,35 @@
+{
+ "id": "ev_014",
+ "tool": "search_tickets",
+ "args": {
+  "query": "maintenance change planned staging.scan_events"
+ },
+ "retrieved_at": "2026-12-26T09:18:58.876Z",
+ "ok": true,
+ "summary": "2 tickets: Planned maintenance window; Null rate alert noisy",
+ "source": "tickets/tickets.jsonl",
+ "data": {
+  "tickets": [
+   {
+    "score": 5.275,
+    "overlap": 2,
+    "ticket_id": "TCK-1009",
+    "ts": "2026-12-14T00:18:47.512Z",
+    "author": "Sam Patel",
+    "title": "Planned maintenance window",
+    "body": "Source scanner network maintenance Sunday 02:00-04:00 UTC. Expect late scan batches.",
+    "status": "closed"
+   },
+   {
+    "score": 2.24,
+    "overlap": 1,
+    "ticket_id": "TCK-1011",
+    "ts": "2026-12-17T22:18:47.512Z",
+    "author": "Lena Hoffmann",
+    "title": "Null rate alert noisy",
+    "body": "Alert for null rate on staging fires near threshold. Consider widening.",
+    "status": "open"
+   }
+  ]
+ }
+}

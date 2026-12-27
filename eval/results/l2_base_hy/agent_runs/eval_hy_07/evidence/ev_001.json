@@ -1,0 +1,41 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-25T13:45:11.815Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_scans', 'dag': 'logistics_daily'}; 1 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-25T16:42:38.269Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: ingest_scans",
+   "description": "Task ingest_scans of DAG logistics_daily failed in run_0008 after retries. Last error: IngestError: OSError: [Errno 28] No space left on device: composer worker ephemeral disk (/home/airflow/gcs/data) 0.20 MB used of 0.116 MB",
+   "severity_hint": "high",
+   "labels": {
+    "task": "ingest_scans",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-25T16:12:38.269Z",
+    "end": "2026-12-25T16:42:38.269Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-25T16:42:38.269Z",
+    "check": "task_failure",
+    "title": "Task failed: ingest_shipments",
+    "severity_hint": "high",
+    "labels": {
+     "task": "ingest_shipments",
+     "dag": "logistics_daily"
+    }
+   }
+  ]
+ }
+}

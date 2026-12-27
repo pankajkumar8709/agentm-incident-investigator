@@ -1,0 +1,84 @@
+{
+ "id": "ev_015",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "state": "all",
+  "task_id": "ingest_shipments",
+  "since": "2026-12-12T00:00:00Z",
+  "limit": 10
+ },
+ "retrieved_at": "2026-12-25T13:43:48.579Z",
+ "ok": true,
+ "summary": "task_runs states {}; non-success: none",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [],
+  "dag_runs": [
+   {
+    "run_id": "run_0008",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:43:10.428Z",
+    "ended_at": "2026-12-25T19:38:09.645Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0007",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:22:19.824Z",
+    "ended_at": "2026-12-25T16:24:50.892Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0006",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:03:51.657Z",
+    "ended_at": "2026-12-25T16:06:33.765Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0005",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T15:45:31.606Z",
+    "ended_at": "2026-12-25T15:48:09.305Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0004",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T15:27:20.198Z",
+    "ended_at": "2026-12-25T15:29:50.116Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0003",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T15:08:56.216Z",
+    "ended_at": "2026-12-25T15:11:38.762Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0002",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T14:50:41.164Z",
+    "ended_at": "2026-12-25T14:53:14.292Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T14:32:23.453Z",
+    "ended_at": "2026-12-25T14:34:56.760Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T14:10:59.903Z",
+    "ended_at": "2026-12-25T14:17:00.419Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {}
+ }
+}

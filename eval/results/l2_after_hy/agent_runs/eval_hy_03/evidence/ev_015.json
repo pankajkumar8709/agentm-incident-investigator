@@ -1,0 +1,29 @@
+{
+ "id": "ev_015",
+ "tool": "get_service_status",
+ "args": {
+  "service": "partnerapi"
+ },
+ "retrieved_at": "2026-12-25T15:26:03.843Z",
+ "ok": true,
+ "summary": "service_status: {\"services\": {\"partnerapi\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"OK\"}]}}}; quota samples: 0",
+ "source": "cloud/service_status.json+quotas.jsonl",
+ "data": {
+  "service_status": {
+   "services": {
+    "partnerapi": {
+     "status": "OK",
+     "since": "2026-12-25T15:43:25.541Z",
+     "message": "",
+     "history": [
+      {
+       "ts": "2026-12-25T15:43:25.541Z",
+       "status": "OK"
+      }
+     ]
+    }
+   }
+  },
+  "quotas": []
+ }
+}

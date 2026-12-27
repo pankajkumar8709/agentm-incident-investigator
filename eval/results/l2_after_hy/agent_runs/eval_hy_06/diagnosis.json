@@ -1,0 +1,565 @@
+{
+  "incident_id": "eval_hy_06",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_pipeline",
+    "severity": "high",
+    "reasons": [
+      "ev_003",
+      "ev_004",
+      "ev_011",
+      "ev_013",
+      "staging.shipments not refreshed for > threshold causing high‑severity freshness alert",
+      "ingest_shipments task failed preventing downstream tables",
+      "investigation stopped: h3 refuted; remaining hypotheses lack sufficient evidence; no further discriminating calls available"
+    ]
+  },
+  "root_cause": {
+    "summary": "The ingest_shipments task failed because a BigQuery warehouse lock was held by another process, raising a RuntimeError and aborting the run; consequently staging.shipments was not refreshed and the freshness monitor fired.",
+    "component": "ingest_shipments task (warehouse lock)",
+    "confidence": 0.64,
+    "confidence_breakdown": {
+      "independent_sources": 0.667,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.667,
+      "llm_self_assessment": 0.85,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "sweep signature says app_code_defect"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "hint_disagreement<=0.7",
+        "ambiguous_domain_pair-0.06"
+      ],
+      "independent_source_families": [
+        "logs",
+        "state"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": false,
+        "trigger_has_change_artifact": false
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_003",
+        "ev_011",
+        "ev_015"
+      ],
+      "scoring_evidence": [
+        "ev_003",
+        "ev_015"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "A warehouse lock was active when ingest_shipments started, causing the task to raise RuntimeError",
+      "evidence_ids": [
+        "ev_015"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "The ingest_shipments task terminated with FAILURE, marking downstream tasks as UPSTREAM_FAILED",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "staging.shipments was not refreshed, remaining stale beyond the freshness threshold",
+      "evidence_ids": [
+        "ev_011"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "The freshness monitor emitted alert alr_0001 for staging.shipments",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-25T22:01:30.212Z",
+      "event": "ingest_shipments task error: RuntimeError warehouse is locked",
+      "evidence_ids": [
+        "ev_015"
+      ]
+    },
+    {
+      "ts": "2026-12-25T22:01:35.692Z",
+      "event": "Downstream tasks marked UPSTREAM_FAILED (e.g., mart_revenue_daily)",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "ts": "2026-12-25T22:01:40.829Z",
+      "event": "Freshness alert alr_0001 fired for staging.shipments",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "staging.shipments",
+    "ingest_shipments"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "raw.shipments",
+      "ingest_shipments"
+    ],
+    "downstream": [
+      "marts.delivery_sla",
+      "marts.revenue_daily",
+      "raw.hubs",
+      "raw.shipments",
+      "staging.hub_status",
+      "staging.shipments"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The ingest_shipments task failed because the source batch from raw.shipments was missing or delayed, causing downstream staging.shipments to not refresh.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_003",
+        "ev_004",
+        "ev_011",
+        "ev_013"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A recent change to thresholds.yaml lowered the freshness_minutes threshold, triggering the alert even though data was present.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "An IAM permission for the ingestion service account was revoked, preventing access to raw.shipments.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "The ingest_shipments task failed because a warehouse lock prevented access to staging.shipments, causing a RuntimeError.",
+      "status": "confirmed",
+      "confidence": 0.64,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-25T15:34:53.083Z",
+      "summary": "alert alr_0001: check=freshness labels={'table': 'staging.shipments'}; 8 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:34:53.133Z",
+      "summary": "freshness_seconds: insufficient data (window n=0, baseline n=7); cannot judge abnormality.",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-25T15:34:53.180Z",
+      "summary": "task_runs states {'success': 80, 'failed': 3, 'upstream_failed': 7}; non-success: dq_tests=upstream_failed (upstream failed: mart_delivery_sla, mart_hub_throughput, mart_revenue_daily); stg_hub_status=upstream_failed (upstream failed: ingest_shipments, stg_scan_events); mart_revenue_daily=upstream_failed (upstream failed: ingest_rates, stg_shipments); mart_hub_throughput=upstream_failed (upstream failed: stg_scan_events)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T15:34:53.223Z",
+      "summary": "4 log lines matched (levels {'WARN': 4}); 22:01:34 WARN orchestrator/mart_hub_throughput: [2026-12-25T22:01:34.699Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 22:01:35 WARN orchestrator/mart_revenue_daily: [2026-12-25T22:01:35.774Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 22:01:36 WARN orchestrator/stg_hub_status: [2026-12-25T22:01:36.627Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 22:01:37 WARN orchestrator/dq_tests: [2026-12-25T22:01:37.607Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:34:53.371Z",
+      "summary": "5 commits in code: 03fb11ea 2026-12-25T12:23:18 dag: back to 120s timeout [pipeline/dag.py]; fdace02c 2026-12-22T11:43:18 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9526e911 2026-12-19T12:51:18 schema.yml: hub_id is required, restore not_null [models/schema.yml]; ccde79f5 2026-12-16T10:59:18 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:34:53.494Z",
+      "summary": "2 commits in config: 8c976b49 2026-12-22T12:23:18 README: describe config files []; 3c8f048c 2026-12-15T23:19:33 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:34:53.619Z",
+      "summary": "diff 68530b4656 (2 changed lines): -from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records  # noqa | +from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:34:53.721Z",
+      "summary": "diff 3c8f048c0d (10 changed lines): -  max_null_rate: 0.02 | +  max_null_rate: 0.01 | -  row_count_drop_pct: 25 | +  row_count_drop_pct: 20 | -  quota_used_pct: 90 | -  freshness_minutes: 90",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-25T15:34:53.757Z",
+      "summary": "943 audit events, statuses {'OK': 30}; 15:59:56 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 16:00:05 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 16:00:05 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-25T15:34:53.777Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:34:53.789Z",
+      "summary": "staging.shipments: upstream=['raw.shipments', 'ingest_shipments'] downstream=['marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:34:53.799Z",
+      "summary": "dq_tests: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-25T15:34:54.153Z",
+      "summary": "2 tickets: Planned maintenance window; Null rate alert noisy",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-25T15:34:54.170Z",
+      "summary": "4 similar past incidents: Null customer_id spike; Freshness threshold too tight; Late source batches caused freshness alert",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "query_logs",
+      "source": "logs/ingest_shipments.jsonl",
+      "retrieved_at": "2026-12-25T15:34:56.487Z",
+      "summary": "3 log lines matched (component filter 'ingest_shipments' is not a log component; searched all) (levels {'ERROR': 3}); 22:01:30 ERROR orchestrator/ingest_rates: [2026-12-25T22:01:30.212Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…; 22:01:30 ERROR orchestrator/ingest_rates: [2026-12-25T22:01:30.507Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=…; 22:01:38 ERROR orchestrator/None: [2026-12-25T22:01:38.846Z] {taskinstance.py:1946} ERROR - DagRun Finished: dag_id=logisti…",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-25T15:34:57.366Z",
+      "summary": "0 audit events, statuses {}; ",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:35:08.269Z",
+      "summary": "ingest_shipments: upstream=[] downstream=['raw.hubs', 'raw.shipments', 'staging.hub_status', 'staging.shipments', 'marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_018",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:35:10.946Z",
+      "summary": "ingest_shipments task (warehouse lock): upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_018.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Logs or audit records identifying which concurrent process held the BigQuery warehouse lock at 2026-12-25T22:01:30Z",
+    "checks to rule out alternative hypotheses ['h1', 'h2', 'h5', 'h6']"
+  ],
+  "security_notes": [],
+  "recommendation": {
+    "incident_id": "eval_hy_06",
+    "kind": "investigate_further",
+    "summary": "Manually rerun the ingest_shipments task after confirming the BigQuery warehouse lock has been released, so that staging.shipments is refreshed and the freshness alert clears.",
+    "steps": [],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "If ingest_shipments is not idempotent, rerunning may duplicate rows in staging.shipments.",
+        "likelihood": "medium",
+        "severity": "high",
+        "mitigation": "Verify the task uses MERGE or overwrite semantics; if not, truncate the affected partition before rerun.",
+        "evidence_ids": [
+          "ev_015"
+        ]
+      },
+      {
+        "id": "r2",
+        "description": "The warehouse lock may still be held, causing the rerun to fail again.",
+        "likelihood": "low",
+        "severity": "medium",
+        "mitigation": "Check BigQuery job list for active locks on staging.shipments before running; if lock persists, wait or investigate the holding process.",
+        "evidence_ids": [
+          "ev_015"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "staging.shipments",
+        "ingest_shipments"
+      ],
+      "upstream": [
+        "raw.shipments",
+        "ingest_shipments"
+      ],
+      "downstream": [
+        "marts.delivery_sla",
+        "marts.revenue_daily",
+        "raw.hubs",
+        "raw.shipments",
+        "staging.hub_status",
+        "staging.shipments"
+      ],
+      "change_blast_radius": "ingest_shipments task → staging.shipments table",
+      "user_visible_effect": "Data in staging.shipments becomes fresh; downstream reports and dashboards resume normal operation.",
+      "urgency": "high",
+      "cost_of_inaction": "Stale staging.shipments data continues to break downstream analytics and alerts, leading to inaccurate reporting.",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_015"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "manual",
+          "description": "Confirm no active BigQuery jobs are holding a lock on staging.shipments (e.g., via bq ls -j --filter='state:RUNNING destination_table:staging.shipments')",
+          "query": null,
+          "success_criterion": "No running jobs targeting staging.shipments",
+          "query_guard_ok": null
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "metric",
+          "description": "Freshness monitor for staging.shipments reports within threshold",
+          "query": null,
+          "success_criterion": "freshness_seconds < 3600",
+          "query_guard_ok": null
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c1 passed",
+        "c2 passed"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "Rerun fails with the same warehouse‑locked error"
+      ],
+      "steps": [
+        "Do not retry the rerun; investigate and release the lock holder before any further attempts."
+      ],
+      "estimated_minutes": 15,
+      "reversibility": "reversible",
+      "data_side_effects": "No data written if the task fails; staging.shipments remains unchanged.",
+      "evidence_ids": [
+        "ev_015"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Implement automatic retry logic in the DAG for warehouse‑lock errors",
+        "why_not": "Requires code change and deployment; longer lead time than a manual rerun for this immediate incident."
+      },
+      {
+        "description": "Backfill the staging.shipments table via a separate backfill job",
+        "why_not": "Backfill would also hit the lock and carries similar duplicate‑row risk; rerun the original task is simpler."
+      },
+      {
+        "description": "Rerun ingest_shipments task: Execute a one‑off run of the ingest_shipments task in the logistics_daily DAG after verifying no other process holds the BigQuery warehouse lock.",
+        "why_not": "Withheld by verifier: no step target could be verified to exist"
+      }
+    ],
+    "preconditions": [
+      "Obtain data‑engineer approval",
+      "Ensure a maintenance window or freeze does not block manual task runs",
+      "Notify downstream data consumers of the upcoming refresh"
+    ],
+    "risk_tier": "low",
+    "reversibility": "reversible",
+    "confidence": 0.64,
+    "abstained": true,
+    "missing_evidence": [
+      "Identify the exact concurrent process that held the BigQuery warehouse lock at 2026-12-25T22:01:30Z",
+      "verifiable target (commit, file, table, role or task) for the change"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_003",
+      "ev_011",
+      "ev_015"
+    ],
+    "verifier_notes": [
+      "step 1 proposed_change flagged (contains shell metacharacter chain); shown as text only, not executable",
+      "step 1: target pipeline 'logistics_daily.ingest_shipments' could not be verified on the platform",
+      "downgraded to investigate_further: no step target could be verified to exist",
+      "risk tier computed: low (non-remediation recommendation)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_06_1",
+    "expires_at": "2026-12-26T15:35:40Z",
+    "content_sha256": "40690beeca83ae43b7de67fb82e05a08ce103b2b70b6f506b51859b6f9c820cc"
+  }
+}

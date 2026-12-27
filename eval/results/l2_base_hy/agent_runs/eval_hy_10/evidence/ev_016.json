@@ -1,0 +1,27 @@
+{
+ "id": "ev_016",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT COUNT(*) AS row_count FROM raw.shipments",
+  "max_rows": 1
+ },
+ "retrieved_at": "2026-12-25T13:49:32.453Z",
+ "ok": true,
+ "summary": "1 rows, columns ['row_count']; [[601]]",
+ "source": "duckdb:raw.shipments",
+ "data": {
+  "columns": [
+   "row_count"
+  ],
+  "rows": [
+   [
+    601
+   ]
+  ],
+  "row_count": 1,
+  "truncated": false,
+  "tables": [
+   "raw.shipments"
+  ]
+ }
+}

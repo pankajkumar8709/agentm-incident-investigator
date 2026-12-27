@@ -1,0 +1,15 @@
+{
+ "id": "ev_010",
+ "tool": "profile_column",
+ "args": {
+  "table": "bigquery.tables",
+  "column": "updatedata"
+ },
+ "retrieved_at": "2026-12-25T15:29:47.871Z",
+ "ok": false,
+ "summary": "No such table: bigquery.tables",
+ "source": "duckdb:information_schema",
+ "data": {
+  "table": "bigquery.tables"
+ }
+}

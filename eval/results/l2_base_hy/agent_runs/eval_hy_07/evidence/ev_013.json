@@ -1,0 +1,18 @@
+{
+ "id": "ev_013",
+ "tool": "get_lineage",
+ "args": {
+  "node": "composer_worker_ephemeral_disk"
+ },
+ "retrieved_at": "2026-12-25T13:45:14.945Z",
+ "ok": true,
+ "summary": "composer_worker_ephemeral_disk: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "composer_worker_ephemeral_disk",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}

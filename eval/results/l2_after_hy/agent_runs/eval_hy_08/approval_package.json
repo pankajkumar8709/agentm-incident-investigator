@@ -1,0 +1,301 @@
+{
+  "schema_version": "2.0",
+  "package_id": "pkg_eval_hy_08_1",
+  "incident_id": "eval_hy_08",
+  "created_at": "2026-12-25T15:38:55Z",
+  "expires_at": "2026-12-26T15:38:55Z",
+  "state": "PENDING_APPROVAL",
+  "agent_stopped_at": "human_approval_gate",
+  "applied_changes": 0,
+  "required_approver_role": "on-call engineer",
+  "diagnosis_summary": {
+    "verdict": "real_incident",
+    "domain": "api_dependency",
+    "severity": "high",
+    "root_cause": {
+      "summary": "Partner API returned an INTERNAL 500 error on page 1, causing ingest_rates to raise IngestError and fail.",
+      "component": "partnerapi (external service)",
+      "confidence": 0.93,
+      "breakdown_summary": "independent_sources=1.0, directness=1.0, no_unresolved_contradictions=1.0, alternatives_ruled_out=0.625, timeline_fit=1.0, cause_timing=1.0, domain_agreement=1.0, llm_self_assessment=0.78, trigger_mechanism_provenance=1.0, telemetry_coverage=0.667, gating_factor=1.0, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
+    },
+    "causal_chain": [
+      {
+        "step": 1,
+        "statement": "Partner API returned INTERNAL 500 error at 2026-12-25T18:34:28",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "step": 2,
+        "statement": "ingest_rates task received the error and raised IngestError, leading to task failure",
+        "evidence_ids": [
+          "ev_018"
+        ]
+      },
+      {
+        "step": 3,
+        "statement": "Task failure triggered alert alr_0001",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-25T18:34:17.555",
+        "event": "ingest_rates task started and later failed with IngestError",
+        "evidence_ids": [
+          "ev_018"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:34:28",
+        "event": "Partner API returned INTERNAL 500 error (captured in orchestrator log)",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:35:19.898",
+        "event": "Alert alr_0001 generated for task_failure",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "affected_components": [
+      "raw.rates",
+      "marts.revenue_daily"
+    ],
+    "missing_evidence": [
+      "Direct logs from the partner API service indicating the internal error",
+      "Metric series api_error_rate for the failure window"
+    ]
+  },
+  "recommendation": {
+    "incident_id": "eval_hy_08",
+    "kind": "remediation",
+    "summary": "Re‑run the failed ingest_rates task after confirming the partner API is healthy, so that raw.rates and marts.revenue_daily are populated correctly.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "rerun_pipeline",
+        "title": "Rerun ingest_rates task",
+        "description": "Trigger the ingest_rates task in the logistics_daily DAG for the failed execution timestamp now that the external partner API is expected to be healthy.",
+        "target": {
+          "kind": "pipeline",
+          "ref": "logistics_daily",
+          "exists_verified": true
+        },
+        "proposed_change": "airflow tasks run logistics_daily ingest_rates 2026-12-25T18:34:17.555Z",
+        "addresses_chain_step": 2,
+        "expected_effect": "ingest_rates completes without error and downstream tables raw.rates and marts.revenue_daily are refreshed",
+        "requires_role": "data_engineer",
+        "evidence_ids": [
+          "ev_018",
+          "ev_004",
+          "ev_001"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "Re‑running may duplicate rows if the previous partial load was not cleaned up.",
+        "likelihood": "medium",
+        "severity": "medium",
+        "mitigation": "Before re‑run, truncate raw.rates for the affected window or ensure the load is idempotent (e.g., upsert with primary key).",
+        "evidence_ids": [
+          "ev_010"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "raw.rates",
+        "marts.revenue_daily"
+      ],
+      "upstream": [],
+      "downstream": [
+        "raw.rates",
+        "marts.revenue_daily"
+      ],
+      "change_blast_radius": "raw.rates, marts.revenue_daily",
+      "user_visible_effect": "Data for the affected window becomes available; no service interruption for end‑users.",
+      "urgency": "high",
+      "cost_of_inaction": "Revenue reports remain incomplete or inaccurate, downstream analytics are stalled.",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_001",
+        "ev_004",
+        "ev_010",
+        "ev_018"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "metric",
+          "description": "Partner API service status is healthy",
+          "query": null,
+          "success_criterion": "partnerapi status == OK (as reported by get_service_status)",
+          "query_guard_ok": null
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "sql",
+          "description": "ingest_rates task succeeded for the target execution date",
+          "query": "SELECT COUNT(*) AS success_cnt FROM airflow_task_instances WHERE dag_id='logistics_daily' AND task_id='ingest_rates' AND execution_date='2026-12-25T18:34:17.555Z' AND state='success'",
+          "success_criterion": "success_cnt = 1",
+          "query_guard_ok": true
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c1 success",
+        "c2 success"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "Downstream tables show duplicate or unexpected row counts after re‑run"
+      ],
+      "steps": [
+        "Truncate raw.rates for the affected window and re‑run ingest_rates task again after fixing idempotency."
+      ],
+      "estimated_minutes": 45,
+      "reversibility": "reversible",
+      "data_side_effects": "Potential temporary loss of data for the affected window during truncation; will be restored by the re‑run.",
+      "evidence_ids": [
+        "ev_010"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Wait for the next scheduled run to pick up the data once the partner API recovers automatically.",
+        "why_not": "Delays data availability and may cause downstream reporting gaps."
+      },
+      {
+        "description": "Implement a fallback data source or retry logic in the DAG code.",
+        "why_not": "Requires code change and testing; longer lead time than a simple re‑run."
+      }
+    ],
+    "preconditions": [
+      "Obtain approval from the Data Ops lead",
+      "Confirm partner API health via monitoring dashboard",
+      "Schedule the re‑run during a low‑traffic window"
+    ],
+    "risk_tier": "medium",
+    "reversibility": "reversible",
+    "confidence": 0.93,
+    "abstained": false,
+    "missing_evidence": [],
+    "evidence_ids": [
+      "ev_001",
+      "ev_004",
+      "ev_009",
+      "ev_010",
+      "ev_018"
+    ],
+    "verifier_notes": [
+      "risk tier computed: medium (change to a live system)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8"
+    }
+  },
+  "evidence_index": [
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T15:37:12.583Z",
+      "summary": "3 log lines matched (levels {'ERROR': 1, 'WARN': 2}); 18:34:28 ERROR orchestrator/ingest_rates: [2026-12-25T18:34:28.490Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 18:35:09 WARN orchestrator/mart_revenue_daily: [2026-12-25T18:35:08.978Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 18:35:16 WARN orchestrator/dq_tests: [2026-12-25T18:35:16.906Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…",
+      "raw_ref": "evidence/ev_004.json"
+    },
+    {
+      "id": "ev_018",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-25T15:37:55.493Z",
+      "summary": "task_runs states {'failed': 1}; non-success: ingest_rates=failed (IngestError: Partner API error 500 on page 1: {\"error\":{\"code\":\"INTERNAL\",\"mess…)",
+      "raw_ref": "evidence/ev_018.json"
+    },
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-25T15:37:12.491Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json"
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-25T15:37:12.942Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json"
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-25T15:37:13.223Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_012.json"
+    },
+    {
+      "id": "ev_014",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:37:15.963Z",
+      "summary": "No points for metric api_error_rate partnerapi in window.",
+      "raw_ref": "evidence/ev_014.json"
+    },
+    {
+      "id": "ev_016",
+      "tool": "query_logs",
+      "source": "logs/partner_api.jsonl",
+      "retrieved_at": "2026-12-25T15:37:20.693Z",
+      "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+      "raw_ref": "evidence/ev_016.json"
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:37:17.092Z",
+      "summary": "No points for metric api_429_count partnerapi in window.",
+      "raw_ref": "evidence/ev_015.json"
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:37:12.952Z",
+      "summary": "ingest_rates: upstream=[] downstream=['raw.rates', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_010.json"
+    },
+    {
+      "id": "diagnosis.affected_components",
+      "tool": "",
+      "source": "",
+      "retrieved_at": "",
+      "summary": "cited but not present in the diagnosis evidence",
+      "raw_ref": ""
+    }
+  ],
+  "decisions": [],
+  "supersedes": null,
+  "content_sha256": "57db89e658e0829340fed3fca8ba09c46d7f712f6f26c2409b7f60b2434e7a67"
+}

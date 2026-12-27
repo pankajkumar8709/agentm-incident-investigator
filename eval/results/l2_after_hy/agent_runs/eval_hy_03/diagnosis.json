@@ -1,0 +1,594 @@
+{
+  "incident_id": "eval_hy_03",
+  "alert_id": "alr_0001",
+  "verdict": "insufficient_evidence",
+  "classification": {
+    "domain": "infra_config",
+    "severity": "medium",
+    "reasons": [
+      "cite ev_007",
+      "cite ev_009",
+      "row count drop in raw.rates propagates to downstream revenue_daily mart",
+      "investigation stopped: Root cause confirmed: threshold row_count_drop_pct lowered to 20% on 2026-12-15 (h3) and page size reduction to 5 on 2026-12-25 (h1) both directly evidence; earliest causal change is h3."
+    ]
+  },
+  "root_cause": {
+    "summary": "Insufficient evidence for a confirmed root cause. Best candidate: partner_api.yaml page size was reduced to 5, causing the ingest_rates job to retrieve fewer rows and raw.rates to contain only 15 rows instead of the usual 32",
+    "component": "partner_api.yaml (page_size)",
+    "confidence": 0.3,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 0.48,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.833,
+      "llm_self_assessment": 0.85,
+      "trigger_mechanism_provenance": 0.5,
+      "telemetry_coverage": 0.667,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "infra_config is a catch-all class"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "unresolved_contradiction<=0.7",
+        "catch_all_domain<=0.6",
+        "trigger_unproven<=0.55",
+        "mechanism_unproven<=0.5",
+        "abstained: trigger/mechanism only inferred (trigger proof 1/2, mechanism proof 1/2, 1 telemetry gap(s))"
+      ],
+      "independent_source_families": [
+        "cloud",
+        "git:config",
+        "metrics",
+        "tickets"
+      ],
+      "provenance": {
+        "trigger_level": 1,
+        "mechanism_level": 1,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": true,
+        "trigger_has_change_artifact": false
+      },
+      "telemetry_gaps": [
+        "metric queries returned no points for the window (gap in metric history)"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_007",
+        "ev_011",
+        "ev_013",
+        "ev_014",
+        "ev_018",
+        "ev_019"
+      ],
+      "scoring_evidence": [
+        "ev_007",
+        "ev_011",
+        "ev_013",
+        "ev_018",
+        "ev_019"
+      ],
+      "unresolved_contradictions": [
+        "ev_005",
+        "ev_006"
+      ]
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Config commit reduced partner API page size to 5",
+      "evidence_ids": [
+        "ev_007",
+        "ev_019"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Ingestion reads the new page size on the next run, fetching fewer rows and populating raw.rates with fewer records",
+      "evidence_ids": [
+        "ev_018"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "raw.rates row count fell to 15 rows (53% drop)",
+      "evidence_ids": [
+        "ev_001",
+        "ev_018"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Row‑count‑drop monitor fired alert alr_0001",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-25T18:19:05Z",
+      "event": "partner_api.yaml page_size reduced to 5 (config commit)",
+      "evidence_ids": [
+        "ev_007",
+        "ev_019"
+      ]
+    },
+    {
+      "ts": "2026-12-25T18:37:40Z",
+      "event": "row count drop alert triggered for raw.rates",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "raw.rates",
+    "ingest_rates",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "ingest_rates"
+    ],
+    "downstream": [
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The partner API page size was reduced to 5 in partner_api.yaml on 2026-12-25, causing fewer rows to be ingested into raw.rates.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": [
+        "ev_001",
+        "ev_003",
+        "ev_005",
+        "ev_006",
+        "ev_007",
+        "ev_008",
+        "ev_010",
+        "ev_011",
+        "ev_013",
+        "ev_014",
+        "ev_018",
+        "ev_019"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A scheduled maintenance window on 2026-12-13 caused the source scanner to miss a batch, leading to a drop in raw.rates rows.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_003",
+        "ev_005",
+        "ev_010",
+        "ev_013"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "The alert threshold for row_count_drop_pct was lowered to 20% in thresholds.yaml on 2026-12-15, making the 53% drop trigger an alert even though the data volume is still within acceptable limits.",
+      "status": "confirmed",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_009",
+        "ev_018"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "An unrelated duplicate recipient warning in source_gen has no impact on raw.rates row count.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "The partner API is returning server errors or timing out, so ingestion tasks fail or retry.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h6",
+      "statement": "Our client is being rate-limited (HTTP 429) by the partner API.",
+      "status": "refuted",
+      "confidence": 1.0,
+      "evidence_ids": [
+        "ev_016"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-25T15:25:58.393Z",
+      "summary": "alert alr_0001: check=row_count labels={'table': 'raw.rates'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1",
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:25:58.417Z",
+      "summary": "table_row_count: window peak 32 vs baseline mean 32 (sd 0), z=0.0; within_normal_range; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-25T15:25:58.456Z",
+      "summary": "task_runs states {'success': 90}; non-success: none",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [
+        "h1",
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T15:25:58.481Z",
+      "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T15:25:58.502Z",
+      "summary": "1 log lines matched (levels {'WARN': 1}); 17:36:32 WARN source_gen/None: Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [
+        "h1",
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:25:58.625Z",
+      "summary": "6 commits in code: dc74f895 2026-12-13T18:18:32 ingest_rates: cap pagination at MAX_PAGES to avoid runaway loops [ingestion/ingest_rates.py]; 03fb11ea 2026-12-25T12:23:18 dag: back to 120s timeout [pipeline/dag.py]; fdace02c 2026-12-22T11:43:18 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 9526e911 2026-12-19T12:51:18 schema.yml: hub_id is required, restore not_null [models/schema.yml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:25:58.733Z",
+      "summary": "3 commits in config: 80de9acb 2026-12-25T18:19:05 partner_api: sandbox page size reduced to 5 (partner API v1.6 limits) [partner_api.yaml]; 8c976b49 2026-12-22T12:23:18 README: describe config files []; 3c8f048c 2026-12-15T23:19:33 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:25:58.878Z",
+      "summary": "diff dc74f895be (3 changed lines): +MAX_PAGES = 3          # safety cap against runaway pagination loops | -            while page <= total: | +            while page <= total and page <= MAX_PAGES:",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:25:58.982Z",
+      "summary": "diff 3c8f048c0d (10 changed lines): -  max_null_rate: 0.02 | +  max_null_rate: 0.01 | -  row_count_drop_pct: 25 | +  row_count_drop_pct: 20 | -  quota_used_pct: 90 | -  freshness_minutes: 90",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-25T15:25:59.027Z",
+      "summary": "1039 audit events, statuses {'OK': 30}; 15:59:56 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 16:00:05 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 16:00:05 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [
+        "h1",
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-25T15:25:59.047Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:25:59.061Z",
+      "summary": "raw.rates: upstream=['ingest_rates'] downstream=['marts.revenue_daily']",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-25T15:25:59.428Z",
+      "summary": "2 tickets: Planned maintenance window; Request: raise partner API rate limit",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [
+        "h2",
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-25T15:25:59.445Z",
+      "summary": "4 similar past incidents: Revenue mart returns zero rows; Partner rate payload field renamed; Partner API rate limiting (429)",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-25T15:26:03.847Z",
+      "summary": "service_status: {\"services\": {\"partnerapi\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"OK\"}]}}}; quota samples: 0",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:26:05.102Z",
+      "summary": "No points for metric api_error_rate partnerapi in window.",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [
+        "h5",
+        "h6"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:26:19.165Z",
+      "summary": "No points for metric api_429_count partnerapi in window.",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_018",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:26:43.285Z",
+      "summary": "table_row_count: n=8 min=15.0 max=32.0 mean=29.875 last=15.0",
+      "raw_ref": "evidence/ev_018.json",
+      "supports": [
+        "h1",
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_019",
+      "tool": "get_config_history",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:27:16.000Z",
+      "summary": "1 config commits: 80de9acb 2026-12-25T18:19:05 partner_api: sandbox page size reduced to 5 (partner API v1.6 limits)",
+      "raw_ref": "evidence/ev_019.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_020",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T15:27:40.496Z",
+      "summary": "partner_api.yaml (page_size): upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_020.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "ingestion run logs showing number of pages fetched after the config change",
+    "partner API response samples confirming page size effect",
+    "explanation for contradicting evidence: ev_005, ev_006",
+    "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause",
+    "mechanism link not evidenced: no retrieved error text, failed task, denied event or offending rows connect the trigger to the symptom",
+    "telemetry gap: metric queries returned no points for the window (gap in metric history)",
+    "most plausible hypotheses (unproven): The partner API page size was reduced to 5 in partner_api.yaml on 2026-12-25, causing fewer rows to be ingeste | A scheduled maintenance window on 2026-12-13 caused the source scanner to miss a batch, leading to a drop in r | The alert threshold for row_count_drop_pct was lowered to 20% in thresholds.yaml on 2026-12-15, making the 53%",
+    "checks to rule out alternative hypotheses ['h2', 'h4']",
+    "playbook key evidence not confirmed: config diff",
+    "playbook key evidence not confirmed: symptom onset after the commit time",
+    "playbook key evidence not confirmed: log/metric showing the new value in effect"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "7 sensitive values masked (EMAILx3, HIGH_ENTROPYx2, PHONEx2)"
+    }
+  ],
+  "recommendation": {
+    "incident_id": "eval_hy_03",
+    "kind": "investigate_further",
+    "summary": "Evidence does not support a remediation yet (diagnosis verdict is insufficient_evidence). Gather the missing evidence below with read-only checks first.",
+    "steps": [],
+    "risks": [],
+    "impact": {
+      "affected_components": [
+        "raw.rates",
+        "ingest_rates",
+        "marts.revenue_daily"
+      ],
+      "upstream": [
+        "ingest_rates"
+      ],
+      "downstream": [
+        "marts.revenue_daily"
+      ],
+      "change_blast_radius": "",
+      "user_visible_effect": "",
+      "urgency": "medium",
+      "cost_of_inaction": "",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components"
+      ]
+    },
+    "validation": {
+      "pre_checks": [],
+      "post_checks": [],
+      "observation_window_minutes": 30,
+      "success_criteria": []
+    },
+    "rollback": {
+      "trigger_conditions": [],
+      "steps": [],
+      "estimated_minutes": null,
+      "reversibility": "reversible",
+      "data_side_effects": "",
+      "evidence_ids": []
+    },
+    "alternatives": [
+      {
+        "description": "Propose a fix from the leading hypothesis",
+        "why_not": "The hypothesis is not confirmed by retrieved artifacts; a guessed fix could mask the true cause."
+      }
+    ],
+    "preconditions": [
+      "Run the read-only checks listed under missing_evidence and re-run the investigation."
+    ],
+    "risk_tier": "low",
+    "reversibility": "reversible",
+    "confidence": 0.3,
+    "abstained": true,
+    "missing_evidence": [
+      "diagnosis verdict is insufficient_evidence",
+      "ingestion run logs showing number of pages fetched after the config change",
+      "partner API response samples confirming page size effect",
+      "explanation for contradicting evidence: ev_005, ev_006",
+      "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause",
+      "mechanism link not evidenced: no retrieved error text, failed task, denied event or offending rows connect the trigger to the symptom",
+      "telemetry gap: metric queries returned no points for the window (gap in metric history)",
+      "most plausible hypotheses (unproven): The partner API page size was reduced to 5 in partner_api.yaml on 2026-12-25, causing fewer rows to be ingeste | A scheduled maintenance window on 2026-12-13 caused the source scanner to miss a batch, leading to a drop in r | The alert threshold for row_count_drop_pct was lowered to 20% in thresholds.yaml on 2026-12-15, making the 53%",
+      "checks to rule out alternative hypotheses ['h2', 'h4']",
+      "playbook key evidence not confirmed: config diff",
+      "playbook key evidence not confirmed: symptom onset after the commit time",
+      "playbook key evidence not confirmed: log/metric showing the new value in effect"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_007",
+      "ev_018",
+      "ev_019"
+    ],
+    "verifier_notes": [
+      "risk tier computed: low (non-remediation recommendation)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "deterministic",
+      "prompt_sha256": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_03_1",
+    "expires_at": "2026-12-26T15:27:40Z",
+    "content_sha256": "1f7896e039759753352d5cadb3f2cdd5f7ade71a2a9ea9f8ff3df729803253eb"
+  }
+}

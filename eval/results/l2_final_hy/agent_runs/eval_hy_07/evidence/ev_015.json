@@ -1,0 +1,22 @@
+{
+ "id": "ev_015",
+ "tool": "get_metrics",
+ "args": {
+  "name": "quota_used_pct",
+  "label_contains": "composer",
+  "since": "2026-12-26T00:00:00Z"
+ },
+ "retrieved_at": "2026-12-26T09:15:51.418Z",
+ "ok": true,
+ "summary": "No points for metric quota_used_pct composer in window.",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "quota_used_pct",
+  "stats": {
+   "n": 0
+  },
+  "points": [],
+  "first_ts": null,
+  "last_ts": null
+ }
+}

@@ -1,0 +1,273 @@
+{
+ "id": "ev_009",
+ "tool": "get_service_status",
+ "args": {
+  "since": "2026-12-25T11:38:31.942Z"
+ },
+ "retrieved_at": "2026-12-26T09:18:56.451Z",
+ "ok": true,
+ "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"\u2026; quota samples: 30",
+ "source": "cloud/service_status.json+quotas.jsonl",
+ "data": {
+  "service_status": {
+   "services": {
+    "bigquery": {
+     "status": "OK",
+     "since": "2026-12-26T09:18:24.717Z",
+     "message": "",
+     "history": [
+      {
+       "ts": "2026-12-26T09:18:24.717Z",
+       "status": "OK"
+      }
+     ]
+    },
+    "storage": {
+     "status": "OK",
+     "since": "2026-12-26T09:18:24.717Z",
+     "message": "",
+     "history": [
+      {
+       "ts": "2026-12-26T09:18:24.717Z",
+       "status": "OK"
+      }
+     ]
+    },
+    "composer": {
+     "status": "OK",
+     "since": "2026-12-26T09:18:24.717Z",
+     "message": "",
+     "history": [
+      {
+       "ts": "2026-12-26T09:18:24.717Z",
+       "status": "OK"
+      }
+     ]
+    },
+    "partnerapi": {
+     "status": "OK",
+     "since": "2026-12-26T09:18:24.717Z",
+     "message": "",
+     "history": [
+      {
+       "ts": "2026-12-26T09:18:24.717Z",
+       "status": "OK"
+      }
+     ]
+    }
+   }
+  },
+  "quotas": [
+   {
+    "ts": "2026-12-26T09:58:15.009Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 86,
+    "limit": 600,
+    "used_pct": 14.33
+   },
+   {
+    "ts": "2026-12-26T09:58:15.170Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 689,
+    "limit": 60000,
+    "used_pct": 1.15
+   },
+   {
+    "ts": "2026-12-26T10:15:54.805Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 35,
+    "limit": 600,
+    "used_pct": 5.83
+   },
+   {
+    "ts": "2026-12-26T10:15:54.970Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 756,
+    "limit": 60000,
+    "used_pct": 1.26
+   },
+   {
+    "ts": "2026-12-26T10:16:27.923Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 51,
+    "limit": 600,
+    "used_pct": 8.5
+   },
+   {
+    "ts": "2026-12-26T10:16:28.080Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 756,
+    "limit": 60000,
+    "used_pct": 1.26
+   },
+   {
+    "ts": "2026-12-26T10:34:03.338Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 86,
+    "limit": 600,
+    "used_pct": 14.33
+   },
+   {
+    "ts": "2026-12-26T10:34:03.444Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 823,
+    "limit": 60000,
+    "used_pct": 1.37
+   },
+   {
+    "ts": "2026-12-26T10:34:35.131Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 102,
+    "limit": 600,
+    "used_pct": 17.0
+   },
+   {
+    "ts": "2026-12-26T10:34:35.276Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 823,
+    "limit": 60000,
+    "used_pct": 1.37
+   },
+   {
+    "ts": "2026-12-26T10:52:04.795Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 137,
+    "limit": 600,
+    "used_pct": 22.83
+   },
+   {
+    "ts": "2026-12-26T10:52:04.942Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 887,
+    "limit": 60000,
+    "used_pct": 1.48
+   },
+   {
+    "ts": "2026-12-26T10:52:34.720Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 153,
+    "limit": 600,
+    "used_pct": 25.5
+   },
+   {
+    "ts": "2026-12-26T10:52:34.884Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 887,
+    "limit": 60000,
+    "used_pct": 1.48
+   },
+   {
+    "ts": "2026-12-26T11:09:58.405Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 35,
+    "limit": 600,
+    "used_pct": 5.83
+   },
+   {
+    "ts": "2026-12-26T11:09:58.568Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 952,
+    "limit": 60000,
+    "used_pct": 1.59
+   },
+   {
+    "ts": "2026-12-26T11:10:28.309Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 51,
+    "limit": 600,
+    "used_pct": 8.5
+   },
+   {
+    "ts": "2026-12-26T11:10:28.513Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 952,
+    "limit": 60000,
+    "used_pct": 1.59
+   },
+   {
+    "ts": "2026-12-26T11:27:59.431Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 86,
+    "limit": 600,
+    "used_pct": 14.33
+   },
+   {
+    "ts": "2026-12-26T11:27:59.585Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 1029,
+    "limit": 60000,
+    "used_pct": 1.72
+   },
+   {
+    "ts": "2026-12-26T11:28:28.343Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 102,
+    "limit": 600,
+    "used_pct": 17.0
+   },
+   {
+    "ts": "2026-12-26T11:28:28.544Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 1029,
+    "limit": 60000,
+    "used_pct": 1.72
+   },
+   {
+    "ts": "2026-12-26T11:46:01.168Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 137,
+    "limit": 600,
+    "used_pct": 22.83
+   },
+   {
+    "ts": "2026-12-26T11:46:01.286Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 1111,
+    "limit": 60000,
+    "used_pct": 1.85
+   },
+   {
+    "ts": "2026-12-26T11:46:33.153Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 153,
+    "limit": 600,
+    "used_pct": 25.5
+   },
+   {
+    "ts": "2026-12-26T11:46:33.319Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 1111,
+    "limit": 60000,
+    "used_pct": 1.85
+   },
+   {
+    "ts": "2026-12-26T12:08:31.193Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 92,
+    "limit": 600,
+    "used_pct": 15.33
+   },
+   {
+    "ts": "2026-12-26T12:08:31.460Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 1179,
+    "limit": 60000,
+    "used_pct": 1.97
+   },
+   {
+    "ts": "2026-12-26T12:09:10.823Z",
+    "quota": "bigquery_queries_per_hour",
+    "used": 108,
+    "limit": 600,
+    "used_pct": 18.0
+   },
+   {
+    "ts": "2026-12-26T12:09:10.974Z",
+    "quota": "bigquery_rows_inserted_per_day",
+    "used": 1179,
+    "limit": 60000,
+    "used_pct": 1.97
+   }
+  ]
+ }
+}

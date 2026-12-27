@@ -1,0 +1,40 @@
+{
+ "id": "ev_005",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30
+ },
+ "retrieved_at": "2026-12-26T09:06:43.596Z",
+ "ok": true,
+ "summary": "1 log lines matched (levels {'WARN': 1}); 11:07:41 WARN source_gen/None: Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-26T11:07:41.617Z",
+    "level": "WARN",
+    "component": "source_gen",
+    "run_id": "run_0005",
+    "task_id": null,
+    "message": "Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+    "attrs": {}
+   }
+  ],
+  "matched": 1,
+  "by_level": {
+   "WARN": 1
+  },
+  "first_ts": "2026-12-26T11:07:41.617Z",
+  "last_ts": "2026-12-26T11:07:41.617Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

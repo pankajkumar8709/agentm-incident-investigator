@@ -1,0 +1,96 @@
+{
+ "id": "ev_015",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "row_count marts.revenue_daily"
+ },
+ "retrieved_at": "2026-12-25T15:28:19.368Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Revenue mart returns zero rows; Delivery SLA row count doubled; Timezone shift in daily aggregates",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 9.972,
+    "overlap": 3,
+    "incident_id": "pi_007",
+    "title": "Revenue mart returns zero rows",
+    "failure_class": "sql_transformation",
+    "severity": "high",
+    "opened_at": "2026-07-13T14:43:38.564Z",
+    "resolved_at": "2026-07-13T18:43:38.564Z",
+    "symptoms": [
+     "marts.revenue_daily empty",
+     "row_count test failed"
+    ],
+    "root_cause": "Join key changed from zone to zone_name, matching nothing in rates.",
+    "resolution": "Fixed join condition and added row_count_min test.",
+    "affected_components": [
+     "marts.revenue_daily"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.199,
+    "overlap": 1,
+    "incident_id": "pi_006",
+    "title": "Delivery SLA row count doubled",
+    "failure_class": "sql_transformation",
+    "severity": "high",
+    "opened_at": "2026-07-07T21:43:38.564Z",
+    "resolved_at": "2026-07-07T22:43:38.564Z",
+    "symptoms": [
+     "marts.delivery_sla rows up 100%",
+     "duplicate shipment_id"
+    ],
+    "root_cause": "Join to delivered events lost its GROUP BY, fanning out on duplicate DELIVERED scans.",
+    "resolution": "Restored aggregation; added unique test on shipment_id.",
+    "affected_components": [
+     "marts.delivery_sla"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 1.547,
+    "overlap": 1,
+    "incident_id": "pi_009",
+    "title": "Timezone shift in daily aggregates",
+    "failure_class": "sql_transformation",
+    "severity": "low",
+    "opened_at": "2026-07-23T00:43:38.564Z",
+    "resolved_at": "2026-07-23T01:43:38.564Z",
+    "symptoms": [
+     "hub_throughput day boundaries shifted",
+     "counts differ at midnight"
+    ],
+    "root_cause": "Cast to DATE moved from UTC to local time during a refactor.",
+    "resolution": "Reverted to UTC; documented time handling.",
+    "affected_components": [
+     "marts.hub_throughput"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 1.547,
+    "overlap": 1,
+    "incident_id": "pi_016",
+    "title": "Transform SA cannot create tables",
+    "failure_class": "auth_permissions",
+    "severity": "high",
+    "opened_at": "2026-08-26T23:43:38.564Z",
+    "resolved_at": "2026-08-27T03:43:38.564Z",
+    "symptoms": [
+     "PERMISSION_DENIED bigquery.tables.create",
+     "stg tasks failed, marts upstream_failed"
+    ],
+    "root_cause": "Role replaced by a viewer-only role in Terraform apply.",
+    "resolution": "Reapplied correct role, fixed Terraform module.",
+    "affected_components": [
+     "sa-transform",
+     "staging"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": "2.0",
+  "package_id": "pkg_eval_hy_08_1",
+  "incident_id": "eval_hy_08",
+  "created_at": "2026-12-26T09:18:37Z",
+  "expires_at": "2026-12-27T09:18:37Z",
+  "state": "PENDING_APPROVAL",
+  "agent_stopped_at": "human_approval_gate",
+  "applied_changes": 0,
+  "required_approver_role": "on-call engineer",
+  "diagnosis_summary": {
+    "verdict": "real_incident",
+    "domain": "api_dependency",
+    "severity": "high",
+    "root_cause": {
+      "summary": "Partner API returned an internal 500 error, causing ingest_rates to fail",
+      "component": "partnerapi",
+      "confidence": 0.6,
+      "breakdown_summary": "independent_sources=0.333, directness=0.5, no_unresolved_contradictions=1.0, alternatives_ruled_out=0.167, timeline_fit=1.0, cause_timing=1.0, domain_agreement=1.0, llm_self_assessment=0.82, trigger_mechanism_provenance=1.0, telemetry_coverage=0.667, gating_factor=0.833, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
+    },
+    "causal_chain": [
+      {
+        "step": 1,
+        "statement": "Partner API emitted an internal 500 error (\"upstream rating engine unavailable\")",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "step": 2,
+        "statement": "Ingest_rates task received the 500 response and raised IngestError, causing the task to crash",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "step": 3,
+        "statement": "Airflow alert alr_0001 reported the task_failure for ingest_rates",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-26T12:02:52.606Z",
+        "event": "IngestError logged from partner API 500 response",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "ts": "2026-12-26T12:04:11.108Z",
+        "event": "Task failure alert generated (alr_0001)",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "affected_components": [
+      "ingest_rates",
+      "raw.rates",
+      "marts.revenue_daily"
+    ],
+    "missing_evidence": [
+      "External partner API status page or incident report for the 2026-12-26 window would confirm the outage",
+      "git_diff returned no usable data (git error: fatal: ambiguous argument 'previous': unknown revision or path not in the worki)",
+      "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+      "telemetry gap: metric queries returned no points for the window (gap in metric history)",
+      "checks to rule out alternative hypotheses ['h3', 'h4', 'h5', 'h6', 'h7']"
+    ]
+  },
+  "recommendation": {
+    "incident_id": "eval_hy_08",
+    "kind": "investigate_further",
+    "summary": "Ingest_rates task failed due to a 500 error returned by the external partner API. No internal configuration or code change has been identified as the cause, so further evidence is required before any remediation can be applied.",
+    "steps": [],
+    "risks": [],
+    "impact": {
+      "affected_components": [
+        "ingest_rates",
+        "raw.rates",
+        "marts.revenue_daily"
+      ],
+      "upstream": [],
+      "downstream": [
+        "raw.rates",
+        "marts.revenue_daily"
+      ],
+      "change_blast_radius": "",
+      "user_visible_effect": "",
+      "urgency": "medium",
+      "cost_of_inaction": "",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components"
+      ]
+    },
+    "validation": {
+      "pre_checks": [],
+      "post_checks": [],
+      "observation_window_minutes": 30,
+      "success_criteria": []
+    },
+    "rollback": {
+      "trigger_conditions": [],
+      "steps": [],
+      "estimated_minutes": null,
+      "reversibility": "reversible",
+      "data_side_effects": "",
+      "evidence_ids": []
+    },
+    "alternatives": [
+      {
+        "description": "Propose a fix from the leading hypothesis",
+        "why_not": "The hypothesis is not confirmed by retrieved artifacts; a guessed fix could mask the true cause."
+      }
+    ],
+    "preconditions": [
+      "Run the read-only checks listed under missing_evidence and re-run the investigation."
+    ],
+    "risk_tier": "low",
+    "reversibility": "reversible",
+    "confidence": 0.6,
+    "abstained": true,
+    "missing_evidence": [
+      "External partner API status page or incident report for the 2026-12-26 window would confirm the outage",
+      "Corroboration from a second independent source (e.g., logs plus change history or cloud audit)",
+      "Telemetry gap: metric queries returned no points for the window (gap in metric history)",
+      "Checks to rule out alternative hypotheses (h3, h4, h5, h6, h7)",
+      "the model found the evidence insufficient for a fix",
+      "git_diff returned no usable data (git error: fatal: ambiguous argument 'previous': unknown revision or path not in the worki)",
+      "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+      "telemetry gap: metric queries returned no points for the window (gap in metric history)",
+      "checks to rule out alternative hypotheses ['h3', 'h4', 'h5', 'h6', 'h7']",
+      "partner/API log lines with status codes",
+      "API error metric step",
+      "ingest task failure referencing the API error"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_004"
+    ],
+    "verifier_notes": [
+      "risk tier computed: low (non-remediation recommendation)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
+    }
+  },
+  "evidence_index": [
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:17:11.754Z",
+      "summary": "3 log lines matched (levels {'ERROR': 1, 'WARN': 2}); 12:02:52 ERROR orchestrator/ingest_rates: [2026-12-26T12:02:52.606Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 12:03:42 WARN orchestrator/mart_revenue_daily: [2026-12-26T12:03:42.895Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 12:04:07 WARN orchestrator/dq_tests: [2026-12-26T12:04:07.559Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…",
+      "raw_ref": "evidence/ev_004.json"
+    },
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-26T09:17:11.646Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json"
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-26T09:17:12.234Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json"
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:17:15.813Z",
+      "summary": "No points for metric api_429_count partnerapi in window.",
+      "raw_ref": "evidence/ev_015.json"
+    },
+    {
+      "id": "diagnosis.affected_components",
+      "tool": "",
+      "source": "",
+      "retrieved_at": "",
+      "summary": "cited but not present in the diagnosis evidence",
+      "raw_ref": ""
+    }
+  ],
+  "decisions": [],
+  "supersedes": null,
+  "content_sha256": "a92628b406d3320262814197b298873236a2293e339282c7be0f1a867039eade"
+}

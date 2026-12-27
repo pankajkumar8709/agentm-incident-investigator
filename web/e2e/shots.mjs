@@ -62,9 +62,9 @@ await shot('07-scoreboard');
 await page.goto(`${WEB}/replay/${incidentId}`);
 await waitForScene(page, 3000);
 await shot('08-replay');
-await page.goto(`${WEB}/level2`);
-await waitForScene(page, 3000);
-await shot('09-level2-preview');
+await page.goto(`${WEB}/level2/${incidentId}`);
+await page.getByText(/Agent stopped at the human approval gate/i).first().waitFor({ timeout: 60_000 }).catch(() => {});
+await shot('09-approval-gate-overview');
 
 await post('/chaos/clear', { incident_id: inj.incident_id });
 console.log('alert', alertId, 'incident', incidentId);

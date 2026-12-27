@@ -1,0 +1,97 @@
+{
+ "id": "ev_013",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "freshness marts.revenue_daily"
+ },
+ "retrieved_at": "2026-12-26T09:09:43.737Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Revenue mart returns zero rows; Freshness threshold too tight; Late source batches caused freshness alert",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 6.794,
+    "overlap": 2,
+    "incident_id": "pi_007",
+    "title": "Revenue mart returns zero rows",
+    "failure_class": "sql_transformation",
+    "severity": "high",
+    "opened_at": "2026-07-14T08:18:47.512Z",
+    "resolved_at": "2026-07-14T12:18:47.512Z",
+    "symptoms": [
+     "marts.revenue_daily empty",
+     "row_count test failed"
+    ],
+    "root_cause": "Join key changed from zone to zone_name, matching nothing in rates.",
+    "resolution": "Fixed join condition and added row_count_min test.",
+    "affected_components": [
+     "marts.revenue_daily"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.372,
+    "overlap": 1,
+    "incident_id": "pi_021",
+    "title": "Freshness threshold too tight",
+    "failure_class": "infra_config",
+    "severity": "low",
+    "opened_at": "2026-09-22T06:18:47.512Z",
+    "resolved_at": "2026-09-22T07:18:47.512Z",
+    "symptoms": [
+     "freshness alert flapping",
+     "data actually fresh"
+    ],
+    "root_cause": "Threshold lowered to 5 minutes, below cycle time.",
+    "resolution": "Restored threshold to 60 minutes.",
+    "affected_components": [
+     "monitor",
+     "config"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.241,
+    "overlap": 1,
+    "incident_id": "pi_031",
+    "title": "Late source batches caused freshness alert",
+    "failure_class": "data_pipeline",
+    "severity": "low",
+    "opened_at": "2026-11-11T08:18:47.512Z",
+    "resolved_at": "2026-11-11T12:18:47.512Z",
+    "symptoms": [
+     "freshness alert on raw.scan_events",
+     "later recovered"
+    ],
+    "root_cause": "Source system delivery was delayed by upstream maintenance.",
+    "resolution": "No fix needed; added maintenance calendar to alert suppressions.",
+    "affected_components": [
+     "raw.scan_events"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.352,
+    "overlap": 1,
+    "incident_id": "pi_019",
+    "title": "DAG schedule changed to hourly by mistake",
+    "failure_class": "infra_config",
+    "severity": "medium",
+    "opened_at": "2026-09-11T20:18:47.512Z",
+    "resolved_at": "2026-09-12T00:18:47.512Z",
+    "symptoms": [
+     "freshness alerts every hour at :45",
+     "no failures"
+    ],
+    "root_cause": "Config commit changed cron from */15 to 0 * * * *.",
+    "resolution": "Reverted commit.",
+    "affected_components": [
+     "orchestrator",
+     "config"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

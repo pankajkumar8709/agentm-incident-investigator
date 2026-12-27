@@ -78,7 +78,7 @@ Fully correct went 20%, 20%, 30%. Only `hy_05` changed status between the interm
 
 **Recommendations (7 incidents expect a fix, 3 expect abstention).** Package kinds: 6 remediation and 4 `investigate_further` (base), then 5 and 5 twice. Final run: right fixes on right diagnoses `hy_01` and `hy_05`; no `lucky_fix`; `hy_08` now abstains, `hy_09` still gets a `critical`, irreversible `backfill_data` UPDATE. Regression: `hy_04` (irreversible backfill, confidence 0.94) and `hy_07` (`git revert` of a non-cause commit) are harmful by the counterfactual again, where the intermediate run had none. Counts are one fault each, inside the noise. The human gate is what stops all of them.
 
-Earlier Level 01 runs (`improve4` dev 5 of 6 fully correct; `improve5_hx_b` 2 of 10, now known to be contaminated) are in `docs/usage.md` section 3.6.
+Earlier Level 01 runs (`improve4` dev 5 of 6 fully correct; `improve5_hx_b` 2 of 10, contaminated) are in `docs/usage.md` section 3.6. **Verification of the final code:** 543 Python tests passed (1 deselected, needs a key), 53 web unit tests passed, TypeScript clean, browser end-to-end 2 of 2, and `scripts/audit_requirements.py` reports 25 of 25 checks. Live checks with the real LLM, one run per fault: `sql_typo_column` gave a grounded fix (revert the exact commit), `iam_revoke_rates` a grounded fix (re-grant the role), `schema_rename_column` a correct abstention; all stopped at `PENDING_APPROVAL` with `applied_changes` 0.
 
 ## 10. Limitations
 
@@ -89,6 +89,6 @@ Earlier Level 01 runs (`improve4` dev 5 of 6 fully correct; `improve5_hx_b` 2 of
 - Groq free-tier quota limits runs per day and causes timeouts; temperature 0 is not bit-reproducible. Prompt hashes are SHA-256 of the UTF-8 text with LF newlines; the tree matches `l2_final_hy` (`docs/usage.md` 3.9); the earlier `l2_after_hy` used an older recommend prompt. The recommend prompt was edited after reading the `hy_*` base output and again after the intermediate run, so `hy_*` is not a blind test for the recommendation step (the diagnosis side was not tuned on it); a fresh fault set would likely score lower.
 - Regex and entropy filters can miss new secret formats or paraphrased injections; the LLM judge shares the agent's model family. The content hash is not a signature.
 
-## 11. Path beyond Level 02 (not implemented)
+## 11. Future work (not implemented)
 
 A **signed executor** in a separate process with its own credentials, accepting only an approved package whose hash and signature verify and which is unexpired; step-wise execution with dry-run and automatic rollback on the package's trigger conditions; **canary** application on a shadow or partition first; separation of the approver and reviewer identities with an authenticated identity provider; real read-only adapters (BigQuery, Cloud Logging, Airflow); confidence recalibration on a larger set, with abstention tuned to cost. None of this exists in the repository.

@@ -1,0 +1,19 @@
+{
+ "id": "ev_017",
+ "tool": "git_diff",
+ "args": {
+  "repo": "config",
+  "commit": "93a0d18d11a2db1591814a59a4291e7a96345c43",
+  "base": "6067f670",
+  "path": "partner_api.yaml"
+ },
+ "retrieved_at": "2026-12-25T13:37:15.498Z",
+ "ok": true,
+ "summary": "diff 93a0d18d11 (4 changed lines): -rate_limit_per_min: 60 | +rate_limit_per_min: 120 | -page_size: 10 | +page_size: 5",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commit": "93a0d18d11a2db1591814a59a4291e7a96345c43",
+  "diff": "diff --git a/partner_api.yaml b/partner_api.yaml\nindex 7684f56..14e2f4e 100644\n--- a/partner_api.yaml\n+++ b/partner_api.yaml\n@@ -1,7 +1,7 @@\n mode: normal            # normal | rate_limited | server_error | slow | auth_failure | schema_drift | flaky\n latency_ms: 30\n-rate_limit_per_min: 60\n+rate_limit_per_min: 120\n error_rate: 0.0\n-page_size: 10\n+page_size: 5\n accepted_tokens:\n   - [MASKED:HIGH_ENTROPY]\n"
+ }
+}

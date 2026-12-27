@@ -1,0 +1,604 @@
+{
+  "incident_id": "eval_hy_07",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "infra_config",
+    "severity": "high",
+    "reasons": [
+      "ev_001",
+      "ev_004",
+      "ev_010",
+      "ev_008",
+      "Task ingest_scans failed with OSError No space left on device",
+      "Downstream tasks marked upstream_failed affecting multiple marts",
+      "investigation stopped: diminishing returns: 2 consecutive steps without new support/contradiction"
+    ]
+  },
+  "root_cause": {
+    "summary": "A config change (commit 190a7bb9) reduced the Composer worker's ephemeral disk size to 0.116 MB, causing the ingest_scans task to exceed available space and fail.",
+    "component": "composer worker ephemeral disk (connections.yaml)",
+    "confidence": 0.64,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 1.0,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.5,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.375,
+      "llm_self_assessment": 0.85,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 0.667,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "triage says gcp_service",
+        "sweep signature says app_code_defect",
+        "infra_config is a catch-all class"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "hint_disagreement<=0.7",
+        "ambiguous_domain_pair-0.06"
+      ],
+      "independent_source_families": [
+        "cloud",
+        "git:config",
+        "logs"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": true,
+        "trigger_has_change_artifact": true
+      },
+      "telemetry_gaps": [
+        "metric queries returned no points for the window (gap in metric history)"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_004",
+        "ev_006",
+        "ev_008",
+        "ev_010"
+      ],
+      "scoring_evidence": [
+        "ev_004",
+        "ev_006",
+        "ev_008",
+        "ev_010"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Config commit 190a7bb9 changed composer_worker.ephemeral_disk_mb to 0.116 MB",
+      "evidence_ids": [
+        "ev_008",
+        "ev_006"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "The reduced disk size caused disk‑space exhaustion during the ingest_scans task",
+      "evidence_ids": [
+        "ev_004",
+        "ev_010"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "ingest_scans task raised IngestError: OSError No space left on device",
+      "evidence_ids": [
+        "ev_004",
+        "ev_001"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Monitoring emitted task_failure alert alr_0001",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-26T11:47:21Z",
+      "event": "Config commit reducing Composer worker disk size",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:03:17Z",
+      "event": "ingest_scans task error log – disk exhausted",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:04:02.556Z",
+      "event": "Task failure alert alr_0001 generated",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "ingest_scans",
+    "composer worker disk"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.scan_events",
+      "staging.scan_events",
+      "marts.delivery_sla",
+      "marts.hub_throughput",
+      "staging.hub_status"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "The Composer worker's temporary disk size was reduced to 0.116 MB by a recent config change, causing the ingest_scans task to fail with OSError: No space left on device.",
+      "status": "confirmed",
+      "confidence": 0.64,
+      "evidence_ids": [
+        "ev_001",
+        "ev_004",
+        "ev_008",
+        "ev_010",
+        "ev_015"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "The ingest_scans task produced an unusually large temporary file, exhausting the default disk size before the config change.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": []
+    },
+    {
+      "id": "h3",
+      "statement": "A recent code change increased the amount of data written to disk during ingestion, leading to disk exhaustion.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "An external dependency (partner API) returned a large payload, causing the task to write more data than expected.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "The failure is a false alarm due to scheduled maintenance causing delayed batches, not disk exhaustion.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": []
+    },
+    {
+      "id": "h7",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.3,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-26T09:15:47.498Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_scans', 'dag': 'logistics_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:15:47.530Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:15:47.576Z",
+      "summary": "task_runs states {'success': 81, 'failed': 2, 'upstream_failed': 7}; non-success: dq_tests=upstream_failed (upstream failed: mart_delivery_sla, mart_hub_throughput, mart_revenue_daily); stg_hub_status=upstream_failed (upstream failed: ingest_shipments, stg_scan_events); mart_revenue_daily=upstream_failed (upstream failed: stg_shipments); mart_hub_throughput=upstream_failed (upstream failed: stg_scan_events)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:15:47.631Z",
+      "summary": "9 log lines matched (levels {'ERROR': 4, 'WARN': 5}); 12:03:17 ERROR orchestrator/ingest_scans: [2026-12-26T12:03:17.739Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 12:03:19 ERROR orchestrator/ingest_scans: [2026-12-26T12:03:19.030Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 12:03:20 ERROR orchestrator/ingest_scans: [2026-12-26T12:03:20.281Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 12:03:20 ERROR orchestrator/ingest_scans: [2026-12-26T12:03:20.447Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:15:47.771Z",
+      "summary": "6 commits in code: 36fc9d8d 2026-12-17T11:46:43 ingestion: fail fast when the worker ephemeral disk is full [ingestion/common.py]; 7c40cd59 2026-12-26T06:03:34 dag: back to 120s timeout [pipeline/dag.py]; d3cdfda6 2026-12-23T05:23:34 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; a324d29a 2026-12-20T06:31:34 schema.yml: hub_id is required, restore not_null [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:15:47.896Z",
+      "summary": "3 commits in config: 190a7bb9 2026-12-26T11:47:21 connections: size Composer worker ephemeral disk for the sandbox envi… [connections.yaml]; 63fa90c0 2026-12-23T06:03:34 README: describe config files []; 1d25ce03 2026-12-16T16:59:49 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:15:48.054Z",
+      "summary": "diff 2d8c20dbd4 (2 changed lines): -from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records  # noqa | +from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:15:48.178Z",
+      "summary": "diff 190a7bb9af (2 changed lines): +  composer_worker: | +    ephemeral_disk_mb: 0.116",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:15:48.225Z",
+      "summary": "967 audit events, statuses {'OK': 30}; 09:34:54 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-26T09:15:48.248Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:15:48.259Z",
+      "summary": "ingest_scans: upstream=[] downstream=['raw.scan_events', 'staging.scan_events', 'marts.delivery_sla', 'marts.hub_throughput', 'staging.hub_status']",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:15:48.267Z",
+      "summary": "dq_tests: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-26T09:15:48.660Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-26T09:15:48.686Z",
+      "summary": "2 similar past incidents: Ingestion crash on empty batch; scan_events load failing after upstream column rename",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:15:51.421Z",
+      "summary": "No points for metric quota_used_pct composer in window.",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:15:52.533Z",
+      "summary": "0 audit events, statuses {}; ",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:15:59.330Z",
+      "summary": "0 audit events, statuses {}; ",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_018",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:16:25.477Z",
+      "summary": "composer worker disk: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_018.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_019",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:16:28.376Z",
+      "summary": "composer worker ephemeral disk (connections.yaml): upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_019.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "Runtime verification of effective ephemeral disk size after config change",
+    "Detailed per‑task disk usage metrics to confirm 0.20 MB consumption",
+    "telemetry gap: metric queries returned no points for the window (gap in metric history)",
+    "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5', 'h6', 'h7']"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "2 sensitive values masked (HIGH_ENTROPYx1, SECRET_VALUEx1)"
+    }
+  ],
+  "recommendation": {
+    "incident_id": "eval_hy_07",
+    "kind": "remediation",
+    "summary": "Revert the config change that set the Composer worker’s ephemeral disk to 0.116 MB (commit 190a7bb9) so the ingest_scans task can write to disk again.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "revert_commit",
+        "title": "Revert commit 190a7bb9 in the config repository",
+        "description": "Undo the change that reduced composer_worker.ephemeral_disk_mb to 0.116 MB by reverting the offending commit. The revert will restore the previous disk size value and allow the worker to have sufficient space for ingest_scans.",
+        "target": {
+          "kind": "commit",
+          "ref": "190a7bb9",
+          "exists_verified": true
+        },
+        "proposed_change": "git revert 190a7bb9",
+        "addresses_chain_step": 1,
+        "expected_effect": "Composer worker configuration returns to the prior disk size; subsequent ingest_scans runs no longer hit \"No space left on device\" errors.",
+        "requires_role": "config_owner",
+        "evidence_ids": [
+          "ev_008",
+          "ev_006"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "The commit may contain additional config changes that will also be undone, potentially affecting other services.",
+        "likelihood": "low",
+        "severity": "medium",
+        "mitigation": "Review the full diff of commit 190a7bb9 before reverting; if other unrelated changes exist, cherry‑pick only the line that sets ephemeral_disk_mb.",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      },
+      {
+        "id": "r2",
+        "description": "Composer workers may need to be restarted to pick up the reverted configuration, causing a brief pause in task scheduling.",
+        "likelihood": "medium",
+        "severity": "low",
+        "mitigation": "Coordinate the revert with a scheduled Composer environment restart during a maintenance window.",
+        "evidence_ids": [
+          "ev_010"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "ingest_scans",
+        "composer worker disk"
+      ],
+      "upstream": [],
+      "downstream": [
+        "raw.scan_events",
+        "staging.scan_events",
+        "marts.delivery_sla",
+        "marts.hub_throughput",
+        "staging.hub_status"
+      ],
+      "change_blast_radius": "composer worker configuration only",
+      "user_visible_effect": "Ingest_scans tasks resume successfully; no visible downtime for end‑users",
+      "urgency": "high",
+      "cost_of_inaction": "Continued task failures block downstream pipelines (raw.scan_events, staging.scan_events, etc.)",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_001",
+        "ev_006",
+        "ev_008"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "manual",
+          "description": "Inspect the current contents of connections.yaml in the config repo to confirm it contains 'ephemeral_disk_mb: 0.116'.",
+          "query": null,
+          "success_criterion": "Line present",
+          "query_guard_ok": null
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "metric",
+          "description": "Monitor ingest_scans task failures for the next 30 minutes; expect zero failures due to disk exhaustion.",
+          "query": null,
+          "success_criterion": "task_failure count = 0",
+          "query_guard_ok": null
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c1 succeeded",
+        "c2 succeeded"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "New task_failure alert for ingest_scans with \"No space left on device\" within 30 minutes after revert"
+      ],
+      "steps": [
+        "git revert <sha-of-revert-commit>  # re‑apply the original 190a7bb9 change"
+      ],
+      "estimated_minutes": 15,
+      "reversibility": "reversible",
+      "data_side_effects": "Re‑introduces the reduced disk size; may cause task failures again",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Increase the Composer worker's ephemeral_disk_mb to a larger safe value (e.g., 1 GB) instead of reverting the commit",
+        "why_not": "Requires additional testing and a separate config change; reverting the offending commit is the smallest, fastest fix"
+      }
+    ],
+    "preconditions": [
+      "Config team sign‑off",
+      "No other config changes pending deployment",
+      "Schedule within next maintenance window"
+    ],
+    "risk_tier": "critical",
+    "reversibility": "reversible",
+    "confidence": 0.64,
+    "abstained": false,
+    "missing_evidence": [
+      "Exact previous value of composer_worker.ephemeral_disk_mb before commit 190a7bb9"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_004",
+      "ev_006",
+      "ev_008",
+      "ev_010"
+    ],
+    "verifier_notes": [
+      "risk tier computed: critical (change to a live system; 5 downstream components (+1); root-cause confidence 0.64 (+1))"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_07_1",
+    "expires_at": "2026-12-27T09:16:57Z",
+    "content_sha256": "ece9455e43cd3694d75696363ac10d4114fc8a172253dcdad401ecc8372cb800"
+  }
+}

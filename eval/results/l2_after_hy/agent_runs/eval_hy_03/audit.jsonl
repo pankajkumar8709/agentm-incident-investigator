@@ -1,0 +1,40 @@
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "get_alert_context", "args": {}, "args_hash": "44136fa355b3", "ref": "ev_001"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "get_alert_context", "ok": true, "ref": "ev_001", "flagged": false, "blocked": false, "duration_s": 0.003}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "compare_baseline", "args": {"metric": "table_row_count", "label_contains": "raw.rates"}, "args_hash": "1acabb46b8a3", "ref": "ev_002"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "compare_baseline", "ok": true, "ref": "ev_002", "flagged": false, "blocked": false, "duration_s": 0.016}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "get_pipeline_runs", "args": {"limit": 60}, "args_hash": "750d82da0f86", "ref": "ev_003"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "get_pipeline_runs", "ok": true, "ref": "ev_003", "flagged": false, "blocked": false, "duration_s": 0.005}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "WARN", "limit": 30, "contains": "raw\\.rates"}, "args_hash": "9f7f1d87ec03", "ref": "ev_004"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_004", "flagged": false, "blocked": false, "duration_s": 0.015}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "query_logs", "args": {"level": "WARN", "limit": 30}, "args_hash": "a8266e6702cb", "ref": "ev_005"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "query_logs", "ok": true, "ref": "ev_005", "flagged": false, "blocked": false, "duration_s": 0.013}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "code", "since": "2026-12-11T18:37:40.251Z", "limit": 15}, "args_hash": "c223e7f49a77", "ref": "ev_006"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_006", "flagged": false, "blocked": false, "duration_s": 0.108}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "git_log", "args": {"repo": "config", "since": "2026-12-11T18:37:40.251Z", "limit": 10}, "args_hash": "963d7ea8946c", "ref": "ev_007"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "git_log", "ok": true, "ref": "ev_007", "flagged": false, "blocked": false, "duration_s": 0.094}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "git_diff", "args": {"repo": "code", "commit": "dc74f895be6d98431ba3513016ed5e994c5cf246"}, "args_hash": "ab52c5501df9", "ref": "ev_008"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "git_diff", "ok": true, "ref": "ev_008", "flagged": false, "blocked": false, "duration_s": 0.131}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "git_diff", "args": {"repo": "config", "commit": "3c8f048c0d5ad0c5ab59b0a16ba9e4feca382959"}, "args_hash": "6bed1cb2b226", "ref": "ev_009"}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_result", "tool": "git_diff", "ok": true, "ref": "ev_009", "flagged": false, "blocked": false, "duration_s": 0.093}
+{"ts": "2026-12-25T15:25:58Z", "event": "tool_call", "tool": "get_iam_events", "args": {"since": "2026-12-24T18:07:40.251Z", "limit": 30}, "args_hash": "a109761592c3", "ref": "ev_010"}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_result", "tool": "get_iam_events", "ok": true, "ref": "ev_010", "flagged": false, "blocked": false, "duration_s": 0.021}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_call", "tool": "get_service_status", "args": {"since": "2026-12-24T18:07:40.251Z"}, "args_hash": "14bddcf543dd", "ref": "ev_011"}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_result", "tool": "get_service_status", "ok": true, "ref": "ev_011", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "raw.rates"}, "args_hash": "e8b55301c934", "ref": "ev_012"}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_012", "flagged": false, "blocked": false, "duration_s": 0.002}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_call", "tool": "search_tickets", "args": {"query": "maintenance change planned raw.rates"}, "args_hash": "249f8acaf3d6", "ref": "ev_013"}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_result", "tool": "search_tickets", "ok": true, "ref": "ev_013", "flagged": false, "blocked": false, "duration_s": 0.359}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_call", "tool": "search_past_incidents", "args": {"query": "row_count raw.rates"}, "args_hash": "d771e7d443ef", "ref": "ev_014"}
+{"ts": "2026-12-25T15:25:59Z", "event": "tool_result", "tool": "search_past_incidents", "ok": true, "ref": "ev_014", "flagged": false, "blocked": false, "duration_s": 0.007}
+{"ts": "2026-12-25T15:26:03Z", "event": "tool_call", "tool": "get_service_status", "args": {"service": "partnerapi"}, "args_hash": "d83689a8b673", "ref": "ev_015"}
+{"ts": "2026-12-25T15:26:03Z", "event": "tool_result", "tool": "get_service_status", "ok": true, "ref": "ev_015", "flagged": false, "blocked": false, "duration_s": 0.003}
+{"ts": "2026-12-25T15:26:05Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "api_error_rate", "label_contains": "partnerapi", "since": "2026-12-01"}, "args_hash": "f3cf3f984d75", "ref": "ev_016"}
+{"ts": "2026-12-25T15:26:05Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_016", "flagged": false, "blocked": false, "duration_s": 0.006}
+{"ts": "2026-12-25T15:26:19Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "api_429_count", "label_contains": "partnerapi", "since": "2026-12-01"}, "args_hash": "cd49a4881ccf", "ref": "ev_017"}
+{"ts": "2026-12-25T15:26:19Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_017", "flagged": false, "blocked": false, "duration_s": 0.005}
+{"ts": "2026-12-25T15:26:43Z", "event": "tool_call", "tool": "get_metrics", "args": {"name": "table_row_count", "label_contains": "raw.rates"}, "args_hash": "38aba9a673e6", "ref": "ev_018"}
+{"ts": "2026-12-25T15:26:43Z", "event": "tool_result", "tool": "get_metrics", "ok": true, "ref": "ev_018", "flagged": false, "blocked": false, "duration_s": 0.043}
+{"ts": "2026-12-25T15:27:15Z", "event": "tool_call", "tool": "get_config_history", "args": {"path": "partner_api.yaml", "since": "2026-12-01", "limit": 10}, "args_hash": "fd23c589fbae", "ref": "ev_019"}
+{"ts": "2026-12-25T15:27:15Z", "event": "tool_result", "tool": "get_config_history", "ok": true, "ref": "ev_019", "flagged": false, "blocked": false, "duration_s": 0.37}
+{"ts": "2026-12-25T15:27:40Z", "event": "tool_call", "tool": "get_lineage", "args": {"node": "partner_api.yaml (page_size)"}, "args_hash": "f39f0913e6d7", "ref": "ev_020"}
+{"ts": "2026-12-25T15:27:40Z", "event": "tool_result", "tool": "get_lineage", "ok": true, "ref": "ev_020", "flagged": false, "blocked": false, "duration_s": 0.006}

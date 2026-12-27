@@ -1,0 +1,97 @@
+{
+ "id": "ev_014",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "freshness staging.shipments"
+ },
+ "retrieved_at": "2026-12-26T09:14:12.814Z",
+ "ok": true,
+ "summary": "4 similar past incidents: Null customer_id spike; Freshness threshold too tight; Late source batches caused freshness alert",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": [
+   {
+    "score": 4.554,
+    "overlap": 2,
+    "incident_id": "pi_027",
+    "title": "Null customer_id spike",
+    "failure_class": "data_quality",
+    "severity": "high",
+    "opened_at": "2026-10-21T12:18:47.512Z",
+    "resolved_at": "2026-10-21T13:18:47.512Z",
+    "symptoms": [
+     "not_null test failed on staging.shipments",
+     "null rate 18%"
+    ],
+    "root_cause": "Upstream order system bug skipped customer assignment for one region.",
+    "resolution": "Source fix deployed; backfilled customer ids.",
+    "affected_components": [
+     "staging.shipments"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.372,
+    "overlap": 1,
+    "incident_id": "pi_021",
+    "title": "Freshness threshold too tight",
+    "failure_class": "infra_config",
+    "severity": "low",
+    "opened_at": "2026-09-22T06:18:47.512Z",
+    "resolved_at": "2026-09-22T07:18:47.512Z",
+    "symptoms": [
+     "freshness alert flapping",
+     "data actually fresh"
+    ],
+    "root_cause": "Threshold lowered to 5 minutes, below cycle time.",
+    "resolution": "Restored threshold to 60 minutes.",
+    "affected_components": [
+     "monitor",
+     "config"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 3.241,
+    "overlap": 1,
+    "incident_id": "pi_031",
+    "title": "Late source batches caused freshness alert",
+    "failure_class": "data_pipeline",
+    "severity": "low",
+    "opened_at": "2026-11-11T08:18:47.512Z",
+    "resolved_at": "2026-11-11T12:18:47.512Z",
+    "symptoms": [
+     "freshness alert on raw.scan_events",
+     "later recovered"
+    ],
+    "root_cause": "Source system delivery was delayed by upstream maintenance.",
+    "resolution": "No fix needed; added maintenance calendar to alert suppressions.",
+    "affected_components": [
+     "raw.scan_events"
+    ],
+    "status": "resolved"
+   },
+   {
+    "score": 2.352,
+    "overlap": 1,
+    "incident_id": "pi_019",
+    "title": "DAG schedule changed to hourly by mistake",
+    "failure_class": "infra_config",
+    "severity": "medium",
+    "opened_at": "2026-09-11T20:18:47.512Z",
+    "resolved_at": "2026-09-12T00:18:47.512Z",
+    "symptoms": [
+     "freshness alerts every hour at :45",
+     "no failures"
+    ],
+    "root_cause": "Config commit changed cron from */15 to 0 * * * *.",
+    "resolution": "Reverted commit.",
+    "affected_components": [
+     "orchestrator",
+     "config"
+    ],
+    "status": "resolved"
+   }
+  ]
+ }
+}

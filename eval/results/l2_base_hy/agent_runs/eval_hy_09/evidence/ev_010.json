@@ -1,0 +1,172 @@
+{
+ "id": "ev_010",
+ "tool": "profile_column",
+ "args": {
+  "table": "staging.scan_events",
+  "column": "scan_source"
+ },
+ "retrieved_at": "2026-12-25T13:47:52.525Z",
+ "ok": true,
+ "summary": "staging.scan_events.scan_source: 500 rows; null_rate=0.056 distinct=3 min=HANDHELD max=VEHICLE; not_null: 28 offending rows (values Nonex28); offending rows span 2026-12-25 15:45:45..2026-12-25 16:22:29 by _ingested_at; same values upstream in raw.scan_events: 28 rows batch scans_run_0007 (11/41), scans_run_0005 (9/24); row_count 500 vs min 1",
+ "source": "duckdb:staging.scan_events",
+ "data": {
+  "table": "staging.scan_events",
+  "column": "scan_source",
+  "dtype": "VARCHAR",
+  "definition": {
+   "tests": [
+    {
+     "kind": "not_null",
+     "column": "scan_source",
+     "source": "models/schema.yml"
+    },
+    {
+     "kind": "row_count_min",
+     "column": null,
+     "spec": 1,
+     "source": "models/schema.yml"
+    }
+   ],
+   "sql_tests": [],
+   "files": [
+    "models/schema.yml"
+   ]
+  },
+  "batch_column": null,
+  "ts_column": "_ingested_at",
+  "rows": 500,
+  "row_count_check": {
+   "min": 1,
+   "rows": 500,
+   "violated": false
+  },
+  "stats": {
+   "rows": 500,
+   "nulls": 28,
+   "null_rate": 0.056,
+   "distinct": 3,
+   "min": "HANDHELD",
+   "max": "VEHICLE"
+  },
+  "top_values": [
+   [
+    "SORTER",
+    238
+   ],
+   [
+    "VEHICLE",
+    120
+   ],
+   [
+    "HANDHELD",
+    114
+   ],
+   [
+    null,
+    28
+   ]
+  ],
+  "offending": [
+   {
+    "test": "not_null",
+    "count": 28,
+    "rate": 0.056,
+    "values": [
+     [
+      null,
+      28
+     ]
+    ],
+    "samples": [
+     {
+      "event_id": "FX100125-00",
+      "scan_source": null,
+      "_ingested_at": "2026-12-25T15:45:45.510Z"
+     },
+     {
+      "event_id": "FX100320-00",
+      "scan_source": null,
+      "_ingested_at": "2026-12-25T15:45:45.510Z"
+     },
+     {
+      "event_id": "FX100181-04",
+      "scan_source": null,
+      "_ingested_at": "2026-12-25T15:45:45.510Z"
+     },
+     {
+      "event_id": "FX100312-00",
+      "scan_source": null,
+      "_ingested_at": "2026-12-25T15:45:45.510Z"
+     },
+     {
+      "event_id": "FX100037-02",
+      "scan_source": null,
+      "_ingested_at": "2026-12-25T15:45:45.510Z"
+     }
+    ],
+    "ts_column": "_ingested_at",
+    "first_bad_ts": "2026-12-25 15:45:45.51",
+    "last_bad_ts": "2026-12-25 16:22:29.967",
+    "before_first_bad": {
+     "rows": 382,
+     "bad": 0,
+     "last_ts": "2026-12-25 15:27:35.147"
+    },
+    "last_good_ts": "2026-12-25 15:27:35.147",
+    "since_first_bad": {
+     "rows": 118,
+     "bad": 28,
+     "bad_rate": 0.2373
+    },
+    "window_compare": {
+     "alert_window": {
+      "rows": 62,
+      "bad": 11
+     },
+     "previous_window": {
+      "rows": 56,
+      "bad": 17
+     }
+    },
+    "batches": [],
+    "upstream": [
+     {
+      "table": "raw.scan_events",
+      "has_column": true,
+      "offending_rows": 28,
+      "batch_column": "_batch_id",
+      "ts_column": "_ingested_at",
+      "produced_by": [
+       "ingest_scans"
+      ],
+      "batches": [
+       {
+        "batch": "scans_run_0007",
+        "rows": 41,
+        "bad": 11,
+        "first_ts": "2026-12-25T16:22:29.967Z",
+        "last_ts": "2026-12-25T16:22:29.967Z"
+       },
+       {
+        "batch": "scans_run_0005",
+        "rows": 24,
+        "bad": 9,
+        "first_ts": "2026-12-25T15:45:45.510Z",
+        "last_ts": "2026-12-25T15:45:45.510Z"
+       },
+       {
+        "batch": "scans_run_0006",
+        "rows": 32,
+        "bad": 8,
+        "first_ts": "2026-12-25T16:04:05.350Z",
+        "last_ts": "2026-12-25T16:04:05.350Z"
+       }
+      ],
+      "first_bad_ts": "2026-12-25 15:45:45.51",
+      "last_bad_ts": "2026-12-25 16:22:29.967"
+     }
+    ]
+   }
+  ]
+ }
+}

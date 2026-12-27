@@ -1,0 +1,97 @@
+{
+ "id": "ev_018",
+ "tool": "get_pipeline_runs",
+ "args": {
+  "state": "failed",
+  "task_id": "ingest_rates",
+  "since": "2026-12-25T12:00:00Z",
+  "limit": 5
+ },
+ "retrieved_at": "2026-12-25T15:37:55.486Z",
+ "ok": true,
+ "summary": "task_runs states {'failed': 1}; non-success: ingest_rates=failed (IngestError: Partner API error 500 on page 1: {\"error\":{\"code\":\"INTERNAL\",\"mess\u2026)",
+ "source": "state/orchestrator.db",
+ "data": {
+  "available": true,
+  "task_runs": [
+   {
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "state": "failed",
+    "try_number": 3,
+    "started_at": "2026-12-25T18:34:17.555Z",
+    "ended_at": "2026-12-25T18:34:33.039Z",
+    "error": "IngestError: Partner API error 500 on page 1: {\"error\":{\"code\":\"INTERNAL\",\"message\":\"upstream rating engine unavailable\"}}",
+    "upstream": ""
+   }
+  ],
+  "dag_runs": [
+   {
+    "run_id": "run_0008",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T18:33:37.126Z",
+    "ended_at": "2026-12-25T18:35:17.548Z",
+    "state": "failed"
+   },
+   {
+    "run_id": "run_0007",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T18:14:19.154Z",
+    "ended_at": "2026-12-25T18:17:31.914Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0006",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T17:55:35.507Z",
+    "ended_at": "2026-12-25T17:58:34.102Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0005",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T17:36:32.951Z",
+    "ended_at": "2026-12-25T17:39:46.747Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0004",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T17:17:43.634Z",
+    "ended_at": "2026-12-25T17:20:44.548Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0003",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:58:53.054Z",
+    "ended_at": "2026-12-25T17:01:55.972Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0002",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:40:11.372Z",
+    "ended_at": "2026-12-25T16:43:10.314Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0001",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T16:21:29.722Z",
+    "ended_at": "2026-12-25T16:24:22.835Z",
+    "state": "success"
+   },
+   {
+    "run_id": "run_0000",
+    "dag_id": "logistics_daily",
+    "started_at": "2026-12-25T15:59:50.528Z",
+    "ended_at": "2026-12-25T16:06:04.688Z",
+    "state": "success"
+   }
+  ],
+  "state_counts": {
+   "failed": 1
+  }
+ }
+}

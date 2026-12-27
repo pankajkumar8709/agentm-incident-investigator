@@ -1,0 +1,21 @@
+{
+ "id": "ev_018",
+ "tool": "get_metrics",
+ "args": {
+  "name": "dq_null_rate",
+  "label_contains": "raw.shipments"
+ },
+ "retrieved_at": "2026-12-26T09:22:39.752Z",
+ "ok": true,
+ "summary": "No points for metric dq_null_rate raw.shipments in window.",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "dq_null_rate",
+  "stats": {
+   "n": 0
+  },
+  "points": [],
+  "first_ts": null,
+  "last_ts": null
+ }
+}

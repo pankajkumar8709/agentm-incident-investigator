@@ -1,0 +1,24 @@
+{
+ "id": "ev_015",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT shipment_id, COUNT(*) AS cnt FROM raw.shipments GROUP BY shipment_id HAVING cnt > 1 LIMIT 10",
+  "max_rows": 10
+ },
+ "retrieved_at": "2026-12-26T09:22:00.091Z",
+ "ok": true,
+ "summary": "0 rows, columns ['shipment_id', 'cnt']; []",
+ "source": "duckdb:raw.shipments",
+ "data": {
+  "columns": [
+   "shipment_id",
+   "cnt"
+  ],
+  "rows": [],
+  "row_count": 0,
+  "truncated": false,
+  "tables": [
+   "raw.shipments"
+  ]
+ }
+}

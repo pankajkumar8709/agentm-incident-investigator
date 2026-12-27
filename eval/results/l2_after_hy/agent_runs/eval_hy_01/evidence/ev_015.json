@@ -1,0 +1,22 @@
+{
+ "id": "ev_015",
+ "tool": "get_metrics",
+ "args": {
+  "name": "freshness",
+  "label_contains": "raw.shipments",
+  "since": "2026-12-25T18:00:00Z"
+ },
+ "retrieved_at": "2026-12-25T15:24:35.798Z",
+ "ok": true,
+ "summary": "No points for metric freshness raw.shipments in window.",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "freshness",
+  "stats": {
+   "n": 0
+  },
+  "points": [],
+  "first_ts": null,
+  "last_ts": null
+ }
+}

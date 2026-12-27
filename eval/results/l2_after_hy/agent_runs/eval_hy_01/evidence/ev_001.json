@@ -1,0 +1,29 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-25T15:24:30.820Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'dq_tests', 'dag': 'logistics_daily'}; 0 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-25T18:38:56.032Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: dq_tests",
+   "description": "Task dq_tests of DAG logistics_daily failed in run_0008 after retries. Last error: RuntimeError: DataTestFailure: 2 test(s) failed: freshness raw.shipments: newest _ingested_at is 4 min old (> 0); freshness raw.scan_events: newest _ingested_at is 4 min old (> 0)",
+   "severity_hint": "high",
+   "labels": {
+    "task": "dq_tests",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-25T18:08:56.032Z",
+    "end": "2026-12-25T18:38:56.032Z"
+   }
+  },
+  "related": []
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-25T13:46:24.583Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 1 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-25T16:42:23.828Z",
+   "source": "monitor",
+   "check": "task_failure",
+   "title": "Task failed: ingest_rates",
+   "description": "Task ingest_rates of DAG logistics_daily failed in run_0008 after retries. Last error: IngestError: Partner API error 500 on page 1: {\"error\":{\"code\":\"INTERNAL\",\"message\":\"upstream rating engine unavailable\"}}",
+   "severity_hint": "high",
+   "labels": {
+    "task": "ingest_rates",
+    "dag": "logistics_daily"
+   },
+   "window": {
+    "start": "2026-12-25T16:12:23.828Z",
+    "end": "2026-12-25T16:42:23.828Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-25T16:42:23.828Z",
+    "check": "api_error_rate",
+    "title": "Partner API error rate elevated",
+    "severity_hint": "high",
+    "labels": {
+     "api": "partner_rates"
+    }
+   }
+  ]
+ }
+}

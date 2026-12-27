@@ -1,0 +1,84 @@
+{
+ "id": "ev_017",
+ "tool": "get_metrics",
+ "args": {
+  "name": "table_row_count",
+  "label_contains": "raw.shipments"
+ },
+ "retrieved_at": "2026-12-26T09:22:16.903Z",
+ "ok": true,
+ "summary": "table_row_count: n=8 min=299.0 max=601.0 mean=367.625 last=601.0",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "table_row_count",
+  "stats": {
+   "n": 8,
+   "min": 299.0,
+   "max": 601.0,
+   "mean": 367.625,
+   "std": 90.9573,
+   "last": 601.0,
+   "first": 299.0
+  },
+  "points": [
+   [
+    "2026-12-26T09:58:12.073Z",
+    299.0,
+    {
+     "table": "raw.shipments"
+    }
+   ],
+   [
+    "2026-12-26T10:16:25.022Z",
+    309.0,
+    {
+     "table": "raw.shipments"
+    }
+   ],
+   [
+    "2026-12-26T10:34:31.797Z",
+    323.0,
+    {
+     "table": "raw.shipments"
+    }
+   ],
+   [
+    "2026-12-26T10:52:31.703Z",
+    335.0,
+    {
+     "table": "raw.shipments"
+    }
+   ],
+   [
+    "2026-12-26T11:10:25.381Z",
+    347.0,
+    {
+     "table": "raw.shipments"
+    }
+   ],
+   [
+    "2026-12-26T11:28:25.372Z",
+    358.0,
+    {
+     "table": "raw.shipments"
+    }
+   ],
+   [
+    "2026-12-26T11:46:30.247Z",
+    369.0,
+    {
+     "table": "raw.shipments"
+    }
+   ],
+   [
+    "2026-12-26T12:07:17.986Z",
+    601.0,
+    {
+     "table": "raw.shipments"
+    }
+   ]
+  ],
+  "first_ts": "2026-12-26T09:58:12.073Z",
+  "last_ts": "2026-12-26T12:07:17.986Z"
+ }
+}

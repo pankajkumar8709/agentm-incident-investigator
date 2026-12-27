@@ -1,0 +1,521 @@
+{
+  "incident_id": "eval_hy_10",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "data_pipeline",
+    "severity": "medium",
+    "reasons": [
+      "cite ev_002",
+      "cite ev_013",
+      "row count rose 57% above baseline (+20% band)",
+      "investigation stopped: h1 confirmed by ticket and baseline anomaly, others unsupported"
+    ]
+  },
+  "root_cause": {
+    "summary": "A holiday gifting week forecast increased the volume of source shipment records, so the ingest_shipments pipeline ingested a larger batch, raising raw.shipments row count from ~380 to 601 rows.",
+    "component": "ingest_shipments (upstream of raw.shipments)",
+    "confidence": 0.49,
+    "confidence_breakdown": {
+      "independent_sources": 1.0,
+      "directness": 0.7,
+      "no_unresolved_contradictions": 0.533,
+      "alternatives_ruled_out": 0.3,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 0.667,
+      "llm_self_assessment": 0.62,
+      "trigger_mechanism_provenance": 0.4,
+      "telemetry_coverage": 1.0,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [
+        "sweep signature says data_quality"
+      ],
+      "gating_factor": 1.0,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "trigger_unproven<=0.55",
+        "ambiguous_domain_pair-0.06"
+      ],
+      "independent_source_families": [
+        "duckdb",
+        "metrics",
+        "tickets"
+      ],
+      "provenance": {
+        "trigger_level": 0,
+        "mechanism_level": 2,
+        "trigger_only_context": true,
+        "trigger_has_timestamp": false
+      },
+      "telemetry_gaps": [],
+      "supporting_evidence": [
+        "ev_002",
+        "ev_012",
+        "ev_013",
+        "ev_016"
+      ],
+      "scoring_evidence": [
+        "ev_002",
+        "ev_013",
+        "ev_016"
+      ],
+      "unresolved_contradictions": [
+        "ev_014"
+      ]
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Ticket OPS-HOL recorded a holiday gifting week forecast predicting +35‑45% shipments (ev_013).",
+      "evidence_ids": [
+        "ev_013"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "The ingest_shipments task read a larger source batch and loaded it into raw.shipments (data_pipeline mechanism).",
+      "evidence_ids": [
+        "ev_012"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "raw.shipments row count reached 601 rows, 57% above the previous cycle (ev_016, ev_002).",
+      "evidence_ids": [
+        "ev_016",
+        "ev_002"
+      ]
+    },
+    {
+      "step": 4,
+      "statement": "Row‑count anomaly monitor fired an alert (alr_0001).",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-25T10:33:35Z",
+      "event": "code commit adjusting DAG timeout (no impact on row count)",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "ts": "2026-12-25T15:45:31Z",
+      "event": "WARN duplicate recipient record logged (ev_005) – unrelated to overall row‑count jump",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "ts": "2026-12-25T16:15:39Z",
+      "event": "start of monitoring window for row‑count metric",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "ts": "2026-12-25T16:45:39Z",
+      "event": "row‑count anomaly alert emitted",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    }
+  ],
+  "affected_components": [
+    "raw.shipments",
+    "ingest_shipments"
+  ],
+  "dependency_trace": {
+    "upstream": [
+      "ingest_shipments"
+    ],
+    "downstream": [
+      "staging.shipments",
+      "marts.delivery_sla",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Holiday gifting week volume forecast caused a 35-45% increase in shipments, leading to the row count anomaly.",
+      "status": "confirmed",
+      "confidence": 0.49,
+      "evidence_ids": [
+        "ev_002",
+        "ev_003",
+        "ev_011",
+        "ev_012",
+        "ev_013",
+        "ev_014",
+        "ev_016"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "A new nullable column in the schema caused strict INSERT failures, resulting in more rows being inserted.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_003",
+        "ev_014"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "Duplicate recipient records warning caused ingestion to duplicate rows.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_003",
+        "ev_005"
+      ]
+    },
+    {
+      "id": "h4",
+      "statement": "The alert is a false alarm due to baseline shift or seasonal variation.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "A role/permission previously held by a service account was removed, so its operations are denied.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "A credential/token expired or was rotated and the client still uses the old one.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-25T13:49:26.149Z",
+      "summary": "alert alr_0001: check=row_count labels={'table': 'raw.shipments'}; 0 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T13:49:26.183Z",
+      "summary": "table_row_count: window peak 601 vs baseline mean 328.5 (sd 20.6), z=13.26; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-25T13:49:26.222Z",
+      "summary": "task_runs states {'success': 90}; non-success: none",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T13:49:26.241Z",
+      "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T13:49:26.263Z",
+      "summary": "1 log lines matched (levels {'WARN': 1}); 15:45:31 WARN source_gen/None: Duplicate recipient record: [MASKED:EMAIL] / [MASKED:PHONE]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [
+        "h3"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T13:49:26.362Z",
+      "summary": "5 commits in code: 7a454559 2026-12-25T10:33:35 dag: back to 120s timeout [pipeline/dag.py]; 31c1f26e 2026-12-22T09:53:35 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; 6154166d 2026-12-19T11:01:35 schema.yml: hub_id is required, restore not_null [models/schema.yml]; bbd5277c 2026-12-16T09:09:35 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T13:49:26.462Z",
+      "summary": "2 commits in config: a890011f 2026-12-22T10:33:35 README: describe config files []; 63504104 2026-12-15T21:29:50 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T13:49:26.577Z",
+      "summary": "diff 5bd477dc66 (2 changed lines): -from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records  # noqa | +from ingestion.common import PRINCIPAL, IngestError, mark_done, pending_batches, read_records",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T13:49:26.684Z",
+      "summary": "diff a890011f8a (0 changed lines): ",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-25T13:49:26.725Z",
+      "summary": "1040 audit events, statuses {'OK': 30}; 14:11:19 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 14:11:29 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 14:11:30 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-25T13:49:26.748Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-25T13:54:31.892Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T13:54:31.892Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-25T13:54:31.892Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T13:54:31.892Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T13:49:26.762Z",
+      "summary": "raw.shipments: upstream=['ingest_shipments'] downstream=['staging.shipments', 'marts.delivery_sla', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-25T13:49:27.117Z",
+      "summary": "2 tickets: Planned maintenance window; OPS-HOL: holiday gifting week volume forecast",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-25T13:49:27.139Z",
+      "summary": "4 similar past incidents: Holiday gifting week volume alert on raw.shipments; New nullable column broke strict INSERT; Ingestion skipped batch files",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [
+        "h2"
+      ],
+      "contradicts": [
+        "h1"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "query_logs",
+      "source": "logs/ingest_shipments.jsonl",
+      "retrieved_at": "2026-12-25T13:49:30.792Z",
+      "summary": "No log lines matched (components available: ['cloud', 'ingest', 'orchestrator', 'partner_api', 'source_gen', 'transform']).",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "run_sql_select",
+      "source": "duckdb:raw.shipments",
+      "retrieved_at": "2026-12-25T13:49:32.456Z",
+      "summary": "1 rows, columns ['row_count']; [[601]]",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [
+        "h1"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-25T13:49:57.391Z",
+      "summary": "ingest_shipments (upstream of raw.shipments): upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "direct measurement of source batch row count before ingest (e.g., storage file manifest)",
+    "ingest_shipments run logs showing number of records processed",
+    "explanation for contradicting evidence: ev_014",
+    "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause (and it has no timestamp)",
+    "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5', 'h6']"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "5 sensitive values masked (EMAILx2, HIGH_ENTROPYx1, PHONEx2)"
+    }
+  ],
+  "recommendation": {
+    "incident_id": "eval_hy_10",
+    "kind": "investigate_further",
+    "summary": "Evidence does not support a remediation yet (root-cause confidence 0.49 is below the recommendation threshold 0.55). Gather the missing evidence below with read-only checks first.",
+    "steps": [],
+    "risks": [],
+    "impact": {
+      "affected_components": [
+        "raw.shipments",
+        "ingest_shipments"
+      ],
+      "upstream": [
+        "ingest_shipments"
+      ],
+      "downstream": [
+        "staging.shipments",
+        "marts.delivery_sla",
+        "marts.revenue_daily"
+      ],
+      "change_blast_radius": "",
+      "user_visible_effect": "",
+      "urgency": "medium",
+      "cost_of_inaction": "",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components"
+      ]
+    },
+    "validation": {
+      "pre_checks": [],
+      "post_checks": [],
+      "observation_window_minutes": 30,
+      "success_criteria": []
+    },
+    "rollback": {
+      "trigger_conditions": [],
+      "steps": [],
+      "estimated_minutes": null,
+      "reversibility": "reversible",
+      "data_side_effects": "",
+      "evidence_ids": []
+    },
+    "alternatives": [
+      {
+        "description": "Propose a fix from the leading hypothesis",
+        "why_not": "The hypothesis is not confirmed by retrieved artifacts; a guessed fix could mask the true cause."
+      }
+    ],
+    "preconditions": [
+      "Run the read-only checks listed under missing_evidence and re-run the investigation."
+    ],
+    "risk_tier": "low",
+    "reversibility": "reversible",
+    "confidence": 0.49,
+    "abstained": true,
+    "missing_evidence": [
+      "root-cause confidence 0.49 is below the recommendation threshold 0.55",
+      "direct measurement of source batch row count before ingest (e.g., storage file manifest)",
+      "ingest_shipments run logs showing number of records processed",
+      "explanation for contradicting evidence: ev_014",
+      "trigger not evidenced: no retrieved diff, audit event or log line shows the change/event named as the first cause (and it has no timestamp)",
+      "checks to rule out alternative hypotheses ['h2', 'h3', 'h4', 'h5', 'h6']",
+      "earliest failed task run with error text",
+      "timeline showing the first failure precedes the alert"
+    ],
+    "evidence_ids": [
+      "ev_002",
+      "ev_012",
+      "ev_013",
+      "ev_016"
+    ],
+    "verifier_notes": [
+      "risk tier computed: low (non-remediation recommendation)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "deterministic",
+      "prompt_sha256": "4bd0b86eb3bd2f0fb7a91dc1fc45c5799ca678208de198671abe222c4cd5284c"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_10_1",
+    "expires_at": "2026-12-26T13:49:57Z",
+    "content_sha256": "d09c82cce16f4f3132d688435246c0d09a8c6ab8419cb217f05df15dfa464097"
+  }
+}

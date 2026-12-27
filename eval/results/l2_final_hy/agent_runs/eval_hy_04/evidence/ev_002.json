@@ -1,0 +1,45 @@
+{
+ "id": "ev_002",
+ "tool": "compare_baseline",
+ "args": {
+  "metric": "table_row_count",
+  "label_contains": "marts.revenue_daily"
+ },
+ "retrieved_at": "2026-12-26T09:07:13.667Z",
+ "ok": true,
+ "summary": "table_row_count: window peak 1 vs baseline mean 4 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "metric": "table_row_count",
+  "window": [
+   "2026-12-26T11:38:09.624Z",
+   "2026-12-26T12:08:09.624Z"
+  ],
+  "window_stats": {
+   "n": 3,
+   "min": 1.0,
+   "max": 4.0,
+   "mean": 3.0,
+   "std": 1.4142,
+   "last": 1.0,
+   "first": 4.0
+  },
+  "baseline_stats": {
+   "n": 13,
+   "min": 4.0,
+   "max": 4.0,
+   "mean": 4.0,
+   "std": 0.0,
+   "last": 4.0,
+   "first": 4.0
+  },
+  "same_window_24h_earlier": {
+   "n": 0
+  },
+  "z_score": null,
+  "relative_change": -0.75,
+  "abnormal_vs_baseline": true,
+  "similar_to_24h_earlier": false,
+  "assessment": "abnormal"
+ }
+}

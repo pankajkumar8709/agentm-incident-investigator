@@ -1,0 +1,45 @@
+{
+ "id": "ev_002",
+ "tool": "compare_baseline",
+ "args": {
+  "metric": "table_row_count",
+  "label_contains": "raw.rates"
+ },
+ "retrieved_at": "2026-12-25T13:36:56.557Z",
+ "ok": true,
+ "summary": "table_row_count: window peak 32 vs baseline mean 32 (sd 0), z=0.0; within_normal_range; similar to 24h earlier: False",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "metric": "table_row_count",
+  "window": [
+   "2026-12-25T16:13:30.781Z",
+   "2026-12-25T16:43:30.781Z"
+  ],
+  "window_stats": {
+   "n": 1,
+   "min": 32.0,
+   "max": 32.0,
+   "mean": 32.0,
+   "std": 0.0,
+   "last": 32.0,
+   "first": 32.0
+  },
+  "baseline_stats": {
+   "n": 6,
+   "min": 32.0,
+   "max": 32.0,
+   "mean": 32.0,
+   "std": 0.0,
+   "last": 32.0,
+   "first": 32.0
+  },
+  "same_window_24h_earlier": {
+   "n": 0
+  },
+  "z_score": 0.0,
+  "relative_change": 0.0,
+  "abnormal_vs_baseline": false,
+  "similar_to_24h_earlier": false,
+  "assessment": "within_normal_range"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "ev_009",
+ "tool": "git_diff",
+ "args": {
+  "repo": "config",
+  "commit": "1d25ce03c18fb7d8fabcf42776b250e0dd1bd19a"
+ },
+ "retrieved_at": "2026-12-26T09:06:43.992Z",
+ "ok": true,
+ "summary": "diff 1d25ce03c1 (10 changed lines): -  max_null_rate: 0.02 | +  max_null_rate: 0.01 | -  row_count_drop_pct: 25 | +  row_count_drop_pct: 20 | -  quota_used_pct: 90 | -  freshness_minutes: 90",
+ "source": "git:repos/config",
+ "data": {
+  "repo": "config",
+  "commit": "1d25ce03c18fb7d8fabcf42776b250e0dd1bd19a",
+  "diff": "commit 1d25ce03c18fb7d8fabcf42776b250e0dd1bd19a\nAuthor: Lena Hoffmann\nDate: 2026-12-16T16:59:49Z\nSubject: Alerting: final thresholds after SRE review\n\n\ndiff --git a/thresholds.yaml b/thresholds.yaml\nindex 578c2d0..d859181 100644\n--- a/thresholds.yaml\n+++ b/thresholds.yaml\n@@ -2,12 +2,12 @@ freshness_minutes:\n   raw.shipments: 60\n   raw.scan_events: 60\n dq:\n-  max_null_rate: 0.02\n+  max_null_rate: 0.01\n monitor:\n-  row_count_drop_pct: 25\n+  row_count_drop_pct: 20\n   task_failure_consecutive: 1\n   api_error_rate: 0.25\n-  quota_used_pct: 90\n-  freshness_minutes: 90\n-  dq_null_rate: 0.02\n+  quota_used_pct: 85\n+  freshness_minutes: 60\n+  dq_null_rate: 0.01\n   noise_probability: 0.04\n"
+ }
+}

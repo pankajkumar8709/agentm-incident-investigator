@@ -1,0 +1,135 @@
+{
+  "incident_id": "eval_hy_08",
+  "alert_id": "alr_0001",
+  "provider": "groq",
+  "models": {
+    "fast": "openai/gpt-oss-20b",
+    "large": "openai/gpt-oss-120b"
+  },
+  "models_used": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b"
+  ],
+  "model_fallbacks": [],
+  "models_exhausted": {},
+  "llm_degraded": "",
+  "run_deadline_s": 300,
+  "local_llm": {
+    "enabled": true,
+    "used_calls": 0,
+    "reachable": null,
+    "error": ""
+  },
+  "sweep": {
+    "entities": [
+      "ingest_rates"
+    ],
+    "failing": [],
+    "diffs": [
+      "a890011f8af183eaa29903c6a09a4b8426c96011"
+    ],
+    "dq": []
+  },
+  "task_roles": {
+    "triage": "fast",
+    "hypothesize": "fast",
+    "investigate_step": "fast",
+    "diagnose": "large",
+    "recommend": "large"
+  },
+  "model_fingerprints": [
+    "fp_4e60736618",
+    "fp_ce54c53bd5",
+    "fp_e11c8bbf69",
+    "fp_f102a3179c",
+    "fp_fd94a72f1e"
+  ],
+  "seed": 42,
+  "temperature": 0,
+  "reasoning_effort": {
+    "fast": "low",
+    "large": "medium"
+  },
+  "prompt_file_sha256": {
+    "diagnose.v2.txt": "ae9f6fabff644d90270f9bc7a2a94db4a43dd52fa3115a9ebdcfd0d0256da8d5",
+    "hypothesize.v2.txt": "8a40d83ab9ddcdf317a4cda44a6d1f530b20e4252184318b7b4916dceeeaa3c5",
+    "investigate_step.v2.txt": "94b7483d817429f747a49518690135306a967f8c7eddaaab62dd1bd6e38ecb2b",
+    "recommend.v1.txt": "b1c398a34c1c126ad575f2309fd5ab462d010cc6f1c85ba00e92b56f5021a1f0",
+    "system_base.v2.txt": "06310c0c1e7754b5e2d005d2cd0958cd82db4823eb86ad9fcc904181de1bcfc4",
+    "system_recommend.v1.txt": "5afacc911dce1ddbe2e6f9d1880c384fe9159a95e77143ed55aba5f8651c237f",
+    "triage.v2.txt": "e9aa3ccabb8d493e55f4fef47b29b8d04a3f27eeb57bfa81db4ff05af5687f09"
+  },
+  "config_digest": "2de301da3f56d85d",
+  "budgets": {
+    "max_steps": 6,
+    "max_tool_calls": 32,
+    "max_total_tokens": 72000,
+    "max_llm_calls": 16,
+    "false_alarm_max_steps": 1,
+    "diminishing_returns_steps": 2,
+    "max_verify_retries": 1
+  },
+  "tokens": {
+    "by_model": {
+      "openai/gpt-oss-20b": {
+        "in": 7469,
+        "out": 1495,
+        "calls": 3,
+        "cached_calls": 0
+      },
+      "openai/gpt-oss-120b": {
+        "in": 7097,
+        "out": 4900,
+        "calls": 2,
+        "cached_calls": 0
+      }
+    },
+    "total_in": 14566,
+    "total_out": 6395,
+    "total": 20961
+  },
+  "llm_calls": 5,
+  "llm_cache_hits": 0,
+  "llm_retries": 5,
+  "tool_calls": {
+    "total": 15,
+    "by_tool": {
+      "compare_baseline": 1,
+      "get_alert_context": 1,
+      "get_iam_events": 1,
+      "get_lineage": 2,
+      "get_metrics": 2,
+      "get_pipeline_runs": 1,
+      "get_service_status": 1,
+      "git_diff": 1,
+      "git_log": 2,
+      "query_logs": 1,
+      "search_past_incidents": 1,
+      "search_tickets": 1
+    }
+  },
+  "steps": 2,
+  "writes_blocked": 0,
+  "secrets_masked": {
+    "HIGH_ENTROPY": 1
+  },
+  "injections_flagged": 0,
+  "warehouse_snapshot_used": false,
+  "wall_time_s": 71.68,
+  "external_services": [
+    "Groq API (api.groq.com) for LLM inference"
+  ],
+  "runtime": {
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "groq": "1.7.0",
+      "langgraph": "1.3.5",
+      "pydantic": "2.14.4",
+      "sqlglot": "30.41.0",
+      "duckdb": "2.0.1",
+      "rank_bm25": "0.2.2",
+      "tenacity": "9.2.1"
+    }
+  }
+}

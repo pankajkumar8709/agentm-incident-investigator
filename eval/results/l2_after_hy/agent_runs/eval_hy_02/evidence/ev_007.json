@@ -1,0 +1,17 @@
+{
+ "id": "ev_007",
+ "tool": "git_diff",
+ "args": {
+  "repo": "code",
+  "commit": "ccb846f2b2ba1b6074bbc8dcb7ada3a691542065"
+ },
+ "retrieved_at": "2026-12-25T15:25:09.660Z",
+ "ok": true,
+ "summary": "diff ccb846f2b2 (0 changed lines): ",
+ "source": "git:repos/code",
+ "data": {
+  "repo": "code",
+  "commit": "ccb846f2b2ba1b6074bbc8dcb7ada3a691542065",
+  "diff": "commit ccb846f2b2ba1b6074bbc8dcb7ada3a691542065\nAuthor: Lena Hoffmann\nDate: 2026-12-25T18:18:21Z\nSubject: staging: version scan events model (stg_scan_events -> stg_scan_events_v2)\n\n\ndiff --git a/models/staging/stg_scan_events.sql b/models/staging/stg_scan_events_v2.sql\nsimilarity index 100%\nrename from models/staging/stg_scan_events.sql\nrename to models/staging/stg_scan_events_v2.sql\n"
+ }
+}

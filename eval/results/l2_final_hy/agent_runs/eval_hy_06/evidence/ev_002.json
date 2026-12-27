@@ -1,0 +1,35 @@
+{
+ "id": "ev_002",
+ "tool": "compare_baseline",
+ "args": {
+  "metric": "freshness_seconds",
+  "label_contains": "staging.shipments"
+ },
+ "retrieved_at": "2026-12-26T09:14:11.615Z",
+ "ok": true,
+ "summary": "freshness_seconds: insufficient data (window n=0, baseline n=7); cannot judge abnormality.",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "metric": "freshness_seconds",
+  "window": [
+   "2026-12-26T14:45:37.718Z",
+   "2026-12-26T15:15:37.718Z"
+  ],
+  "window_stats": {
+   "n": 0
+  },
+  "baseline_stats": {
+   "n": 7,
+   "min": 74.093448,
+   "max": 87.422454,
+   "mean": 80.1828,
+   "std": 4.8687,
+   "last": 75.971455,
+   "first": 87.422454
+  },
+  "same_window_24h_earlier": {
+   "n": 0
+  },
+  "assessment": "insufficient_data"
+ }
+}

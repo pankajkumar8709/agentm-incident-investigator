@@ -1,0 +1,39 @@
+{
+ "id": "ev_001",
+ "tool": "get_alert_context",
+ "args": {},
+ "retrieved_at": "2026-12-25T13:36:56.542Z",
+ "ok": true,
+ "summary": "alert alr_0001: check=row_count labels={'table': 'raw.rates'}; 1 related alerts",
+ "source": "alerts/alerts.jsonl",
+ "data": {
+  "alert": {
+   "alert_id": "alr_0001",
+   "ts": "2026-12-25T16:43:30.781Z",
+   "source": "monitor",
+   "check": "row_count",
+   "title": "Row count drop: raw.rates",
+   "description": "raw.rates fell from 32 to 15 rows (53% drop, threshold 20%).",
+   "severity_hint": "high",
+   "labels": {
+    "table": "raw.rates"
+   },
+   "window": {
+    "start": "2026-12-25T16:13:30.781Z",
+    "end": "2026-12-25T16:43:30.781Z"
+   }
+  },
+  "related": [
+   {
+    "alert_id": "alr_0002",
+    "ts": "2026-12-25T16:43:30.781Z",
+    "check": "row_count",
+    "title": "Row count drop: marts.revenue_daily",
+    "severity_hint": "medium",
+    "labels": {
+     "table": "marts.revenue_daily"
+    }
+   }
+  ]
+ }
+}

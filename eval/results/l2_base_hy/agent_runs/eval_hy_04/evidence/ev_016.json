@@ -1,0 +1,35 @@
+{
+ "id": "ev_016",
+ "tool": "run_sql_select",
+ "args": {
+  "sql": "SELECT * FROM marts.revenue_daily LIMIT 10;",
+  "max_rows": 10
+ },
+ "retrieved_at": "2026-12-25T13:37:57.649Z",
+ "ok": true,
+ "summary": "1 rows, columns ['ship_date', 'service_level', 'shipments', 'total_weight_kg', 'est_revenue_usd']; [[\"2026-12-25\", \"GROUND\", 129, 2650.32, 13545.77]]",
+ "source": "duckdb:marts.revenue_daily",
+ "data": {
+  "columns": [
+   "ship_date",
+   "service_level",
+   "shipments",
+   "total_weight_kg",
+   "est_revenue_usd"
+  ],
+  "rows": [
+   [
+    "2026-12-25",
+    "GROUND",
+    129,
+    2650.32,
+    13545.77
+   ]
+  ],
+  "row_count": 1,
+  "truncated": false,
+  "tables": [
+   "marts.revenue_daily"
+  ]
+ }
+}

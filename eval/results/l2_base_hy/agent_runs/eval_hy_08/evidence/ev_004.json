@@ -1,0 +1,60 @@
+{
+ "id": "ev_004",
+ "tool": "query_logs",
+ "args": {
+  "level": "WARN",
+  "limit": 30,
+  "contains": "ingest_rates"
+ },
+ "retrieved_at": "2026-12-25T13:46:24.643Z",
+ "ok": true,
+ "summary": "2 log lines matched (levels {'ERROR': 1, 'WARN': 1}); 16:41:39 ERROR orchestrator/ingest_rates: [2026-12-25T16:41:39.565Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing\u2026; 16:42:13 WARN orchestrator/mart_revenue_daily: [2026-12-25T16:42:13.954Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.\u2026",
+ "source": "logs/*.jsonl",
+ "data": {
+  "rows": [
+   {
+    "ts": "2026-12-25T16:41:39.581Z",
+    "level": "ERROR",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "ingest_rates",
+    "message": "[2026-12-25T16:41:39.565Z] {taskinstance.py:1946} ERROR - Task failed with exception: IngestError: Partner API error 500 on page 1: {\"error\":{\"code\":\"INTERNAL\",\"message\":\"upstream rating engine unavailable\"}}",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "error_type": "IngestError",
+     "try_number": 2,
+     "traceback": "):\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 173, in _run_task\n    self._execute(task_id, run_id, ctx)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Code Base\\2026\\HProjects\\AgentM_base\\dataplatform\\orchestrator.py\", line 95, in _execute\n    return mod.run(ctx)\n           ~~~~~~~^^^^^\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 45, in run\n    body = _get(ctx, client, ctx.partner_url, page, stats, conn)\n  File \"C:\\Users\\mk538\\AppData\\Local\\Temp\\agentm_eval_9jzk_q6g\\platform_data\\repos\\code\\ingestion\\ingest_rates.py\", line 33, in _get\n    raise IngestError(f\"Partner API error {resp.status_code} on page {page}: {resp.text[:200]}\")\ningestion.common.IngestError: Partner API error 500 on page 1: {\"error\":{\"code\":\"INTERNAL\",\"message\":\"upstream rating engine unavailable\"}}\n",
+     "tb_summary": "ingestion.common.IngestError: Partner API error 500 on page 1: {\"error\":{\"code\":\"INTERNAL\",\"message\":\"upstream rating engine unavailable\"}}\n"
+    }
+   },
+   {
+    "ts": "2026-12-25T16:42:13.969Z",
+    "level": "WARN",
+    "component": "orchestrator",
+    "run_id": "run_0008",
+    "task_id": "mart_revenue_daily",
+    "message": "[2026-12-25T16:42:13.954Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED. dag_id=logistics_daily, task_id=mart_revenue_daily, upstream=['ingest_rates']",
+    "attrs": {
+     "dag_id": "logistics_daily",
+     "state": "upstream_failed"
+    }
+   }
+  ],
+  "matched": 2,
+  "by_level": {
+   "ERROR": 1,
+   "WARN": 1
+  },
+  "first_ts": "2026-12-25T16:41:39.581Z",
+  "last_ts": "2026-12-25T16:42:13.969Z",
+  "components_available": [
+   "cloud",
+   "ingest",
+   "orchestrator",
+   "partner_api",
+   "source_gen",
+   "transform"
+  ],
+  "component_filter_ignored": null
+ }
+}

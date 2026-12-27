@@ -1,0 +1,25 @@
+{
+ "id": "ev_011",
+ "tool": "search_tickets",
+ "args": {
+  "query": "maintenance change planned ingest_scans"
+ },
+ "retrieved_at": "2026-12-25T13:45:12.531Z",
+ "ok": true,
+ "summary": "1 tickets: Planned maintenance window",
+ "source": "tickets/tickets.jsonl",
+ "data": {
+  "tickets": [
+   {
+    "score": 4.969,
+    "overlap": 2,
+    "ticket_id": "TCK-1009",
+    "ts": "2026-12-13T04:54:43.142Z",
+    "author": "Sam Patel",
+    "title": "Planned maintenance window",
+    "body": "Source scanner network maintenance Sunday 02:00-04:00 UTC. Expect late scan batches.",
+    "status": "closed"
+   }
+  ]
+ }
+}

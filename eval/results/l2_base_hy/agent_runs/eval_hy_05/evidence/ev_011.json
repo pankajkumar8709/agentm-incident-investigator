@@ -1,0 +1,35 @@
+{
+ "id": "ev_011",
+ "tool": "search_tickets",
+ "args": {
+  "query": "maintenance change planned ingest_rates"
+ },
+ "retrieved_at": "2026-12-25T13:39:02.921Z",
+ "ok": true,
+ "summary": "2 tickets: Planned maintenance window; SEC-604: least-privilege review of BigQuery roles",
+ "source": "tickets/tickets.jsonl",
+ "data": {
+  "tickets": [
+   {
+    "score": 5.251,
+    "overlap": 2,
+    "ticket_id": "TCK-1009",
+    "ts": "2026-12-13T04:54:43.142Z",
+    "author": "Sam Patel",
+    "title": "Planned maintenance window",
+    "body": "Source scanner network maintenance Sunday 02:00-04:00 UTC. Expect late scan batches.",
+    "status": "closed"
+   },
+   {
+    "score": 1.745,
+    "overlap": 1,
+    "ticket_id": "TCK-1013",
+    "ts": "2026-12-25T16:25:29.071Z",
+    "author": "Aisha Khan",
+    "title": "SEC-604: least-privilege review of BigQuery roles",
+    "body": "Narrowed roles/bigquery.dataEditor: removed bigquery.tables.updateData (bulk overwrite) until it is re-granted per curated dataset. Applied from the console; the Terraform change follows next sprint.",
+    "status": "open"
+   }
+  ]
+ }
+}

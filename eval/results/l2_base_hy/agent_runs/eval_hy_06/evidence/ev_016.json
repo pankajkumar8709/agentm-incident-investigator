@@ -1,0 +1,85 @@
+{
+ "id": "ev_016",
+ "tool": "get_metrics",
+ "args": {
+  "name": "freshness_seconds",
+  "label_contains": "staging.shipments",
+  "since": "2026-12-01"
+ },
+ "retrieved_at": "2026-12-25T13:43:49.607Z",
+ "ok": true,
+ "summary": "freshness_seconds: n=8 min=76.193687 max=11683.441678 mean=1535.5795 last=11683.441678",
+ "source": "metrics/metrics.jsonl",
+ "data": {
+  "name": "freshness_seconds",
+  "stats": {
+   "n": 8,
+   "min": 76.193687,
+   "max": 11683.441678,
+   "mean": 1535.5795,
+   "std": 3835.5348,
+   "last": 11683.441678,
+   "first": 83.812758
+  },
+  "points": [
+   [
+    "2026-12-25T14:35:28.726Z",
+    83.812758,
+    {
+     "table": "staging.shipments"
+    }
+   ],
+   [
+    "2026-12-25T14:53:45.233Z",
+    85.091852,
+    {
+     "table": "staging.shipments"
+    }
+   ],
+   [
+    "2026-12-25T15:12:08.788Z",
+    94.855123,
+    {
+     "table": "staging.shipments"
+    }
+   ],
+   [
+    "2026-12-25T15:30:21.096Z",
+    76.193687,
+    {
+     "table": "staging.shipments"
+    }
+   ],
+   [
+    "2026-12-25T15:48:40.799Z",
+    89.402974,
+    {
+     "table": "staging.shipments"
+    }
+   ],
+   [
+    "2026-12-25T16:07:08.016Z",
+    88.628469,
+    {
+     "table": "staging.shipments"
+    }
+   ],
+   [
+    "2026-12-25T16:25:17.698Z",
+    83.209234,
+    {
+     "table": "staging.shipments"
+    }
+   ],
+   [
+    "2026-12-25T19:58:03.252Z",
+    11683.441678,
+    {
+     "table": "staging.shipments"
+    }
+   ]
+  ],
+  "first_ts": "2026-12-25T14:35:28.726Z",
+  "last_ts": "2026-12-25T19:58:03.252Z"
+ }
+}

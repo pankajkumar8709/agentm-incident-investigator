@@ -1,0 +1,283 @@
+{
+  "schema_version": "2.0",
+  "package_id": "pkg_eval_hy_07_1",
+  "incident_id": "eval_hy_07",
+  "created_at": "2026-12-25T15:36:58Z",
+  "expires_at": "2026-12-26T15:36:58Z",
+  "state": "PENDING_APPROVAL",
+  "agent_stopped_at": "human_approval_gate",
+  "applied_changes": 0,
+  "required_approver_role": "platform owner",
+  "diagnosis_summary": {
+    "verdict": "real_incident",
+    "domain": "infra_config",
+    "severity": "high",
+    "root_cause": {
+      "summary": "A config change reduced the Composer worker's ephemeral disk size to 0.116 MB, causing the ingest_scans task to exhaust disk space and fail",
+      "component": "connections.yaml composer_worker.ephemeral_disk_mb",
+      "confidence": 0.7,
+      "breakdown_summary": "independent_sources=0.667, directness=1.0, no_unresolved_contradictions=1.0, alternatives_ruled_out=0.5, timeline_fit=1.0, cause_timing=1.0, domain_agreement=0.625, llm_self_assessment=0.95, trigger_mechanism_provenance=1.0, telemetry_coverage=1.0, gating_factor=1.0, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
+    },
+    "causal_chain": [
+      {
+        "step": 1,
+        "statement": "trigger: config commit 66785f46 (2026-12-25T18:18:45) changed composer_worker.ephemeral_disk_mb to 0.116 MB",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      },
+      {
+        "step": 2,
+        "statement": "mechanism: the Composer worker reads the updated connections.yaml on the next DAG run, applying the smaller disk quota",
+        "evidence_ids": [
+          "ev_006"
+        ]
+      },
+      {
+        "step": 3,
+        "statement": "symptom: ingest_scans task raised IngestError: OSError [Errno 28] No space left on device",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "step": 4,
+        "statement": "alert: monitoring emitted task_failure alert alr_0001 for ingest_scans",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-25T18:18:45Z",
+        "event": "config commit reduced ephemeral_disk_mb to 0.116 MB",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:34:30Z",
+        "event": "ingest_scans task failed with No space left on device",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:35:08Z",
+        "event": "task_failure alert alr_0001 generated",
+        "evidence_ids": [
+          "ev_001"
+        ]
+      }
+    ],
+    "affected_components": [
+      "connections.yaml",
+      "ingest_scans"
+    ],
+    "missing_evidence": [
+      "Direct evidence that the Composer runtime reads the updated connections.yaml value before the failing run (e.g., a config‑load log line)"
+    ]
+  },
+  "recommendation": {
+    "incident_id": "eval_hy_07",
+    "kind": "remediation",
+    "summary": "Revert the config change (commit 66785f46) that set composer_worker.ephemeral_disk_mb to 0.116 MB, restoring the original disk size for Composer workers and preventing ingest_scans task failures due to out‑of‑space errors.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "revert_commit",
+        "title": "Revert config commit that reduced Composer worker disk size",
+        "description": "Undo commit 66785f46 which set the Composer worker's ephemeral_disk_mb to 0.116 MB. The commit only modifies connections.yaml, so reverting restores the prior disk quota.",
+        "target": {
+          "kind": "commit",
+          "ref": "66785f46",
+          "exists_verified": true
+        },
+        "proposed_change": "git revert 66785f46",
+        "addresses_chain_step": 1,
+        "expected_effect": "Composer workers will use the original (larger) ephemeral disk size, eliminating the No‑space‑left errors for ingest_scans.",
+        "requires_role": "config_owner",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "Reverting the commit could unintentionally roll back other configuration changes if the commit contained more than the disk‑size line.",
+        "likelihood": "low",
+        "severity": "medium",
+        "mitigation": "Review the diff (ev_008) before applying the revert to confirm only the disk‑size line is affected.",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      },
+      {
+        "id": "r2",
+        "description": "Composer workers may need a restart to pick up the restored configuration, causing a brief pause in DAG scheduling.",
+        "likelihood": "medium",
+        "severity": "medium",
+        "mitigation": "Schedule a Composer environment restart immediately after the revert during a maintenance window and notify downstream owners.",
+        "evidence_ids": [
+          "ev_010"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "connections.yaml",
+        "ingest_scans"
+      ],
+      "upstream": [],
+      "downstream": [
+        "raw.scan_events",
+        "staging.scan_events",
+        "marts.delivery_sla",
+        "marts.hub_throughput",
+        "staging.hub_status"
+      ],
+      "change_blast_radius": "connections.yaml (config file)",
+      "user_visible_effect": "ingest_scans tasks resume normal execution; no further out‑of‑space failures.",
+      "urgency": "high",
+      "cost_of_inaction": "Continued task failures block downstream pipelines (raw.scan_events, staging.scan_events, etc.) and delay data delivery.",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_008"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "manual",
+          "description": "Inspect the current HEAD of connections.yaml to confirm the value of composer_worker.ephemeral_disk_mb is 0.116 MB.",
+          "query": null,
+          "success_criterion": "Value equals 0.116",
+          "query_guard_ok": null
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "metric",
+          "description": "Verify ingest_scans task success rate returns to baseline (>=90% success) within the observation window.",
+          "query": null,
+          "success_criterion": "Success rate >= 90%",
+          "query_guard_ok": null
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c1 succeeded",
+        "c2 succeeded"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "ingest_scans continues to fail with OSError No space left on device within 30 minutes after revert"
+      ],
+      "steps": [
+        "git revert <SHA-of-revert-commit>  # re‑apply the original 0.116 MB setting",
+        "Optionally restart Composer workers to apply the re‑applied config"
+      ],
+      "estimated_minutes": 15,
+      "reversibility": "reversible",
+      "data_side_effects": "Re‑introduces the low disk size, potentially causing the same failure again until another fix is applied.",
+      "evidence_ids": [
+        "ev_008"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Create a new config commit that sets composer_worker.ephemeral_disk_mb to a safe value (e.g., 2 GB) instead of reverting the previous commit.",
+        "why_not": "Reverting is the smallest change; a new commit would add another change to the history and requires additional review."
+      }
+    ],
+    "preconditions": [
+      "Obtain approval from the config owner and SRE lead",
+      "Ensure a Composer restart window is available",
+      "Notify downstream pipeline owners of the upcoming restart"
+    ],
+    "risk_tier": "high",
+    "reversibility": "reversible",
+    "confidence": 0.7,
+    "abstained": false,
+    "missing_evidence": [
+      "Previous value of composer_worker.ephemeral_disk_mb before commit 66785f46",
+      "Log line confirming Composer runtime reads the updated connections.yaml before the failing run"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_004",
+      "ev_006",
+      "ev_008",
+      "ev_010"
+    ],
+    "verifier_notes": [
+      "risk tier computed: high (change to a live system; 5 downstream components (+1))"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8"
+    }
+  },
+  "evidence_index": [
+    {
+      "id": "ev_008",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:35:58.904Z",
+      "summary": "diff 66785f46a0 (2 changed lines): +  composer_worker: | +    ephemeral_disk_mb: 0.116",
+      "raw_ref": "evidence/ev_008.json"
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-25T15:35:58.694Z",
+      "summary": "3 commits in config: 66785f46 2026-12-25T18:18:45 connections: size Composer worker ephemeral disk for the sandbox envi… [connections.yaml]; 8c976b49 2026-12-22T12:23:18 README: describe config files []; 3c8f048c 2026-12-15T23:19:33 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json"
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T15:35:58.479Z",
+      "summary": "9 log lines matched (levels {'ERROR': 4, 'WARN': 5}); 18:34:30 ERROR orchestrator/ingest_scans: [2026-12-25T18:34:30.588Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 18:34:31 ERROR orchestrator/ingest_scans: [2026-12-25T18:34:31.570Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 18:34:33 ERROR orchestrator/ingest_scans: [2026-12-25T18:34:33.003Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 18:34:33 ERROR orchestrator/ingest_scans: [2026-12-25T18:34:33.132Z] {taskinstance.py:1946} ERROR - Marking task as FAILED. dag_id=…",
+      "raw_ref": "evidence/ev_004.json"
+    },
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-25T15:35:58.365Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_scans', 'dag': 'logistics_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json"
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-25T15:35:58.958Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-25T15:43:25.541Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-25T15:43:25.541Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_010.json"
+    },
+    {
+      "id": "diagnosis.affected_components",
+      "tool": "",
+      "source": "",
+      "retrieved_at": "",
+      "summary": "cited but not present in the diagnosis evidence",
+      "raw_ref": ""
+    }
+  ],
+  "decisions": [],
+  "supersedes": null,
+  "content_sha256": "ae0b44e7be1b068a2f5c3a55381183a7375e557d1e5249f42cec6f21c6454e8b"
+}

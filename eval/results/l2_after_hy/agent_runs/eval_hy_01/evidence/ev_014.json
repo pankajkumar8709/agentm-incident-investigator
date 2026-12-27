@@ -1,0 +1,14 @@
+{
+ "id": "ev_014",
+ "tool": "search_past_incidents",
+ "args": {
+  "query": "task_failure dq_tests"
+ },
+ "retrieved_at": "2026-12-25T15:24:32.998Z",
+ "ok": true,
+ "summary": "No similar past incidents.",
+ "source": "kb/past_incidents.jsonl",
+ "data": {
+  "hits": []
+ }
+}

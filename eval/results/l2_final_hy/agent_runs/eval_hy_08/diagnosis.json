@@ -1,0 +1,487 @@
+{
+  "incident_id": "eval_hy_08",
+  "alert_id": "alr_0001",
+  "verdict": "real_incident",
+  "classification": {
+    "domain": "api_dependency",
+    "severity": "high",
+    "reasons": [
+      "ev_004",
+      "ev_009",
+      "Task failure caused by external partner API returning HTTP 500, halting downstream pipelines",
+      "investigation stopped: diminishing returns: 2 consecutive steps without new support/contradiction"
+    ]
+  },
+  "root_cause": {
+    "summary": "Partner API returned an internal 500 error, causing ingest_rates to fail",
+    "component": "partnerapi",
+    "confidence": 0.6,
+    "confidence_breakdown": {
+      "independent_sources": 0.333,
+      "directness": 0.5,
+      "no_unresolved_contradictions": 1.0,
+      "alternatives_ruled_out": 0.167,
+      "timeline_fit": 1.0,
+      "cause_timing": 1.0,
+      "domain_agreement": 1.0,
+      "llm_self_assessment": 0.82,
+      "trigger_mechanism_provenance": 1.0,
+      "telemetry_coverage": 0.667,
+      "weights": {
+        "independent_sources": 0.15,
+        "directness": 0.18,
+        "no_unresolved_contradictions": 0.08,
+        "alternatives_ruled_out": 0.12,
+        "timeline_fit": 0.05,
+        "cause_timing": 0.05,
+        "domain_agreement": 0.15,
+        "llm_self_assessment": 0.02,
+        "trigger_mechanism_provenance": 0.15,
+        "telemetry_coverage": 0.05
+      },
+      "domain_agreement_notes": [],
+      "gating_factor": 0.833,
+      "note": "credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)",
+      "caps_applied": [
+        "single_source<=0.6"
+      ],
+      "independent_source_families": [
+        "logs"
+      ],
+      "provenance": {
+        "trigger_level": 2,
+        "mechanism_level": 2,
+        "trigger_only_context": false,
+        "trigger_has_timestamp": true,
+        "trigger_names_change": false,
+        "trigger_has_change_artifact": false
+      },
+      "telemetry_gaps": [
+        "metric queries returned no points for the window (gap in metric history)"
+      ],
+      "supporting_evidence": [
+        "ev_001",
+        "ev_004"
+      ],
+      "scoring_evidence": [
+        "ev_004"
+      ],
+      "unresolved_contradictions": []
+    }
+  },
+  "causal_chain": [
+    {
+      "step": 1,
+      "statement": "Partner API emitted an internal 500 error (\"upstream rating engine unavailable\")",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "step": 2,
+      "statement": "Ingest_rates task received the 500 response and raised IngestError, causing the task to crash",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "step": 3,
+      "statement": "Airflow alert alr_0001 reported the task_failure for ingest_rates",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-26T12:02:52.606Z",
+      "event": "IngestError logged from partner API 500 response",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "ts": "2026-12-26T12:04:11.108Z",
+      "event": "Task failure alert generated (alr_0001)",
+      "evidence_ids": [
+        "ev_001"
+      ]
+    }
+  ],
+  "affected_components": [
+    "ingest_rates",
+    "raw.rates",
+    "marts.revenue_daily"
+  ],
+  "dependency_trace": {
+    "upstream": [],
+    "downstream": [
+      "raw.rates",
+      "marts.revenue_daily"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Partner API is currently unavailable, causing 500 errors for ingest_rates.",
+      "status": "confirmed",
+      "confidence": 0.6,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "id": "h2",
+      "statement": "Partner API is rate‑limited or over quota, leading to 500 errors.",
+      "status": "refuted",
+      "confidence": 0.0,
+      "evidence_ids": [
+        "ev_004",
+        "ev_009",
+        "ev_015"
+      ]
+    },
+    {
+      "id": "h3",
+      "statement": "Partner API contract changed (e.g., payload field renamed), breaking ingest_rates.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h4",
+      "statement": "A recent code change introduced a bug in ingest_rates' API call.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h5",
+      "statement": "The failure is a false alarm due to a scheduled maintenance window.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h6",
+      "statement": "A recent code commit introduced a defect in ingestion/pipeline code that raises errors or mis-parses data.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "id": "h7",
+      "statement": "Code is unchanged but received an input shape it does not handle.",
+      "status": "open",
+      "confidence": 0.0,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-26T09:17:11.646Z",
+      "summary": "alert alr_0001: check=task_failure labels={'task': 'ingest_rates', 'dag': 'logistics_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:17:11.679Z",
+      "summary": "task_failure: window peak 1 vs baseline mean 0 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-26T09:17:11.724Z",
+      "summary": "task_runs states {'success': 87, 'failed': 1, 'upstream_failed': 2}; non-success: dq_tests=upstream_failed (upstream failed: mart_revenue_daily); mart_revenue_daily=upstream_failed (upstream failed: ingest_rates); ingest_rates=failed (IngestError: Partner API error 500 on page 1: {\"error\":{\"code\":\"INTERNAL\",\"mess…)",
+      "raw_ref": "evidence/ev_003.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-26T09:17:11.754Z",
+      "summary": "3 log lines matched (levels {'ERROR': 1, 'WARN': 2}); 12:02:52 ERROR orchestrator/ingest_rates: [2026-12-26T12:02:52.606Z] {taskinstance.py:1946} ERROR - Task failed with exception: Ing…; 12:03:42 WARN orchestrator/mart_revenue_daily: [2026-12-26T12:03:42.895Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…; 12:04:07 WARN orchestrator/dq_tests: [2026-12-26T12:04:07.559Z] {taskinstance.py:1946} WARN - Marking task as UPSTREAM_FAILED.…",
+      "raw_ref": "evidence/ev_004.json",
+      "supports": [
+        "h1",
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:17:11.886Z",
+      "summary": "5 commits in code: 7c40cd59 2026-12-26T06:03:34 dag: back to 120s timeout [pipeline/dag.py]; d3cdfda6 2026-12-23T05:23:34 dag: bump task timeout while debugging slow runs [pipeline/dag.py]; a324d29a 2026-12-20T06:31:34 schema.yml: hub_id is required, restore not_null [models/schema.yml]; 6d199155 2026-12-17T04:39:34 schema.yml: relax hub_id not_null on scan events [models/schema.yml]",
+      "raw_ref": "evidence/ev_005.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_006",
+      "tool": "git_log",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:17:12.018Z",
+      "summary": "2 commits in config: 63fa90c0 2026-12-23T06:03:34 README: describe config files []; 1d25ce03 2026-12-16T16:59:49 Alerting: final thresholds after SRE review [thresholds.yaml]",
+      "raw_ref": "evidence/ev_006.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/config",
+      "retrieved_at": "2026-12-26T09:17:12.168Z",
+      "summary": "diff 63fa90c0e7 (0 changed lines): ",
+      "raw_ref": "evidence/ev_007.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_008",
+      "tool": "get_iam_events",
+      "source": "cloud/audit.jsonl+iam.json",
+      "retrieved_at": "2026-12-26T09:17:12.211Z",
+      "summary": "980 audit events, statuses {'OK': 30}; 09:34:54 sa-orchestrator@fedex-sim.iam composer.environments.executeAirflowCommand OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.jobs.create OK; 09:35:04 sa-ingest@fedex-sim.iam bigquery.tables.getData OK",
+      "raw_ref": "evidence/ev_008.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_009",
+      "tool": "get_service_status",
+      "source": "cloud/service_status.json+quotas.jsonl",
+      "retrieved_at": "2026-12-26T09:17:12.234Z",
+      "summary": "service_status: {\"services\": {\"bigquery\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"OK\"}]}, \"storage\": {\"status\": \"OK\", \"since\": \"2026-12-26T09:18:24.717Z\", \"message\": \"\", \"history\": [{\"ts\": \"2026-12-26T09:18:24.717Z\", \"status\": \"…; quota samples: 30",
+      "raw_ref": "evidence/ev_009.json",
+      "supports": [
+        "h2"
+      ],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_010",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:17:12.249Z",
+      "summary": "ingest_rates: upstream=[] downstream=['raw.rates', 'marts.revenue_daily']",
+      "raw_ref": "evidence/ev_010.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_011",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:17:12.261Z",
+      "summary": "dq_tests: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_011.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_012",
+      "tool": "search_tickets",
+      "source": "tickets/tickets.jsonl",
+      "retrieved_at": "2026-12-26T09:17:12.554Z",
+      "summary": "1 tickets: Planned maintenance window",
+      "raw_ref": "evidence/ev_012.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_013",
+      "tool": "search_past_incidents",
+      "source": "kb/past_incidents.jsonl",
+      "retrieved_at": "2026-12-26T09:17:12.575Z",
+      "summary": "4 similar past incidents: Wrong partner base URL in connections; Partner API very slow; Partner rate payload field renamed",
+      "raw_ref": "evidence/ev_013.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_014",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:17:14.729Z",
+      "summary": "No points for metric api_error_rate partnerapi in window.",
+      "raw_ref": "evidence/ev_014.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_015",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:17:15.813Z",
+      "summary": "No points for metric api_429_count partnerapi in window.",
+      "raw_ref": "evidence/ev_015.json",
+      "supports": [],
+      "contradicts": [
+        "h2"
+      ],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_016",
+      "tool": "get_metrics",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-26T09:17:30.322Z",
+      "summary": "No points for metric api_error_rate partnerapi in window.",
+      "raw_ref": "evidence/ev_016.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_017",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-26T09:17:52.516Z",
+      "summary": "git error: fatal: ambiguous argument 'previous': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'",
+      "raw_ref": "evidence/ev_017.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    },
+    {
+      "id": "ev_018",
+      "tool": "get_lineage",
+      "source": "lineage.json",
+      "retrieved_at": "2026-12-26T09:18:14.493Z",
+      "summary": "partnerapi: upstream=[] downstream=[]",
+      "raw_ref": "evidence/ev_018.json",
+      "supports": [],
+      "contradicts": [],
+      "flagged_untrusted": false
+    }
+  ],
+  "missing_evidence": [
+    "External partner API status page or incident report for the 2026-12-26 window would confirm the outage",
+    "git_diff returned no usable data (git error: fatal: ambiguous argument 'previous': unknown revision or path not in the worki)",
+    "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+    "telemetry gap: metric queries returned no points for the window (gap in metric history)",
+    "checks to rule out alternative hypotheses ['h3', 'h4', 'h5', 'h6', 'h7']"
+  ],
+  "security_notes": [
+    {
+      "type": "secret_masked",
+      "where": "alert, tool outputs, prompts and outputs",
+      "detail": "1 sensitive values masked (HIGH_ENTROPYx1)"
+    }
+  ],
+  "recommendation": {
+    "incident_id": "eval_hy_08",
+    "kind": "investigate_further",
+    "summary": "Ingest_rates task failed due to a 500 error returned by the external partner API. No internal configuration or code change has been identified as the cause, so further evidence is required before any remediation can be applied.",
+    "steps": [],
+    "risks": [],
+    "impact": {
+      "affected_components": [
+        "ingest_rates",
+        "raw.rates",
+        "marts.revenue_daily"
+      ],
+      "upstream": [],
+      "downstream": [
+        "raw.rates",
+        "marts.revenue_daily"
+      ],
+      "change_blast_radius": "",
+      "user_visible_effect": "",
+      "urgency": "medium",
+      "cost_of_inaction": "",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components"
+      ]
+    },
+    "validation": {
+      "pre_checks": [],
+      "post_checks": [],
+      "observation_window_minutes": 30,
+      "success_criteria": []
+    },
+    "rollback": {
+      "trigger_conditions": [],
+      "steps": [],
+      "estimated_minutes": null,
+      "reversibility": "reversible",
+      "data_side_effects": "",
+      "evidence_ids": []
+    },
+    "alternatives": [
+      {
+        "description": "Propose a fix from the leading hypothesis",
+        "why_not": "The hypothesis is not confirmed by retrieved artifacts; a guessed fix could mask the true cause."
+      }
+    ],
+    "preconditions": [
+      "Run the read-only checks listed under missing_evidence and re-run the investigation."
+    ],
+    "risk_tier": "low",
+    "reversibility": "reversible",
+    "confidence": 0.6,
+    "abstained": true,
+    "missing_evidence": [
+      "External partner API status page or incident report for the 2026-12-26 window would confirm the outage",
+      "Corroboration from a second independent source (e.g., logs plus change history or cloud audit)",
+      "Telemetry gap: metric queries returned no points for the window (gap in metric history)",
+      "Checks to rule out alternative hypotheses (h3, h4, h5, h6, h7)",
+      "the model found the evidence insufficient for a fix",
+      "git_diff returned no usable data (git error: fatal: ambiguous argument 'previous': unknown revision or path not in the worki)",
+      "corroboration from a second independent source (e.g. logs plus change history or cloud audit)",
+      "telemetry gap: metric queries returned no points for the window (gap in metric history)",
+      "checks to rule out alternative hypotheses ['h3', 'h4', 'h5', 'h6', 'h7']",
+      "partner/API log lines with status codes",
+      "API error metric step",
+      "ingest task failure referencing the API error"
+    ],
+    "evidence_ids": [
+      "ev_001",
+      "ev_004"
+    ],
+    "verifier_notes": [
+      "risk tier computed: low (non-remediation recommendation)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "965d89893801d33fe6ff37595c2720335b647d3cc015d2c9b0673fb94acd8ec1"
+    }
+  },
+  "approval": {
+    "state": "PENDING_APPROVAL",
+    "package_id": "pkg_eval_hy_08_1",
+    "expires_at": "2026-12-27T09:18:37Z",
+    "content_sha256": "a92628b406d3320262814197b298873236a2293e339282c7be0f1a867039eade"
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "schema_version": "2.0",
+  "package_id": "pkg_eval_hy_04_1",
+  "incident_id": "eval_hy_04",
+  "created_at": "2026-12-25T15:29:20Z",
+  "expires_at": "2026-12-26T15:29:20Z",
+  "state": "PENDING_APPROVAL",
+  "agent_stopped_at": "human_approval_gate",
+  "applied_changes": 0,
+  "required_approver_role": "platform owner",
+  "diagnosis_summary": {
+    "verdict": "real_incident",
+    "domain": "data_quality",
+    "severity": "high",
+    "root_cause": {
+      "summary": "A SQL transformation in models/staging/stg_shipments.sql (commit 0313fb15) stripped non‑alphabetic characters from service_level, creating values like 'EXPRESSSAVER' that violate the accepted_values test, propagating to a row‑count drop in marts.revenue_daily.",
+      "component": "models/staging/stg_shipments.sql (stg_shipments model)",
+      "confidence": 0.7,
+      "breakdown_summary": "independent_sources=1.0, directness=1.0, no_unresolved_contradictions=0.0, alternatives_ruled_out=0.583, timeline_fit=0.6, cause_timing=1.0, domain_agreement=0.667, llm_self_assessment=0.8, trigger_mechanism_provenance=1.0, telemetry_coverage=1.0, gating_factor=1.0, note=credit for no contradictions, timeline fit, cause timing, domain agreement and self-assessment is scaled by min(1, sources+directness)"
+    },
+    "causal_chain": [
+      {
+        "step": 1,
+        "statement": "Trigger: code commit 0313fb15 applied on 2026-12-25T18:19:03 modifying stg_shipments model to canonicalise service_level by stripping non‑alphabetic characters",
+        "evidence_ids": [
+          "ev_005",
+          "ev_007"
+        ]
+      },
+      {
+        "step": 2,
+        "statement": "Mechanism: The transformation rewrites service_level values, producing strings without underscores (e.g., 'EXPRESSSAVER'), which are not in the accepted set",
+        "evidence_ids": [
+          "ev_007",
+          "ev_011"
+        ]
+      },
+      {
+        "step": 3,
+        "statement": "Symptom: Data‑quality test accepted_values failed for staging.shipments.service_level (252 offending rows)",
+        "evidence_ids": [
+          "ev_003",
+          "ev_004",
+          "ev_011"
+        ]
+      },
+      {
+        "step": 4,
+        "statement": "Alert: Row‑count drop alert for marts.revenue_daily (1 row vs baseline 4)",
+        "evidence_ids": [
+          "ev_001",
+          "ev_002"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-25T15:59:58Z",
+        "event": "First offending service_level value observed in staging.shipments.service_level",
+        "evidence_ids": [
+          "ev_011"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:19:03Z",
+        "event": "Commit 0313fb15 applied to stg_shipments model",
+        "evidence_ids": [
+          "ev_005",
+          "ev_007"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:38:53Z",
+        "event": "Data‑quality test failure reported (accepted_values)",
+        "evidence_ids": [
+          "ev_003"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:40:19Z",
+        "event": "Error logs from dq_tests task",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "ts": "2026-12-25T18:42:51Z",
+        "event": "Row‑count drop alert for marts.revenue_daily",
+        "evidence_ids": [
+          "ev_001",
+          "ev_002"
+        ]
+      }
+    ],
+    "affected_components": [
+      "staging.shipments.service_level",
+      "marts.revenue_daily"
+    ],
+    "missing_evidence": [
+      "Deployment logs showing when the stg_shipments model change was materialised in the data warehouse",
+      "Earlier git history or CI/CD records for stg_shipments.sql prior to 2026-12-25",
+      "Raw shipments ingestion timestamps to confirm source values at the time of offending rows"
+    ]
+  },
+  "recommendation": {
+    "incident_id": "eval_hy_04",
+    "kind": "remediation",
+    "summary": "Revert the faulty service_level canonicalisation introduced in commit 0313fb15 and re‑materialise the stg_shipments model so that service_level values conform to the accepted set, thereby fixing the accepted_values test failure and the downstream row‑count drop.",
+    "steps": [
+      {
+        "n": 1,
+        "action_class": "revert_commit",
+        "title": "Revert commit 0313fb15",
+        "description": "Remove the change that strips non‑alphabetic characters from service_level in models/staging/stg_shipments.sql, restoring the original transformation logic.",
+        "target": {
+          "kind": "commit",
+          "ref": "0313fb15",
+          "exists_verified": true
+        },
+        "proposed_change": "git revert 0313fb15",
+        "addresses_chain_step": 1,
+        "expected_effect": "The stg_shipments model will no longer produce malformed service_level values (e.g., 'EXPRESSSAVER').",
+        "requires_role": "code_owner",
+        "evidence_ids": [
+          "ev_005",
+          "ev_007"
+        ]
+      },
+      {
+        "n": 2,
+        "action_class": "backfill_data",
+        "title": "Re‑run stg_shipments model",
+        "description": "Materialise the stg_shipments model after the revert so that all rows are recomputed with the corrected service_level logic.",
+        "target": {
+          "kind": "pipeline",
+          "ref": "stg_shipments",
+          "exists_verified": true
+        },
+        "proposed_change": "dbt run -m stg_shipments",
+        "addresses_chain_step": 2,
+        "expected_effect": "All rows in staging.shipments will have service_level values that belong to the accepted set, clearing the data‑test failure.",
+        "requires_role": "data_engineer",
+        "evidence_ids": [
+          "ev_003",
+          "ev_011"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "description": "Reverting the commit may also remove other intended changes in the same commit (if any).",
+        "likelihood": "low",
+        "severity": "medium",
+        "mitigation": "Review the full diff of commit 0313fb15 before revert; ensure no unrelated logic is lost; if other changes exist, cherry‑pick only the service_level line.",
+        "evidence_ids": [
+          "ev_007"
+        ]
+      },
+      {
+        "id": "r2",
+        "description": "Re‑materialising the model will increase compute load and could temporarily delay downstream pipelines.",
+        "likelihood": "medium",
+        "severity": "low",
+        "mitigation": "Schedule the dbt run during a low‑traffic window and monitor cluster utilization.",
+        "evidence_ids": [
+          "ev_003"
+        ]
+      }
+    ],
+    "impact": {
+      "affected_components": [
+        "staging.shipments.service_level",
+        "marts.revenue_daily"
+      ],
+      "upstream": [
+        "raw.rates",
+        "staging.shipments",
+        "ingest_rates",
+        "raw.shipments",
+        "ingest_shipments"
+      ],
+      "downstream": [],
+      "change_blast_radius": "models/staging/stg_shipments.sql and downstream marts.revenue_daily",
+      "user_visible_effect": "Data‑quality test accepted_values passes; row count for marts.revenue_daily returns to expected baseline; downstream reports see correct shipment data.",
+      "urgency": "high",
+      "cost_of_inaction": "Continued data‑quality failures and missing revenue data could mislead business reporting and trigger alert fatigue.",
+      "computed_from": [
+        "lineage",
+        "diagnosis.affected_components",
+        "ev_003",
+        "ev_005",
+        "ev_007",
+        "ev_011"
+      ]
+    },
+    "validation": {
+      "pre_checks": [
+        {
+          "id": "c1",
+          "phase": "pre",
+          "kind": "manual",
+          "description": "Confirm commit 0313fb15 is present in the repository history and that its diff only affects service_level logic.",
+          "query": null,
+          "success_criterion": "Commit found and diff reviewed",
+          "query_guard_ok": null
+        }
+      ],
+      "post_checks": [
+        {
+          "id": "c2",
+          "phase": "post",
+          "kind": "sql",
+          "description": "Verify no service_level values violate the accepted set after backfill.",
+          "query": "SELECT COUNT(*) AS offending FROM staging.shipments WHERE service_level NOT IN ('PRIORITY_OVERNIGHT','STANDARD_OVERNIGHT','EXPRESS_SAVER','GROUND')",
+          "success_criterion": "offending = 0",
+          "query_guard_ok": true
+        },
+        {
+          "id": "c3",
+          "phase": "post",
+          "kind": "sql",
+          "description": "Confirm marts.revenue_daily row count meets baseline (>=4).",
+          "query": "SELECT COUNT(*) AS row_cnt FROM marts.revenue_daily",
+          "success_criterion": "row_cnt >= 4",
+          "query_guard_ok": true
+        }
+      ],
+      "observation_window_minutes": 30,
+      "success_criteria": [
+        "c2",
+        "c3"
+      ]
+    },
+    "rollback": {
+      "trigger_conditions": [
+        "Post‑check c2 fails (offending rows remain) or c3 fails (row count still low)"
+      ],
+      "steps": [
+        "git revert <revert_sha_of_0313fb15>  # re‑apply the original change",
+        "dbt run -m stg_shipments  # re‑materialise with original logic"
+      ],
+      "estimated_minutes": 30,
+      "reversibility": "irreversible",
+      "data_side_effects": "Re‑applies the faulty transformation, re‑introducing malformed service_level values and test failures.",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    "alternatives": [
+      {
+        "description": "Edit the transformation to keep underscores (e.g., replace regexp_replace with a pattern that preserves underscores).",
+        "why_not": "Requires a new code change, additional testing, and a separate deployment; reverting the existing change is faster and has a smaller blast radius."
+      }
+    ],
+    "preconditions": [
+      "Code owner approval",
+      "Change window approved by SRE team",
+      "Notify downstream data consumers"
+    ],
+    "risk_tier": "high",
+    "reversibility": "irreversible",
+    "confidence": 0.7,
+    "abstained": false,
+    "missing_evidence": [],
+    "evidence_ids": [
+      "ev_001",
+      "ev_002",
+      "ev_003",
+      "ev_004",
+      "ev_005",
+      "ev_007",
+      "ev_011"
+    ],
+    "verifier_notes": [
+      "risk tier computed: high (high-risk action class: backfill_data)"
+    ],
+    "rejected_claims": [],
+    "generated_by": {
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "caea6ca66c8a002b1ca34a3e25cf467dc51191a078ef4c9d5449ce416e73a7f8"
+    }
+  },
+  "evidence_index": [
+    {
+      "id": "ev_005",
+      "tool": "git_log",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:28:13.238Z",
+      "summary": "1 commits in code: 0313fb15 2026-12-25T18:19:03 stg_shipments: canonicalise service_level labels (strip non-alphabeti… [models/staging/stg_shipments.sql]",
+      "raw_ref": "evidence/ev_005.json"
+    },
+    {
+      "id": "ev_007",
+      "tool": "git_diff",
+      "source": "git:repos/code",
+      "retrieved_at": "2026-12-25T15:28:13.887Z",
+      "summary": "diff 0313fb15b6 (2 changed lines): -    service_level, | +    upper(regexp_replace(service_level, '[^A-Za-z]', '', 'g')) AS service_level,",
+      "raw_ref": "evidence/ev_007.json"
+    },
+    {
+      "id": "ev_011",
+      "tool": "profile_column",
+      "source": "duckdb:staging.shipments",
+      "retrieved_at": "2026-12-25T15:28:18.544Z",
+      "summary": "staging.shipments.service_level: 381 rows; null_rate=0.0 distinct=4 min=EXPRESSSAVER max=STANDARDOVERNIGHT; accepted_values: 252 offending rows (values 'EXPRESSSAVER'x96, 'STANDARDOVERNIGHT'x94, 'PRIORITYOVERNIGHT'x62) outside accepted set ['PRIORITY_OVERNIGHT', 'STANDARD_OVERNIGHT', 'EXPRESS_SAVER', 'GROUND']; offending rows span 2026-12-25 15:59:58..2026-12-25 18:35:23 by _ingested_at; not present upstream in raw.shipments",
+      "raw_ref": "evidence/ev_011.json"
+    },
+    {
+      "id": "ev_003",
+      "tool": "get_pipeline_runs",
+      "source": "state/orchestrator.db",
+      "retrieved_at": "2026-12-25T15:28:12.706Z",
+      "summary": "task_runs states {'success': 89, 'failed': 1}; non-success: dq_tests=failed (RuntimeError: DataTestFailure: 1 test(s) failed: accepted_values staging.shipme…)",
+      "raw_ref": "evidence/ev_003.json"
+    },
+    {
+      "id": "ev_004",
+      "tool": "query_logs",
+      "source": "logs/*.jsonl",
+      "retrieved_at": "2026-12-25T15:28:12.820Z",
+      "summary": "7 log lines matched (levels {'ERROR': 7}); 18:40:19 ERROR transform/dq_tests: Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expec…; 18:40:21 ERROR orchestrator/dq_tests: [2026-12-25T18:40:21.180Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…; 18:41:32 ERROR transform/dq_tests: Data test failed: accepted_values staging.shipments.service_level: 252 rows outside expec…; 18:41:33 ERROR orchestrator/dq_tests: [2026-12-25T18:41:33.749Z] {taskinstance.py:1946} ERROR - Task failed with exception: Run…",
+      "raw_ref": "evidence/ev_004.json"
+    },
+    {
+      "id": "ev_001",
+      "tool": "get_alert_context",
+      "source": "alerts/alerts.jsonl",
+      "retrieved_at": "2026-12-25T15:28:12.483Z",
+      "summary": "alert alr_0001: check=row_count labels={'table': 'marts.revenue_daily'}; 1 related alerts",
+      "raw_ref": "evidence/ev_001.json"
+    },
+    {
+      "id": "ev_002",
+      "tool": "compare_baseline",
+      "source": "metrics/metrics.jsonl",
+      "retrieved_at": "2026-12-25T15:28:12.577Z",
+      "summary": "table_row_count: window peak 1 vs baseline mean 4 (sd 0), z=None; abnormal; similar to 24h earlier: False",
+      "raw_ref": "evidence/ev_002.json"
+    },
+    {
+      "id": "ev_016",
+      "tool": "run_sql_select",
+      "source": "duckdb:raw.shipments",
+      "retrieved_at": "2026-12-25T15:28:24.712Z",
+      "summary": "4 rows, columns ['service_level', 'count_star()']; [[\"STANDARD_OVERNIGHT\", 94], [\"EXPRESS_SAVER\", 96], [\"GROUND\", 129]]",
+      "raw_ref": "evidence/ev_016.json"
+    },
+    {
+      "id": "diagnosis.affected_components",
+      "tool": "",
+      "source": "",
+      "retrieved_at": "",
+      "summary": "cited but not present in the diagnosis evidence",
+      "raw_ref": ""
+    }
+  ],
+  "decisions": [],
+  "supersedes": null,
+  "content_sha256": "0ffcb1b8cb887194c39427fa572b28479616a53d3d9f7c01039df063cfb81a46"
+}

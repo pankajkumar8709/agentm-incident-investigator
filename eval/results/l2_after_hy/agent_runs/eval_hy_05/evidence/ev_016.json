@@ -1,0 +1,18 @@
+{
+ "id": "ev_016",
+ "tool": "get_lineage",
+ "args": {
+  "node": "bigquery.tables"
+ },
+ "retrieved_at": "2026-12-25T15:29:53.353Z",
+ "ok": true,
+ "summary": "bigquery.tables: upstream=[] downstream=[]",
+ "source": "lineage.json",
+ "data": {
+  "node": "bigquery.tables",
+  "matched": [],
+  "upstream": [],
+  "downstream": [],
+  "edge_count": 13
+ }
+}
