@@ -60,7 +60,7 @@ Level 01 items were checked on 24 Dec 2026 (Windows 11, PowerShell) against http
 | C13 | Usage declaration for Level 02 (new prompts, role, seed, config, totals) | `docs/usage.md` section 1 and 3.9 | **done** | Totals are from `l2_final_hy`: 51 LLM calls, 162,192 tokens in, 50,989 out, 177 tool calls. |
 | C14 | Live demo script with fallbacks | `docs/demo_script.md` | **needs live verification** | The offline modes (stub-LLM stack, web mock mode) are documented from the scripts and code; the Level 02 behaviour of the stub-LLM stack was not run. |
 | C15 | Presentation with Level 02 | `docs/AgentM_presentation.pptx` | **see section D** | |
-| C16 | Level 02 full Python test run | `.\.venv\Scripts\python -m pytest -q tests` | **pending** (final code) | Full run on the final code: **pending**, the lead runs it after the docs are done; no number is recorded here. Earlier result on the `level2` branch before the last prompt and setup edits: 536 passed, 1 deselected (`test_groq_smoke`, needs a key), 1 timing flake: `tests/chaos/test_fresh.py::test_fresh_lifecycle[hx_02]` fails under machine load and passes alone (that file: 11 of 11 passed, 151 s). Level 02 test files (about 104 tests) are listed in README "Status and tests". |
+| C16 | Level 02 full Python test run | `.\.venv\Scripts\python -m pytest -q tests` | **done** | Final code: 543 passed, 0 failed, 1 deselected (`test_groq_smoke`, needs a key), 23.4 min. The `hx_02` failure seen in earlier runs (and in Level 01) was not a timing flake: `test_chaos.py` and `test_fresh.py` both inject `hx_02` with seed 1 on one shared platform, so the second injection drew the same source-batch file name, which ingestion's offset ledger already listed as processed; the batch was skipped and no alert fired. Fixed in `chaos/faults/_util.py::batch_name` (a name must be new on disk and in the ledger), regression test `tests/chaos/test_batch_name.py`. The same bug would have made a repeated demo injection of a batch fault silently do nothing. Level 02 test files (about 104 tests) are listed in README "Status and tests". |
 | C17 | Web tests and type check on the Level 02 tree | `cd web; npm run test; npx tsc -b; npm run e2e` | **partial** | `npm run test`: 53 passed (5 files). `npx tsc -b`: clean. `npm run e2e` (Playwright, includes the new `approval.spec.mjs`) was **not run**. |
 | C18 | Secret scan of new run folders and examples | `eval/results/l2_final_hy/`, `docs/examples/` | **done** | `scripts/audit_requirements.py` check R7a scanned 879 files (the 30 incident folders of the three `l2_*_hy` runs plus README and `docs/*.md`) for key patterns and the live `GROQ_API_KEY` value: no hits. `docs/examples/*.json` were re-copied from `l2_final_hy` and checked for `gsk_` and `AKIA`: none. |
 
@@ -72,13 +72,13 @@ Level 01 items were checked on 24 Dec 2026 (Windows 11, PowerShell) against http
 
 | Suite | Result on record |
 |---|---|
-| `python -m pytest -q tests` (Level 01 tree, 24 Dec) | 402 passed, 1 timing flake (`test_fresh_lifecycle[hx_02]`), which passes alone and in its file (11 of 11) |
-| `python -m pytest -q tests` (Level 02 tree, `level2` branch, before the last prompt and setup edits) | 536 passed, 1 deselected (`test_groq_smoke`, needs a key), 1 timing flake (`test_fresh_lifecycle[hx_02]`, fails under load; its file passes alone, 11 of 11, 151 s) |
+| `python -m pytest -q tests` (Level 01 tree, 24 Dec) | 402 passed, 1 failure of `test_fresh_lifecycle[hx_02]` (then called a timing flake; actually the batch-name bug fixed in Level 02) |
+| `python -m pytest -q tests` (Level 02 tree, `level2` branch, before the last prompt and setup edits) | 536 passed, 1 deselected, 1 failure of `test_fresh_lifecycle[hx_02]` (the batch-name bug, fixed afterwards) |
 | `npm run test` (web, Level 01) | 38 passed |
 | `npm run test` (web, Level 02 tree) | 53 passed, 5 files |
 | `npx tsc -b` | clean (Level 01 and Level 02) |
 | `npm run e2e` | Level 01: 2 passed. Level 02: not run (see C17) |
-| `python -m pytest -q tests` (final code) | **pending** (run by the lead after the docs) |
+| `python -m pytest -q tests` (final code) | **543 passed, 0 failed, 1 deselected** (23.4 min) |
 | `python scripts/audit_requirements.py` | 25 of 25 checks passed on 26 Dec 2026 (table in README "Requirements audit") |
 | Clean clone, `scripts/setup.ps1` | completed in about 5 minutes (26 Dec) after fixing an abort on npm stderr warnings |
 | Fake-LLM eval smoke in the clean clone | produced `PENDING_APPROVAL` packages |
@@ -89,7 +89,7 @@ Level 01 items were checked on 24 Dec 2026 (Windows 11, PowerShell) against http
 
 1. **Needs a human:** decide whether to merge or push the `level2` branch; keep the GitHub repo public.
 2. Secret scan of the `l2_*_hy` folders is done (C18, audit R7a); re-run `python scripts/audit_requirements.py` if anything is added before pushing.
-3. Run the Playwright e2e (`cd web; npm run e2e`) once for `approval.spec.mjs`; the full `pytest` run on the final code is pending (C16).
+3. Run the Playwright e2e (`cd web; npm run e2e`) once for `approval.spec.mjs`.
 4. Done: the live flow was run once per demo fault and the Approval Gate screenshots (`10` to `13`) are in the README and deck.
 5. **Needs a human:** rehearse `docs/demo_script.md` end to end twice with the real key. Fallback: `docs/examples/` and the offline modes.
 6. Upload the presentation PDF to Google Drive ("Anyone with the link can view") and paste the link in the form.

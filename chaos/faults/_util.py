@@ -4,11 +4,24 @@ from __future__ import annotations
 import json
 from datetime import timedelta
 
+from dataplatform.config import read_json
 from dataplatform.sources import HUBS, SERVICES, zone_for
 
 
 def batch_name(ctx, kind: str, rng) -> str:
-    return str(ctx.env.paths.source_dir / kind / f"{kind}_run_9{rng.randint(100, 999)}.jsonl")
+    """Path for a new source batch that ingestion will actually pick up.
+
+    Ingestion skips any file whose NAME is in state/ingest_offsets.json, and clearing a fault deletes the batch file but
+    (correctly) leaves the ledger alone. So a name must be new both on disk and in the ledger; otherwise re-injecting a
+    batch fault with the same seed on the same platform silently does nothing. Deterministic: the first free draw wins."""
+    folder = ctx.env.paths.source_dir / kind
+    done = set((read_json(ctx.env.paths.p("state", "ingest_offsets.json"), {}) or {}).get(kind, []))
+    for lo, hi in ((100, 999), (1000, 99999)):
+        for _ in range(200):
+            name = f"{kind}_run_9{rng.randint(lo, hi)}.jsonl"
+            if name not in done and not (folder / name).exists():
+                return str(folder / name)
+    raise RuntimeError(f"no free batch name for {kind}")
 
 
 def shipment_rows(ctx, rng, n: int, prefix: str = "FX9") -> list[dict]:

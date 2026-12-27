@@ -501,7 +501,7 @@ text(s, Inches(0.6), Inches(6.7), Inches(12.2), Inches(0.35), "Groq gpt-oss-20b 
 
 # ---------------------------------------------------------------- 15 stack + quality
 s = new_slide(15, "Implementation: stack and quality", "Built to be run, tested and reproduced",
-              "Everything is one command to set up and one to run. The 536-test Python result was recorded before the last prompt and setup edits; the full run on the final code is pending. "
+              "Everything is one command to set up and one to run. On the final code the Python suite passes 543 of 543 (1 key-only smoke test deselected). "
               "The one failure in that run was a timing-dependent chaos test that passes alone and in its file.")
 stack = [("Agent", "Python 3.13 · LangGraph · Pydantic · sqlglot · rank-bm25 · Groq SDK"),
          ("Platform", "DuckDB · SQL transforms · DAG orchestrator · Faker · git"),
@@ -516,9 +516,9 @@ for i, (k, v) in enumerate(stack):
 text(s, Inches(0.6), Inches(5.75), Inches(6.3), Inches(1.2),
      [[("Run it: ", {"bold": True, "color": WHITE}), (".\\scripts\\setup.ps1  then  .\\scripts\\run_demo.ps1", {"font": "Consolas"})],
       [("Then open ", {}), ("localhost:5173", {"font": "Consolas", "color": WHITE}), (", inject a fault, watch the agent.", {})]], size=13, color=MUTED, spacing=1.25)
-tests = [("536 passed", "Python suite on the level2 tree before the last prompt and setup edits (1 timing flake under load). Full re-run on the final code: pending"),
+tests = [("543 passed", "Python suite on the final code, 0 failed (1 key-only smoke test deselected); a chaos batch-name bug behind an old recurring failure was found and fixed"),
          ("53 / 53", "web unit tests  ·  TypeScript clean"),
-         ("2 / 2", "Level 01 browser end-to-end; not re-run for Level 02 (inject → investigate → report → clear)"),
+         ("2 / 2", "browser end-to-end on the Level 02 code (inject, investigate, report, clear); Approval Gate rendered live, 0 console errors"),
          ("Real LLM", "full live run, correct diagnosis, no console errors")]
 text(s, Inches(7.25), Inches(1.7), Inches(5.5), Inches(0.4), "TEST RESULTS", size=12, color=ORANGE, bold=True)
 for i, (n, l) in enumerate(tests):
