@@ -21,3 +21,9 @@ checks:
   - {tool: query_logs, args: {component: ingest, level: WARN}, tests: [partner_api_errors, rate_limited], rationale: "Client-side view of the failures and retries", confirms_if: "retry/backoff messages", refutes_if: "no API errors"}
 typical_chain: ["trigger: partner API degradation or client request surge at time T", "mechanism: requests fail/429, retries exhausted", "symptom: ingestion gap, stale raw table", "alert: api_error_rate/freshness"]
 key_evidence: ["partner/API log lines with status codes", "API error metric step", "ingest task failure referencing the API error"]
+remediation:
+  action_classes: [escalate_vendor, restore_config, rerun_pipeline, other]
+  check_before: "the external API failure is shown by retrieved error responses or status data with timestamps; our request format, credentials and rate limits are ruled out; the vendor contact and support channel are known"
+  typical_risks: "retries and reruns against a degraded vendor increase rate-limit pressure; switching to a fallback source may deliver different data; data already loaded from the failing window may be incomplete"
+  validation: "read-only check that the vendor endpoint or status is healthy; the failing task succeeds; row counts for the affected window are within baseline"
+  rollback: "stop the rerun or fallback and return to the previous source configuration; remove any partial data loaded from the failing window"

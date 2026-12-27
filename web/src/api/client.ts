@@ -1,6 +1,8 @@
 import type {
   AgentEvent,
   Alert,
+  ApprovalPackage,
+  DecisionRequest,
   Diagnosis,
   EvalResults,
   FaultInfo,
@@ -11,6 +13,7 @@ import type {
   UsageInfo,
 } from '../types/contracts';
 import { MockPlatform } from './mock/platform';
+import { MockHttpError } from './mock/package';
 
 /** GET /incidents/{id}/evidence/{eid}: masked raw tool output (see docs/ASSUMPTIONS_api.md). */
 export interface EvidenceRaw {
@@ -153,6 +156,33 @@ export const api = {
   evalResults: () => pick<EvalResults>(() => http('/eval/results'), (m) => m.evalResults()),
 };
 
+/** Level 02: approval package endpoints. Mock errors are converted so callers see one ApiError type. */
+const mockErr = (e: unknown): never => {
+  if (e instanceof MockHttpError) throw new ApiError(`${e.status} ${e.message}`, e.status);
+  throw e;
+};
+
+export async function httpText(path: string): Promise<string> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, { headers: { Accept: 'text/markdown, text/plain' } });
+  } catch (e) {
+    throw new ApiError(`Network error calling ${path}: ${(e as Error).message}`, 0);
+  }
+  if (!res.ok) throw new ApiError(`${res.status} ${res.statusText} for ${path}`, res.status);
+  return res.text();
+}
+
+export const getPackage = (id: string) =>
+  pick<ApprovalPackage>(() => http(`/incidents/${enc(id)}/package`), (m) => m.getPackage(id)).catch(mockErr);
+export const getPackageMd = (id: string) =>
+  pick<string>(() => httpText(`/incidents/${enc(id)}/package.md`), (m) => m.getPackageMd(id)).catch(mockErr);
+export const postDecision = (id: string, req: DecisionRequest) =>
+  pick<ApprovalPackage>(
+    () => http(`/incidents/${enc(id)}/decision`, { method: 'POST', body: JSON.stringify(req) }),
+    (m) => m.postDecision(id, req),
+  ).catch(mockErr);
+
 export type StreamStatus = 'connecting' | 'open' | 'reconnecting' | 'closed';
 
 export interface StreamHandlers {
@@ -205,6 +235,8 @@ export function openLiveStream(incidentId: string, h: StreamHandlers): () => voi
   connect();
   return close;
 }
+
+
 
 
 

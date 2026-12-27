@@ -21,3 +21,9 @@ checks:
   - {tool: git_diff, args: {repo: code, commit: "{commit}"}, tests: [column_renamed_or_dropped, consumer_expects_wrong_schema], rationale: "Read the suspected commit diff", confirms_if: "diff renames/drops the column", refutes_if: "diff unrelated"}
 typical_chain: ["trigger: schema change (code commit or source change) at time T", "mechanism: downstream model references old column and fails", "symptom: failed task and stale/missing downstream tables", "alert: freshness/failure"]
 key_evidence: ["error text naming the missing column", "actual vs expected schema comparison", "change (commit/audit) that introduced the schema difference, timestamped before the first error"]
+remediation:
+  action_classes: [fix_schema_mapping, revert_commit, restore_config, fix_query]
+  check_before: "the changed column or type is confirmed in the schema diff and the failing consumers are listed from lineage; the producer change was intended (then fix consumers) or not (then revert the producer); every other consumer of the changed object is compatible with the chosen fix"
+  typical_risks: "reverting the producer breaks consumers already migrated to the new contract; renaming or aliasing hides a semantic change; backfill of historical rows with the old shape may be needed"
+  validation: "read-only query that selects the expected columns from the table and from each failing consumer; row counts match pre-change baseline; the failed task completes on its next run"
+  rollback: "re-apply the previous version of the mapping or schema definition from version control; revert consumers adapted in the same change together"

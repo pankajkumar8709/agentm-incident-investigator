@@ -136,5 +136,5 @@ class AgentEvent(BaseModel):
     ts: str
     incident_id: str
     type: EventType
-    node: Optional[Literal["ingest", "triage", "hypothesize", "investigate", "diagnose", "verify", "report"]] = None
+    node: Optional[Literal["ingest", "triage", "hypothesize", "investigate", "diagnose", "verify", "recommend", "rec_verify", "report"]] = None
     payload: dict[str, Any] = Field(default_factory=dict)

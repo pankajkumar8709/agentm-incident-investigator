@@ -20,3 +20,9 @@ checks:
   - {tool: get_metrics, args: {name: quota_used_pct}, tests: [quota_exhausted, client_side_overuse], rationale: "Quota usage trajectory (gradual vs step)", confirms_if: "step change aligned with a config change", refutes_if: "flat"}
 typical_chain: ["trigger: quota lowered / load rise / service incident at time T", "mechanism: calls rejected or failing", "symptom: ingest/transform tasks fail or lag", "alert: failure/freshness/quota"]
 key_evidence: ["audit/service-status record with status and time", "usage vs limit samples", "link from rejected calls to failing task"]
+remediation:
+  action_classes: [scale_resource, adjust_quota, restore_config, escalate_vendor]
+  check_before: "the service status or quota error is confirmed by a retrieved event with a timestamp; the limit or outage is on the platform side and not caused by our own change; the owner of the project quota or service is identified"
+  typical_risks: "a quota or capacity increase raises cost or hits another limit; retrying during a provider incident amplifies load; changing capacity may restart or disrupt running workloads"
+  validation: "read-only checks of service status and usage versus quota; the previously failing call succeeds; error rate and latency return to baseline across one observation window"
+  rollback: "return the quota or capacity setting to its previous value; stop retries or reruns if the provider incident persists"

@@ -18,3 +18,9 @@ checks:
   - {tool: get_iam_events, args: {}, tests: [recent_change_caused_it, upstream_dependency_failed], rationale: "Cloud denials/failures", confirms_if: "non-OK events", refutes_if: "all OK"}
 typical_chain: ["trigger: earliest anomalous event or change", "mechanism: how it propagated", "symptom: observed degradation", "alert: monitor"]
 key_evidence: ["at least two independent sources agreeing on one cause", "timeline with cause before effect"]
+remediation:
+  action_classes: [investigate_further, tune_alert, close_no_action]
+  check_before: "what is known and unknown is written down with the read-only checks that would settle it; the alert threshold, schedule and owners are reviewed before tuning; evidence for a benign explanation is retrieved, not assumed"
+  typical_risks: "closing or tuning an alert may hide a real fault; a guessed fix may mask the true cause; thresholds tuned on little history may be too loose"
+  validation: "read-only checks of the alerting metric against baseline and seasonality; confirm no failed tasks, errors or denied events in the window; observe one extra cycle"
+  rollback: "restore the previous alert threshold or schedule from configuration history; reopen the alert if the metric leaves its range"

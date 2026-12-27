@@ -158,3 +158,33 @@ class FakeLLM(BaseLLM):
                 "causal_chain": steps, "timeline": tl, "affected_components": c.get("affected", []),
                 "contradictions_addressed": contra, "missing_evidence": [],
                 "hypothesis_status": [{"id": h["id"], "status": h["status"], "evidence_ids": []} for h in hyps]}
+
+    def _default_recommend(self, c: dict) -> dict:
+        """Rule-based draft from context only: one step on the diagnosed component, citing the diagnosis evidence."""
+        cited = list(c.get("cited") or [])[:3]
+        comp = (c.get("root_cause") or {}).get("component", "")
+        classes = (c.get("guide") or {}).get("action_classes") or ["other"]
+        if c.get("mode") != "remediation" or not cited or not comp:
+            return {"kind": "investigate_further", "summary": "Evidence does not name an exact target.", "steps": [],
+                    "missing_evidence": ["exact target of the change"], "evidence_ids": cited}
+        return {"kind": "remediation", "summary": f"Address the diagnosed root cause at {comp}.",
+                "steps": [{"n": 1, "action_class": classes[0] if classes[0] in ("revert_commit", "restore_config", "restore_permission", "rerun_pipeline",
+                                                                                 "backfill_data", "adjust_quota", "fix_query", "fix_schema_mapping",
+                                                                                 "rotate_credential", "scale_resource", "escalate_vendor") else "other",
+                           "title": f"Fix {comp}", "description": "Human-reviewed change to the diagnosed component.",
+                           "target": {"kind": "other", "ref": comp}, "proposed_change": f"(text for a human) review and correct {comp}",
+                           "addresses_chain_step": 1, "expected_effect": "The failing symptom stops.", "requires_role": "on-call engineer",
+                           "evidence_ids": cited}],
+                "risks": [{"id": "r1", "description": "The change may affect other consumers of the component.", "likelihood": "medium",
+                           "severity": "medium", "mitigation": "Review lineage consumers before acting.", "evidence_ids": cited}],
+                "impact": {"change_blast_radius": comp, "user_visible_effect": "Restores the affected output.", "urgency": "medium",
+                           "cost_of_inaction": "The symptom persists."},
+                "validation": {"pre_checks": [{"id": "c1", "kind": "manual", "description": "Confirm the component state.", "query": None,
+                                               "success_criterion": "State matches the diagnosis."}],
+                               "post_checks": [{"id": "c2", "kind": "metric", "description": "Alert metric returns to baseline.", "query": None,
+                                                "success_criterion": "Metric within baseline for one window."}],
+                               "observation_window_minutes": 30, "success_criteria": ["alert metric back within baseline"]},
+                "rollback": {"trigger_conditions": ["metric worsens after the change"], "steps": ["Restore the previous version from history."],
+                             "estimated_minutes": 15, "data_side_effects": "", "evidence_ids": cited},
+                "alternatives": [{"description": "Do nothing", "why_not": "The symptom persists."}],
+                "preconditions": ["Approval by the on-call engineer"], "missing_evidence": [], "evidence_ids": cited}

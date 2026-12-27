@@ -19,3 +19,9 @@ checks:
   - {tool: get_metrics, args: {name: "{metric}"}, tests: [config_value_changed], rationale: "Metric change time vs commit time", confirms_if: "step change just after commit", refutes_if: "change precedes commit"}
 typical_chain: ["trigger: config commit at time T", "mechanism: component reads new value on next cycle", "symptom: behavior/metric shift or failure", "alert: monitor"]
 key_evidence: ["config diff", "symptom onset after the commit time", "log/metric showing the new value in effect"]
+remediation:
+  action_classes: [restore_config, revert_commit, rotate_credential, scale_resource]
+  check_before: "the config key, file and value change are confirmed by a retrieved diff with commit and time; the previous value is known and was working; the config is not shared by other services that depend on the new value"
+  typical_risks: "restoring the old value also reverts unrelated changes in the same commit; services may need a restart or redeploy to pick up the value; secrets must not be written into tickets or logs"
+  validation: "read-only check of the effective config value in the repository; the failing task or service is healthy on its next run; related metrics are back to baseline"
+  rollback: "re-apply the changed value from version control history; restart only the services that read the config"

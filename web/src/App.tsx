@@ -28,7 +28,7 @@ const router = createBrowserRouter([
       { path: 'safety', element: <Safety /> },
       { path: 'chaos', element: <Chaos /> },
       { path: 'scoreboard', element: <Scoreboard /> },
-      { path: 'level2', element: <Level2 /> },
+      { path: 'level2/:incidentId?', element: <Level2 /> },
       { path: '*', element: <ControlTower /> },
     ],
   },

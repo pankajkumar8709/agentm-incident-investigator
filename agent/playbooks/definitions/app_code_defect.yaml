@@ -19,3 +19,9 @@ checks:
   - {tool: get_pipeline_runs, args: {state: failed}, tests: [code_regression_commit, edge_case_input_unhandled], rationale: "Failure onset vs commit time; did earlier runs pass?", confirms_if: "first failure after commit", refutes_if: "failures predate commit"}
 typical_chain: ["trigger: code commit/deploy at time T", "mechanism: changed code path raises or produces wrong output on next run", "symptom: failed or empty ingest, stale raw table", "alert: task failure/freshness"]
 key_evidence: ["exception text with location", "commit diff touching that location", "last successful run before the commit"]
+remediation:
+  action_classes: [revert_commit, fix_query, rerun_pipeline, other]
+  check_before: "the defective commit, file and line are identified from a retrieved diff and an error or stack trace that links it to the symptom; tests or review cover the revert; later commits depending on it are listed"
+  typical_risks: "a revert drops other changes in the same commit; a hot fix without review adds new defects; data written by the defective code needs correction as well"
+  validation: "the failing task or endpoint passes after the change; error logs for the same exception stop; read-only SELECT checks that outputs written after the fix are correct"
+  rollback: "revert the fix commit in version control to the previous release; redeploy the previous artifact"

@@ -1,6 +1,8 @@
 import type {
   AgentEvent,
   Alert,
+  ApprovalPackage,
+  DecisionRequest,
   Diagnosis,
   EvalResults,
   FaultInfo,
@@ -10,6 +12,7 @@ import type {
   TraceEntry,
   UsageInfo,
 } from '../../types/contracts';
+import { MockHttpError, applyMockDecision, buildMockPackage, renderMockPackageMd } from './package';
 import { buildScenario, scenarioAlert, scenarioHealth, type BuiltScenario, type ScenarioKind } from './scenarios';
 import { MOCK_NODES, mockTopology } from './topology';
 
@@ -203,6 +206,60 @@ export class MockPlatform {
     });
   }
 
+
+  // ---- Level 02 approval packages (in-memory, mirrored to sessionStorage so a reload keeps decisions) ----
+  private packages = new Map<string, ApprovalPackage>();
+
+  private pkgFor(incidentId: string): ApprovalPackage | null {
+    const hit = this.packages.get(incidentId);
+    if (hit) return hit;
+    try {
+      const raw = sessionStorage.getItem('agentm.mock.pkgs');
+      const saved = raw ? (JSON.parse(raw) as Record<string, ApprovalPackage>) : {};
+      if (saved[incidentId]) {
+        this.packages.set(incidentId, saved[incidentId]);
+        return saved[incidentId];
+      }
+    } catch {
+      /* no storage */
+    }
+    const rec = this.incidents.get(incidentId);
+    if (!rec) return null;
+    const pkg = buildMockPackage(rec.kind, incidentId, rec.built.diagnosis.evidence.map((e) => e.id));
+    this.storePkg(pkg);
+    return pkg;
+  }
+
+  private storePkg(pkg: ApprovalPackage) {
+    this.packages.set(pkg.incident_id, pkg);
+    try {
+      sessionStorage.setItem('agentm.mock.pkgs', JSON.stringify(Object.fromEntries(this.packages)));
+    } catch {
+      /* no storage */
+    }
+  }
+
+  getPackage(incidentId: string): Promise<ApprovalPackage> {
+    const p = this.pkgFor(incidentId);
+    return p ? delay(p) : Promise.reject(new MockHttpError(`no approval package for ${incidentId}`, 404));
+  }
+
+  getPackageMd(incidentId: string): Promise<string> {
+    const p = this.pkgFor(incidentId);
+    return p ? delay(renderMockPackageMd(p)) : Promise.reject(new MockHttpError(`no approval package for ${incidentId}`, 404));
+  }
+
+  postDecision(incidentId: string, req: DecisionRequest): Promise<ApprovalPackage> {
+    const p = this.pkgFor(incidentId);
+    if (!p) return Promise.reject(new MockHttpError(`no approval package for ${incidentId}`, 404));
+    try {
+      const next = applyMockDecision(p, req);
+      this.storePkg(next);
+      return delay(next);
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
   faults() {
     return delay(MOCK_FAULTS.map(({ kind: _k, ...f }) => f));
   }
@@ -250,3 +307,4 @@ export class MockPlatform {
     return delay(MOCK_EVAL);
   }
 }
+

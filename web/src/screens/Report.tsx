@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { api } from '../api/client';
+import { api, getPackage } from '../api/client';
 import { IncidentPicker } from '../components/IncidentPicker';
 import { NetworkView } from '../components/NetworkView';
 import { RawModal } from '../components/RawModal';
@@ -42,6 +42,7 @@ const NOTE_STYLE: Record<string, string> = {
 
 function DiagnosisReport({ d }: { d: Diagnosis }) {
   const scene = usePlatformScene();
+  const pkg = useQuery({ queryKey: ['package', d.incident_id], queryFn: () => getPackage(d.incident_id), retry: false });
   const [open, setOpen] = useState<Evidence | null>(null);
   const evById = useMemo(() => new Map(d.evidence.map((e) => [e.id, e])), [d.evidence]);
   const fakeRun = useMemo(() => ({ ...initialRun(d.incident_id), status: 'done' as const, diagnosis: d }), [d]);
@@ -75,6 +76,11 @@ function DiagnosisReport({ d }: { d: Diagnosis }) {
         <Link className="btn !py-1 text-xs" to={`/replay/${d.incident_id}`}>
           Timeline replay
         </Link>
+        {pkg.data && (
+          <Link className="btn-primary !py-1 text-xs" to={`/level2/${d.incident_id}`}>
+            Open approval package
+          </Link>
+        )}
         <button className="btn !py-1 text-xs" onClick={download}>
           Download JSON
         </button>
@@ -240,4 +246,5 @@ function DiagnosisReport({ d }: { d: Diagnosis }) {
     </div>
   );
 }
+
 

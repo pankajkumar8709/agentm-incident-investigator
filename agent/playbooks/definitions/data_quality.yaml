@@ -23,3 +23,9 @@ checks:
   - {tool: get_config_history, args: {}, tests: [upstream_field_nulls], rationale: "Confirm no code/config change explains it", confirms_if: "no relevant change (points to data)", refutes_if: "relevant change exists"}
 typical_chain: ["trigger: bad source batch / producer behavior at time T", "mechanism: loaded into raw and propagated through staging", "symptom: dq metric breach in mart", "alert: dq_null_rate or row_count"]
 key_evidence: ["data-level evidence (query result) showing the anomaly", "onset aligned with a batch/load run", "no code or config change in the window"]
+remediation:
+  action_classes: [backfill_data, escalate_vendor, fix_query, rerun_pipeline]
+  check_before: "offending values are located in a named source batch or table and the upstream owner is identified; the data test that failed and its threshold are known; whether the data is wrong or the test rule is outdated is established from evidence"
+  typical_risks: "deleting or quarantining rows removes valid data; correcting values at the consumer hides a source problem; a replay can reintroduce bad values if the source is not fixed first"
+  validation: "read-only SELECT counting rows that violate the failing data test; value distribution is back within baseline; the data test passes on the next run"
+  rollback: "restore quarantined or overwritten rows from the retained snapshot or source batch; rebuild affected downstream tables"

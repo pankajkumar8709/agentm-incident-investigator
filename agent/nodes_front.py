@@ -18,9 +18,9 @@ def _j(o: Any, n: int = 4000) -> str:
     return s if len(s) <= n else s[:n] + "."
 
 
-def ask(run: Run, task: str, template: str, out_model, variables: dict, context: dict):
+def ask(run: Run, task: str, template: str, out_model, variables: dict, context: dict, system_template: str = "system_base.v2.txt"):
     role = run.cfg["llm"]["task_roles"][task]
-    system = run.system_prompt(load_prompt("system_base.v2.txt"))
+    system = run.system_prompt(load_prompt(system_template))
     user = render(load_prompt(template), **variables)
     try:
         return run.llm.complete_json(task, role, system, user, out_model, context)

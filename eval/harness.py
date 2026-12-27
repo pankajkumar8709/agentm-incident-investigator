@@ -248,6 +248,8 @@ def evaluate_fault(fault: dict, lab: Lab, out_root: Path, llm: str, timeout: int
             return row
         judge = judge_mod.judge(diag, truth) if (use_judge and llm == "groq") else None
         row["scores"] = score_incident(diag, truth, run_dir, len(res["changed_files"]), judge)
+        # ---- Level 02: score the recommendation (undo ops are the reference remedy; read before cleanup deletes them)
+        row["rec_scores"] = _score_rec(run_dir, truth, lab, incident_id, bool(row["scores"]["correct"]))
         tk = usage.get("tokens", {})
         row.update(verdict=diag["verdict"], domain=diag["classification"]["domain"], severity=diag["classification"]["severity"],
                    confidence=row["scores"]["confidence"], confidence_breakdown=diag["root_cause"].get("confidence_breakdown"),
@@ -262,6 +264,22 @@ def evaluate_fault(fault: dict, lab: Lab, out_root: Path, llm: str, timeout: int
         row["cleanup"] = cleanup(lab, incident_id, row.get("truth"))
         row["harness_overhead_s"] = round(time.time() - t_fault - (row.get("wall_s") or 0), 1)
     return row
+
+
+# ===== Level 02 =====================================================================================================
+def _score_rec(run_dir: Path, truth: dict, lab: Lab, incident_id: str, diag_correct: bool):
+    """Recommendation scores from approval_package.json when the run produced one, else None. Never raises."""
+    try:
+        f = Path(run_dir) / "approval_package.json"
+        if not f.exists():
+            return None
+        from agent.rec_schemas import ApprovalPackage
+        from .rec_scoring import load_undo, score_recommendation
+        pkg = ApprovalPackage.model_validate_json(f.read_text(encoding="utf-8"))
+        t = {**truth, "undo_ops": load_undo(incident_id, lab.sealed / "_undo")}
+        return score_recommendation(pkg.recommendation, t, diag_correct)
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"[:200]}
 
 
 def _alert_ids(pd: Path) -> list[str]:

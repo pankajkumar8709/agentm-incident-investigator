@@ -14,7 +14,7 @@ const NAV = [
   { to: '/safety', n: '05', label: 'Safety Panel' },
   { to: '/chaos', n: '06', label: 'Chaos Console' },
   { to: '/scoreboard', n: '07', label: 'Scoreboard' },
-  { to: '/level2', n: '08', label: 'Level 02 Preview', dim: true },
+  { to: '/level2', n: '08', label: 'Approval Gate' },
 ];
 
 export function Layout() {
@@ -22,7 +22,7 @@ export function Layout() {
   const { reducedMotion, setReducedMotion, speed, setSpeed, currentIncident } = useUi();
   const loc = useLocation();
 
-  const href = (to: string) => (currentIncident && ['/investigate', '/report', '/replay'].includes(to) ? `${to}/${currentIncident}` : to);
+  const href = (to: string) => (currentIncident && ['/investigate', '/report', '/replay', '/level2'].includes(to) ? `${to}/${currentIncident}` : to);
 
   return (
     <div className="flex h-full bg-void text-white">
@@ -51,7 +51,7 @@ export function Layout() {
                   isActive || (item.to !== '/' && loc.pathname.startsWith(item.to))
                     ? 'bg-purple-700/30 text-white shadow-[inset_2px_0_0_#ff6200]'
                     : 'text-white/55 hover:bg-white/5 hover:text-white'
-                } ${item.dim ? 'opacity-60' : ''}`
+                }`
               }
             >
               <span className="font-mono text-[10px] text-purple-400">{item.n}</span>
@@ -121,4 +121,6 @@ export function Layout() {
     </div>
   );
 }
+
+
 

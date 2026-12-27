@@ -48,8 +48,8 @@ run:
 budgets:
   max_steps: 6              # LLM-planned investigate steps after the deterministic sweep
   max_tool_calls: 32        # includes the sweep (about 14 calls) + planned + diagnose helper calls
-  max_total_tokens: 60000
-  max_llm_calls: 14
+  max_total_tokens: 72000   # +12000 for the Level 02 recommend step
+  max_llm_calls: 16           # +2 for the Level 02 recommend step
   false_alarm_max_steps: 1
   diminishing_returns_steps: 2   # consecutive steps with no support/contradict change
   max_verify_retries: 1

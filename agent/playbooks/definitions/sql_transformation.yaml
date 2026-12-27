@@ -22,3 +22,9 @@ checks:
   - {tool: run_sql_select, args: {sql: "SELECT count(*) AS n FROM {table}"}, tests: [join_duplication_or_loss], rationale: "Direct cardinality check", confirms_if: "unexpected count/duplicates", refutes_if: "normal"}
 typical_chain: ["trigger: SQL change committed at time T", "mechanism: next transform cycle runs the new logic (fails or produces skewed output)", "symptom: wrong counts or failed task in mart", "alert: row_count/dq monitor"]
 key_evidence: ["diff of the changed model", "output metric shift beginning at the first run after the commit", "inputs unchanged (rules out data shift)"]
+remediation:
+  action_classes: [fix_query, revert_commit, backfill_data, rerun_pipeline]
+  check_before: "the offending model or query change is identified by commit and diff; the logic that produced wrong values is isolated by comparing output with upstream inputs; the affected time range is bounded"
+  typical_risks: "a reverted query reintroduces an older defect fixed by the same commit; backfilling overwrites correct historical rows; downstream aggregates and reports already consumed wrong values"
+  validation: "read-only SELECT comparing the corrected metric or column with upstream source and baseline; count of rows violating the data test is zero; downstream reconciliation totals match"
+  rollback: "revert the model change in version control and rebuild the affected range from upstream sources; keep a copy of the pre-change table for comparison"

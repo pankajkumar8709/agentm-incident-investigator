@@ -1,7 +1,7 @@
 """Request models (validated) and the few response models that are API-specific."""
 from __future__ import annotations
 
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -35,3 +35,19 @@ class ClearRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     # None (or {}): clear every fault injected through this API process that is still active.
     incident_id: Optional[str] = Field(default=None, pattern=ID_PATTERN)
+
+
+class DecisionRequest(BaseModel):
+    """Human decision on an approval package. Free text is data: stored (masked) and never interpreted."""
+    model_config = ConfigDict(extra="forbid")
+    decision: Literal["approve", "reject", "send_back"]
+    reviewer: str = Field(min_length=1, max_length=200)
+    comment: str = Field(default="", max_length=4000)
+
+    @model_validator(mode="after")
+    def _rules(self):
+        if not self.reviewer.strip():
+            raise ValueError("reviewer must not be blank")
+        if self.decision in ("reject", "send_back") and not self.comment.strip():
+            raise ValueError(f"comment is required to {self.decision}")
+        return self

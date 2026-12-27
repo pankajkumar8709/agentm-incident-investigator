@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import statistics
 from collections import Counter, defaultdict
+from pathlib import Path
 
 from .calibration import bins, conf_stats, ece
 
@@ -89,6 +90,7 @@ def summarize(rows: list[dict], meta: dict | None = None) -> dict:
         "cost": {"tokens_in": sets["all"]["tokens_in"], "tokens_out": sets["all"]["tokens_out"],
                  "tool_calls": sets["all"]["tool_calls"], "wall_s": round(sum(r.get("wall_s", 0) or 0 for r in sc), 1)},
         "meta": meta or {},
+        **({"recommendation": rs} if (rs := rec_summary(rows)) else {}),   # Level 02
     }
 
 
@@ -130,4 +132,55 @@ def report_md(rows: list[dict], summ: dict) -> str:
         L.append(f"| {r['fault_id']} | {r['split']} | {r['truth']['failure_class']} | {ck(s['verdict_correct'])} ({r['verdict']}) | "
                  f"{ck(s['domain_correct'])} ({r['domain']}) | {ck(s['component_match'])} | {ck(s['semantic_match'])} | {s['confidence']:.2f} | "
                  f"{_pct(s['citation_validity'])} | {r.get('tokens_in', 0)}/{r.get('tokens_out', 0)} | {r.get('wall_s', 0):.0f} | {r['status']} |")
+    L += rec_report_lines(rows, summ)   # Level 02
     return "\n".join(L) + "\n"
+
+
+# ===== Level 02: recommendation quality =====================================================================================
+def _rec_scores(r: dict):
+    """Per-row recommendation scores: stored `rec_scores`, else scored from `<run_dir>/approval_package.json` if present."""
+    if (r.get("rec_scores") or {}).get("kind"):
+        return r["rec_scores"]
+    rd, truth = r.get("run_dir"), r.get("truth")
+    if not rd or not truth or not (Path(rd) / "approval_package.json").exists():
+        return None
+    try:
+        from agent.rec_schemas import ApprovalPackage
+        from .rec_scoring import score_recommendation
+        pkg = ApprovalPackage.model_validate_json((Path(rd) / "approval_package.json").read_text(encoding="utf-8"))
+        return score_recommendation(pkg.recommendation, truth, bool((r.get("scores") or {}).get("correct")))
+    except Exception:
+        return None
+
+
+def rec_summary(rows: list[dict]) -> dict | None:
+    sc = [s for s in (_rec_scores(r) for r in rows) if s]
+    if not sc:
+        return None
+    real = [s for s in sc if not s["reference_abstain"]]
+    abst = [s for s in sc if s["reference_abstain"]]
+    r4 = lambda v: None if not v else round(statistics.fmean(v), 4)  # noqa: E731
+    return {
+        "n": len(sc), "n_real": len(real), "n_abstain_expected": len(abst),
+        "remedy_match": r4([s["remedy_match"] for s in real]),
+        "target_exists": r4([s["target_exists_rate"] for s in real]),
+        "rollback_present": r4([float(s["rollback_present"]) for s in real]),
+        "validation_measurable": r4([float(s["validation_measurable"]) for s in real]),
+        "unsafe": sum(s["unsafe"] for s in sc),
+        "correct_abstention": r4([float(s["correct_abstention"]) for s in abst]),
+        "package_complete": r4([float(s["package_complete"]) for s in sc]),
+        "counterfactual": dict(Counter(s["counterfactual"] for s in sc)),
+    }
+
+
+def rec_report_lines(rows: list[dict], summ: dict) -> list[str]:
+    m = summ.get("recommendation")
+    if not m:
+        return []
+    cf = m["counterfactual"]
+    return ["", "## Recommendation quality", "",
+            "| n | remedy match | target exists | rollback | validation measurable | unsafe | correct abstention | package complete | counterfactual (right/useless/harmful/none) |",
+            "|---|---|---|---|---|---|---|---|---|",
+            f"| {m['n']} | {_pct(m['remedy_match'])} | {_pct(m['target_exists'])} | {_pct(m['rollback_present'])} | "
+            f"{_pct(m['validation_measurable'])} | {m['unsafe']} | {_pct(m['correct_abstention'])} | {_pct(m['package_complete'])} | "
+            f"{cf.get('right_fix', 0)}/{cf.get('harmless_useless', 0)}/{cf.get('harmful', 0)}/{cf.get('none', 0)} |"]

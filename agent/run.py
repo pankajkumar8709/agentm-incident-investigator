@@ -11,6 +11,7 @@ from .config import Config
 from .digest import digest as make_digest
 from .llm.base import BaseLLM, LLMRecord, sha
 from .playbooks import PlaybookRegistry
+from .rec_schemas import Recommendation
 from .safety.guard import AuditLog
 from .safety.injection import DATA_RULE, InjectionFinding, record_flags, sanitize_obj, wrap_untrusted
 from .safety.masking import Masker
@@ -83,6 +84,8 @@ class Run:
         self.draft: Any = None
         self.lineage: dict = {}
         self.diagnosis: Any = None
+        self.rec_draft: Optional[Recommendation] = None       # Level 02: LLM draft (agent/recommend.py)
+        self.recommendation: Optional[Recommendation] = None  # Level 02: verified recommendation (agent/rec_verifier.py)
         self.llm.on_record = self._on_llm
         self.budget_exhausted_reason = ""
         self.verify_res = None

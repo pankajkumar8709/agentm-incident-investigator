@@ -8,13 +8,18 @@ from typing import Optional
 
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 from sse_starlette.sse import EventSourceResponse
 
 from . import chaos_bridge, platform_view, runfiles
 from .bus import TERMINAL, EventBus
 from .errors import ApiError, install
 from .manager import RunManager
-from .models import ClearRequest, InjectRequest, RunRequest, RunResponse
+from agent.package import PACKAGE_JSON, load_package, record_decision, render_package_md
+from agent.rec_schemas import ApprovalPackage, Decision, InvalidTransition, effective_state
+from agent.safety.masking import Masker
+
+from .models import ClearRequest, DecisionRequest, InjectRequest, RunRequest, RunResponse
 from .settings import ID_RE, Settings
 
 EMPTY_EVAL = {"sets": {"dev": {}, "holdout": {}}, "per_class": {}, "calibration": [], "read_only_violations": 0}
@@ -137,6 +142,38 @@ def create_app(settings: Optional[Settings] = None, investigate=None) -> FastAPI
         p, what = _artifact(incident_id, "usage.json", "Usage")
         return runfiles.read_json_file(p, what, incident_id, mgr.is_active(incident_id))
 
+    # ---- Level 02 approval package (reads/writes only inside runs/<id>/, never the platform) ----
+    def _load_pkg(incident_id: str) -> tuple:
+        check_id(incident_id)
+        d = runfiles.run_dir(s.runs_dir, incident_id)
+        if not (d / PACKAGE_JSON).is_file():
+            raise ApiError(404, "package_not_found", f"No approval package for {incident_id}.")
+        try:
+            return d, load_package(d)
+        except (OSError, ValueError):
+            raise ApiError(500, "artifact_unreadable", "Approval package could not be read.")
+
+    def _shown(pkg: ApprovalPackage) -> ApprovalPackage:
+        return pkg.model_copy(update={"state": effective_state(pkg)})   # expiry fails closed
+
+    @app.get("/incidents/{incident_id}/package", response_model=ApprovalPackage)
+    def package(incident_id: str):
+        return _shown(_load_pkg(incident_id)[1])
+
+    @app.get("/incidents/{incident_id}/package.md", response_class=PlainTextResponse)
+    def package_md(incident_id: str):
+        return PlainTextResponse(Masker(count=False).mask_text(render_package_md(_shown(_load_pkg(incident_id)[1]))),
+                                 media_type="text/markdown; charset=utf-8")
+
+    @app.post("/incidents/{incident_id}/decision", response_model=ApprovalPackage)
+    def decide(incident_id: str, body: DecisionRequest):
+        d, _ = _load_pkg(incident_id)
+        try:
+            new = record_decision(d, Decision(decision=body.decision, reviewer=body.reviewer.strip(), comment=body.comment))
+        except InvalidTransition as e:
+            raise ApiError(409, "invalid_transition", str(e))
+        return _shown(new)
+
     @app.get("/incidents/{incident_id}/evidence/{evidence_id}")
     def evidence(incident_id: str, evidence_id: str):
         check_id(incident_id)
@@ -180,3 +217,4 @@ def create_app(settings: Optional[Settings] = None, investigate=None) -> FastAPI
         return {"ok": True, "active_investigations": mgr.active_count(), "ts": time.time()}
 
     return app
+

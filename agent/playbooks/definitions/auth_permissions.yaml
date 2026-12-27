@@ -19,3 +19,9 @@ checks:
   - {tool: get_config_history, args: {}, tests: [wrong_resource_or_scope, credential_expired_or_rotated], rationale: "Did a connection/resource setting change?", confirms_if: "config change before first denial", refutes_if: "no change"}
 typical_chain: ["trigger: permission revoked / credential changed at time T", "mechanism: calls by the principal return PERMISSION_DENIED", "symptom: ingest/transform task fails, data stale", "alert: failure/freshness"]
 key_evidence: ["audit event with principal, method, resource, PERMISSION_DENIED", "IAM state showing the missing permission", "first denial time before first task failure"]
+remediation:
+  action_classes: [restore_permission, rotate_credential, restore_config]
+  check_before: "the denied principal, resource and permission are taken from the audit event; the grant was removed or changed by a retrieved event, not assumed; the least-privilege grant that restores access is identified and the security owner agrees"
+  typical_risks: "granting a broader role than needed widens access; restoring a revoked grant may undo a deliberate security action; credential rotation breaks other consumers of the same credential"
+  validation: "read-only audit or access check shows the principal can perform the denied action; the failed task or call succeeds; no new denied events for the principal during the window"
+  rollback: "remove the grant that was added, or restore the previous policy version; record who approved it; revoke any temporary credential issued"

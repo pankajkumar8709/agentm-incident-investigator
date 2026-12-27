@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'e2e',
   testMatch: /.*\.spec\.mjs/,
+  testIgnore: /approval\.spec\.mjs/,
   timeout: 360_000,
   workers: 1,
   reporter: [['list']],

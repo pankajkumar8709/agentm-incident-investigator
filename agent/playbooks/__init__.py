@@ -39,6 +39,15 @@ class Signature(BaseModel):
     meaning: str = ""
 
 
+class Remediation(BaseModel):
+    """GENERIC remediation guidance for a failure class (mechanism-keyed; no incident-specific values)."""
+    action_classes: list[str] = Field(default_factory=list)   # typical ActionClass values
+    check_before: str = ""        # what to confirm before acting
+    typical_risks: str = ""
+    validation: str = ""          # validation approach (read-only)
+    rollback: str = ""            # rollback approach
+
+
 class Playbook(BaseModel):
     failure_class: str
     title: str = ""
@@ -51,6 +60,7 @@ class Playbook(BaseModel):
     checks: list[Check] = Field(default_factory=list)
     typical_chain: list[str] = Field(default_factory=list)
     key_evidence: list[str] = Field(default_factory=list)  # what must be seen to be confident (feeds missing_evidence)
+    remediation: Optional[Remediation] = None              # optional generic guidance for the Level 02 recommendation step
 
 
 def _load_file(path: Path) -> Optional[Playbook]:
@@ -110,6 +120,12 @@ class PlaybookRegistry:
         """One line per class: what a root cause of that class is. Used so the model classifies the ORIGIN, not the failing task."""
         return "\n".join(f"- {c}: {pb.origin_rule or pb.description[:140]}" + (f" DISAMBIGUATE: {pb.disambiguation}" if pb.disambiguation and disambiguate and (focus is None or c in focus) else "")
                          for c, pb in sorted(self.playbooks.items()))
+
+    def remediation_guidance(self, cls: str) -> dict:
+        """Generic remediation guidance for a class (falls back to "other"); empty dict if none is defined."""
+        pb = self.get(cls)
+        rem = pb.remediation or (self.playbooks.get("other").remediation if self.playbooks.get("other") else None)
+        return {"failure_class": pb.failure_class, **rem.model_dump()} if rem else {}
 
     def top_classes(self, text: str, n: int = 2) -> list[str]:
         sc = self.score_text(text)
